@@ -197,6 +197,9 @@ struct LogServiceIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        // App Shortcuts are declared statically, so this one can't be hidden
+        // when service logging is off (see ServiceLogging); it declines instead.
+        guard ServiceLogging.isEnabled else { throw IntentError.serviceLoggingOff }
         let container = try FuelLogContainer.makeContainer().get()
         let context = container.mainContext
 
@@ -233,9 +236,11 @@ struct LogServiceIntent: AppIntent {
 
     enum IntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
         case noVehicle
+        case serviceLoggingOff
         var localizedStringResource: LocalizedStringResource {
             switch self {
             case .noVehicle: return "No active vehicle found."
+            case .serviceLoggingOff: return "Service logging is turned off in Fuel Log's settings."
             }
         }
     }

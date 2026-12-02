@@ -124,6 +124,9 @@ private struct DuoSheetPlacement: ViewModifier {
 /// before letting a garage with an AdBlue vehicle do that.
 enum ServiceLogging {
     static let storageKey = "serviceLoggingEnabled"
+    /// For non-view code (reminders, widget snapshot, App Intents, the app
+    /// delegate's quick actions). Views read the same key via @AppStorage.
+    static var isEnabled: Bool { UserDefaults.standard.object(forKey: storageKey) as? Bool ?? true }
 }
 
 extension Double {

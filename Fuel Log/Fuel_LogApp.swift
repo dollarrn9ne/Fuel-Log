@@ -94,16 +94,24 @@ final class MenuCommandBus: ObservableObject {
 }
 
 class AppDelegate: NSObject, UIApplicationDelegate {
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+    /// Home Screen quick actions. Also re-run from Settings when the
+    /// Service Logging switch changes, since the service item comes and goes
+    /// with it (see ServiceLogging).
+    static func installShortcutItems() {
         let fuelIcon = UIApplicationShortcutIcon(systemImageName: "fuelpump.fill")
         let serviceIcon = UIApplicationShortcutIcon(systemImageName: "wrench.and.screwdriver.fill")
         let vehicleIcon = UIApplicationShortcutIcon(systemImageName: "car.fill")
-        
-        UIApplication.shared.shortcutItems = [
-            UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addFuel.rawValue, localizedTitle: "Add New Fuel Log", localizedSubtitle: nil, icon: fuelIcon, userInfo: nil),
-            UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addService.rawValue, localizedTitle: "Add New Service Log", localizedSubtitle: nil, icon: serviceIcon, userInfo: nil),
-            UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addVehicle.rawValue, localizedTitle: "Add New Vehicle", localizedSubtitle: nil, icon: vehicleIcon, userInfo: nil)
-        ]
+
+        var items = [UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addFuel.rawValue, localizedTitle: "Add New Fuel Log", localizedSubtitle: nil, icon: fuelIcon, userInfo: nil)]
+        if ServiceLogging.isEnabled {
+            items.append(UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addService.rawValue, localizedTitle: "Add New Service Log", localizedSubtitle: nil, icon: serviceIcon, userInfo: nil))
+        }
+        items.append(UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addVehicle.rawValue, localizedTitle: "Add New Vehicle", localizedSubtitle: nil, icon: vehicleIcon, userInfo: nil))
+        UIApplication.shared.shortcutItems = items
+    }
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+        Self.installShortcutItems()
         // Enable silent CloudKit pushes so shared fill-up submissions import in
         // the background (see SharedLoggingImporter).
         UIApplication.shared.registerForRemoteNotifications()
@@ -337,6 +345,8 @@ final class SharedLoggingImporter {
 struct Fuel_LogApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @Environment(\.scenePhase) private var scenePhase
+    /// See ServiceLogging - drops the service menu commands when off.
+    @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
 
     var modelContainerResult: Result<ModelContainer, Error> = FuelLogContainer.makeContainer()
 
@@ -401,8 +411,10 @@ struct Fuel_LogApp: App {
             CommandGroup(after: .newItem) {
                 Button("Log Fuel…") { QuickActionManager.shared.requestFromMenu(.addFuel) }
                     .keyboardShortcut("n", modifiers: .command)
-                Button("Log Service…") { QuickActionManager.shared.requestFromMenu(.addService) }
-                    .keyboardShortcut("n", modifiers: [.command, .shift])
+                if serviceLoggingEnabled {
+                    Button("Log Service…") { QuickActionManager.shared.requestFromMenu(.addService) }
+                        .keyboardShortcut("n", modifiers: [.command, .shift])
+                }
                 Divider()
                 Button("New Vehicle…") { QuickActionManager.shared.requestFromMenu(.addVehicle) }
                     .keyboardShortcut("n", modifiers: [.command, .option])
@@ -414,15 +426,19 @@ struct Fuel_LogApp: App {
                     .keyboardShortcut("o", modifiers: .command)
                 Divider()
                 Button("Tax Report…") { MenuCommandBus.shared.send(.taxReport) }
-                Button("Service Report…") { MenuCommandBus.shared.send(.serviceReport) }
+                if serviceLoggingEnabled {
+                    Button("Service Report…") { MenuCommandBus.shared.send(.serviceReport) }
+                }
             }
             // Populates View, which the system otherwise renders as the rather
             // unfinished-looking "No Menu Items".
             CommandGroup(after: .toolbar) {
                 Button("Fuel Logs") { MenuCommandBus.shared.send(.showFuelLogs) }
                     .keyboardShortcut("1", modifiers: .command)
-                Button("Service Logs") { MenuCommandBus.shared.send(.showServiceLogs) }
-                    .keyboardShortcut("2", modifiers: .command)
+                if serviceLoggingEnabled {
+                    Button("Service Logs") { MenuCommandBus.shared.send(.showServiceLogs) }
+                        .keyboardShortcut("2", modifiers: .command)
+                }
                 Divider()
                 Button("Trends & Charts") { MenuCommandBus.shared.send(.showCharts) }
                     .keyboardShortcut("t", modifiers: .command)

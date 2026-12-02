@@ -17,6 +17,10 @@ final class SmartRemindersManager: Sendable {
         updateAdBlueReminder(for: vehicle)
         
         if vehicle.isArchived { return }
+        // Service logging hidden (see ServiceLogging): no maintenance reminder.
+        // The pending one was already removed above; AdBlue's is handled by
+        // updateAdBlueReminder on its own switch.
+        guard ServiceLogging.isEnabled else { return }
         
         let relevantServices = vehicle.fuelType == .electric ? (vehicle.services ?? []) : (vehicle.services ?? []).filter({ $0.type == .oilChange })
         let lastServiceOdo = relevantServices.map(\.odometer).max() ?? 0

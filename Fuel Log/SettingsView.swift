@@ -155,7 +155,7 @@ struct SettingsView: View {
             case .exportCSV: showingExportVehiclePicker = true
             case .importCSV: showingImportSourcePicker = true
             case .taxReport: showingTaxReportSheet = true
-            case .serviceReport: showingServiceReportSheet = true
+            case .serviceReport: if serviceLoggingEnabled { showingServiceReportSheet = true }
             }
         }
         .fileExporter(isPresented: $showFileExporter, document: csvDocument, contentType: .commaSeparatedText, defaultFilename: exportFilename) { result in
@@ -202,7 +202,7 @@ struct SettingsView: View {
         }
         .alert("Hide Service Logging?", isPresented: $showingHideServiceWarning) {
             Button("Cancel", role: .cancel) { }
-            Button("Hide Anyway", role: .destructive) { serviceLoggingEnabled = false }
+            Button("Hide Anyway", role: .destructive) { setServiceLogging(false) }
         } message: {
             Text("Not recommended for this garage: \(AdBlueNaming.name) refills are logged as services, so hiding service logging also hides \(AdBlueNaming.name) logging and its refill reminder.")
         }
@@ -474,10 +474,22 @@ struct SettingsView: View {
                 if !on, vehicles.contains(where: { $0.usesAdBlue && !$0.isArchived }) {
                     showingHideServiceWarning = true
                 } else {
-                    serviceLoggingEnabled = on
+                    setServiceLogging(on)
                 }
             }
         ))
+    }
+
+    /// Flips the switch and pushes the change to everything that caches it
+    /// outside SwiftUI: Home Screen quick actions, scheduled maintenance
+    /// reminders, and the widget snapshot's maintenance-due flag.
+    private func setServiceLogging(_ on: Bool) {
+        serviceLoggingEnabled = on
+        AppDelegate.installShortcutItems()
+        if smartRemindersEnabled {
+            for v in vehicles { SmartRemindersManager.shared.updateReminders(for: v) }
+        }
+        WidgetSnapshotUpdater.update(from: modelContext, lastSelectedVehicleID: lastSelectedVehicleID)
     }
 
     @ViewBuilder
@@ -599,7 +611,9 @@ struct SettingsView: View {
                 
                 Button { showingTaxReportSheet = true } label: { Label("Export Tax Report", systemImage: "doc.text.fill") }
                 
-                Button { showingServiceReportSheet = true } label: { Label("Export Service Report", systemImage: "wrench.and.screwdriver.fill") }
+                if serviceLoggingEnabled {
+                    Button { showingServiceReportSheet = true } label: { Label("Export Service Report", systemImage: "wrench.and.screwdriver.fill") }
+                }
         }
     }
 

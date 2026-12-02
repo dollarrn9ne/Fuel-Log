@@ -63,6 +63,9 @@ struct AddVehicleView: View {
     @State private var adBlueCapacityStr: String = ""
     @State private var maintenanceIntervalStr: String = "5000"
     @State private var maintenanceIntervalMonthsStr: String = "6"
+    /// See ServiceLogging - the maintenance interval fields hide with it.
+    /// The stored values are untouched either way.
+    @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
 
     var body: some View {
         Form {
@@ -139,8 +142,10 @@ struct AddVehicleView: View {
                     }
                 }
                 Picker("Efficiency", selection: $efficiencyUnit) { ForEach(EfficiencyUnit.allCases) { u in Text(u.rawValue).tag(u) } }
-                FormTextField(title: "Maintenance Interval", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
-                FormTextField(title: "Maintenance Interval (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                if serviceLoggingEnabled {
+                    FormTextField(title: "Maintenance Interval", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
+                    FormTextField(title: "Maintenance Interval (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                }
             }
         }
         .navigationTitle(editingVehicle == nil ? "Add Vehicle" : "Edit Vehicle").navigationBarTitleDisplayMode(.inline)

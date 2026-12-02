@@ -99,7 +99,8 @@ enum WidgetSnapshotUpdater {
             averageEfficiency: averageEfficiency,
             thisMonthSpend: thisMonthSpend,
             lastFillUpDate: (v.fillUps ?? []).map(\.date).max(),
-            isMaintenanceDue: isMaintenanceDue,
+            // Never "due" while service logging is hidden (see ServiceLogging).
+            isMaintenanceDue: ServiceLogging.isEnabled && isMaintenanceDue,
             maintenanceNextDate: maintenanceNextDate,
             maintenanceRemainingDistance: remainingDistance,
             maintenanceInterval: v.maintenanceInterval,
