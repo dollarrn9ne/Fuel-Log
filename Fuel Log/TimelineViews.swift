@@ -103,6 +103,13 @@ enum DistanceStatMode: String, CaseIterable, Identifiable {
 }
 
 struct FlightyStatsGrid: View {
+    /// Height one `FlightyStatBox` row adds to the dashboard pill (22pt value
+    /// + 14pt caption at -2 spacing, 12pt padding top and bottom; measured
+    /// 65.5pt on-device). The pill's fixed-fraction resting stops on Duo
+    /// add this when `fuelOnlyStats` is showing, so the Trends button below
+    /// the extra row isn't cut off at the pill's bottom edge.
+    static let fuelOnlyRowHeight: CGFloat = 66
+
     let vehicle: Vehicle
     let selectedTab: LogTabChoice
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked

@@ -45,7 +45,14 @@ private struct OptionalAccessibilityLabel: ViewModifier {
 struct DuoInnerRestingPillDetent: CustomPresentationDetent {
     static let fixedHeight: CGFloat = 259
 
-    static func height(in context: Context) -> CGFloat? { fixedHeight }
+    /// `fixedHeight`, plus the fuel-only second stats row when it's showing
+    /// (see FlightyStatsGrid.fuelOnlyRowHeight). Read from UserDefaults
+    /// because this is a static context with no SwiftUI state.
+    static var resolvedHeight: CGFloat {
+        fixedHeight + (ServiceLogging.isEnabled ? 0 : FlightyStatsGrid.fuelOnlyRowHeight)
+    }
+
+    static func height(in context: Context) -> CGFloat? { resolvedHeight }
 }
 
 /// Bridges `View.onHingeChange(isEnabled:_:)` (iOS 27.1+) into a plain Bool
@@ -555,7 +562,16 @@ struct MainDashboardView: View {
         if offersMiddleDetent(proxy), let measured = measuredSmallHeight {
             return .height(max(measured - measuredBottomInset, 0))
         }
-        return .fraction(0.42)
+        // Duo's fixed-fraction stop, grown by the fuel-only second stats row
+        // when that's showing - otherwise the Trends button below it was cut
+        // off at the pill's bottom edge (user screenshot).
+        return .fraction(Self.smallestSheetFraction + duoRestingExtraHeight / max(fullHeight(proxy), 1))
+    }
+
+    /// Extra pill height on Duo's fixed-fraction resting stops while the
+    /// fuel-only second stats row is showing (service logging off).
+    private var duoRestingExtraHeight: CGFloat {
+        serviceLoggingEnabled ? 0 : FlightyStatsGrid.fuelOnlyRowHeight
     }
 
     /// The middle stop on a regular iPhone: tall enough to show the newest log
@@ -581,7 +597,7 @@ struct MainDashboardView: View {
     private func smallSheetHeight(_ containerHeight: CGFloat) -> CGFloat {
         if let top = measuredOuterRestingTop { return max(containerHeight - top, 0) }
         if bookModeActive, let height = measuredBookModeHeight { return height }
-        return (sheetOffersMiddle ? measuredSmallHeight : nil) ?? containerHeight * Self.smallestSheetFraction
+        return (sheetOffersMiddle ? measuredSmallHeight : nil) ?? containerHeight * Self.smallestSheetFraction + duoRestingExtraHeight
     }
 
     /// How much of the screen the sheet covers at its current stop, which is
@@ -2114,7 +2130,9 @@ struct DashboardSheetContent: View {
     /// fraction of the screen.
     private var restingPillHeight: CGFloat {
         if duoBookModePortrait, measuredHeaderHeight > 0, let search = measuredSearchBottom { return measuredHeaderHeight + search + Self.stopMargin }
-        return (relocatedColumnNeedsManualInset && clusterWidth > 0 && !duoBookModePortrait) ? DuoInnerRestingPillDetent.fixedHeight : screenHeight * Self.smallestSheetFraction
+        // Both grow with the fuel-only second stats row, matching the parent's
+        // restingDetent / DuoInnerRestingPillDetent.
+        return (relocatedColumnNeedsManualInset && clusterWidth > 0 && !duoBookModePortrait) ? DuoInnerRestingPillDetent.resolvedHeight : screenHeight * Self.smallestSheetFraction + (serviceLoggingEnabled ? 0 : FlightyStatsGrid.fuelOnlyRowHeight)
     }
 
     /// `quickIconColumn`'s own rendered height: 4 buttons at
