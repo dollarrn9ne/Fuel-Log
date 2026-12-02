@@ -1214,7 +1214,12 @@ struct MainDashboardView: View {
                     }
                     recenterMapButton(proxy)
                 }
-                .padding(.top, Self.sidePanelTopGroupClearance)
+                // Pushed further down while the Dynamic Island is expanded
+                // (Now Playing etc.) - same live reserved-region reading as
+                // the outer display's column; see trailingClusterBottom.
+                // Unlike there, nothing hides: this column is tall enough for
+                // all three buttons even under an expanded island.
+                .padding(.top, max(Self.sidePanelTopGroupClearance, trailingClusterBottom > 0 ? trailingClusterBottom + 12 : 0))
                 .padding(.trailing, trailingPadding)
             }
             Spacer()
@@ -1269,6 +1274,11 @@ struct MainDashboardView: View {
     /// bar, not a special hardware cluster - the number is just taller than
     /// a typical safe-area top inset because Duo's unfolded status bar
     /// itself is taller than a normal iPhone's.
+    ///
+    /// A floor, not the whole story: in landscape the status cluster runs
+    /// down the trailing edge here too and grows for Now Playing / Live
+    /// Activities, so the column also honours `trailingClusterBottom`
+    /// (user screenshots: locate button under the media bubble).
     private static let sidePanelTopGroupClearance: CGFloat = 130
 
     /// The treatment `presentationBackground` gives the sheet, so the hand-built
