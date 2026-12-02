@@ -115,6 +115,9 @@ struct MainDashboardView: View {
     /// sheet, which doesn't exist in book mode - and the outer display ended up
     /// framing its map against a regular iPhone's middle stop (zoomed far out).
     @State private var sheetOffersMiddle = false
+    /// Whether the resting stop is measured from content rather than a fixed
+    /// fraction - see `measuresRestingStop(_:)`.
+    @State private var sheetMeasuresResting = false
     /// Duo's outer display: the resting pill's real top edge (global Y), measured
     /// by the sheet content. Nil elsewhere.
     @State private var measuredOuterRestingTop: CGFloat?
@@ -559,19 +562,23 @@ struct MainDashboardView: View {
             }
             return .custom(DuoInnerRestingPillDetent.self)
         }
-        if offersMiddleDetent(proxy), let measured = measuredSmallHeight {
+        if measuresRestingStop(proxy), let measured = measuredSmallHeight {
             return .height(max(measured - measuredBottomInset, 0))
         }
-        // Duo's fixed-fraction stop, grown by the fuel-only second stats row
-        // when that's showing - otherwise the Trends button below it was cut
-        // off at the pill's bottom edge (user screenshot).
-        return .fraction(Self.smallestSheetFraction + duoRestingExtraHeight / max(fullHeight(proxy), 1))
+        return .fraction(Self.smallestSheetFraction)
     }
 
-    /// Extra pill height on Duo's fixed-fraction resting stops while the
-    /// fuel-only second stats row is showing (service logging off).
-    private var duoRestingExtraHeight: CGFloat {
-        serviceLoggingEnabled ? 0 : FlightyStatsGrid.fuelOnlyRowHeight
+    /// Whether the resting stop is measured from the pill's content: always
+    /// on a regular iPhone (which also has a middle stop), and on Duo while
+    /// service logging is off. Requested directly: with the second stats row
+    /// showing, the pill should rest just below the Fuel pill, with View
+    /// Trends & Charts below the fold until it's pulled up - and Duo's fixed
+    /// 42% stop can't land there on its own (first it cut the Trends button
+    /// in half, then growing it showed the button in full). The sheet
+    /// content moves its small-stop marker up to the quick-action row in
+    /// that mode (see `DashboardSheetContent.logTabsStopMarker`).
+    private func measuresRestingStop(_ proxy: GeometryProxy) -> Bool {
+        offersMiddleDetent(proxy) || !serviceLoggingEnabled
     }
 
     /// The middle stop on a regular iPhone: tall enough to show the newest log
@@ -597,7 +604,7 @@ struct MainDashboardView: View {
     private func smallSheetHeight(_ containerHeight: CGFloat) -> CGFloat {
         if let top = measuredOuterRestingTop { return max(containerHeight - top, 0) }
         if bookModeActive, let height = measuredBookModeHeight { return height }
-        return (sheetOffersMiddle ? measuredSmallHeight : nil) ?? containerHeight * Self.smallestSheetFraction + duoRestingExtraHeight
+        return (sheetMeasuresResting ? measuredSmallHeight : nil) ?? containerHeight * Self.smallestSheetFraction
     }
 
     /// How much of the screen the sheet covers at its current stop, which is
@@ -617,7 +624,7 @@ struct MainDashboardView: View {
 
     @ViewBuilder
     private func bottomSheetContent(_ proxy: GeometryProxy) -> some View {
-        DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: $sheetDetent, onMeasureStops: offersMiddleDetent(proxy) ? { small, middle, inset in
+        DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: $sheetDetent, onMeasureStops: measuresRestingStop(proxy) ? { small, middle, inset in
             if abs(inset - measuredBottomInset) > 0.5 { measuredBottomInset = inset }
             if small != measuredSmallHeight, abs((small ?? -100) - (measuredSmallHeight ?? -200)) > 0.5 { measuredSmallHeight = small }
             if middle != measuredMiddleHeight, abs((middle ?? -100) - (measuredMiddleHeight ?? -200)) > 0.5 { measuredMiddleHeight = middle }
@@ -950,7 +957,10 @@ struct MainDashboardView: View {
         }
         .onChange(of: offersMiddleDetent(proxy), initial: true) { _, offered in
             sheetOffersMiddle = offered
-            if !offered { measuredSmallHeight = nil; measuredMiddleHeight = nil; measuredBottomInset = 0 }
+        }
+        .onChange(of: measuresRestingStop(proxy), initial: true) { _, measures in
+            sheetMeasuresResting = measures
+            if !measures { measuredSmallHeight = nil; measuredMiddleHeight = nil; measuredBottomInset = 0 }
         }
         .onChange(of: layout(proxy)) { _, mode in
             // Animated so a resize crossing the threshold reads as the panel
@@ -1604,6 +1614,9 @@ struct DashboardSheetContent: View {
     @State private var restingTopReported = false
     @State private var measuredHeaderHeight: CGFloat = 0
     @State private var measuredLogTabsBottom: CGFloat?
+    /// The small stop's visible height as last reported to the parent, for
+    /// `restingPillHeight` when the parent is using it (fuel-only mode).
+    @State private var measuredSmallStop: CGFloat?
     @State private var measuredFirstRowBottom: CGFloat?
     /// The sheet adds this much below the height a `.height` stop asks for (the
     /// home-indicator area), and the scroll view bleeds into it - so a stop sized
@@ -1611,6 +1624,16 @@ struct DashboardSheetContent: View {
     @State private var measuredSafeBottom: CGFloat = 0
     /// Breathing room kept below the content each stop is sized to.
     private static let stopMargin: CGFloat = 10
+
+    /// Zero-height marker whose bottom edge (in the scroll content's space)
+    /// is where the pill's small stop ends. Normally the bottom of the Fuel
+    /// Logs / Service Logs control; with service logging off it moves up to
+    /// just under the quick-action row, so the pill rests there and View
+    /// Trends & Charts waits below the fold (requested directly).
+    private var logTabsStopMarker: some View {
+        Color.clear.frame(height: 0)
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredLogTabsBottom = $0 }
+    }
     private static let scrollContentSpace = "dashboardScrollContent"
 
     private struct StopMeasurements: Equatable {
@@ -1786,6 +1809,8 @@ struct DashboardSheetContent: View {
                 VStack(spacing: 0) {
                     FlightyStatsGrid(vehicle: vehicle, selectedTab: selectedLogTab).padding(.horizontal, 24).padding(.bottom, 24)
                     quickActionButtons
+                    // Fuel-only: the pill rests right here, Trends below the fold.
+                    if !serviceLoggingEnabled { logTabsStopMarker }
                     if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
 
                     if !(vehicle.fillUps?.isEmpty ?? true) || !(vehicle.services?.isEmpty ?? true) {
@@ -1814,31 +1839,24 @@ struct DashboardSheetContent: View {
                     }
 
                     // With service logging off there's only one kind of log, so
-                    // the tab control goes. The zero-height stand-in keeps
-                    // `measuredLogTabsBottom` (the pill's small stop) measuring
-                    // the same spot in the content.
-                    Group {
-                        if serviceLoggingEnabled {
-                            Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.rawValue).tag(tab) } }
-                                .pickerStyle(.segmented)
-                                // The pill turns near-white over a pale map and the native
-                                // control's selected segment is white too, so the active tab
-                                // vanished into the track. A clearly darker track (it adapts to
-                                // dark mode, being a share of the primary colour) keeps the white
-                                // active segment distinct whatever is under the pill. The control
-                                // itself stays the native one - SwiftUI can't recolour its
-                                // selected segment for just this instance.
-                                .padding(3)
-                                .background(Color.primary.opacity(0.16), in: Capsule())
-                        } else {
-                            Color.clear.frame(height: 0)
-                        }
+                    // the tab control goes (and the small-stop marker sits up
+                    // at the quick actions instead - see logTabsStopMarker).
+                    if serviceLoggingEnabled {
+                        Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.rawValue).tag(tab) } }
+                            .pickerStyle(.segmented)
+                            // The pill turns near-white over a pale map and the native
+                            // control's selected segment is white too, so the active tab
+                            // vanished into the track. A clearly darker track (it adapts to
+                            // dark mode, being a share of the primary colour) keeps the white
+                            // active segment distinct whatever is under the pill. The control
+                            // itself stays the native one - SwiftUI can't recolour its
+                            // selected segment for just this instance.
+                            .padding(3)
+                            .background(Color.primary.opacity(0.16), in: Capsule())
+                            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredLogTabsBottom = $0 }
+                            .padding(.horizontal, 24)
+                            .padding(.bottom, 16)
                     }
-                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredLogTabsBottom = $0 }
-                        .padding(.horizontal, 24)
-                        // No control, no gap below it - otherwise the Trends
-                        // button's own spacing and this stacked into a ~38pt hole.
-                        .padding(.bottom, serviceLoggingEnabled ? 16 : 0)
 
                     HStack {
                         Image(systemName: "magnifyingglass").foregroundColor(.secondary)
@@ -1861,6 +1879,7 @@ struct DashboardSheetContent: View {
         .onChange(of: StopMeasurements(header: measuredHeaderHeight, logTabs: measuredLogTabsBottom, firstRow: measuredFirstRowBottom, search: measuredSearchBottom, safeBottom: measuredSafeBottom), initial: true) { _, m in
             guard m.header > 0 else { return }
             // Visible sheet heights (content bottom + margin); the parent subtracts the inset.
+            measuredSmallStop = m.logTabs.map { m.header + $0 + Self.stopMargin }
             onMeasureStops?(m.logTabs.map { m.header + $0 + Self.stopMargin }, m.firstRow.map { m.header + $0 + Self.stopMargin }, m.safeBottom)
             onMeasureBookMode?(m.search.map { m.header + $0 + Self.stopMargin }, m.safeBottom)
         }
@@ -2130,9 +2149,11 @@ struct DashboardSheetContent: View {
     /// fraction of the screen.
     private var restingPillHeight: CGFloat {
         if duoBookModePortrait, measuredHeaderHeight > 0, let search = measuredSearchBottom { return measuredHeaderHeight + search + Self.stopMargin }
-        // Both grow with the fuel-only second stats row, matching the parent's
-        // restingDetent / DuoInnerRestingPillDetent.
-        return (relocatedColumnNeedsManualInset && clusterWidth > 0 && !duoBookModePortrait) ? DuoInnerRestingPillDetent.resolvedHeight : screenHeight * Self.smallestSheetFraction + (serviceLoggingEnabled ? 0 : FlightyStatsGrid.fuelOnlyRowHeight)
+        if relocatedColumnNeedsManualInset && clusterWidth > 0 && !duoBookModePortrait { return DuoInnerRestingPillDetent.resolvedHeight }
+        // Fuel-only: the parent rests the pill at the measured small stop
+        // (see MainDashboardView.measuresRestingStop), not the fraction.
+        if !serviceLoggingEnabled, let measuredSmallStop { return measuredSmallStop }
+        return screenHeight * Self.smallestSheetFraction
     }
 
     /// `quickIconColumn`'s own rendered height: 4 buttons at
