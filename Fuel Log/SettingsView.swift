@@ -33,6 +33,10 @@ struct SettingsView: View {
     @State private var hasReservedTrailingColumn = false
     @AppStorage("appTheme") private var appTheme: AppTheme = .system
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
+    @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
+    /// See `serviceLoggingToggle` - shown instead of switching off straight
+    /// away when a vehicle in the garage uses AdBlue / DEF.
+    @State private var showingHideServiceWarning = false
     @AppStorage("lastSelectedVehicleID") private var lastSelectedVehicleID: String = ""
     @AppStorage("smartRemindersEnabled") private var smartRemindersEnabled: Bool = false
     @AppStorage("appLockEnabled") private var appLockEnabled: Bool = false
@@ -195,6 +199,12 @@ struct SettingsView: View {
             NavigationStack {
                 ServiceReportConfigView(vehicles: vehicles)
             }
+        }
+        .alert("Hide Service Logging?", isPresented: $showingHideServiceWarning) {
+            Button("Cancel", role: .cancel) { }
+            Button("Hide Anyway", role: .destructive) { serviceLoggingEnabled = false }
+        } message: {
+            Text("Not recommended for this garage: \(AdBlueNaming.name) refills are logged as services, so hiding service logging also hides \(AdBlueNaming.name) logging and its refill reminder.")
         }
         .alert("Biometrics Unavailable", isPresented: $showingBiometricError) {
             Button("OK", role: .cancel) { }
@@ -449,7 +459,25 @@ struct SettingsView: View {
         Section(header: sectionHeader("Appearance")) {
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.rawValue).tag(theme) } }
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.rawValue).tag($0) } }
+            serviceLoggingToggle
+            Text("Off hides the Service button, Service Logs, maintenance alerts and reminders. Your service records are kept and come back when you turn it on again.").font(.caption).foregroundStyle(.secondary)
         }
+    }
+
+    /// `ServiceLogging` switch. Turning it off while any active vehicle uses
+    /// AdBlue / DEF goes through a warning first (requested directly: still
+    /// allowed, just flagged), because those refills live in the service log.
+    private var serviceLoggingToggle: some View {
+        Toggle("Service Logging", isOn: Binding(
+            get: { serviceLoggingEnabled },
+            set: { on in
+                if !on, vehicles.contains(where: { $0.usesAdBlue && !$0.isArchived }) {
+                    showingHideServiceWarning = true
+                } else {
+                    serviceLoggingEnabled = on
+                }
+            }
+        ))
     }
 
     @ViewBuilder

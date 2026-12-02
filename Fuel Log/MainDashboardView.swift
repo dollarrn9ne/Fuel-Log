@@ -129,6 +129,9 @@ struct MainDashboardView: View {
     /// size has stopped changing rather than at a transitional size mid-fold.
     @State private var mapSettleTask: Task<Void, Never>?
     @State private var selectedLogTab: LogTabChoice = .fuel
+    /// See `ServiceLogging`. Read here (not just in `DashboardSheetContent`)
+    /// because the tab state and the Siri / menu entry points live on this view.
+    @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
     @StateObject private var locationManager = CurrentLocationManager()
     @State private var isMapReady = false
     @StateObject private var menuCommands = MenuCommandBus.shared
@@ -976,10 +979,15 @@ struct MainDashboardView: View {
             refitMap(containerHeight: fullHeight(proxy), refreshZoom: true)
         }
         // Menu commands whose state lives on this view.
+        // Service hidden: the Service Logs tab goes away, so never stay (or
+        // land) on it.
+        .onChange(of: serviceLoggingEnabled, initial: true) { _, on in
+            if !on { selectedLogTab = .fuel }
+        }
         .onChange(of: menuCommands.pending) { _, command in
             switch command {
             case .showFuelLogs: selectedLogTab = .fuel
-            case .showServiceLogs: selectedLogTab = .service
+            case .showServiceLogs: if serviceLoggingEnabled { selectedLogTab = .service }
             case .toggleSatellite: useSatellite.toggle()
             default: return
             }
@@ -1001,7 +1009,7 @@ struct MainDashboardView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
             switch action {
             case .addFuel: showingAddFillUp = true
-            case .addService: showingAddService = true
+            case .addService: if serviceLoggingEnabled { showingAddService = true }
             case .addVehicle: showingAddVehicle = true
             }
             quickActionManager.action = nil
@@ -1552,6 +1560,8 @@ struct DashboardSheetContent: View {
     let newReportMonth: Date?
     let onAcknowledgeReport: () -> Void
     @Binding var selectedLogTab: LogTabChoice
+    /// See `ServiceLogging`.
+    @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
     @Binding var sheetDetent: PresentationDetent
     /// Regular iPhone only: reports the sheet height that ends just below the
     /// Fuel Logs / Service Logs control (small stop) and just below the newest
@@ -1750,7 +1760,7 @@ struct DashboardSheetContent: View {
                 VStack(spacing: 0) {
                     FlightyStatsGrid(vehicle: vehicle, selectedTab: selectedLogTab).padding(.horizontal, 24).padding(.bottom, 24)
                     quickActionButtons
-                    if vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
+                    if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
 
                     if !(vehicle.fillUps?.isEmpty ?? true) || !(vehicle.services?.isEmpty ?? true) {
                         Button {
@@ -1777,20 +1787,32 @@ struct DashboardSheetContent: View {
                         .padding(.bottom, 24)
                     }
 
-                    Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.rawValue).tag(tab) } }
-                        .pickerStyle(.segmented)
-                        // The pill turns near-white over a pale map and the native
-                        // control's selected segment is white too, so the active tab
-                        // vanished into the track. A clearly darker track (it adapts to
-                        // dark mode, being a share of the primary colour) keeps the white
-                        // active segment distinct whatever is under the pill. The control
-                        // itself stays the native one - SwiftUI can't recolour its
-                        // selected segment for just this instance.
-                        .padding(3)
-                        .background(Color.primary.opacity(0.16), in: Capsule())
+                    // With service logging off there's only one kind of log, so
+                    // the tab control goes. The zero-height stand-in keeps
+                    // `measuredLogTabsBottom` (the pill's small stop) measuring
+                    // the same spot in the content.
+                    Group {
+                        if serviceLoggingEnabled {
+                            Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.rawValue).tag(tab) } }
+                                .pickerStyle(.segmented)
+                                // The pill turns near-white over a pale map and the native
+                                // control's selected segment is white too, so the active tab
+                                // vanished into the track. A clearly darker track (it adapts to
+                                // dark mode, being a share of the primary colour) keeps the white
+                                // active segment distinct whatever is under the pill. The control
+                                // itself stays the native one - SwiftUI can't recolour its
+                                // selected segment for just this instance.
+                                .padding(3)
+                                .background(Color.primary.opacity(0.16), in: Capsule())
+                        } else {
+                            Color.clear.frame(height: 0)
+                        }
+                    }
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredLogTabsBottom = $0 }
                         .padding(.horizontal, 24)
-                        .padding(.bottom, 16)
+                        // No control, no gap below it - otherwise the Trends
+                        // button's own spacing and this stacked into a ~38pt hole.
+                        .padding(.bottom, serviceLoggingEnabled ? 16 : 0)
 
                     HStack {
                         Image(systemName: "magnifyingglass").foregroundColor(.secondary)
@@ -2335,15 +2357,18 @@ struct DashboardSheetContent: View {
     private var quickActionButtons: some View {
         HStack(spacing: 12) {
             fuelQuickAction
-            Button { showingAddService = true } label: {
-                Label("Service", systemImage: "wrench.and.screwdriver.fill")
-                    .font(.headline.weight(.bold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Color.orange, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                    .foregroundColor(.white)
-                    .hoverEffect(.highlight)
-            }.accessibilityIdentifier("QuickAddService")
+            // Hidden with service logging off; the fuel pill then takes the row.
+            if serviceLoggingEnabled {
+                Button { showingAddService = true } label: {
+                    Label("Service", systemImage: "wrench.and.screwdriver.fill")
+                        .font(.headline.weight(.bold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Color.orange, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .foregroundColor(.white)
+                        .hoverEffect(.highlight)
+                }.accessibilityIdentifier("QuickAddService")
+            }
         }.padding(.horizontal, 24).padding(.bottom, 16)
     }
     

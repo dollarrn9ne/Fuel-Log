@@ -57,6 +57,9 @@ struct MonthlyReportView: View {
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \FillUp.date) private var allFillUps: [FillUp]
     @Query(sort: \ServiceRecord.date) private var allServices: [ServiceRecord]
+    /// See `ServiceLogging`: off drops the service cost stat and service stops
+    /// from this report.
+    @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
 
     private var startOfMonth: Date {
         Calendar.current.dateInterval(of: .month, for: month)?.start ?? month
@@ -102,7 +105,7 @@ struct MonthlyReportView: View {
     /// services too - in date order, so the route line reads like the trip log's.
     private var mapEvents: [VehicleEvent] {
         let fuel = monthFillUps.filter { ($0.location?.latitude ?? 0) != 0 }.map(VehicleEvent.fillUp)
-        let service = monthServices.filter { ($0.location?.latitude ?? 0) != 0 }.map(VehicleEvent.service)
+        let service = serviceLoggingEnabled ? monthServices.filter { ($0.location?.latitude ?? 0) != 0 }.map(VehicleEvent.service) : []
         return (fuel + service).sorted { $0.date < $1.date }
     }
 
@@ -158,7 +161,8 @@ struct MonthlyReportView: View {
                     HStack(spacing: 12) {
                         FlightyStatBox(value: totalVolume > 0 ? String(format: "%.1f", totalVolume) : "-", unit: fuelUnitName, alignment: .leading)
                         FlightyStatBox(value: avgPricePerUnit.map { String(format: "%.2f", $0) } ?? "-", unit: "avg price", alignment: .center)
-                        FlightyStatBox(value: serviceCost > 0 ? serviceCost.formatted(.currency(code: currencyCode)) : "-", unit: "service cost", alignment: .trailing)
+                        // Service hidden: an empty box keeps the other two in place.
+                        FlightyStatBox(value: serviceLoggingEnabled ? (serviceCost > 0 ? serviceCost.formatted(.currency(code: currencyCode)) : "-") : "", unit: serviceLoggingEnabled ? "service cost" : "", alignment: .trailing)
                     }
 
                     if !monthFillUps.isEmpty {

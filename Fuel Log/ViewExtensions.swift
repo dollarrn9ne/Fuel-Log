@@ -109,6 +109,23 @@ private struct DuoSheetPlacement: ViewModifier {
     }
 }
 
+// MARK: - Service logging feature flag
+
+/// Whether the app shows anything to do with servicing: the Service quick
+/// action, the Service Logs tab, maintenance-due alerts and reminders, the
+/// service report, the Home Screen / Siri / menu entry points. User request
+/// (App Store feedback): a fuel-only owner was "always greeted with a big red
+/// icon" about an oil change they'll never log here. Off hides, never
+/// deletes - every ServiceRecord stays, and flipping it back on restores
+/// everything. Settings > Appearance.
+///
+/// AdBlue / DEF refills are stored as services (see the AdBlue feature
+/// notes), so turning this off also hides AdBlue logging; Settings warns
+/// before letting a garage with an AdBlue vehicle do that.
+enum ServiceLogging {
+    static let storageKey = "serviceLoggingEnabled"
+}
+
 extension Double {
     var odometerString: String {
         if self == self.rounded() {
