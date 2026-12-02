@@ -282,27 +282,6 @@ struct MainDashboardView: View {
         return proxy.frame(in: .global).minX < 10
     }
 
-    /// Extra vertical clearance so the map controls sit below the column
-    /// rather than beside it. `safeAreaInsets` only gives a flat edge width,
-    /// not the column's actual height, so this is a calibrated estimate from
-    /// the on-device screenshot (measured ~154pt tall) rather than a value
-    /// read from any API - revisit if that changes.
-    ///
-    /// Lowered from 165 (the measured cluster height plus an 11pt buffer) -
-    /// requested directly, the buttons should sit closer to the status bar
-    /// than that buffer left them. Still some margin below the cluster
-    /// rather than flush against it.
-    ///
-    /// Raised back to 165: on-device hierarchy dump showed the status
-    /// cluster is 176pt tall (wifi ring ends at ~154), so at 130 the
-    /// locate button (130-177) sat half underneath it and read as faded or
-    /// missing.
-    ///
-    /// Raised again to 188: while location is in use the cluster gains an
-    /// arrow indicator and its glass bubble ends ~177pt down, so at 165 the
-    /// locate button sat under it (real-device check).
-    private static let trailingClusterHeightEstimate: CGFloat = 188
-
     /// The map controls' own rendered diameter (title3 icon + 12pt padding),
     /// used to centre them inside the reserved column rather than clear of
     /// it. Matches the on-device measurement (~47pt).
@@ -399,8 +378,38 @@ struct MainDashboardView: View {
     /// own bounds, not lined up with the status icons). Reverted - untying
     /// their position from the pill's width needs the manual
     /// ignoresSafeArea approach below.
+    ///
+    /// On Duo's *outer* display (`trailingClusterWidth` > 0) these buttons
+    /// used to sit in the reserved trailing column *below* the status
+    /// cluster, pushed down by a hand-calibrated height estimate (154, then
+    /// 165, then 188pt as each real-device check found the cluster taller
+    /// than the last). That can never be right: the cluster grows
+    /// open-endedly whenever the status bar is in use - a location-in-use
+    /// arrow, a Now Playing or Live Activity bubble stacked above the clock
+    /// - and `safeAreaInsets` only reports the column's flat width, never
+    /// its current height, so there's no value to read and no estimate that
+    /// survives a media bubble (user screenshots: both buttons fully covered
+    /// with Now Playing active). So on that display the buttons move off the
+    /// cluster's edge entirely, to the top-left of the map, in the same
+    /// stacked layout the leading Split View pane already uses
+    /// (`leadingIconRow`) - the one place on that display no system chrome
+    /// ever reaches.
     @ViewBuilder
     private func mapControlsOverlay(_ proxy: GeometryProxy) -> some View {
+        Group {
+            if trailingClusterWidth(proxy) > 0 {
+                leadingIconRow(proxy)
+            } else {
+                trailingMapControls(proxy)
+            }
+        }
+        .fullScreenCover(isPresented: $showFullScreenMap) { NavigationStack { VehicleMapView(vehicle: vehicle, useSatellite: $useSatellite, selectedTab: selectedLogTab, initialSelection: nil) } }
+    }
+
+    /// `mapControlsOverlay`'s regular iPhone/iPad layout: a column of
+    /// buttons hugging the top-trailing corner of the map (clear of the side
+    /// panel in `.sidePanel` layout).
+    private func trailingMapControls(_ proxy: GeometryProxy) -> some View {
         VStack {
             HStack {
                 Spacer()
@@ -418,36 +427,13 @@ struct MainDashboardView: View {
                 }
                 .padding(.leading, 16)
                 .padding(.bottom, 16)
-                // Sits below Duo's outer-display control column rather
-                // than beside it: closed, the status bar/Dynamic Island
-                // stack vertically down the trailing edge instead of
-                // sitting centred across the top.
-                .padding(.top, trailingClusterWidth(proxy) > 0 ? Self.trailingClusterHeightEstimate : 16)
-                // On a normal iPhone/iPad this just clears the true
-                // trailing edge (or the side panel). On Duo's outer
-                // display it instead centres these inside the reserved
-                // column, matching where the system places its own
-                // toolbar buttons there (see trailingClusterWidth) -
-                // which needs the HStack below to actually reach that
-                // column, hence ignoresSafeArea on the trailing edge.
-                //
-                // reservedColumnRightMargin corrects for the reserved
-                // column not actually being flush against the true
-                // trailing edge - confirmed on-device (measuring a raw,
-                // unscaled screenshot in points) that the status bar
-                // cluster (camera/clock/wifi) sits centred ~6pt further
-                // left than centring against the bare trailing edge
-                // assumes, i.e. there's a small margin beyond the
-                // column's own right edge before the true screen edge.
-                .padding(.trailing, trailingClusterWidth(proxy) > 0
-                    ? max(0, (trailingClusterWidth(proxy) - Self.mapControlButtonDiameter) / 2 + Self.reservedColumnRightMargin)
-                    : 16 + (layout(proxy) == .sidePanel ? Self.panelWidth : 0))
+                .padding(.top, 16)
+                // Clears the true trailing edge, or the side panel.
+                .padding(.trailing, 16 + (layout(proxy) == .sidePanel ? Self.panelWidth : 0))
                 .opacity(isMapReady ? 1 : 0)
             }
             Spacer()
         }
-        .ignoresSafeArea(.container, edges: .trailing)
-        .fullScreenCover(isPresented: $showFullScreenMap) { NavigationStack { VehicleMapView(vehicle: vehicle, useSatellite: $useSatellite, selectedTab: selectedLogTab, initialSelection: nil) } }
     }
 
     /// The permanently-presented bottom sheet used on compact width (a
@@ -1170,9 +1156,10 @@ struct MainDashboardView: View {
         .ignoresSafeArea(.container, edges: .trailing)
     }
 
-    /// Duo's leading-pane Split View: just the map's globe/locate buttons,
-    /// in a row hugging the true left edge - see `isLeadingSplitViewPane(_:)`
-    /// for when this applies. The 4 quick-action icons are *not* here: they
+    /// Duo's leading-pane Split View, and Duo's closed outer display (see
+    /// `mapControlsOverlay`): just the map's globe/locate buttons, stacked
+    /// against the true left edge - see `isLeadingSplitViewPane(_:)` and
+    /// `trailingClusterWidth(_:)` for when each applies. The 4 quick-action icons are *not* here: they
     /// live inside the pill itself (`DashboardSheetContent.leadingPaneIconColumn`),
     /// requested directly.
     private func leadingIconRow(_ proxy: GeometryProxy) -> some View {
