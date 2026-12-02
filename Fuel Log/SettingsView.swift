@@ -32,6 +32,7 @@ struct SettingsView: View {
     /// directly ("See the 'X' icon? Make it the same as in inner screen").
     @State private var hasReservedTrailingColumn = false
     @AppStorage("appTheme") private var appTheme: AppTheme = .system
+    @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     @AppStorage("lastSelectedVehicleID") private var lastSelectedVehicleID: String = ""
     @AppStorage("smartRemindersEnabled") private var smartRemindersEnabled: Bool = false
     @AppStorage("appLockEnabled") private var appLockEnabled: Bool = false
@@ -447,6 +448,7 @@ struct SettingsView: View {
     private var appearanceSection: some View {
         Section(header: sectionHeader("Appearance")) {
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.rawValue).tag(theme) } }
+            Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.rawValue).tag($0) } }
         }
     }
 

@@ -88,13 +88,39 @@ struct FlightPathMap: View {
 }
 
 // MARK: - Stats Grid
+
+/// What the dashboard's first stat box shows. User request (via App Store
+/// feedback): some people want the car's actual odometer reading on the
+/// home screen, not the distance the app has seen. Settings > Appearance.
+enum DistanceStatMode: String, CaseIterable, Identifiable {
+    /// Last odometer minus first odometer across all logs.
+    case tracked = "Distance Tracked"
+    /// The newest odometer reading logged.
+    case odometer = "Odometer"
+    var id: String { rawValue }
+
+    static let storageKey = "distanceStatMode"
+}
+
 struct FlightyStatsGrid: View {
     let vehicle: Vehicle
     let selectedTab: LogTabChoice
-    
+    @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
+
+    /// The caption names which figure it is, so the two modes can't be
+    /// confused at a glance - "miles tracked" vs "odometer miles".
+    private var distanceStat: (value: String, unit: String) {
+        let unit = vehicle.odometerUnit.rawValue.lowercased()
+        guard let last = vehicle.lastOdometer else { return ("-", unit) }
+        switch distanceStatMode {
+        case .tracked: return ("\(Int(vehicle.totalDistanceLogged).formatted())", "\(unit) tracked")
+        case .odometer: return ("\(Int(last).formatted())", "odometer \(unit)")
+        }
+    }
+
     var body: some View {
         HStack(spacing: 12) {
-            FlightyStatBox(value: vehicle.lastOdometer != nil ? "\(Int(vehicle.totalDistanceLogged).formatted())" : "-", unit: vehicle.odometerUnit.rawValue.lowercased(), alignment: selectedTab == .service ? .center : .leading)
+            FlightyStatBox(value: distanceStat.value, unit: distanceStat.unit, alignment: selectedTab == .service ? .center : .leading)
             
             let isFuelStat = selectedTab != .service
             if isFuelStat { FlightyStatBox(value: vehicle.averageEfficiency != nil ? String(format: "%.1f", vehicle.averageEfficiency!) : "-", unit: vehicle.efficiencyUnit.rawValue, alignment: .center) }
