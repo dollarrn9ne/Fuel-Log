@@ -63,6 +63,10 @@ struct AddVehicleView: View {
     @State private var adBlueCapacityStr: String = ""
     @State private var maintenanceIntervalStr: String = "5000"
     @State private var maintenanceIntervalMonthsStr: String = "6"
+    /// The dashboard shows whichever vehicle this names (see
+    /// ContentView.selectedVehicle). A newly added vehicle takes it over so the
+    /// user lands on the car they just created, not the one they were on.
+    @AppStorage("lastSelectedVehicleID") private var lastSelectedVehicleID: String = ""
     /// See ServiceLogging - the maintenance interval fields hide with it.
     /// The stored values are untouched either way.
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
@@ -221,6 +225,7 @@ struct AddVehicleView: View {
             newVehicle.photoData = photoData
             modelContext.insert(newVehicle); modelContext.insert(Trip(name: "Since Day One - \(newVehicle.name)", startDate: .distantPast, endDate: .distantFuture, vehicle: newVehicle))
             targetVehicle = newVehicle
+            lastSelectedVehicleID = newVehicle.id.uuidString
         }
         
         try? modelContext.save()
