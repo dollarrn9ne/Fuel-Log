@@ -109,6 +109,17 @@ private struct DuoSheetPlacement: ViewModifier {
     }
 }
 
+// MARK: - Price entry in cents
+
+/// Australia and New Zealand quote pump prices in cents (277.9, meaning
+/// $2.779/L). With this on, the fill-up form's price field is typed and
+/// shown in cents and converted on the way in and out; everything stored
+/// and displayed elsewhere stays in currency units. User request. Settings
+/// > Appearance.
+enum PriceEntry {
+    static let centsKey = "priceEntryInCents"
+}
+
 // MARK: - Service logging feature flag
 
 /// Whether the app shows anything to do with servicing: the Service quick

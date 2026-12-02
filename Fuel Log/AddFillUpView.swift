@@ -46,6 +46,18 @@ struct AddFillUpView: View {
     @AppStorage("lastExchangeRate") private var lastExchangeRate: Double = 1.0
     @State private var exchangeRateStr: String = ""
     @AppStorage("liveActivityEnabled") private var liveActivityEnabled: Bool = true
+    /// See `PriceEntry`: the price field is typed in cents when on. Every
+    /// read of `pricePerUnitStr` goes through `typedPricePerUnit`, and every
+    /// write through `priceFieldText(_:)`, so the conversion lives in one place.
+    @AppStorage(PriceEntry.centsKey) private var priceEntryInCents: Bool = false
+    private var priceScale: Double { priceEntryInCents ? 100 : 1 }
+    /// The price field as a per-unit price in currency units (dollars), or nil
+    /// if it isn't a number.
+    private var typedPricePerUnit: Double? {
+        Double(pricePerUnitStr.replacingOccurrences(of: ",", with: ".")).map { $0 / priceScale }
+    }
+    /// A per-unit price in currency units, formatted for the price field.
+    private func priceFieldText(_ perUnit: Double) -> String { formatNumber(perUnit * priceScale) }
     
     @State private var odometerStr: String = ""
     @State private var volumeStr: String = ""
@@ -185,7 +197,7 @@ struct AddFillUpView: View {
         }
         guard !planPriceOverridden, let breakdown = planBreakdown else { return }
         // Five places so kWh x price reproduces the plan's cost closely.
-        var rate = String(format: "%.5f", breakdown.blendedRate)
+        var rate = String(format: "%.5f", breakdown.blendedRate * priceScale)
         while rate.contains("."), rate.hasSuffix("0") { rate.removeLast() }
         if rate.hasSuffix(".") { rate.removeLast() }
         let total = formatNumber(breakdown.cost, isCurrency: true)
@@ -295,7 +307,7 @@ struct AddFillUpView: View {
         let typed = Double(volumeStr.replacingOccurrences(of: ",", with: "."))
         let derived: Double? = {
             guard let total = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")),
-                  let price = Double(pricePerUnitStr.replacingOccurrences(of: ",", with: ".")), price > 0 else { return nil }
+                  let price = typedPricePerUnit, price > 0 else { return nil }
             return max(0, total - sessionFeeValue) / price
         }()
         guard var vol = typed ?? derived, vol > 0 else { return nil }
@@ -440,7 +452,7 @@ struct AddFillUpView: View {
                 let currentUnit = isChargeMode ? FuelUnit.kwh : (isCrossBorder ? foreignUnit : vehicle.fuelUnit)
                 let currentCurrency = isCrossBorder ? foreignCurrency : vehicle.currency
                 
-                FormTextField(title: "Price / \(currentUnit.rawValue)", placeholder: "0.00", text: $pricePerUnitStr, keyboardType: .decimalPad)
+                FormTextField(title: "Price / \(currentUnit.rawValue)\(priceEntryInCents ? " (¢)" : "")", placeholder: priceEntryInCents ? "0.0" : "0.00", text: $pricePerUnitStr, keyboardType: .decimalPad)
                     .focused($focusedField, equals: .price)
                     .onChange(of: pricePerUnitStr) { _, _ in if focusedField == .price { fieldEdited(.price); if selectedRatePlan != nil, pricePerUnitStr != lastPlanPrice { planPriceOverridden = true; planPriceIsSaved = false } } }
                 
@@ -539,7 +551,7 @@ struct AddFillUpView: View {
                 Task { @MainActor in
                     if let t, totalCostStr.isEmpty { totalCostStr = String(format: "%.2f", t); recentEdits.append(.totalCost) }
                     if let v, volumeStr.isEmpty { volumeStr = String(format: "%.3f", v); recentEdits.append(.volume) }
-                    if let p, pricePerUnitStr.isEmpty { pricePerUnitStr = String(format: "%.3f", p); recentEdits.append(.price) }
+                    if let p, pricePerUnitStr.isEmpty { pricePerUnitStr = priceFieldText(p); recentEdits.append(.price) }
                     recalculateFields()
                     isParsingReceipt = false
                 }
@@ -561,7 +573,7 @@ struct AddFillUpView: View {
                 longitude = f.location?.longitude ?? 0
                 if let o = f.odometer { odometerStr = o.odometerString }
                 volumeStr = "\(f.volume)"
-                pricePerUnitStr = "\(f.pricePerUnit)"
+                pricePerUnitStr = priceFieldText(f.pricePerUnit)
                 totalCostStr = String(format: "%.2f", f.totalCost)
                 isFullTank = f.isFullTank
                 chargerType = f.chargerType
@@ -653,7 +665,7 @@ struct AddFillUpView: View {
         let tStr = totalCostStr.replacingOccurrences(of: ",", with: ".")
         
         let vol = Double(volStr)
-        let price = Double(pStr)
+        let price = Double(pStr).map { $0 / priceScale }
         let total = Double(tStr)
         
         var fixedField: FillUpFocus? = nil
@@ -691,7 +703,7 @@ struct AddFillUpView: View {
             }
         case .price:
             if let t = total, let v = vol, v > 0 {
-                pricePerUnitStr = formatNumber(max(0, t - sessionFeeValue) / v)
+                pricePerUnitStr = priceFieldText(max(0, t - sessionFeeValue) / v)
             } else if (changing == .totalCost && total == nil) || (changing == .volume && vol == nil) {
                 pricePerUnitStr = ""
             }
@@ -715,7 +727,7 @@ struct AddFillUpView: View {
             return
         }
         let vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let price = Double(pricePerUnitStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let price = typedPricePerUnit ?? 0
         let total = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")) ?? 0
 
         guard vol > 0 || price > 0 || total > 0 else { return }
@@ -732,7 +744,7 @@ struct AddFillUpView: View {
 
     private func endLiveActivity() {
         let vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let price = Double(pricePerUnitStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let price = typedPricePerUnit ?? 0
         let total = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")) ?? 0
         FuelFillUpActivityManager.end(liveActivity, volume: vol, pricePerUnit: price, totalCost: total)
         liveActivity = nil
@@ -748,7 +760,7 @@ struct AddFillUpView: View {
     
     private func saveFillUp() {
         var vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")) ?? 0
-        var ppu = Double(pricePerUnitStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        var ppu = typedPricePerUnit ?? 0
         var tc = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")) ?? 0
         let exRate = Double(exchangeRateStr.replacingOccurrences(of: ",", with: ".")) ?? 1.0
         

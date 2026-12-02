@@ -34,6 +34,7 @@ struct SettingsView: View {
     @AppStorage("appTheme") private var appTheme: AppTheme = .system
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
+    @AppStorage(PriceEntry.centsKey) private var priceEntryInCents: Bool = false
     /// See `serviceLoggingToggle` - shown instead of switching off straight
     /// away when a vehicle in the garage uses AdBlue / DEF.
     @State private var showingHideServiceWarning = false
@@ -459,6 +460,8 @@ struct SettingsView: View {
         Section(header: sectionHeader("Appearance")) {
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.rawValue).tag(theme) } }
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.rawValue).tag($0) } }
+            Toggle("Enter Prices in Cents", isOn: $priceEntryInCents)
+            Text("Type pump prices the way they're posted in Australia and New Zealand, e.g. 277.9 for $2.779 per litre. Logs and totals still show dollars.").font(.caption).foregroundStyle(.secondary)
             serviceLoggingToggle
             Text("Off hides the Service button, Service Logs, maintenance alerts and reminders. Your service records are kept and come back when you turn it on again.").font(.caption).foregroundStyle(.secondary)
         }
