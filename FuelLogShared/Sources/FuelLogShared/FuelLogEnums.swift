@@ -35,7 +35,7 @@ public enum FuelType: String, Codable, CaseIterable, Identifiable {
         switch self {
         case .gas, .plugInHybrid: return [.regular, .midgrade, .premium, .other]
         case .flexFuel: return [.e85, .regular, .midgrade, .premium, .other]
-        case .diesel: return [.diesel, .other]
+        case .diesel: return [.diesel, .premiumDiesel, .other]
         case .electric: return []
         }
     }
@@ -61,6 +61,10 @@ public enum FuelGrade: String, Codable, CaseIterable, Identifiable {
     case premium = "Premium"
     case e85 = "E85"
     case diesel = "Diesel"
+    /// BP Ultimate, Ampol Premium, Shell V-Power and the like. A fixed case
+    /// rather than `.other` so fill-ups from different brands group together
+    /// in the efficiency-by-grade comparison (user request, Australia).
+    case premiumDiesel = "Premium Diesel"
     case other = "Other"
     public var id: String { rawValue }
 }
