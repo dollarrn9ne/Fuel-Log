@@ -106,26 +106,54 @@ struct FlightyStatsGrid: View {
     let vehicle: Vehicle
     let selectedTab: LogTabChoice
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
+    /// See `ServiceLogging`: with the service row gone there's room for a
+    /// second stats row (`fuelOnlyStats`) - the rest of the same user request.
+    @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
 
     /// The caption names which figure it is, so the two modes can't be
     /// confused at a glance - "miles tracked" vs "odometer miles".
-    private var distanceStat: (value: String, unit: String) {
+    private func distanceStat(_ mode: DistanceStatMode) -> (value: String, unit: String) {
         let unit = vehicle.odometerUnit.rawValue.lowercased()
         guard let last = vehicle.lastOdometer else { return ("-", unit) }
-        switch distanceStatMode {
+        switch mode {
         case .tracked: return ("\(Int(vehicle.totalDistanceLogged).formatted())", "\(unit) tracked")
         case .odometer: return ("\(Int(last).formatted())", "odometer \(unit)")
         }
     }
 
+    /// Efficiency of the most recent full-tank fill-up, from the same
+    /// segment maths as the log cards and the dashboard average (see
+    /// `Vehicle.segmentEfficiencies()`), so all three agree.
+    private var lastFillUpEfficiency: Double? {
+        let segments = vehicle.segmentEfficiencies()
+        return (vehicle.fillUps ?? []).sorted { $0.date > $1.date }.lazy.compactMap { segments[$0.id] }.first
+    }
+
+    private var lastFillUp: FillUp? { (vehicle.fillUps ?? []).max { $0.date < $1.date } }
+
     var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                let distance = distanceStat(distanceStatMode)
+                FlightyStatBox(value: distance.value, unit: distance.unit, alignment: selectedTab == .service ? .center : .leading)
+                
+                let isFuelStat = selectedTab != .service
+                if isFuelStat { FlightyStatBox(value: vehicle.averageEfficiency != nil ? String(format: "%.1f", vehicle.averageEfficiency!) : "-", unit: vehicle.efficiencyUnit.rawValue, alignment: .center) }
+                
+                FlightyStatBox(value: (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost) > 0 ? (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost).formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: "total \(isFuelStat ? (vehicle.fuelType == .electric ? "energy" : "fuel") : "service") cost", alignment: selectedTab == .service ? .center : .trailing)
+            }
+            if !serviceLoggingEnabled && selectedTab != .service { fuelOnlyStats }
+        }
+    }
+
+    /// Second row for fuel-only use: whichever distance figure the first
+    /// row isn't showing, the last fill-up's efficiency, and its cost.
+    private var fuelOnlyStats: some View {
         HStack(spacing: 12) {
-            FlightyStatBox(value: distanceStat.value, unit: distanceStat.unit, alignment: selectedTab == .service ? .center : .leading)
-            
-            let isFuelStat = selectedTab != .service
-            if isFuelStat { FlightyStatBox(value: vehicle.averageEfficiency != nil ? String(format: "%.1f", vehicle.averageEfficiency!) : "-", unit: vehicle.efficiencyUnit.rawValue, alignment: .center) }
-            
-            FlightyStatBox(value: (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost) > 0 ? (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost).formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: "total \(isFuelStat ? (vehicle.fuelType == .electric ? "energy" : "fuel") : "service") cost", alignment: selectedTab == .service ? .center : .trailing)
+            let other = distanceStat(distanceStatMode == .tracked ? .odometer : .tracked)
+            FlightyStatBox(value: other.value, unit: other.unit, alignment: .leading)
+            FlightyStatBox(value: lastFillUpEfficiency.map { String(format: "%.1f", $0) } ?? "-", unit: "last \(vehicle.efficiencyUnit.rawValue)", alignment: .center)
+            FlightyStatBox(value: lastFillUp.map { $0.totalCost.formatted(.currency(code: vehicle.currencyRaw)) } ?? "-", unit: "last fill-up cost", alignment: .trailing)
         }
     }
 }
