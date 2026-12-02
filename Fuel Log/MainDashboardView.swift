@@ -378,43 +378,13 @@ struct MainDashboardView: View {
     /// own bounds, not lined up with the status icons). Reverted - untying
     /// their position from the pill's width needs the manual
     /// ignoresSafeArea approach below.
-    ///
-    /// On Duo's *outer* display (`trailingClusterWidth` > 0) these buttons
-    /// used to sit in the reserved trailing column *below* the status
-    /// cluster, pushed down by a hand-calibrated height estimate (154, then
-    /// 165, then 188pt as each real-device check found the cluster taller
-    /// than the last). That can never be right: the cluster grows
-    /// open-endedly whenever the status bar is in use - a location-in-use
-    /// arrow, a Now Playing or Live Activity bubble stacked above the clock
-    /// - and `safeAreaInsets` only reports the column's flat width, never
-    /// its current height, so there's no value to read and no estimate that
-    /// survives a media bubble (user screenshots: both buttons fully covered
-    /// with Now Playing active). So on that display the buttons move off the
-    /// cluster's edge entirely, to the top-left of the map, in the same
-    /// stacked layout the leading Split View pane already uses
-    /// (`leadingIconRow`) - the one place on that display no system chrome
-    /// ever reaches.
     @ViewBuilder
     private func mapControlsOverlay(_ proxy: GeometryProxy) -> some View {
-        Group {
-            if trailingClusterWidth(proxy) > 0 {
-                leadingIconRow(proxy)
-            } else {
-                trailingMapControls(proxy)
-            }
-        }
-        .fullScreenCover(isPresented: $showFullScreenMap) { NavigationStack { VehicleMapView(vehicle: vehicle, useSatellite: $useSatellite, selectedTab: selectedLogTab, initialSelection: nil) } }
-    }
-
-    /// `mapControlsOverlay`'s regular iPhone/iPad layout: a column of
-    /// buttons hugging the top-trailing corner of the map (clear of the side
-    /// panel in `.sidePanel` layout).
-    private func trailingMapControls(_ proxy: GeometryProxy) -> some View {
         VStack {
             HStack {
                 Spacer()
                 VStack(spacing: 12) {
-                    if colorScheme != .dark {
+                    if colorScheme != .dark && !trailingClusterIsExpanded {
                         mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill") { useSatellite.toggle() }
                     }
                     mapControlButton(systemImage: "location.fill") {
@@ -427,12 +397,105 @@ struct MainDashboardView: View {
                 }
                 .padding(.leading, 16)
                 .padding(.bottom, 16)
-                .padding(.top, 16)
-                // Clears the true trailing edge, or the side panel.
-                .padding(.trailing, 16 + (layout(proxy) == .sidePanel ? Self.panelWidth : 0))
+                // Sits below Duo's outer-display control column rather
+                // than beside it: closed, the status bar/Dynamic Island
+                // stack vertically down the trailing edge instead of
+                // sitting centred across the top. See
+                // trailingClusterClearance for how far below.
+                .padding(.top, trailingClusterWidth(proxy) > 0 ? trailingClusterClearance(proxy) : 16)
+                // On a normal iPhone/iPad this just clears the true
+                // trailing edge (or the side panel). On Duo's outer
+                // display it instead centres these inside the reserved
+                // column, matching where the system places its own
+                // toolbar buttons there (see trailingClusterWidth) -
+                // which needs the HStack below to actually reach that
+                // column, hence ignoresSafeArea on the trailing edge.
+                //
+                // reservedColumnRightMargin corrects for the reserved
+                // column not actually being flush against the true
+                // trailing edge - confirmed on-device (measuring a raw,
+                // unscaled screenshot in points) that the status bar
+                // cluster (camera/clock/wifi) sits centred ~6pt further
+                // left than centring against the bare trailing edge
+                // assumes, i.e. there's a small margin beyond the
+                // column's own right edge before the true screen edge.
+                .padding(.trailing, trailingClusterWidth(proxy) > 0
+                    ? max(0, (trailingClusterWidth(proxy) - Self.mapControlButtonDiameter) / 2 + Self.reservedColumnRightMargin)
+                    : 16 + (layout(proxy) == .sidePanel ? Self.panelWidth : 0))
                 .opacity(isMapReady ? 1 : 0)
             }
             Spacer()
+        }
+        .ignoresSafeArea(.container, edges: .trailing)
+        .fullScreenCover(isPresented: $showFullScreenMap) { NavigationStack { VehicleMapView(vehicle: vehicle, useSatellite: $useSatellite, selectedTab: selectedLogTab, initialSelection: nil) } }
+    }
+
+    /// Baseline vertical clearance so the map controls sit below Duo's
+    /// outer-display status cluster rather than beside it. `safeAreaInsets`
+    /// only gives the column's flat width, not its height, so this is a
+    /// calibrated estimate from on-device hierarchy dumps: the idle cluster
+    /// is 176pt tall, and ~177pt once the location-in-use arrow joins it,
+    /// so 188 leaves a small margin below that. (Earlier values of 154 and
+    /// 165 each put the locate button half underneath.)
+    private static let trailingClusterHeightEstimate: CGFloat = 188
+
+    /// Bottom edge (screen coordinates) of the lowest active occluding
+    /// reserved region, i.e. Duo's outer-display status cluster. Fed by
+    /// `trailingClusterObserver`; 0 before iOS 27.1 or where there is no
+    /// such region. Measured on-device: the cluster region is reported as
+    /// 84pt wide and 174pt tall idle, growing to ~245pt while a Now
+    /// Playing bubble (or any Live Activity) expands the Dynamic Island
+    /// above the clock - so this is the real value the fixed estimate
+    /// could only approximate.
+    @State private var trailingClusterBottom: CGFloat = 0
+
+    /// How far down the map controls start on Duo's outer display: the
+    /// estimate above, or 12pt below the cluster's reported bottom edge
+    /// when that reaches lower (Now Playing / Live Activities).
+    private func trailingClusterClearance(_ proxy: GeometryProxy) -> CGFloat {
+        max(Self.trailingClusterHeightEstimate, trailingClusterBottom > 0 ? trailingClusterBottom + 12 : 0)
+    }
+
+    /// True while the cluster is taller than its idle estimate (something
+    /// is in the Dynamic Island). In that state the controls start ~70pt
+    /// lower, and three of them no longer fit above the half-height sheet,
+    /// so the globe (satellite toggle, light mode only) steps aside and the
+    /// column matches dark mode's two: locate and recenter.
+    private var trailingClusterIsExpanded: Bool {
+        trailingClusterBottom > Self.trailingClusterHeightEstimate
+    }
+
+    /// Keeps `trailingClusterBottom` current. A full-screen, hit-testing-
+    /// disabled sibling in `body`'s ZStack rather than a read off the
+    /// outer `proxy`: `reservedRegions` only returns regions that
+    /// *intersect the view*, and the outer GeometryReader stops at the
+    /// trailing safe-area edge (x = 382), exactly where the cluster
+    /// region begins (x = 382-466) - confirmed on-device, where a read
+    /// through that proxy never saw the cluster at all and the buttons
+    /// stayed put under Now Playing. Ignoring the safe area is what makes
+    /// the region intersect.
+    ///
+    /// Re-read once a second rather than via `onGeometryChange`: also
+    /// confirmed on-device that neither a GeometryReader body nor an
+    /// `onGeometryChange` transform is re-run when a reserved region
+    /// changes (the island expanding for Now Playing moved nothing), and
+    /// UIKit/SwiftUI expose no change notification for them. The tick is
+    /// one geometry query, runs only while the dashboard is on Duo's outer
+    /// display, and state is only written when the value actually moves.
+    @ViewBuilder
+    private var trailingClusterObserver: some View {
+        if #available(iOS 27.1, *) {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                GeometryReader { p in
+                    let bottom = p.reservedRegions(kind: .occlusion).filter(\.isActive).map(\.frame.maxY).max() ?? 0
+                    Color.clear.onChange(of: context.date, initial: true) { _, _ in
+                        guard bottom != trailingClusterBottom else { return }
+                        withAnimation(.easeInOut(duration: 0.3)) { trailingClusterBottom = bottom }
+                    }
+                }
+            }
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
         }
     }
 
@@ -805,6 +868,7 @@ struct MainDashboardView: View {
             if (layout(proxy) != .sidePanel || !usesDuoSidePanelChrome) && !isLeadingSplitViewPane(proxy) {
                 mapControlsOverlay(proxy)
             }
+            if trailingClusterWidth(proxy) > 0 { trailingClusterObserver }
         }
         .onAppear {
             locationManager.requestLocation()
@@ -1156,10 +1220,9 @@ struct MainDashboardView: View {
         .ignoresSafeArea(.container, edges: .trailing)
     }
 
-    /// Duo's leading-pane Split View, and Duo's closed outer display (see
-    /// `mapControlsOverlay`): just the map's globe/locate buttons, stacked
-    /// against the true left edge - see `isLeadingSplitViewPane(_:)` and
-    /// `trailingClusterWidth(_:)` for when each applies. The 4 quick-action icons are *not* here: they
+    /// Duo's leading-pane Split View: just the map's globe/locate buttons,
+    /// in a row hugging the true left edge - see `isLeadingSplitViewPane(_:)`
+    /// for when this applies. The 4 quick-action icons are *not* here: they
     /// live inside the pill itself (`DashboardSheetContent.leadingPaneIconColumn`),
     /// requested directly.
     private func leadingIconRow(_ proxy: GeometryProxy) -> some View {
@@ -2493,5 +2556,6 @@ struct MaintenanceAlertView: View {
         .background(Color.red, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 }
+
 
 
