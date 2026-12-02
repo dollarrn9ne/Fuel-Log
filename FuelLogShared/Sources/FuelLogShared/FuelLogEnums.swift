@@ -139,6 +139,12 @@ public enum Currency: String, Codable, CaseIterable, Identifiable {
 #if canImport(AppIntents)
 public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable, AppEnum {
     case oilChange = "Oil Change", tires = "Tires", brakes = "Brakes", battery = "Battery", general = "General", adBlue = "AdBlue / DEF"
+    /// Consumables carried rather than fitted - user request from outback
+    /// touring, where 60 L of jerry-can diesel, oil, fluids and spares ride
+    /// along for 800 km between stations. Logged as services (like AdBlue)
+    /// so bought-and-carried fuel never counts as a fill-up and can't skew
+    /// efficiency; pouring a can into the tank later is a zero-cost fill-up.
+    case spareFuel = "Spare Fuel", fluids = "Fluids", spareParts = "Spare Parts"
     public var id: String { rawValue }
 
     public var icon: String {
@@ -149,6 +155,9 @@ public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable, 
         case .battery: return "battery.100"
         case .general: return "wrench.adjustable"
         case .adBlue: return "drop.triangle.fill"
+        case .spareFuel: return "fuelpump.circle.fill"
+        case .fluids: return "testtube.2"
+        case .spareParts: return "shippingbox.fill"
         }
     }
 
@@ -160,6 +169,9 @@ public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable, 
         case .battery: return .green
         case .general: return .blue
         case .adBlue: return .cyan
+        case .spareFuel: return .yellow
+        case .fluids: return .teal
+        case .spareParts: return .brown
         }
     }
 
@@ -170,12 +182,21 @@ public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable, 
         .brakes: "Brakes",
         .battery: "Battery",
         .general: "General",
-        .adBlue: "AdBlue / DEF"
+        .adBlue: "AdBlue / DEF",
+        .spareFuel: "Spare Fuel",
+        .fluids: "Fluids",
+        .spareParts: "Spare Parts"
     ]
 }
 #else
 public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable {
     case oilChange = "Oil Change", tires = "Tires", brakes = "Brakes", battery = "Battery", general = "General", adBlue = "AdBlue / DEF"
+    /// Consumables carried rather than fitted - user request from outback
+    /// touring, where 60 L of jerry-can diesel, oil, fluids and spares ride
+    /// along for 800 km between stations. Logged as services (like AdBlue)
+    /// so bought-and-carried fuel never counts as a fill-up and can't skew
+    /// efficiency; pouring a can into the tank later is a zero-cost fill-up.
+    case spareFuel = "Spare Fuel", fluids = "Fluids", spareParts = "Spare Parts"
     public var id: String { rawValue }
 
     public var icon: String {
@@ -186,6 +207,9 @@ public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable {
         case .battery: return "battery.100"
         case .general: return "wrench.adjustable"
         case .adBlue: return "drop.triangle.fill"
+        case .spareFuel: return "fuelpump.circle.fill"
+        case .fluids: return "testtube.2"
+        case .spareParts: return "shippingbox.fill"
         }
     }
 
@@ -197,6 +221,9 @@ public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable {
         case .battery: return .green
         case .general: return .blue
         case .adBlue: return .cyan
+        case .spareFuel: return .yellow
+        case .fluids: return .teal
+        case .spareParts: return .brown
         }
     }
 }
