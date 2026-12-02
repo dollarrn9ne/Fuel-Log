@@ -292,22 +292,54 @@ public enum EfficiencyConverter {
 
     @Transient public var lastOdometer: Double? { (fillUps ?? []).compactMap(\.odometer).max() ?? (services ?? []).compactMap(\.odometer).max() }
 
+    /// The services that reset the maintenance clock: oil changes, or any
+    /// service at all for an EV (no oil to change).
+    @Transient public var maintenanceResettingServices: [ServiceRecord] {
+        fuelType == .electric ? (services ?? []) : (services ?? []).filter { $0.type == .oilChange }
+    }
+
+    /// Where the maintenance interval is measured from - shared by the
+    /// dashboard banner (`isMaintenanceDue`), the reminder scheduler and the
+    /// widget snapshot so the three can't disagree.
+    ///
+    /// With a qualifying service on record: that service's odometer and date.
+    /// With none - a brand-new car, or one whose owner only started logging
+    /// here - the clock starts where the log does: the first odometer reading
+    /// logged, and the later of the purchase date and the first log's date.
+    /// The old behaviour treated "never serviced" as due immediately (banner)
+    /// or counted from odometer zero (reminder, widget), which flagged a
+    /// one-month-old truck at 1,500 km on a 5,000 km interval (user report).
+    /// Nil until something with an odometer has been logged.
+    @Transient public var maintenanceBaseline: MaintenanceBaseline? {
+        let resetting = maintenanceResettingServices
+        if let lastServiceDate = resetting.map(\.date).max(), let lastServiceOdo = resetting.map(\.odometer).max() {
+            return MaintenanceBaseline(odometer: lastServiceOdo, date: lastServiceDate)
+        }
+        let odometers = (fillUps ?? []).compactMap(\.odometer) + (services ?? []).map(\.odometer)
+        guard let firstOdometer = odometers.min() else { return nil }
+        let firstLogDate = ((fillUps ?? []).map(\.date) + (services ?? []).map(\.date)).min() ?? Date()
+        let date = purchaseDate.map { max($0, firstLogDate) } ?? firstLogDate
+        return MaintenanceBaseline(odometer: firstOdometer, date: date)
+    }
+
     @Transient public var isMaintenanceDue: Bool {
-        guard let current = lastOdometer else { return false }
-        let relevantServices = fuelType == .electric ? (services ?? []) : (services ?? []).filter({ $0.type == .oilChange })
-        // Never serviced yet -> due.
-        guard let lastServiceOdo = relevantServices.map(\.odometer).max() else { return true }
-        // Distance-based: driven past the mileage interval since the last service.
-        if (current - lastServiceOdo) >= maintenanceInterval { return true }
-        // Time-based: elapsed past the month interval since the last service.
+        guard let current = lastOdometer, let baseline = maintenanceBaseline else { return false }
+        // Distance-based: driven past the mileage interval since the baseline.
+        if (current - baseline.odometer) >= maintenanceInterval { return true }
+        // Time-based: elapsed past the month interval since the baseline.
         // Reminders and the widget use whichever limit is reached first, so the
         // in-app alert must too.
-        if let lastServiceDate = relevantServices.map(\.date).max(),
-           let dueDate = Calendar.current.date(byAdding: .month, value: max(1, Int(maintenanceIntervalMonths)), to: lastServiceDate) {
-            if Date() >= dueDate { return true }
-        }
+        if let dueDate = Calendar.current.date(byAdding: .month, value: max(1, Int(maintenanceIntervalMonths)), to: baseline.date),
+           Date() >= dueDate { return true }
         return false
     }
+}
+
+/// See `Vehicle.maintenanceBaseline`.
+public struct MaintenanceBaseline: Sendable, Equatable {
+    public let odometer: Double
+    public let date: Date
+    public init(odometer: Double, date: Date) { self.odometer = odometer; self.date = date }
 }
 
 // MARK: - FillUp

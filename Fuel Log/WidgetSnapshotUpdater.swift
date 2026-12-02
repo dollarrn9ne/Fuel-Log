@@ -51,12 +51,13 @@ enum WidgetSnapshotUpdater {
         let efficiencyPoints: [Double] = sortedFills.compactMap { segmentEfficiencies[$0.id] }
         let recentEfficiencyPoints = Array(efficiencyPoints.suffix(12))
 
-        // Maintenance: whichever comes first (mirrors SmartRemindersManager)
-        let relevantServices = v.fuelType == .electric
-            ? (v.services ?? [])
-            : (v.services ?? []).filter { $0.type == .oilChange }
-        let lastServiceOdometer = relevantServices.map(\.odometer).max() ?? 0
-        let lastServiceDate = relevantServices.map(\.date).max() ?? v.purchaseDate ?? now
+        // Maintenance: whichever comes first (mirrors SmartRemindersManager),
+        // measured from the shared Vehicle.maintenanceBaseline. With nothing
+        // logged yet there's no baseline; fall back to "now" so nothing reads
+        // as due.
+        let baseline = v.maintenanceBaseline
+        let lastServiceOdometer = baseline?.odometer ?? v.lastOdometer ?? 0
+        let lastServiceDate = baseline?.date ?? now
         let nextServiceOdometer = lastServiceOdometer + v.maintenanceInterval
         let currentOdometer = v.lastOdometer
         let remainingDistance = currentOdometer.map { nextServiceOdometer - $0 }

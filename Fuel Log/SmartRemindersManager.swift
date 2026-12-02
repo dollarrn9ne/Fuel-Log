@@ -22,9 +22,11 @@ final class SmartRemindersManager: Sendable {
         // updateAdBlueReminder on its own switch.
         guard ServiceLogging.isEnabled else { return }
         
-        let relevantServices = vehicle.fuelType == .electric ? (vehicle.services ?? []) : (vehicle.services ?? []).filter({ $0.type == .oilChange })
-        let lastServiceOdo = relevantServices.map(\.odometer).max() ?? 0
-        let lastServiceDate = relevantServices.map(\.date).max() ?? vehicle.purchaseDate ?? Date()
+        // Same starting point as the dashboard banner and the widget - see
+        // Vehicle.maintenanceBaseline. Nothing logged yet: nothing to remind.
+        guard let baseline = vehicle.maintenanceBaseline else { return }
+        let lastServiceOdo = baseline.odometer
+        let lastServiceDate = baseline.date
         
         // ----- Mileage-based due date -----
         // Predict when the driver will hit the mileage interval (e.g. 5,000 mi)
