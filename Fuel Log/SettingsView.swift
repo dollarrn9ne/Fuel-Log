@@ -106,11 +106,11 @@ struct SettingsView: View {
             case .security: return "Security"
             case .notifications: return "Notifications"
             case .reports: return "Reports"
-            case .charging: return "Charging Rates"
+            case .charging: return "Home Charging Rates"
             case .transfer: return "Import & Export"
-            case .sharing: return "Sharing"
+            case .sharing: return "Shared Vehicles"
             case .danger: return "Danger Zone"
-            case .about: return "About"
+            case .about: return "About Fuel Log"
             }
         }
 
@@ -152,7 +152,7 @@ struct SettingsView: View {
         static let phoneGroups: [[SettingsSection]] = [
             [.appearance, .notifications, .security],
             [.charging, .sharing],
-            [.backup, .transfer, .reports],
+            [.transfer, .reports],
             [.danger],
             [.about]
         ]
@@ -198,7 +198,7 @@ struct SettingsView: View {
             // The dialogs these open are attached inside their section's
             // controls, which have to be on screen to present them.
             let section = SettingsSection.section(for: action)
-            if usesPadLayout { selectedSection = section } else { phonePath = [section] }
+            if usesPadLayout { selectedSection = section } else if section != .backup { phonePath = [section] }
             switch action {
             case .exportBackup: await generateLocalBackup()
             case .exportCSV: showingExportVehiclePicker = true
@@ -302,6 +302,12 @@ struct SettingsView: View {
     private var phoneLayout: some View {
         NavigationStack(path: $phonePath) {
             Form {
+                #if DEBUG
+                iconStyleSwitcher
+                #endif
+                // Backup & Restore stays on the front page, up top - requested
+                // directly; it's the one group worth seeing without a tap.
+                backupSection
                 ForEach(Array(SettingsSection.phoneGroups.enumerated()), id: \.offset) { _, group in
                     Section {
                         ForEach(group) { section in
@@ -311,15 +317,7 @@ struct SettingsView: View {
                 }
             }
             .navigationDestination(for: SettingsSection.self) { section in
-                // About is a whole screen rather than a group of controls, so
-                // the row shows it directly (same as the iPad pane).
-                if section == .about {
-                    AboutView()
-                } else {
-                    Form { sectionContent(for: section) }
-                        .navigationTitle(section.title)
-                        .navigationBarTitleDisplayMode(.inline)
-                }
+                sectionPage(for: section)
             }
             .navigationTitle("Settings")
             // Dropped for Duo's outer display, same reasoning as the inner
@@ -415,16 +413,7 @@ struct SettingsView: View {
             // Its own stack, so the Sharing and About rows can still push.
             NavigationStack {
                 let section = selectedSection ?? .appearance
-                // About is a whole screen rather than a group of controls, so the
-                // pane shows it directly. Going through a row that pushes to it
-                // would make the sidebar selection a menu leading to a menu.
-                if section == .about {
-                    AboutView()
-                } else {
-                    Form { sectionContent(for: section) }
-                        .navigationTitle(section.title)
-                        .navigationBarTitleDisplayMode(.inline)
-                }
+                sectionPage(for: section)
             }
         }
         .overlay(alignment: .bottomTrailing) {
@@ -475,6 +464,24 @@ struct SettingsView: View {
         }
     }
 
+    /// The page a section opens to, on iPhone (pushed) and iPad (the detail
+    /// pane) alike. Three sections are whole screens rather than groups of
+    /// controls, so they show directly - going through a page holding a
+    /// single row that pushes to them was a menu leading to a menu
+    /// (requested directly for Shared Vehicles and Home Charging Rates).
+    @ViewBuilder
+    private func sectionPage(for section: SettingsSection) -> some View {
+        switch section {
+        case .about: AboutView()
+        case .charging: RatePlansView()
+        case .sharing: SharedLinksView()
+        default:
+            Form { sectionContent(for: section) }
+                .navigationTitle(section.title)
+                .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
     @ViewBuilder
     private func sectionContent(for section: SettingsSection) -> some View {
         switch section {
@@ -491,17 +498,83 @@ struct SettingsView: View {
         }
     }
 
-    /// A top-level row on iPhone: the section's glyph on a coloured tile,
-    /// then its title; the NavigationLink supplies the chevron.
+    /// How the iPhone top-level rows draw their icons. One is picked and the
+    /// rest removed once the user has compared them on a device (the DEBUG
+    /// switcher at the top of the root list flips between them live).
+    enum RowIconStyle: String, CaseIterable, Identifiable {
+        /// System Settings: white glyph on a solid coloured rounded square.
+        case filledTile = "Filled"
+        /// Health / App Store style: coloured glyph on a pale tint of itself.
+        case tintedTile = "Tinted"
+        /// Plain coloured glyph, no tile - the stock SwiftUI Label look.
+        case plainSymbol = "Plain"
+        /// A Liquid Glass circle with a coloured glyph, like the dashboard's
+        /// own floating map buttons.
+        case glassCircle = "Glass"
+        var id: String { rawValue }
+    }
+
+    static let rowIconStyle: RowIconStyle = .filledTile
+    @State private var debugRowIconStyle: RowIconStyle = Self.rowIconStyle
+
+    #if DEBUG
+    private var iconStyleSwitcher: some View {
+        Section {
+            Picker("Icon style", selection: $debugRowIconStyle) {
+                ForEach(RowIconStyle.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+        } footer: {
+            Text("Debug only: compare row icon styles.")
+        }
+    }
+    #endif
+
+    /// A top-level row on iPhone: the section's icon, then its title; the
+    /// NavigationLink supplies the chevron.
     private func sectionRow(_ section: SettingsSection) -> some View {
         HStack(spacing: 14) {
+            rowIcon(section)
+                .accessibilityHidden(true)
+            Text(section.title)
+        }
+    }
+
+    @ViewBuilder
+    private func rowIcon(_ section: SettingsSection) -> some View {
+        let tile = RoundedRectangle(cornerRadius: 7, style: .continuous)
+        switch debugRowIconStyle {
+        case .filledTile:
             Image(systemName: section.icon)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 29, height: 29)
-                .background(section.tileColor, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-                .accessibilityHidden(true)
-            Text(section.title)
+                .background(section.tileColor, in: tile)
+        case .tintedTile:
+            Image(systemName: section.icon)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(section.tileColor)
+                .frame(width: 29, height: 29)
+                .background(section.tileColor.opacity(0.15), in: tile)
+        case .plainSymbol:
+            Image(systemName: section.icon)
+                .font(.system(size: 17, weight: .medium))
+                .foregroundStyle(section.tileColor)
+                .frame(width: 29, height: 29)
+        case .glassCircle:
+            if #available(iOS 26.0, *) {
+                Image(systemName: section.icon)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(section.tileColor)
+                    .frame(width: 29, height: 29)
+                    .glassEffect(.regular, in: Circle())
+            } else {
+                Image(systemName: section.icon)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(section.tileColor)
+                    .frame(width: 29, height: 29)
+                    .background(.regularMaterial, in: Circle())
+            }
         }
     }
 
