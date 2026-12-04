@@ -534,8 +534,9 @@ struct SettingsView: View {
     private var appearanceSection: some View {
         Section(header: sectionHeader("Appearance")) {
             NavigationLink { AppIconPickerView(current: $currentAppIcon) } label: {
+                // Plain title like the other Appearance rows (no leading glyph).
                 HStack {
-                    Label { Text("App Icon") } icon: { Image(systemName: "app.badge").accessibilityHidden(true) }
+                    Text("App Icon")
                     Spacer()
                     Text(currentAppIcon.title).foregroundStyle(.secondary)
                 }
