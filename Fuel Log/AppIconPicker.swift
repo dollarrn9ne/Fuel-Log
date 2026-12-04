@@ -34,13 +34,14 @@ struct AppIconOption: Identifiable, Hashable {
 
     var id: String { alternateName ?? "primary" }
 
-    /// The built-in icon: shown under an "Original" heading like the other
-    /// designs, with the tile itself named for the artwork.
-    static let primary = AppIconOption(alternateName: nil, family: "Original", title: "Synth")
+    /// The built-in icon: the second version of the original artwork, shown
+    /// under the "Original" heading next to V1 (an alternate, since the
+    /// primary can only be one set).
+    static let primary = AppIconOption(alternateName: nil, family: "Original", title: "V2")
 
     /// Designs in the order the picker shows them; anything else follows
     /// alphabetically.
-    static let familyOrder = ["Pin", "Pump", "Charger"]
+    static let familyOrder = ["Original", "Pin", "Pump", "Charger"]
 
     /// Friendlier titles than the asset name alone would give, keyed by the
     /// alternate icon's full asset name.
@@ -51,13 +52,14 @@ struct AppIconOption: Identifiable, Hashable {
         [primary] + alternateIconsDictionary.keys.sorted().map(AppIconOption.init(assetName:))
     }
 
-    /// Alternates grouped by design, in `familyOrder`, colours alphabetical.
+    /// Every icon grouped by design, in `familyOrder`, titles alphabetical -
+    /// the primary sits in its "Original" group alongside any alternates
+    /// named `AppIcon-Original-…`.
     static var families: [(name: String, options: [AppIconOption])] {
-        let alternates = all.filter { $0.alternateName != nil }
-        let names = Set(alternates.map { $0.family ?? "" })
+        let names = Set(all.map { $0.family ?? "" })
         let ordered = familyOrder.filter(names.contains) + names.subtracting(familyOrder).sorted()
         return ordered.map { name in
-            (name, alternates.filter { ($0.family ?? "") == name }.sorted { $0.title < $1.title })
+            (name, all.filter { ($0.family ?? "") == name }.sorted { $0.title < $1.title })
         }
     }
 
@@ -193,7 +195,7 @@ struct AppIconPickerView: View {
     /// declares no alternates at all (iOS reports the same flag for both), so
     /// it's only consulted once there's actually something to switch to.
     private let supportsAlternateIcons = UIApplication.shared.supportsAlternateIcons
-    private var hasAlternates: Bool { !families.isEmpty }
+    private var hasAlternates: Bool { AppIconOption.all.count > 1 }
     @State private var errorMessage: String?
     @State private var isSwitching = false
 
@@ -204,7 +206,7 @@ struct AppIconPickerView: View {
     private var introduction: String {
         if !hasAlternates { return "More icons are on the way." }
         if !supportsAlternateIcons { return "This device doesn't let apps change their icon." }
-        return "The Home Screen icon changes straight away; iOS shows a short confirmation. Dark, Clear and Tinted looks follow your Home Screen appearance."
+        return "The Home Screen icon changes straight away; iOS shows a short confirmation.\nDark, Clear and Tinted looks follow your Home Screen appearance."
     }
 
     var body: some View {
@@ -218,12 +220,6 @@ struct AppIconPickerView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .textCase(nil)
-            }
-            Section(AppIconOption.primary.family ?? "") {
-                LazyVGrid(columns: columns, spacing: 20) {
-                    iconTile(AppIconOption.primary)
-                }
-                .padding(.vertical, 8)
             }
             ForEach(families, id: \.name) { family in
                 Section(family.name) {
