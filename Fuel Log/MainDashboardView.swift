@@ -355,6 +355,16 @@ struct MainDashboardView: View {
     /// The recenter button, shown under the locate button wherever the map's
     /// floating controls are.
     @ViewBuilder
+    /// Jumps the map to the user. Asks for a fix first if there isn't one yet.
+    private var locateMapButton: some View {
+        mapControlButton(systemImage: "location.fill") {
+            if let loc = locationManager.location { withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) } } else {
+                locationManager.onLocationUpdate = { loc in withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) }; locationManager.onLocationUpdate = nil }
+                locationManager.requestLocation()
+            }
+        }
+    }
+
     private func recenterMapButton(_ proxy: GeometryProxy) -> some View {
         mapControlButton(systemImage: "viewfinder", accessibilityLabel: "Recenter map") { recenterMap(proxy) }
     }
@@ -393,17 +403,25 @@ struct MainDashboardView: View {
         VStack {
             HStack {
                 Spacer()
-                VStack(spacing: 12) {
-                    if colorScheme != .dark && !trailingClusterIsExpanded {
+                // Three buttons stacked; while Duo's status cluster is
+                // expanded (light mode - dark has no globe) they fold into an
+                // L: globe above locate in the column, recenter stepping out
+                // to the left of locate. Requested directly, instead of the
+                // globe hiding: all three stay reachable, and they unfold
+                // back into the stack as soon as the cluster shrinks.
+                VStack(alignment: .trailing, spacing: 12) {
+                    if colorScheme != .dark {
                         mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill") { useSatellite.toggle() }
                     }
-                    mapControlButton(systemImage: "location.fill") {
-                        if let loc = locationManager.location { withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) } } else {
-                            locationManager.onLocationUpdate = { loc in withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) }; locationManager.onLocationUpdate = nil }
-                            locationManager.requestLocation()
+                    if trailingClusterIsExpanded && colorScheme != .dark {
+                        HStack(spacing: 12) {
+                            recenterMapButton(proxy)
+                            locateMapButton
                         }
+                    } else {
+                        locateMapButton
+                        recenterMapButton(proxy)
                     }
-                    recenterMapButton(proxy)
                 }
                 .padding(.leading, 16)
                 .padding(.bottom, 16)
@@ -468,9 +486,9 @@ struct MainDashboardView: View {
 
     /// True while the cluster is taller than its idle estimate (something
     /// is in the Dynamic Island). In that state the controls start ~70pt
-    /// lower, and three of them no longer fit above the half-height sheet,
-    /// so the globe (satellite toggle, light mode only) steps aside and the
-    /// column matches dark mode's two: locate and recenter.
+    /// lower and three of them no longer fit above the half-height sheet,
+    /// so `mapControlsOverlay` folds them into an L (recenter to the left
+    /// of locate, globe above) instead of a stack.
     private var trailingClusterIsExpanded: Bool {
         trailingClusterBottom > Self.trailingClusterHeightEstimate
     }
