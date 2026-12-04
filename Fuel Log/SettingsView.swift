@@ -128,7 +128,49 @@ struct SettingsView: View {
             case .about: return "info.circle.fill"
             }
         }
+
+        /// Background of the iPhone list's icon tile, in the system Settings
+        /// app's idiom (white glyph on a coloured rounded square).
+        var tileColor: Color {
+            switch self {
+            case .appearance: return .purple
+            case .backup: return .blue
+            case .security: return .green
+            case .notifications: return .red
+            case .reports: return .indigo
+            case .charging: return .orange
+            case .transfer: return .teal
+            case .sharing: return .cyan
+            case .danger: return .red
+            case .about: return .gray
+            }
+        }
+
+        /// The iPhone top level, grouped the way the system Settings app
+        /// groups its own rows: how the app looks and behaves, day-to-day
+        /// features, your data, then the one-way door and About.
+        static let phoneGroups: [[SettingsSection]] = [
+            [.appearance, .notifications, .security],
+            [.charging, .sharing],
+            [.backup, .transfer, .reports],
+            [.danger],
+            [.about]
+        ]
+
+        /// Which section a File-menu command's controls live in, so the
+        /// phone layout can push it (and the iPad sidebar select it) before
+        /// the command's dialog tries to present from inside that section.
+        static func section(for action: MenuCommandBus.SettingsAction) -> SettingsSection {
+            switch action {
+            case .exportBackup: return .backup
+            case .exportCSV, .importCSV: return .transfer
+            case .taxReport, .serviceReport: return .reports
+            }
+        }
     }
+
+    /// iPhone navigation path - the section pushed from the top-level list.
+    @State private var phonePath: [SettingsSection] = []
 
     var body: some View {
         Group {
@@ -153,6 +195,10 @@ struct SettingsView: View {
         .task {
             guard let action = menuCommands.pendingSettingsAction else { return }
             menuCommands.pendingSettingsAction = nil
+            // The dialogs these open are attached inside their section's
+            // controls, which have to be on screen to present them.
+            let section = SettingsSection.section(for: action)
+            if usesPadLayout { selectedSection = section } else { phonePath = [section] }
             switch action {
             case .exportBackup: await generateLocalBackup()
             case .exportCSV: showingExportVehiclePicker = true
@@ -249,21 +295,31 @@ struct SettingsView: View {
         }
     }
 
-    /// One scrolling Form. Right for a narrow screen, where a sidebar would only
-    /// add a level to dive through.
+    /// A top-level list of sections in the system Settings app's idiom -
+    /// icon tile, title, chevron - each pushing its own page. Requested
+    /// directly: the previous single scrolling Form had grown too long once
+    /// Appearance alone held five controls.
     private var phoneLayout: some View {
-        NavigationStack {
+        NavigationStack(path: $phonePath) {
             Form {
-                appearanceSection
-                backupSection
-                securitySection
-                notificationsSection
-                reportsSection
-                chargingSection
-                transferSection
-                sharingSection
-                dangerSection
-                aboutSection
+                ForEach(Array(SettingsSection.phoneGroups.enumerated()), id: \.offset) { _, group in
+                    Section {
+                        ForEach(group) { section in
+                            NavigationLink(value: section) { sectionRow(section) }
+                        }
+                    }
+                }
+            }
+            .navigationDestination(for: SettingsSection.self) { section in
+                // About is a whole screen rather than a group of controls, so
+                // the row shows it directly (same as the iPad pane).
+                if section == .about {
+                    AboutView()
+                } else {
+                    Form { sectionContent(for: section) }
+                        .navigationTitle(section.title)
+                        .navigationBarTitleDisplayMode(.inline)
+                }
             }
             .navigationTitle("Settings")
             // Dropped for Duo's outer display, same reasoning as the inner
@@ -435,11 +491,24 @@ struct SettingsView: View {
         }
     }
 
-    /// Blank on iPad, where the pane's navigation title already names the
-    /// section and repeating it reads as a mistake. iPhone keeps the header,
-    /// since there every section shares one screen.
+    /// A top-level row on iPhone: the section's glyph on a coloured tile,
+    /// then its title; the NavigationLink supplies the chevron.
+    private func sectionRow(_ section: SettingsSection) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: section.icon)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 29, height: 29)
+                .background(section.tileColor, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .accessibilityHidden(true)
+            Text(section.title)
+        }
+    }
+
+    /// Blank everywhere now: each section is its own page on iPhone as well
+    /// as its own pane on iPad, and the navigation title already names it.
     private func sectionHeader(_ title: String) -> Text {
-        usesPadLayout ? Text("") : Text(title)
+        Text("")
     }
 
     /// Only ever shown where there's no reserved trailing column to worry
