@@ -201,12 +201,12 @@ struct AppIconPickerView: View {
 
     private let columns = [GridItem(.adaptive(minimum: 84, maximum: 110), spacing: 16, alignment: .top)]
 
-    /// The explanation, read before the icons rather than after (requested
-    /// directly: it was a footer at the bottom of the list).
+    /// One line above the icons (requested directly, pared down from a
+    /// two-sentence footer).
     private var introduction: String {
         if !hasAlternates { return "More icons are on the way." }
         if !supportsAlternateIcons { return "This device doesn't let apps change their icon." }
-        return "The Home Screen icon changes straight away; iOS shows a short confirmation.\nDark, Clear and Tinted looks follow your Home Screen appearance."
+        return "Dark, Clear and Tinted looks follow your Home Screen appearance."
     }
 
     var body: some View {
@@ -220,6 +220,10 @@ struct AppIconPickerView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .textCase(nil)
+                    // Kept to one line (requested directly); shrinks a little
+                    // on narrow displays rather than wrapping.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
             ForEach(families, id: \.name) { family in
                 Section(family.name) {
