@@ -27,14 +27,16 @@ import Observation
 struct AppIconOption: Identifiable, Hashable {
     /// The name passed to `setAlternateIconName`; nil for the primary icon.
     let alternateName: String?
-    /// The design the icon belongs to ("Pin"), nil for the primary.
+    /// The design the icon belongs to ("Pin"; "Original" for the primary).
     let family: String?
     /// What the tile says: the colour ("Cloud"), or "Original".
     let title: String
 
     var id: String { alternateName ?? "primary" }
 
-    static let primary = AppIconOption(alternateName: nil, family: nil, title: "Original")
+    /// The built-in icon: shown under an "Original" heading like the other
+    /// designs, with the tile itself named for the artwork.
+    static let primary = AppIconOption(alternateName: nil, family: "Original", title: "Synth")
 
     /// Designs in the order the picker shows them; anything else follows
     /// alphabetically.
@@ -81,6 +83,7 @@ struct AppIconOption: Identifiable, Hashable {
             family = nil
             title = Self.words(parts.first ?? assetName)
         }
+
     }
 
     private init(alternateName: String?, family: String?, title: String) {
@@ -196,9 +199,27 @@ struct AppIconPickerView: View {
 
     private let columns = [GridItem(.adaptive(minimum: 84, maximum: 110), spacing: 16, alignment: .top)]
 
+    /// The explanation, read before the icons rather than after (requested
+    /// directly: it was a footer at the bottom of the list).
+    private var introduction: String {
+        if !hasAlternates { return "More icons are on the way." }
+        if !supportsAlternateIcons { return "This device doesn't let apps change their icon." }
+        return "The Home Screen icon changes straight away; iOS shows a short confirmation. Dark, Clear and Tinted looks follow your Home Screen appearance."
+    }
+
     var body: some View {
         Form {
+            // A header-only section: the text sits above the first card,
+            // aligned with the cards' content edge like the design headings.
             Section {
+                EmptyView()
+            } header: {
+                Text(introduction)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .textCase(nil)
+            }
+            Section(AppIconOption.primary.family ?? "") {
                 LazyVGrid(columns: columns, spacing: 20) {
                     iconTile(AppIconOption.primary)
                 }
@@ -210,17 +231,6 @@ struct AppIconPickerView: View {
                         ForEach(family.options) { option in iconTile(option) }
                     }
                     .padding(.vertical, 8)
-                }
-            }
-            Section {
-                EmptyView()
-            } footer: {
-                if !hasAlternates {
-                    Text("More icons are on the way.")
-                } else if !supportsAlternateIcons {
-                    Text("This device doesn't let apps change their icon.")
-                } else {
-                    Text("The Home Screen icon changes straight away; iOS shows a short confirmation. Dark, Clear and Tinted looks follow your Home Screen appearance.")
                 }
             }
         }
