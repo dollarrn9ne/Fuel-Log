@@ -3,79 +3,122 @@
 //  Fuel Log
 //
 //  Settings > Appearance > App Icon: lets the user pick one of the app's
-//  alternate icons.
+//  alternate icons, grouped by design (Pin, Pump, Charger) with a tile per
+//  colour. Each colour is a single icon whose Dark, Clear and Tinted looks
+//  follow the Home Screen appearance - the icon set carries the light and
+//  dark artwork plus the design's shared greyscale for tinting.
 //
-//  Adding an icon needs no code: drop an `AppIcon-<Name>.appiconset` into
-//  Assets.xcassets (1024pt PNG, optional dark/tinted variants, exactly like
-//  the primary `AppIcon`). The app target has "Include All App Icon Assets"
-//  on, so the asset catalog compiler registers every such set under
-//  CFBundleIcons / CFBundleAlternateIcons in the built Info.plist, and this
-//  file reads that list at runtime. The part after "AppIcon-" becomes the
-//  title ("AppIcon-MidnightBlue" -> "Midnight Blue") unless `titleOverrides`
-//  says otherwise. Icon Composer `.icon` files work too once their names are
-//  listed in the "Alternate App Icon Sets" build setting.
+//  Adding an icon needs no code. Drop an `AppIcon-<Design>-<Colour>.appiconset`
+//  into Assets.xcassets (light as "any", dark and tinted appearances) and,
+//  for the picker / About / splash preview, an
+//  `AppIconPreview-<Design>-<Colour>.imageset` (light + dark). The app target
+//  has "Include All App Icon Assets" on, so the asset catalog compiler
+//  registers every such set under CFBundleIcons / CFBundleAlternateIcons in
+//  the built Info.plist, and this file reads that list at runtime. A set
+//  named `AppIcon-<Name>` with no design part lands in its own group.
 //
 
 import SwiftUI
 import UIKit
+import Observation
 
 /// One selectable app icon: the primary (`alternateName == nil`) or an
 /// alternate registered in the bundle's Info.plist.
 struct AppIconOption: Identifiable, Hashable {
     /// The name passed to `setAlternateIconName`; nil for the primary icon.
     let alternateName: String?
+    /// The design the icon belongs to ("Pin"), nil for the primary.
+    let family: String?
+    /// What the tile says: the colour ("Cloud"), or "Original".
     let title: String
 
     var id: String { alternateName ?? "primary" }
 
+    static let primary = AppIconOption(alternateName: nil, family: nil, title: "Original")
+
+    /// Designs in the order the picker shows them; anything else follows
+    /// alphabetically.
+    static let familyOrder = ["Pin", "Pump", "Charger"]
+
     /// Friendlier titles than the asset name alone would give, keyed by the
-    /// alternate icon's asset name.
+    /// alternate icon's full asset name.
     static let titleOverrides: [String: String] = [:]
 
-    static let primaryTitle = "Classic"
-
-    /// The primary icon plus every alternate the build registered, alternates
-    /// sorted by name so the grid is stable between launches.
+    /// The primary icon plus every alternate the build registered.
     static var all: [AppIconOption] {
-        let primary = AppIconOption(alternateName: nil, title: primaryTitle)
-        let alternates = Self.alternateIconsDictionary.keys.sorted().map {
-            AppIconOption(alternateName: $0, title: titleOverrides[$0] ?? Self.title(fromAssetName: $0))
+        [primary] + alternateIconsDictionary.keys.sorted().map(AppIconOption.init(assetName:))
+    }
+
+    /// Alternates grouped by design, in `familyOrder`, colours alphabetical.
+    static var families: [(name: String, options: [AppIconOption])] {
+        let alternates = all.filter { $0.alternateName != nil }
+        let names = Set(alternates.map { $0.family ?? "" })
+        let ordered = familyOrder.filter(names.contains) + names.subtracting(familyOrder).sorted()
+        return ordered.map { name in
+            (name, alternates.filter { ($0.family ?? "") == name }.sorted { $0.title < $1.title })
         }
-        return [primary] + alternates
     }
 
     /// The option currently showing on the Home Screen.
     static var current: AppIconOption {
-        let name = UIApplication.shared.alternateIconName
-        return all.first { $0.alternateName == name } ?? AppIconOption(alternateName: name, title: name.map(title(fromAssetName:)) ?? primaryTitle)
+        guard let name = UIApplication.shared.alternateIconName else { return primary }
+        return all.first { $0.alternateName == name } ?? AppIconOption(assetName: name)
     }
 
-    /// "AppIcon-MidnightBlue" / "AppIcon-midnight_blue" -> "Midnight Blue".
-    static func title(fromAssetName name: String) -> String {
-        var base = name
-        if base.lowercased().hasPrefix("appicon") { base = String(base.dropFirst("appicon".count)) }
-        base = base.trimmingCharacters(in: CharacterSet(charactersIn: "-_ "))
+    /// "AppIcon-Pin-Cloud" -> family "Pin", title "Cloud";
+    /// "AppIcon-MidnightBlue" -> no family, title "Midnight Blue".
+    init(assetName: String) {
+        alternateName = assetName
+        var parts = assetName.split(separator: "-").map(String.init)
+        if parts.first?.lowercased() == "appicon" { parts.removeFirst() }
+        if let override = Self.titleOverrides[assetName] {
+            family = parts.count > 1 ? parts.first : nil
+            title = override
+        } else if parts.count > 1 {
+            family = parts.first
+            title = Self.words(parts.dropFirst().joined(separator: " "))
+        } else {
+            family = nil
+            title = Self.words(parts.first ?? assetName)
+        }
+    }
+
+    private init(alternateName: String?, family: String?, title: String) {
+        self.alternateName = alternateName; self.family = family; self.title = title
+    }
+
+    /// "MidnightBlue" / "midnight_blue" -> "Midnight Blue".
+    static func words(_ raw: String) -> String {
         var words: [String] = []
-        var currentWord = ""
-        for character in base {
+        var current = ""
+        for character in raw {
             if character == "-" || character == "_" || character == " " {
-                if !currentWord.isEmpty { words.append(currentWord); currentWord = "" }
-            } else if character.isUppercase, let last = currentWord.last, last.isLowercase {
-                words.append(currentWord); currentWord = String(character)
+                if !current.isEmpty { words.append(current); current = "" }
+            } else if character.isUppercase, let last = current.last, last.isLowercase {
+                words.append(current); current = String(character)
             } else {
-                currentWord.append(character)
+                current.append(character)
             }
         }
-        if !currentWord.isEmpty { words.append(currentWord) }
+        if !current.isEmpty { words.append(current) }
         let title = words.map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
-        return title.isEmpty ? name : title
+        return title.isEmpty ? raw : title
     }
 
-    /// A preview of the icon, from the loose icon files the asset catalog
-    /// compiler writes into the bundle for every registered icon (that's how
-    /// the system itself loads alternates). Nil only if the catalog entry is
-    /// missing its images, in which case the tile shows a placeholder.
-    var previewImage: UIImage? {
+    /// The image set that previews this icon (light + dark variants, so it
+    /// follows the current appearance): "AppLogo" for the primary, else the
+    /// `AppIconPreview-...` set matching the icon's asset name.
+    var previewAssetName: String {
+        guard let alternateName else { return "AppLogo" }
+        return alternateName.replacingOccurrences(of: "AppIcon-", with: "AppIconPreview-")
+    }
+
+    /// Whether a preview image set exists in the bundle; otherwise previews
+    /// fall back to the loose icon file the compiler writes for every
+    /// registered icon.
+    var hasPreviewAsset: Bool { UIImage(named: previewAssetName) != nil }
+
+    var fallbackPreviewImage: UIImage? {
         let dictionary: [String: Any]?
         if let alternateName {
             dictionary = Self.alternateIconsDictionary[alternateName] as? [String: Any]
@@ -83,7 +126,6 @@ struct AppIconOption: Identifiable, Hashable {
             dictionary = Self.iconsDictionary?["CFBundlePrimaryIcon"] as? [String: Any]
         }
         let files = dictionary?["CFBundleIconFiles"] as? [String] ?? []
-        // Last entry is the largest size listed.
         for file in files.reversed() {
             if let image = UIImage(named: file) { return image }
         }
@@ -99,7 +141,25 @@ struct AppIconOption: Identifiable, Hashable {
     }
 }
 
-/// A rounded app-icon thumbnail, in the Home Screen's corner proportion.
+/// The selected icon, observable app-wide so the Settings row, the About
+/// page, the splash and the lock screen all show the icon the user actually
+/// has on the Home Screen (requested directly).
+@Observable @MainActor
+final class AppIconState {
+    static let shared = AppIconState()
+
+    private(set) var current: AppIconOption = AppIconOption.current
+
+    /// Switches the Home Screen icon and, on success, what the app shows.
+    func select(_ option: AppIconOption) async throws {
+        try await UIApplication.shared.setAlternateIconName(option.alternateName)
+        current = option
+    }
+}
+
+/// The app's icon as a rounded square, following the user's selection.
+/// Used by the picker tiles and, via `AppLogoIcon`, everywhere the app
+/// shows its own icon.
 struct AppIconThumbnail: View {
     let option: AppIconOption
     var size: CGFloat = 29
@@ -107,7 +167,9 @@ struct AppIconThumbnail: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous)
         Group {
-            if let image = option.previewImage {
+            if option.hasPreviewAsset {
+                Image(option.previewAssetName).resizable().scaledToFill()
+            } else if let image = option.fallbackPreviewImage {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
                 shape.fill(.quaternary)
@@ -121,18 +183,14 @@ struct AppIconThumbnail: View {
     }
 }
 
-/// The picker screen. `current` is owned by Settings so its App Icon row
-/// shows the new choice as soon as this pops back.
+/// The picker screen: the Original on its own, then one group per design.
 struct AppIconPickerView: View {
-    @Binding var current: AppIconOption
-
-    private let options = AppIconOption.all
+    private let families = AppIconOption.families
     /// False both on hardware that forbids icon changes and when the build
     /// declares no alternates at all (iOS reports the same flag for both), so
     /// it's only consulted once there's actually something to switch to.
     private let supportsAlternateIcons = UIApplication.shared.supportsAlternateIcons
-    private var hasAlternates: Bool { options.count > 1 }
-    private var canSwitch: Bool { hasAlternates && supportsAlternateIcons }
+    private var hasAlternates: Bool { !families.isEmpty }
     @State private var errorMessage: String?
     @State private var isSwitching = false
 
@@ -142,16 +200,27 @@ struct AppIconPickerView: View {
         Form {
             Section {
                 LazyVGrid(columns: columns, spacing: 20) {
-                    ForEach(options) { option in iconTile(option) }
+                    iconTile(AppIconOption.primary)
                 }
                 .padding(.vertical, 8)
+            }
+            ForEach(families, id: \.name) { family in
+                Section(family.name) {
+                    LazyVGrid(columns: columns, spacing: 20) {
+                        ForEach(family.options) { option in iconTile(option) }
+                    }
+                    .padding(.vertical, 8)
+                }
+            }
+            Section {
+                EmptyView()
             } footer: {
                 if !hasAlternates {
                     Text("More icons are on the way.")
                 } else if !supportsAlternateIcons {
                     Text("This device doesn't let apps change their icon.")
                 } else {
-                    Text("The Home Screen icon changes straight away; iOS shows a short confirmation.")
+                    Text("The Home Screen icon changes straight away; iOS shows a short confirmation. Dark, Clear and Tinted looks follow your Home Screen appearance.")
                 }
             }
         }
@@ -165,7 +234,7 @@ struct AppIconPickerView: View {
     }
 
     private func iconTile(_ option: AppIconOption) -> some View {
-        let isCurrent = option == current
+        let isCurrent = option == AppIconState.shared.current
         return Button { select(option) } label: {
             VStack(spacing: 8) {
                 AppIconThumbnail(option: option, size: 64)
@@ -185,23 +254,26 @@ struct AppIconPickerView: View {
                     .lineLimit(2)
             }
             .frame(maxWidth: .infinity)
+            // A plain button only hit-tests its drawn content, so without this
+            // the Original tile - alone in its card and reported by
+            // accessibility as the whole card - ignored taps beside the art.
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         // Left enabled with a lone icon: tapping the current one is a no-op,
         // and a disabled button would dim the artwork for no reason.
         .disabled(isSwitching || (hasAlternates && !supportsAlternateIcons))
-        .accessibilityLabel(option.title)
+        .accessibilityLabel(option.family.map { "\($0) \(option.title)" } ?? option.title)
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
     }
 
     private func select(_ option: AppIconOption) {
-        guard option != current else { return }
+        guard option != AppIconState.shared.current else { return }
         isSwitching = true
         Task { @MainActor in
             defer { isSwitching = false }
             do {
-                try await UIApplication.shared.setAlternateIconName(option.alternateName)
-                current = option
+                try await AppIconState.shared.select(option)
             } catch {
                 errorMessage = error.localizedDescription
             }

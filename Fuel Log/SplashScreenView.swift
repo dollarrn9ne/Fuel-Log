@@ -27,9 +27,12 @@ import LocalAuthentication
 import FuelLogShared
 
 // MARK: - App Logo
+/// The app's own icon, wherever the app shows it (About, splash, lock
+/// screen). Follows the user's App Icon choice (requested directly), via
+/// the preview image set for the selected icon - "AppLogo" for the Original.
 struct AppLogoIcon: View {
     var body: some View {
-        Image("AppLogo")
+        Image(AppIconState.shared.current.previewAssetName)
             .resizable()
             .aspectRatio(1, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

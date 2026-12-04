@@ -35,8 +35,6 @@ struct SettingsView: View {
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
     @AppStorage(PriceEntry.centsKey) private var priceEntryInCents: Bool = false
-    /// Owned here so the App Icon row updates the moment the picker pops back.
-    @State private var currentAppIcon = AppIconOption.current
     /// See `serviceLoggingToggle` - shown instead of switching off straight
     /// away when a vehicle in the garage uses AdBlue / DEF.
     @State private var showingHideServiceWarning = false
@@ -533,12 +531,14 @@ struct SettingsView: View {
 
     private var appearanceSection: some View {
         Section(header: sectionHeader("Appearance")) {
-            NavigationLink { AppIconPickerView(current: $currentAppIcon) } label: {
+            NavigationLink { AppIconPickerView() } label: {
                 // Plain title like the other Appearance rows (no leading glyph).
+                // Reads the shared AppIconState, so it updates the moment the
+                // picker pops back.
                 HStack {
                     Text("App Icon")
                     Spacer()
-                    Text(currentAppIcon.title).foregroundStyle(.secondary)
+                    Text(AppIconState.shared.current.title).foregroundStyle(.secondary)
                 }
             }
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.rawValue).tag(theme) } }
