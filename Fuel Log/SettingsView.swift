@@ -129,8 +129,7 @@ struct SettingsView: View {
             }
         }
 
-        /// Background of the iPhone list's icon tile, in the system Settings
-        /// app's idiom (white glyph on a coloured rounded square).
+        /// Colour of the iPhone list's row glyph.
         var tileColor: Color {
             switch self {
             case .appearance: return .purple
@@ -302,9 +301,6 @@ struct SettingsView: View {
     private var phoneLayout: some View {
         NavigationStack(path: $phonePath) {
             Form {
-                #if DEBUG
-                iconStyleSwitcher
-                #endif
                 // Backup & Restore stays on the front page, up top - requested
                 // directly; it's the one group worth seeing without a tap.
                 backupSection
@@ -498,83 +494,18 @@ struct SettingsView: View {
         }
     }
 
-    /// How the iPhone top-level rows draw their icons. One is picked and the
-    /// rest removed once the user has compared them on a device (the DEBUG
-    /// switcher at the top of the root list flips between them live).
-    enum RowIconStyle: String, CaseIterable, Identifiable {
-        /// System Settings: white glyph on a solid coloured rounded square.
-        case filledTile = "Filled"
-        /// Health / App Store style: coloured glyph on a pale tint of itself.
-        case tintedTile = "Tinted"
-        /// Plain coloured glyph, no tile - the stock SwiftUI Label look.
-        case plainSymbol = "Plain"
-        /// A Liquid Glass circle with a coloured glyph, like the dashboard's
-        /// own floating map buttons.
-        case glassCircle = "Glass"
-        var id: String { rawValue }
-    }
-
-    static let rowIconStyle: RowIconStyle = .filledTile
-    @State private var debugRowIconStyle: RowIconStyle = Self.rowIconStyle
-
-    #if DEBUG
-    private var iconStyleSwitcher: some View {
-        Section {
-            Picker("Icon style", selection: $debugRowIconStyle) {
-                ForEach(RowIconStyle.allCases) { Text($0.rawValue).tag($0) }
-            }
-            .pickerStyle(.segmented)
-        } footer: {
-            Text("Debug only: compare row icon styles.")
-        }
-    }
-    #endif
-
-    /// A top-level row on iPhone: the section's icon, then its title; the
-    /// NavigationLink supplies the chevron.
+    /// A top-level row on iPhone: the section's glyph in its colour, then
+    /// its title; the NavigationLink supplies the chevron. Plain glyphs, no
+    /// tile - chosen over filled / tinted tiles and glass circles after
+    /// comparing all four on a device.
     private func sectionRow(_ section: SettingsSection) -> some View {
         HStack(spacing: 14) {
-            rowIcon(section)
-                .accessibilityHidden(true)
-            Text(section.title)
-        }
-    }
-
-    @ViewBuilder
-    private func rowIcon(_ section: SettingsSection) -> some View {
-        let tile = RoundedRectangle(cornerRadius: 7, style: .continuous)
-        switch debugRowIconStyle {
-        case .filledTile:
-            Image(systemName: section.icon)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 29, height: 29)
-                .background(section.tileColor, in: tile)
-        case .tintedTile:
-            Image(systemName: section.icon)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(section.tileColor)
-                .frame(width: 29, height: 29)
-                .background(section.tileColor.opacity(0.15), in: tile)
-        case .plainSymbol:
             Image(systemName: section.icon)
                 .font(.system(size: 17, weight: .medium))
                 .foregroundStyle(section.tileColor)
                 .frame(width: 29, height: 29)
-        case .glassCircle:
-            if #available(iOS 26.0, *) {
-                Image(systemName: section.icon)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(section.tileColor)
-                    .frame(width: 29, height: 29)
-                    .glassEffect(.regular, in: Circle())
-            } else {
-                Image(systemName: section.icon)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(section.tileColor)
-                    .frame(width: 29, height: 29)
-                    .background(.regularMaterial, in: Circle())
-            }
+                .accessibilityHidden(true)
+            Text(section.title)
         }
     }
 
@@ -607,7 +538,6 @@ struct SettingsView: View {
                     Label { Text("App Icon") } icon: { Image(systemName: "app.badge").accessibilityHidden(true) }
                     Spacer()
                     Text(currentAppIcon.title).foregroundStyle(.secondary)
-                    AppIconThumbnail(option: currentAppIcon)
                 }
             }
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.rawValue).tag(theme) } }

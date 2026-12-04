@@ -1602,7 +1602,10 @@ struct DashboardSheetContent: View {
     /// pill there is taller than the 42% the attribution was sized for, which
     /// left the logo half-hidden behind it.
     var onMeasureRestingTop: ((CGFloat) -> Void)? = nil
-    @State private var restingTopReported = false
+    /// Pending capture of the resting pill's frame - see the
+    /// `onGeometryChange` below; cancelled by every new frame so only a
+    /// frame that holds still gets taken.
+    @State private var restingCaptureTask: Task<Void, Never>?
     @State private var measuredHeaderHeight: CGFloat = 0
     @State private var measuredLogTabsBottom: CGFloat?
     /// Bottom edge of the quick-action row itself (before its own bottom
@@ -1901,47 +1904,54 @@ struct DashboardSheetContent: View {
         .onGeometryChange(for: CGRect.self, of: { proxy in
             proxy.frame(in: .global)
         }, action: { frame in
+            restingCaptureTask?.cancel()
             // Not every reported frame is the sheet's real resting frame:
             // confirmed on-device (hierarchy dump) that the very first
             // report can arrive before the sheet has been positioned
-            // (minY near 0), which froze the target ~369pt too high and
+            // (minY near 0), which put the target ~369pt too high and
             // left all four icons stacked behind the status cluster, off
-            // the pill entirely. Only accept a frame whose top is near
-            // where the small detent's top should be - screenHeight *
-            // (1 - smallestSheetFraction), within 10% of the screen - and
-            // keep waiting (the guard below leaves the target unset) until
-            // one arrives. Skipped when screenHeight isn't known (0).
+            // the pill entirely. Only consider a frame whose top is near
+            // where the resting stop's top should be (within 10% of the
+            // screen), and not while the sheet is at its large stop.
+            // Skipped when screenHeight isn't known (0).
             let expectedTop = screenHeight - restingPillHeight
-            if screenHeight > 0, abs(frame.minY - expectedTop) > screenHeight * 0.1 { return }
-            // First settled report only, for the same reason as the icon target below.
-            if let onMeasureRestingTop, !restingTopReported, sheetDetent != .large {
-                restingTopReported = true
-                onMeasureRestingTop(frame.minY)
+            guard screenHeight > 0, abs(frame.minY - expectedTop) <= screenHeight * 0.1, sheetDetent != .large else { return }
+            // Then only a frame that *holds still* is taken. This geometry
+            // changes continuously during a drag and during the animation
+            // to a new detent, and `sheetDetent` only updates once a drag
+            // settles, so capturing eagerly meant either jitter (every
+            // mid-drag frame overwriting the target) or, with a one-shot
+            // capture, freezing a frame from before the pill had reached
+            // its real resting height - which is what left the icon column
+            // sitting high in the pill once the measured resting stop
+            // (taller than the 42% fallback it starts at) kicked in
+            // (user screenshot). Every new frame cancels the pending
+            // capture; the one that survives a quarter second is resting.
+            let settled = frame
+            restingCaptureTask = Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                // The parent de-duplicates, so re-reporting after the pill
+                // changes height (service logging toggled) is harmless.
+                onMeasureRestingTop?(settled.minY)
+                // Centre within the pill as *seen*: its top is this frame's
+                // top, but its bottom is the screen edge less the pill's
+                // own edge inset - this frame stops 34pt short of that (the
+                // home-indicator safe area lies outside it; logged
+                // on-device: frame 400-636 for a pill drawn 400-670).
+                // Centring on the frame's own height, plus the old 8.8pt
+                // nudge calibrated against a different pill, sat the column
+                // ~8pt high (user screenshot).
+                let visiblePillHeight = screenHeight - Self.sheetEdgeInset - settled.minY
+                measuredRestingIconTargetY = settled.minY + (visiblePillHeight - Self.relocatedIconColumnHeight) / 2
             }
-            let newTarget = frame.minY + (frame.height - Self.relocatedIconColumnHeight) / 2 + Self.measuredFrameCorrection
-            // Only the first capture, deliberately - `sheetDetent` only
-            // updates once a drag *settles* on a new detent, but this
-            // geometry changes continuously *during* one, so without this
-            // guard, every intermediate frame of a small -> large drag
-            // would overwrite this with a mid-drag (not actually resting)
-            // value, right up until the drag finally commits - exactly the
-            // jitter a fixed target was supposed to avoid in the first
-            // place. The one capture this allows happens right after this
-            // view's first appearance, before any drag has had a chance to
-            // start, while the sheet is genuinely still sitting at its
-            // default small detent.
-            guard measuredRestingIconTargetY == nil, sheetDetent != .large else { return }
-            measuredRestingIconTargetY = newTarget
         })
-        // A different screen (folding between Duo's displays) has a different
-        // resting pill, so measure it again.
-        .onChange(of: screenHeight) { _, _ in restingTopReported = false }
-        // The resting pill changes height when the posture does, so the icon
-        // column's measured position has to be taken again.
-        .onChange(of: duoBookModePortrait) { _, _ in
-            measuredRestingIconTargetY = nil
-            restingTopReported = false
-        }
+        // A different screen (folding between Duo's displays), a different
+        // posture, or a different resting height (service logging toggled)
+        // all move the resting pill; the next settled frame re-measures it.
+        .onChange(of: screenHeight) { _, _ in measuredRestingIconTargetY = nil }
+        .onChange(of: duoBookModePortrait) { _, _ in measuredRestingIconTargetY = nil }
+        .onChange(of: measuredSmallStop) { _, _ in measuredRestingIconTargetY = nil }
         }
         // Presentations for this content's own actions. Nested here rather
         // than on MainDashboardView: on iPhone this view is itself always
@@ -2121,19 +2131,6 @@ struct DashboardSheetContent: View {
         let pillTop = screenHeight - pillHeight
         return pillTop + (pillHeight - Self.relocatedIconColumnHeight) / 2
     }
-
-    /// A small, fixed gap between this view's own `GeometryReader` frame
-    /// and the true visible pill shape reported by the accessibility
-    /// hierarchy - confirmed on-device: with no correction, the measured
-    /// target landed the icon column's top margin at 35.7pt against a
-    /// bottom margin of 53.3pt (should both be 44.5pt for a pill measuring
-    /// {8, 369} by {450, 301pt} tall), i.e. ~8.8pt high. Most likely the
-    /// system's own reserved space for `.presentationDragIndicator`,
-    /// outside this view's own measured bounds but inside the pill shape
-    /// the user actually sees - a fixed system-chrome height, not
-    /// something that should scale with screen size, unlike the error the
-    /// measurement itself replaced.
-    private static let measuredFrameCorrection: CGFloat = 8.8
 
     /// Mirrors `MainDashboardView.smallestSheetFraction` - duplicated, not
     /// shared, for the same reason `reservedColumnRightMargin` below is:
