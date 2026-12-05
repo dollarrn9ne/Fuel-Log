@@ -968,6 +968,7 @@ struct SharedLinksView: View {
     @Query private var vehicles: [Vehicle]
 
     @State private var shareItem: VehicleShareItem?
+    private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
     var body: some View {
         List {
@@ -978,6 +979,26 @@ struct SharedLinksView: View {
                     description: Text("Share a vehicle from its dashboard to let someone log fuel for it.")
                 )
             } else {
+                // Outcome of the last check for borrower fill-ups, so "nothing
+                // arrived" can be told apart from "the check is failing"
+                // (which went unnoticed for months when it only hit the log).
+                Section {
+                    importStatusRow
+                    Button {
+                        Task { await importer.importNow() }
+                    } label: {
+                        HStack {
+                            Text("Check Now")
+                            Spacer()
+                            if importer.isChecking { ProgressView() }
+                        }
+                    }
+                    .disabled(importer.isChecking)
+                } header: {
+                    Text("Borrower Fill-Ups")
+                } footer: {
+                    Text("Fuel Log checks for new fill-ups when it opens, every 20 seconds while open, and when a borrower submits one.")
+                }
                 Section {
                     ForEach(tokens) { token in
                         VStack(alignment: .leading, spacing: 4) {
@@ -1005,6 +1026,59 @@ struct SharedLinksView: View {
         .navigationTitle("Shared Vehicles")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $shareItem) { item in ActivityView(activityItems: [item.url]) }
+    }
+
+    @ViewBuilder
+    private var importStatusRow: some View {
+        if let lastCheck = importer.lastCheck, let result = importer.lastResult {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: statusSymbol(for: result))
+                    .foregroundStyle(statusColor(for: result))
+                    .frame(width: 24)
+                    .padding(.top, 2)
+                VStack(alignment: .leading, spacing: 3) {
+                    // Relative and live-updating, so a "Check Now" tap visibly
+                    // resets it; an absolute time with no seconds looked
+                    // frozen when the poll had run less than a minute before.
+                    (Text("Checked ") + Text(lastCheck, style: .relative) + Text(" ago"))
+                    Text(statusText(for: result))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } else {
+            HStack(spacing: 12) {
+                Image(systemName: "clock")
+                    .foregroundStyle(.secondary)
+                    .frame(width: 24)
+                Text("Not checked yet")
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func statusSymbol(for result: SharedLoggingImporter.CheckResult) -> String {
+        switch result {
+        case .nothingNew: return "checkmark.circle"
+        case .imported: return "checkmark.circle.fill"
+        case .failed: return "exclamationmark.triangle.fill"
+        }
+    }
+
+    private func statusColor(for result: SharedLoggingImporter.CheckResult) -> Color {
+        switch result {
+        case .nothingNew: return .secondary
+        case .imported: return .green
+        case .failed: return .orange
+        }
+    }
+
+    private func statusText(for result: SharedLoggingImporter.CheckResult) -> String {
+        switch result {
+        case .nothingNew: return "No new fill-ups"
+        case .imported(let count): return count == 1 ? "1 fill-up imported" : "\(count) fill-ups imported"
+        case .failed(let message): return "Check failed: \(message)"
+        }
     }
 
     private func revoke(_ token: ShareToken) {

@@ -170,9 +170,81 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 // as fill-ups, dedupes by clientSubmissionID, and cleans up. Also registers the
 // silent-push subscriptions that trigger near-instant background imports.
 @MainActor
+@Observable
 final class SharedLoggingImporter {
     static let shared = SharedLoggingImporter()
-    private init() {}
+
+    /// Outcome of the most recent check for borrower submissions. Shown in
+    /// Settings > Shared Vehicles so an owner can tell "nothing was sent"
+    /// apart from "the check itself is failing" - the latter went unnoticed
+    /// for months (a missing CloudKit index, 2026-09 to 2026-12) because
+    /// `importNow` only logged its errors.
+    enum CheckResult: Equatable {
+        case nothingNew
+        case imported(Int)
+        case failed(String)
+    }
+
+    /// When the last check ran, or nil if none has yet. Persisted so the
+    /// status survives relaunch.
+    private(set) var lastCheck: Date?
+    private(set) var lastResult: CheckResult?
+    /// True while a check is in flight (drives the "Check Now" spinner).
+    private(set) var isChecking = false
+
+    private init() {
+        let defaults = UserDefaults.standard
+        if let date = defaults.object(forKey: Self.lastCheckKey) as? Date {
+            lastCheck = date
+            if let error = defaults.string(forKey: Self.lastErrorKey) {
+                lastResult = .failed(error)
+            } else {
+                let count = defaults.integer(forKey: Self.lastImportedKey)
+                lastResult = count > 0 ? .imported(count) : .nothingNew
+            }
+        }
+    }
+
+    private static let lastCheckKey = "sharedImportLastCheck"
+    private static let lastErrorKey = "sharedImportLastError"
+    private static let lastImportedKey = "sharedImportLastImported"
+
+    private func record(_ result: CheckResult) {
+        let now = Date()
+        lastCheck = now
+        lastResult = result
+        let defaults = UserDefaults.standard
+        defaults.set(now, forKey: Self.lastCheckKey)
+        switch result {
+        case .failed(let message):
+            defaults.set(message, forKey: Self.lastErrorKey)
+            defaults.set(0, forKey: Self.lastImportedKey)
+        case .imported(let count):
+            defaults.removeObject(forKey: Self.lastErrorKey)
+            defaults.set(count, forKey: Self.lastImportedKey)
+        case .nothingNew:
+            defaults.removeObject(forKey: Self.lastErrorKey)
+            defaults.set(0, forKey: Self.lastImportedKey)
+        }
+    }
+
+    /// A short, user-readable reason for a failed CloudKit query. The raw
+    /// description is appended so the exact code is still there for support.
+    private static func describe(_ error: Error) -> String {
+        guard let ck = error as? CKError else { return error.localizedDescription }
+        let hint: String?
+        switch ck.code {
+        case .notAuthenticated: hint = "Not signed in to iCloud"
+        case .networkUnavailable, .networkFailure: hint = "No internet connection"
+        case .permissionFailure: hint = "iCloud permission denied"
+        case .serviceUnavailable, .requestRateLimited, .zoneBusy: hint = "iCloud is temporarily unavailable"
+        case .quotaExceeded: hint = "iCloud storage is full"
+        case .invalidArguments, .serverRejectedRequest: hint = "The server rejected the request"
+        default: hint = nil
+        }
+        if let hint { return "\(hint) (\(ck.localizedDescription))" }
+        return ck.localizedDescription
+    }
 
     private var container: ModelContainer?
     private let database = CKContainer(identifier: SharedLogging.cloudKitContainerIdentifier).publicCloudDatabase
@@ -218,6 +290,9 @@ final class SharedLoggingImporter {
             sharedImportLog.error("importNow: container not configured")
             return
         }
+        guard !isChecking else { return }
+        isChecking = true
+        defer { isChecking = false }
         let context = ModelContext(container)
 
         let activeTokens = ((try? context.fetch(FetchDescriptor<ShareToken>())) ?? []).filter { $0.isActive }
@@ -226,6 +301,7 @@ final class SharedLoggingImporter {
 
         // Query per token (CloudKit predicate `IN` support is limited).
         var fetched: [(CKRecord.ID, CKRecord)] = []
+        var firstFailure: String?
         for shareToken in activeTokens {
             let predicate = NSPredicate(format: "%K == %@", SharedLogging.Field.token, shareToken.token.uuidString)
             let query = CKQuery(recordType: SharedLogging.recordType, predicate: predicate)
@@ -242,11 +318,20 @@ final class SharedLoggingImporter {
                 }
             } catch {
                 sharedImportLog.error("importNow: query failed for token \(shareToken.token.uuidString, privacy: .public): \(error.localizedDescription, privacy: .public)")
+                if firstFailure == nil { firstFailure = Self.describe(error) }
                 continue
             }
         }
+        // A failed query for any token is reported as a failed check even if
+        // other tokens answered - the owner can't tell which borrower's
+        // submissions are stuck, and a partial success would hide the problem.
+        if let firstFailure {
+            record(.failed(firstFailure))
+            // Still import whatever the other tokens returned below.
+        }
         guard !fetched.isEmpty else {
             sharedImportLog.log("importNow: no records fetched, exiting")
+            if firstFailure == nil { record(.nothingNew) }
             return
         }
 
@@ -310,6 +395,9 @@ final class SharedLoggingImporter {
             sharedDefaults?.set(Array(imported), forKey: importedIDsKey)
             WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
             await postImportNotification(vehicleNames: importedVehicleNames)
+        }
+        if firstFailure == nil {
+            record(importedVehicleNames.isEmpty ? .nothingNew : .imported(importedVehicleNames.count))
         }
 
         // Best-effort cleanup. The owner may lack delete permission on records a
