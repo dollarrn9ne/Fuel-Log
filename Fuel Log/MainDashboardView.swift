@@ -2350,17 +2350,12 @@ struct DashboardSheetContent: View {
                 .symbolEffect(.pulse, options: .repeating, isActive: newReportMonth != nil)
         }
         .accessibilityIdentifier("TripsButton")
-        // Greyed out and disabled on every device and layout (iPhone, iPad,
-        // Duo outer/inner, side panel, Split View pane - they all draw this
-        // one button) until the App Clip's share-for-logging flow works -
-        // requested directly. `shareVehicleForLogging()` is left in place,
-        // just unreachable; re-enable by removing `.disabled(true)` and the
-        // `.opacity(0.35)`.
+        // Share for logging: was greyed out and disabled while the App Clip's
+        // share-for-logging flow was parked (2026-10 to 2026-12); re-enabled
+        // on request to resume App Clip work.
         quickIconButton(action: { shareVehicleForLogging() }) {
             Image(systemName: "square.and.arrow.up").font(.system(size: 20)).foregroundStyle(.primary)
         }
-        .disabled(true)
-        .opacity(0.35)
         .accessibilityIdentifier("ShareVehicleButton")
         .accessibilityLabel("Share \(vehicle.name) for logging")
         quickIconButton(action: { showingSettings = true }) {
