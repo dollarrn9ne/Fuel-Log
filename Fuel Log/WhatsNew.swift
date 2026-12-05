@@ -53,6 +53,7 @@ enum ReleaseNotes {
             ReleaseNoteItem(icon: "mappin.and.ellipse", color: .red, title: "Smarter Location Suggestions", detail: "Your nearest saved stations come first, and duplicates are merged."),
             ReleaseNoteItem(icon: "drop.fill", color: .orange, title: "Premium Diesel & Consumables", detail: "A Premium Diesel grade, plus Spare Fuel, Fluids and Spare Parts service types for long trips."),
             ReleaseNoteItem(icon: "wrench.and.screwdriver.fill", color: .brown, title: "Maintenance Due, Fixed", detail: "A new vehicle no longer shows Maintenance Due before its first interval is up."),
+            ReleaseNoteItem(icon: "person.2.fill", color: .green, title: "Shared Fill-Ups Arrive", detail: "Fill-ups a borrower logs through your share link now reach your account, and Shared Vehicles shows when Fuel Log last checked and what it found."),
             ReleaseNoteItem(icon: "iphone.gen3", color: .teal, title: "iPhone Duo", detail: "Map buttons stay clear of the status cluster even with Now Playing showing, and the dashboard pill and icon column line up properly."),
         ]),
         ReleaseNote(version: "2026.10.23", year: 2026, month: 10, day: 23, items: [
