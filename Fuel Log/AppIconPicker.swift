@@ -49,7 +49,7 @@ struct AppIconOption: Identifiable, Hashable {
 
     /// The primary icon plus every alternate the build registered.
     static var all: [AppIconOption] {
-        [primary] + alternateIconsDictionary.keys.sorted().map(AppIconOption.init(assetName:))
+        [primary] + alternateIconsDictionary.keys.sorted().map { AppIconOption(assetName: $0) }
     }
 
     /// Every icon grouped by design, in `familyOrder`, titles alphabetical -
