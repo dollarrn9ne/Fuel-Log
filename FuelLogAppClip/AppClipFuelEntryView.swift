@@ -398,6 +398,9 @@ struct AppClipFuelEntryView: View {
                 request.httpMethod = "POST"
                 request.setValue("application/json", forHTTPHeaderField: "Content-Type")
                 request.setValue(SharedLogging.relayClientSecret, forHTTPHeaderField: "X-Fuel-Log-Client-Secret")
+                if let environment = SharedLogging.relayEnvironmentValue {
+                    request.setValue(environment, forHTTPHeaderField: SharedLogging.relayEnvironmentHeader)
+                }
                 request.httpBody = try JSONSerialization.data(withJSONObject: payload.makeRelayJSON())
 
                 let (data, response) = try await URLSession.shared.data(for: request)

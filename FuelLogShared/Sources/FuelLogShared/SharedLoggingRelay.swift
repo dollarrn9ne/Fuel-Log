@@ -40,6 +40,19 @@ public enum SharedLogging {
     /// it isn't left completely open to the entire internet either.
     public static let relayClientSecret = "f1cd82eec833361a9097aaad319ef72c0e97b8f23e2ba6cfd5a6b4a175f350ec"
 
+    /// Header naming the CloudKit environment the relay should write to.
+    /// Debug builds of the clip send "development" so a test submission lands
+    /// where debug builds of the owner's app read from (they use Development;
+    /// the Worker defaults to Production). Release builds send nothing.
+    public static let relayEnvironmentHeader = "X-Fuel-Log-Environment"
+    public static var relayEnvironmentValue: String? {
+        #if DEBUG
+        return "development"
+        #else
+        return nil
+        #endif
+    }
+
     /// Query-item keys used in the share link.
     public enum LinkKey {
         public static let token = "token"
