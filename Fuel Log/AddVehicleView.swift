@@ -36,6 +36,72 @@ struct LocationSuggestion: Hashable {
     let isNearby: Bool
 }
 
+extension LocationSuggestion {
+    /// The suggestion row under the Location field, shared by the fuel and
+    /// service forms. Saved places first, then Maps results.
+    ///
+    /// Saved places are merged by name (case- and whitespace-insensitive -
+    /// imports and hand entry left the same station saved more than once,
+    /// which showed as repeated capsules), keeping the copy nearest the user
+    /// or, without a fix, the most recently used. They're then ranked by
+    /// distance from the user so the nearest saved station leads the row;
+    /// before a fix arrives, or for places saved without a pin, by how
+    /// recently they were used. The old row listed them in storage order and
+    /// cut off after 15, so a station 100 m away could be absent while one
+    /// 1,500 km away showed (user report).
+    static func ranked(saved: [GasLocation], nearby: [LocationSuggestion], query: String, userLocation: CLLocation?, limit: Int = 15) -> [LocationSuggestion] {
+        let lowerQuery = query.localizedLowercase
+        func key(_ name: String) -> String {
+            name.localizedLowercase.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        }
+        func distance(_ place: GasLocation) -> Double? {
+            guard place.hasCoordinates, let userLocation else { return nil }
+            return CLLocation(latitude: place.latitude, longitude: place.longitude).distance(from: userLocation)
+        }
+        func lastUsed(_ place: GasLocation) -> Date {
+            let dates = (place.fillUps ?? []).map(\.date) + (place.services ?? []).map(\.date)
+            return dates.max() ?? .distantPast
+        }
+
+        // Merge duplicates by name.
+        var best: [String: GasLocation] = [:]
+        var order: [String] = []
+        for place in saved {
+            let trimmed = place.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty, lowerQuery.isEmpty || trimmed.localizedLowercase.contains(lowerQuery) else { continue }
+            let k = key(trimmed)
+            guard let current = best[k] else { best[k] = place; order.append(k); continue }
+            let better: Bool
+            switch (distance(place), distance(current)) {
+            case let (new?, old?): better = new < old
+            case (.some, .none): better = true
+            case (.none, .some): better = false
+            case (.none, .none): better = lastUsed(place) > lastUsed(current)
+            }
+            if better { best[k] = place }
+        }
+        let places = order.compactMap { best[$0] }
+
+        // Rank: by distance when we can, nearest first; the rest by recency.
+        let located = places.filter { distance($0) != nil }.sorted { distance($0)! < distance($1)! }
+        let unlocated = places.filter { distance($0) == nil }.sorted { lastUsed($0) > lastUsed($1) }
+        var suggestions = (located + unlocated).map {
+            LocationSuggestion(name: $0.name.trimmingCharacters(in: .whitespacesAndNewlines), latitude: $0.latitude, longitude: $0.longitude, isNearby: false)
+        }
+
+        // Maps results after, skipping anything already there by name.
+        var seen = Set(suggestions.map { key($0.name) })
+        for item in nearby where lowerQuery.isEmpty || item.name.localizedLowercase.contains(lowerQuery) {
+            let k = key(item.name)
+            if seen.insert(k).inserted { suggestions.append(item) }
+        }
+
+        // What's typed exactly already is no suggestion.
+        if !lowerQuery.isEmpty { suggestions.removeAll { key($0.name) == key(lowerQuery) } }
+        return Array(suggestions.prefix(limit))
+    }
+}
+
 @MainActor
 struct AddVehicleView: View {
     @Environment(\.modelContext) private var modelContext

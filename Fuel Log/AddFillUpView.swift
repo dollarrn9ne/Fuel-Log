@@ -111,28 +111,7 @@ struct AddFillUpView: View {
     @State private var recentEdits: [FillUpFocus] = []
 
     var locationSuggestions: [LocationSuggestion] {
-        let lowerQuery = locationName.localizedLowercase
-        
-        // 1. Previously-entered locations first (most relevant)
-        var suggestions: [LocationSuggestion] = previousLocations
-            .filter { lowerQuery.isEmpty || $0.name.localizedLowercase.contains(lowerQuery) }
-            .map { LocationSuggestion(name: $0.name, latitude: $0.latitude, longitude: $0.longitude, isNearby: false) }
-        
-        // 2. Nearby Search Results, skipping names already shown
-        for item in nearbyLocations {
-            if lowerQuery.isEmpty || item.name.localizedLowercase.contains(lowerQuery) {
-                if !suggestions.contains(where: { $0.name == item.name }) {
-                    suggestions.append(item)
-                }
-            }
-        }
-        
-        // Hide exact match
-        if !lowerQuery.isEmpty {
-            suggestions.removeAll { $0.name.localizedLowercase == lowerQuery }
-        }
-        
-        return Array(suggestions.prefix(15))
+        LocationSuggestion.ranked(saved: previousLocations, nearby: nearbyLocations, query: locationName, userLocation: locationManager.location)
     }
 
     // MARK: Home rate plan helpers
