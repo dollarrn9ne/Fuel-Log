@@ -93,7 +93,7 @@ struct SettingsView: View {
     
     /// Settings categories, shown as the iPad sidebar.
     private enum SettingsSection: String, CaseIterable, Identifiable {
-        case appearance, backup, security, notifications, reports, charging, transfer, sharing, danger, about
+        case appearance, backup, security, notifications, reports, charging, transfer, sharing, danger, whatsNew, about
 
         var id: String { rawValue }
 
@@ -108,6 +108,7 @@ struct SettingsView: View {
             case .transfer: return "Import & Export"
             case .sharing: return "Shared Vehicles"
             case .danger: return "Danger Zone"
+            case .whatsNew: return "What's New"
             case .about: return "About Fuel Log"
             }
         }
@@ -123,6 +124,7 @@ struct SettingsView: View {
             case .transfer: return "square.and.arrow.up.on.square.fill"
             case .sharing: return "person.2.fill"
             case .danger: return "exclamationmark.triangle.fill"
+            case .whatsNew: return "sparkles"
             case .about: return "info.circle.fill"
             }
         }
@@ -139,6 +141,7 @@ struct SettingsView: View {
             case .transfer: return .teal
             case .sharing: return .cyan
             case .danger: return .red
+            case .whatsNew: return .pink
             case .about: return .gray
             }
         }
@@ -151,7 +154,7 @@ struct SettingsView: View {
             [.charging, .sharing],
             [.transfer, .reports],
             [.danger],
-            [.about]
+            [.whatsNew, .about]
         ]
 
         /// Which section a File-menu command's controls live in, so the
@@ -467,6 +470,7 @@ struct SettingsView: View {
     private func sectionPage(for section: SettingsSection) -> some View {
         switch section {
         case .about: AboutView()
+        case .whatsNew: WhatsNewHistoryView()
         case .charging: RatePlansView()
         case .sharing: SharedLinksView()
         default:
@@ -488,6 +492,7 @@ struct SettingsView: View {
         case .transfer: transferSection
         case .sharing: sharingSection
         case .danger: dangerSection
+        case .whatsNew: EmptyView()
         case .about: aboutSection
         }
     }

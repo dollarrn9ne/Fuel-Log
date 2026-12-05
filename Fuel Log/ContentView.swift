@@ -40,6 +40,10 @@ struct ContentView: View {
     @AppStorage("lastSyncDate") private var lastSyncDate: Double = Date().timeIntervalSince1970
     @AppStorage("appLockEnabled") private var appLockEnabled: Bool = false
     @AppStorage("acknowledgedReportMonth") private var acknowledgedReportMonth: String = ""
+    /// The last version whose What's New welcome was shown (or skipped as a
+    /// fresh install). Differs from the running version after an update.
+    @AppStorage("lastSeenWhatsNewVersion") private var lastSeenWhatsNewVersion: String = ""
+    @State private var showingWhatsNew = false
     
     @State private var showingAddVehicle = false
     @StateObject private var quickActionManager = QuickActionManager.shared
@@ -92,7 +96,11 @@ struct ContentView: View {
             // UIWindow (see LockScreenView.swift) - it has to outrank any sheet
             // presented from this hierarchy, which a same-window zIndex can't do.
             Group {
-                if hasSeenSplash {
+                // Like the onboarding splash, the What's New welcome takes the
+                // dashboard's place rather than overlaying it: the dashboard's
+                // permanent pill is a real sheet presentation, which would sit
+                // above anything drawn in this ZStack.
+                if hasSeenSplash && !showingWhatsNew {
                     if unarchivedVehicles.isEmpty {
                         EmptyGarageView(showingAdd: $showingAddVehicle)
                     } else if let vehicle = selectedVehicle {
@@ -111,11 +119,23 @@ struct ContentView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .zIndex(2)
             }
+
+            // What's New, once per version after an update (see onAppear).
+            if hasSeenSplash, showingWhatsNew, let note = ReleaseNotes.current {
+                WhatsNewView(note: note) {
+                    lastSeenWhatsNewVersion = ReleaseNotes.currentVersion
+                    showingWhatsNew = false
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .zIndex(3)
+            }
         }
         .animation(.spring(response: 0.6, dampingFraction: 0.9), value: hasSeenSplash)
+        .animation(.spring(response: 0.6, dampingFraction: 0.9), value: showingWhatsNew)
         .fontDesign(.rounded)
         .onAppear {
             applyTheme(appTheme)
+            decideWhatsNew()
             injectMockDataIfNeeded()
             WidgetSnapshotUpdater.update(from: modelContext, lastSelectedVehicleID: lastSelectedVehicleID)
             handlePendingControlAction()
@@ -236,6 +256,22 @@ struct ContentView: View {
         case "addFuel": quickActionManager.action = .addFuel
         case "addService": quickActionManager.action = .addService
         default: break
+        }
+    }
+
+    /// Shows the What's New welcome on the first launch after an update - once
+    /// per version, and only when notes exist for the running version. A fresh
+    /// install has nothing "new" to compare against, so it records the current
+    /// version silently and the onboarding splash is all that shows.
+    private func decideWhatsNew() {
+        let version = ReleaseNotes.currentVersion
+        guard !version.isEmpty else { return }
+        if !hasSeenSplash {
+            if lastSeenWhatsNewVersion.isEmpty { lastSeenWhatsNewVersion = version }
+            return
+        }
+        if lastSeenWhatsNewVersion != version, ReleaseNotes.current != nil {
+            showingWhatsNew = true
         }
     }
 
