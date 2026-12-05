@@ -130,56 +130,134 @@ enum ReleaseNotes {
 }
 
 /// The welcome shown once after an update, and replayable from Settings.
+///
+/// Three layouts, picked from the size on offer rather than the device:
+/// - compact (iPhone, Duo's outer display, an iPad sheet): header above a
+///   single column of rows, Continue pinned below;
+/// - wide and tall (iPad portrait, Duo unfolded in portrait): the same, but
+///   the rows run in two columns so they don't leave margins empty;
+/// - wide and short (iPad landscape, Duo unfolded in landscape): header and
+///   Continue in a left column, rows scrolling on the right, since there's
+///   no height to stack them.
+///
+/// On Duo's closed outer display the status cluster reserves a trailing
+/// column for the whole height, which left this screen squeezed left of
+/// centre with a blank strip down the right (seen on device). Nothing here
+/// sits beside the cluster - the icon and title are centred and the rows
+/// start well below it even with Now Playing showing - so the screen
+/// extends through that inset. Same >70pt test as the rest of the app, so
+/// a regular iPhone's landscape Dynamic Island inset leaves it alone.
 struct WhatsNewView: View {
     let note: ReleaseNote
     let onContinue: () -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(spacing: 0) {
-                    AppLogoIcon()
-                        .frame(width: 96, height: 96)
-                        .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 8)
-                        .padding(.top, 48)
-                        .padding(.bottom, 20)
-                    Text("What's New")
-                        .font(.system(size: 36, weight: .heavy, design: .rounded))
-                        .multilineTextAlignment(.center)
-                    Text("Fuel Log \(note.version)")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 4)
-                        .padding(.bottom, 36)
-                    VStack(alignment: .leading, spacing: 28) {
-                        ForEach(note.items) { item in
-                            FeatureRow(icon: item.icon, color: item.color, title: item.title, description: item.detail)
-                        }
-                    }
-                    .padding(.horizontal, 32)
-                    .centredContentColumn()
-                    .padding(.bottom, 24)
+        GeometryReader { proxy in
+            let wide = proxy.size.width > 700
+            let short = proxy.size.width > proxy.size.height
+            Group {
+                if wide && short {
+                    sideBySide(width: proxy.size.width)
+                } else {
+                    stacked(columns: wide ? 2 : 1)
                 }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea(.container, edges: proxy.safeAreaInsets.trailing > 70 ? .trailing : [])
+        }
+        .background(Color(uiColor: .systemBackground).ignoresSafeArea())
+    }
+
+    /// The header stays put and only the rows scroll. Besides reading like
+    /// the system's own What's New sheets, this is what keeps the rows out
+    /// of the status cluster on Duo's outer display: with the trailing inset
+    /// released, a scrolling header let rows ride up under the cluster
+    /// (seen on the simulator), whereas a fixed header holds the scroll
+    /// region below it - and below the cluster even when Now Playing grows it.
+    private func stacked(columns: Int) -> some View {
+        VStack(spacing: 0) {
+            header
+                .padding(.top, 48)
+                .padding(.bottom, 28)
+            ScrollView {
+                Group {
+                    if columns == 1 {
+                        VStack(alignment: .leading, spacing: 28) { rows }
+                            .padding(.horizontal, 32)
+                            .centredContentColumn()
+                    } else {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 40, alignment: .topLeading), count: columns), alignment: .leading, spacing: 28) { rows }
+                            .padding(.horizontal, 32)
+                            .centredContentColumn(maxWidth: 900)
+                    }
+                }
+                .padding(.top, 8)
+                .padding(.bottom, 24)
             }
             // The welcome slides in from the bottom edge; without an anchor
             // the list settled scrolled to its end during that transition
             // (seen on the simulator), so the first thing read was the last
             // row. Anchoring keeps it at the top through any resize.
             .defaultScrollAnchor(.top)
-            Button(action: onContinue) {
-                Text("Continue")
-                    .font(.headline.weight(.bold))
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            }
-            .padding(.horizontal, 24)
-            .centredContentColumn()
-            .padding(.top, 8)
-            .padding(.bottom, 40)
+            continueButton
+                .centredContentColumn()
+                .padding(.top, 8)
         }
-        .background(Color(uiColor: .systemBackground).ignoresSafeArea())
+        .padding(.bottom, 12)
+    }
+
+    private func sideBySide(width: CGFloat) -> some View {
+        HStack(spacing: 0) {
+            VStack(spacing: 0) {
+                Spacer()
+                header
+                Spacer()
+                continueButton
+            }
+            .frame(width: max(320, width * 0.38))
+            .padding(.bottom, 12)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28) { rows }
+                    .padding(.horizontal, 32)
+                    .padding(.vertical, 36)
+            }
+            .defaultScrollAnchor(.top)
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var header: some View {
+        VStack(spacing: 0) {
+            AppLogoIcon()
+                .frame(width: 96, height: 96)
+                .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 8)
+                .padding(.bottom, 20)
+            Text("What's New")
+                .font(.system(size: 36, weight: .heavy, design: .rounded))
+                .multilineTextAlignment(.center)
+            Text("Fuel Log \(note.version)")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.top, 4)
+        }
+    }
+
+    private var rows: some View {
+        ForEach(note.items) { item in
+            FeatureRow(icon: item.icon, color: item.color, title: item.title, description: item.detail)
+        }
+    }
+
+    private var continueButton: some View {
+        Button(action: onContinue) {
+            Text("Continue")
+                .font(.headline.weight(.bold))
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .padding(.horizontal, 24)
     }
 }
 
