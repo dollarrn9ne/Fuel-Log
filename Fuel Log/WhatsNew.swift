@@ -71,6 +71,35 @@ enum ReleaseNotes {
             ReleaseNoteItem(icon: "calendar", color: .purple, title: "Monthly Recap Map", detail: "Service stops and a route line join the month's fuel stops."),
             ReleaseNoteItem(icon: "fuelpump.fill", color: .red, title: "Accurate MPG After Partial Fills", detail: "Per-log efficiency measures from the last full tank, so a top-up no longer skews it."),
         ]),
+        ReleaseNote(version: "2026.10.20", year: 2026, month: 10, day: 10, items: [
+            ReleaseNoteItem(icon: "square.and.arrow.down.fill", color: .blue, title: "Fuelly Import Fixed", detail: "CSV exports from Fuelly's current format import cleanly again."),
+            ReleaseNoteItem(icon: "iphone", color: .teal, title: "Regular iPhones Unchanged", detail: "The Split View pane layout now applies only on iPhone Duo, so other iPhones keep their usual dashboard."),
+        ]),
+        ReleaseNote(version: "2026.10.19", year: 2026, month: 10, day: 9, items: [
+            ReleaseNoteItem(icon: "iphone.gen3", color: .teal, title: "Ready for iPhone Duo", detail: "Layouts and orientations adapt to the foldable's inner and outer displays."),
+            ReleaseNoteItem(icon: "rectangle.portrait.lefthalf.inset.filled", color: .indigo, title: "Book Mode", detail: "Half-open, the side panel slides to the hinge and the map takes the other page."),
+            ReleaseNoteItem(icon: "rectangle.split.2x1.fill", color: .purple, title: "Split View Panes", detail: "In Split View the dashboard takes the leading pane, with Trips in its own column."),
+            ReleaseNoteItem(icon: "camera.metering.center.weighted", color: .orange, title: "Clear of the Camera Cluster", detail: "Map controls and the dashboard card keep out from under the outer display's status cluster."),
+            ReleaseNoteItem(icon: "rectangle.compress.vertical", color: .blue, title: "Simpler Dashboard Pill", detail: "Two heights on the Duo, with the map buttons moving into a side column when the pill is up."),
+        ]),
+        ReleaseNote(version: "2026.9.19", year: 2026, month: 9, day: 19, items: [
+            ReleaseNoteItem(icon: "arrow.triangle.2.circlepath", color: .green, title: "Shared Fill-Ups Arrive Reliably", detail: "Fuel Log checks for fill-ups logged by borrowers even when a push notification doesn't get through."),
+        ]),
+        ReleaseNote(version: "2026.9.18", year: 2026, month: 9, day: 16, items: [
+            ReleaseNoteItem(icon: "person.2.fill", color: .green, title: "App Clip Shared Logging Fixed", detail: "Fill-ups submitted through the App Clip reach the vehicle's owner again."),
+            ReleaseNoteItem(icon: "lock.fill", color: .gray, title: "Lock Screen Fix", detail: "The app lock behaves correctly when returning to Fuel Log."),
+        ]),
+        ReleaseNote(version: "2026.9.17", year: 2026, month: 9, day: 15, items: [
+            ReleaseNoteItem(icon: "sparkles", color: .yellow, title: "Fuel Log on the App Store", detail: "The first public release: a map of your stops, a dashboard pill of stats, and fuel and service logs for every vehicle."),
+            ReleaseNoteItem(icon: "ipad.landscape", color: .indigo, title: "Made for iPad", detail: "The dashboard sits beside the map in wide windows, Settings gets a sidebar, and Trends & Charts fill the screen."),
+            ReleaseNoteItem(icon: "person.2.fill", color: .green, title: "Borrow-a-Car Shared Logging", detail: "Share a vehicle link so a borrower can log fill-ups from an App Clip without installing the app."),
+            ReleaseNoteItem(icon: "square.grid.2x2.fill", color: .purple, title: "Widgets Everywhere", detail: "Lock Screen, StandBy and Control Center widgets alongside the Home Screen ones."),
+            ReleaseNoteItem(icon: "fuelpump.fill", color: .orange, title: "Fuel Grades", detail: "Track the grade on each fill-up, including Flex-Fuel and custom grades, with a default per vehicle."),
+            ReleaseNoteItem(icon: "map.fill", color: .red, title: "Better Map", detail: "Zoom controls, a compass and scale bar, pins that stay on screen, and hand-typed stations get a pin."),
+            ReleaseNoteItem(icon: "photo.on.rectangle", color: .blue, title: "Receipts & CSV Drag and Drop", detail: "Attach receipts from your photo library, and drop CSV files or receipts straight onto the app."),
+            ReleaseNoteItem(icon: "externaldrive.fill.badge.checkmark", color: .gray, title: "Safer Restores", detail: "A snapshot is taken before a restore replaces your data, and offered back if the restore didn't finish."),
+            ReleaseNoteItem(icon: "magnifyingglass", color: .teal, title: "Richer Log Search", detail: "Search logs by date, mileage and everything else on the row."),
+        ]),
     ]
 }
 
@@ -155,11 +184,7 @@ struct WhatsNewHistoryView: View {
                         Button("Show Welcome Screen") { replaying = note }
                     }
                 } header: {
-                    HStack {
-                        Text("Version \(note.version)")
-                        Spacer()
-                        Text(note.date.formatted(date: .long, time: .omitted))
-                    }
+                    Text("Version \(note.version)")
                 }
             }
         }
