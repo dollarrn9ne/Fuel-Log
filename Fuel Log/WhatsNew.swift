@@ -73,7 +73,6 @@ enum ReleaseNotes {
         ]),
         ReleaseNote(version: "2026.10.20", year: 2026, month: 10, day: 10, items: [
             ReleaseNoteItem(icon: "square.and.arrow.down.fill", color: .blue, title: "Fuelly Import Fixed", detail: "CSV exports from Fuelly's current format import cleanly again."),
-            ReleaseNoteItem(icon: "iphone", color: .teal, title: "Regular iPhones Unchanged", detail: "The Split View pane layout now applies only on iPhone Duo, so other iPhones keep their usual dashboard."),
         ]),
         ReleaseNote(version: "2026.10.19", year: 2026, month: 10, day: 9, items: [
             ReleaseNoteItem(icon: "iphone.gen3", color: .teal, title: "Ready for iPhone Duo", detail: "Layouts and orientations adapt to the foldable's inner and outer displays."),
@@ -81,9 +80,6 @@ enum ReleaseNotes {
             ReleaseNoteItem(icon: "rectangle.split.2x1.fill", color: .purple, title: "Split View Panes", detail: "In Split View the dashboard takes the leading pane, with Trips in its own column."),
             ReleaseNoteItem(icon: "camera.metering.center.weighted", color: .orange, title: "Clear of the Camera Cluster", detail: "Map controls and the dashboard card keep out from under the outer display's status cluster."),
             ReleaseNoteItem(icon: "rectangle.compress.vertical", color: .blue, title: "Simpler Dashboard Pill", detail: "Two heights on the Duo, with the map buttons moving into a side column when the pill is up."),
-        ]),
-        ReleaseNote(version: "2026.9.19", year: 2026, month: 9, day: 19, items: [
-            ReleaseNoteItem(icon: "arrow.triangle.2.circlepath", color: .green, title: "Shared Fill-Ups Arrive Reliably", detail: "Fuel Log checks for fill-ups logged by borrowers even when a push notification doesn't get through."),
         ]),
         ReleaseNote(version: "2026.9.18", year: 2026, month: 9, day: 16, items: [
             ReleaseNoteItem(icon: "person.2.fill", color: .green, title: "App Clip Shared Logging Fixed", detail: "Fill-ups submitted through the App Clip reach the vehicle's owner again."),
@@ -116,7 +112,6 @@ enum ReleaseNotes {
             ReleaseNoteItem(icon: "lock.fill", color: .green, title: "App Lock", detail: "Protect your logs behind Face ID, Touch ID or your passcode."),
             ReleaseNoteItem(icon: "bell.badge.fill", color: .red, title: "Smart Reminders", detail: "Notifications when a vehicle approaches its next service interval."),
             ReleaseNoteItem(icon: "doc.plaintext.fill", color: .gray, title: "Tax Report Export", detail: "A CSV of trips, mileage and expenses for tax time, with cross-border and foreign-currency options."),
-            ReleaseNoteItem(icon: "person.text.rectangle.fill", color: .teal, title: "Fuel Passport", detail: "A shareable card summarising a vehicle's fuel and service history."),
         ]),
         ReleaseNote(version: "1.1", year: 2026, month: 4, day: 10, items: [
             ReleaseNoteItem(icon: "dollarsign.circle.fill", color: .green, title: "Choose Your Currency", detail: "Prices and totals show in the currency you pick in Settings."),
