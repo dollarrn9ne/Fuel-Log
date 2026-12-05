@@ -90,7 +90,7 @@ enum ReleaseNotes {
             ReleaseNoteItem(icon: "lock.fill", color: .gray, title: "Lock Screen Fix", detail: "The app lock behaves correctly when returning to Fuel Log."),
         ]),
         ReleaseNote(version: "2026.9.17", year: 2026, month: 9, day: 15, items: [
-            ReleaseNoteItem(icon: "sparkles", color: .yellow, title: "Fuel Log on the App Store", detail: "The first public release: a map of your stops, a dashboard pill of stats, and fuel and service logs for every vehicle."),
+            ReleaseNoteItem(icon: "icloud.fill", color: .cyan, title: "Backup & Restore", detail: "Keep a full backup in iCloud or export one as a file, and restore it on a new device."),
             ReleaseNoteItem(icon: "ipad.landscape", color: .indigo, title: "Made for iPad", detail: "The dashboard sits beside the map in wide windows, Settings gets a sidebar, and Trends & Charts fill the screen."),
             ReleaseNoteItem(icon: "person.2.fill", color: .green, title: "Borrow-a-Car Shared Logging", detail: "Share a vehicle link so a borrower can log fill-ups from an App Clip without installing the app."),
             ReleaseNoteItem(icon: "square.grid.2x2.fill", color: .purple, title: "Widgets Everywhere", detail: "Lock Screen, StandBy and Control Center widgets alongside the Home Screen ones."),
@@ -99,6 +99,37 @@ enum ReleaseNotes {
             ReleaseNoteItem(icon: "photo.on.rectangle", color: .blue, title: "Receipts & CSV Drag and Drop", detail: "Attach receipts from your photo library, and drop CSV files or receipts straight onto the app."),
             ReleaseNoteItem(icon: "externaldrive.fill.badge.checkmark", color: .gray, title: "Safer Restores", detail: "A snapshot is taken before a restore replaces your data, and offered back if the restore didn't finish."),
             ReleaseNoteItem(icon: "magnifyingglass", color: .teal, title: "Richer Log Search", detail: "Search logs by date, mileage and everything else on the row."),
+            ReleaseNoteItem(icon: "calendar", color: .pink, title: "Monthly Reports & Live Activity", detail: "A recap of each month's fuel and servicing, exportable service and tax reports, and a Live Activity while you fill up."),
+            ReleaseNoteItem(icon: "bolt.car.fill", color: .green, title: "Plug-In Hybrids & Charger Networks", detail: "A PHEV vehicle type, and Tesla Supercharger, Electrify America and fast-charger stops for EVs."),
+        ]),
+        ReleaseNote(version: "1.4", year: 2026, month: 6, day: 6, items: [
+            ReleaseNoteItem(icon: "calendar.badge.clock", color: .blue, title: "Charts by Timeframe", detail: "Trends & Charts can be narrowed to a period instead of always showing all time."),
+            ReleaseNoteItem(icon: "minus.circle.fill", color: .gray, title: "Fuel Passport Retired", detail: "The passport card and monthly recap were removed to make room for the reports that followed."),
+        ]),
+        ReleaseNote(version: "1.3", year: 2026, month: 5, day: 1, items: [
+            ReleaseNoteItem(icon: "faceid", color: .green, title: "App Lock Fixed", detail: "Face ID and Touch ID now prompt properly; the lock could fail to appear in 1.2."),
+        ]),
+        ReleaseNote(version: "1.2", year: 2026, month: 4, day: 21, items: [
+            ReleaseNoteItem(icon: "chart.xyaxis.line", color: .blue, title: "Trends & Charts", detail: "Efficiency and fuel cost history for each vehicle, once two fill-ups are logged."),
+            ReleaseNoteItem(icon: "doc.text.viewfinder", color: .orange, title: "Scan Receipts", detail: "Point the camera at a receipt to fill in the price, volume and total, all on device."),
+            ReleaseNoteItem(icon: "mic.fill", color: .purple, title: "Siri & Shortcuts", detail: "Log a fill-up or an oil change by voice, or from the Shortcuts app."),
+            ReleaseNoteItem(icon: "lock.fill", color: .green, title: "App Lock", detail: "Protect your logs behind Face ID, Touch ID or your passcode."),
+            ReleaseNoteItem(icon: "bell.badge.fill", color: .red, title: "Smart Reminders", detail: "Notifications when a vehicle approaches its next service interval."),
+            ReleaseNoteItem(icon: "doc.plaintext.fill", color: .gray, title: "Tax Report Export", detail: "A CSV of trips, mileage and expenses for tax time, with cross-border and foreign-currency options."),
+            ReleaseNoteItem(icon: "person.text.rectangle.fill", color: .teal, title: "Fuel Passport", detail: "A shareable card summarising a vehicle's fuel and service history."),
+        ]),
+        ReleaseNote(version: "1.1", year: 2026, month: 4, day: 10, items: [
+            ReleaseNoteItem(icon: "dollarsign.circle.fill", color: .green, title: "Choose Your Currency", detail: "Prices and totals show in the currency you pick in Settings."),
+            ReleaseNoteItem(icon: "keyboard", color: .gray, title: "Quicker Fill-Up Entry", detail: "The fill-up form moves focus between fields so you can type straight through."),
+        ]),
+        ReleaseNote(version: "1.0", year: 2026, month: 4, day: 9, items: [
+            ReleaseNoteItem(icon: "sparkles", color: .yellow, title: "Welcome to Fuel Log", detail: "A map of your stops, a dashboard of stats, and fuel and service logs for every vehicle. No subscription, ever."),
+            ReleaseNoteItem(icon: "fuelpump.fill", color: .orange, title: "Fuel & Efficiency", detail: "Log fill-ups and watch efficiency over time in MPG, L/100 km or km/L, for gasoline, diesel and electric vehicles."),
+            ReleaseNoteItem(icon: "wrench.and.screwdriver.fill", color: .brown, title: "Service History", detail: "Keep every oil change, tire rotation and inspection, with reminders when an interval is due."),
+            ReleaseNoteItem(icon: "car.fill", color: .blue, title: "Road Trips", detail: "Record trips by category, track start and end points, and estimate costs with the Trip Cost Calculator."),
+            ReleaseNoteItem(icon: "mappin.and.ellipse", color: .red, title: "Places Remembered", detail: "Nearby stations are suggested when you log, and previous locations are filled in for you."),
+            ReleaseNoteItem(icon: "calendar", color: .pink, title: "Monthly Recap", detail: "How far you drove each month, compared with marathons, the Grand Canyon and the length of Route 66."),
+            ReleaseNoteItem(icon: "square.and.arrow.down.fill", color: .gray, title: "CSV Import & Export", detail: "Bring logs in from other fuel apps and export yours any time, with archived vehicles kept separately."),
         ]),
     ]
 }
