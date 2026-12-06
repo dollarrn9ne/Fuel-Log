@@ -22,65 +22,59 @@ final class SmartRemindersManager: Sendable {
         // updateAdBlueReminder on its own switch.
         guard ServiceLogging.isEnabled else { return }
         
-        // Same starting point as the dashboard banner and the widget - see
-        // Vehicle.maintenanceBaseline. Nothing logged yet: nothing to remind.
-        guard let baseline = vehicle.maintenanceBaseline else { return }
+        // The schedule that comes due first - same baseline as the dashboard
+        // banner and the widget (Vehicle.maintenanceStatus). Nothing logged
+        // yet: nothing to remind.
+        guard let status = vehicle.soonestMaintenance, let baseline = status.baseline else { return }
+        let schedule = status.schedule
         let lastServiceOdo = baseline.odometer
         let lastServiceDate = baseline.date
-        
+
         // ----- Mileage-based due date -----
-        // Predict when the driver will hit the mileage interval (e.g. 5,000 mi)
-        // based on their average distance driven per day.
-        let nextServiceOdo = lastServiceOdo + vehicle.maintenanceInterval
-        
-        // Find average distance driven per day
-        let fills = (vehicle.fillUps ?? []).compactMap { f -> (Date, Double)? in
-            guard let o = f.odometer else { return nil }
-            return (f.date, o)
-        }
-        let svcs = (vehicle.services ?? []).map { ($0.date, $0.odometer) }
-        let allLogs = (fills + svcs).sorted { $0.0 < $1.0 }
-        
+        // Predict when the driver will hit the distance interval based on
+        // their average distance driven per day.
         var mileagePredictedDate: Date?
-        
-        if let currentOdo = vehicle.lastOdometer {
+        if let interval = schedule.distanceInterval, let currentOdo = vehicle.lastOdometer {
+            let nextServiceOdo = lastServiceOdo + interval
+            let fills = (vehicle.fillUps ?? []).compactMap { f -> (Date, Double)? in
+                guard let o = f.odometer else { return nil }
+                return (f.date, o)
+            }
+            let svcs = (vehicle.services ?? []).map { ($0.date, $0.odometer) }
+            let allLogs = (fills + svcs).sorted { $0.0 < $1.0 }
             let remainingOdo = nextServiceOdo - currentOdo
             if let first = allLogs.first, let last = allLogs.last, last.0.timeIntervalSince(first.0) > 86400 {
                 let days = last.0.timeIntervalSince(first.0) / 86400.0
                 let odoDiff = last.1 - first.1
                 if odoDiff > 0 {
                     let odoPerDay = odoDiff / days
-                    let daysRemaining = remainingOdo / odoPerDay
-                    mileagePredictedDate = last.0.addingTimeInterval(daysRemaining * 86400)
+                    mileagePredictedDate = last.0.addingTimeInterval((remainingOdo / odoPerDay) * 86400)
                 }
             }
         }
-        
+
         // ----- Time-based due date -----
-        // Fixed calendar window since the last relevant service (e.g. 6 months).
-        // Reminders use whichever of the two is reached first.
-        let timeBasedDate = Calendar.current.date(byAdding: .month, value: max(1, Int(vehicle.maintenanceIntervalMonths)), to: lastServiceDate)!
-        
-        var targetDate = mileagePredictedDate ?? timeBasedDate
-        if let md = mileagePredictedDate, md < timeBasedDate { targetDate = md }
-        
+        let timeBasedDate = schedule.monthInterval.flatMap { Calendar.current.date(byAdding: .month, value: max(1, $0), to: lastServiceDate) }
+
+        // Whichever is reached first; a schedule with neither rule can't remind.
+        guard var targetDate = [mileagePredictedDate, timeBasedDate].compactMap({ $0 }).min() else { return }
+
         // If already overdue (either by mileage or time), remind them tomorrow morning
         if targetDate <= Date() {
             targetDate = Date().addingTimeInterval(86400)
         }
-        
+
         // Cap it at a maximum of 2 years out so we don't schedule unreasonable future alerts
         let maxDate = Calendar.current.date(byAdding: .year, value: 2, to: Date())!
         if targetDate > maxDate { targetDate = maxDate }
-        
+
         let content = UNMutableNotificationContent()
         content.title = "\(vehicle.name) Maintenance"
-        if vehicle.fuelType == .electric {
+        let interval = schedule.intervalDescription(odometerUnit: vehicle.odometerUnit).lowercased()
+        if vehicle.fuelType == .electric && schedule.isPrimary {
             content.body = "Your EV is approaching its next scheduled inspection interval. Time to book an appointment!"
         } else {
-            let intervalText = "\(Int(vehicle.maintenanceInterval)) \(vehicle.odometerUnit.rawValue)"
-            let monthsText = "\(Int(vehicle.maintenanceIntervalMonths)) months"
-            content.body = "Due within \(intervalText) or \(monthsText), whichever comes first. Based on your recent driving, time to book an appointment!"
+            content.body = "\(schedule.name) is due soon (\(interval), whichever comes first). Based on your recent driving, time to book an appointment!"
         }
         content.sound = .default
         

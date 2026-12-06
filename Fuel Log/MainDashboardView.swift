@@ -2650,17 +2650,24 @@ struct MaintenanceAlertView: View {
         HStack {
             Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.white).font(.title3)
             VStack(alignment: .leading, spacing: 2) {
-                Text("MAINTENANCE DUE").font(.subheadline.weight(.heavy)).foregroundStyle(.white)
-                if vehicle.fuelType == .electric {
-                    Text("Time for a routine inspection.").font(.body).foregroundStyle(.white.opacity(0.8))
-                } else {
-                    Text("Time for an oil change & inspection.").font(.body).foregroundStyle(.white.opacity(0.8))
-                }
+                let due = vehicle.dueMaintenance.map(\.schedule.name)
+                Text(due.count > 1 ? "\(due.count) SERVICES DUE" : "MAINTENANCE DUE").font(.subheadline.weight(.heavy)).foregroundStyle(.white)
+                Text(dueText(due)).font(.body).foregroundStyle(.white.opacity(0.8))
             }
             Spacer()
         }
         .padding()
         .background(Color.red, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    /// "Oil Change is due." / "Oil Change and Tires are due." Falls back to
+    /// the old wording if nothing specific is known.
+    private func dueText(_ names: [String]) -> String {
+        switch names.count {
+        case 0: return vehicle.fuelType == .electric ? "Time for a routine inspection." : "Time for an oil change & inspection."
+        case 1: return "\(names[0]) is due."
+        default: return "\(names.formatted(.list(type: .and))) are due."
+        }
     }
 }
 

@@ -59,6 +59,8 @@ struct BackupVehicle: Codable {
     var vin: String?
     var maintenanceInterval: Double
     var maintenanceIntervalMonths: Double
+    /// Optional so backups written before extra schedules still decode.
+    var maintenanceSchedulesJSON: String?
     var purchaseDate: Date?
     var purchasePrice: Double?
     var currentValue: Double?
@@ -185,6 +187,7 @@ enum FullBackup {
                     tankCapacity: v.tankCapacity, batteryCapacity: v.batteryCapacity,
                     usesAdBlue: v.usesAdBlue, adBlueCapacity: v.adBlueCapacity, vin: v.vin,
                     maintenanceInterval: v.maintenanceInterval, maintenanceIntervalMonths: v.maintenanceIntervalMonths,
+                    maintenanceSchedulesJSON: v.maintenanceSchedulesJSON,
                     purchaseDate: v.purchaseDate, purchasePrice: v.purchasePrice, currentValue: v.currentValue,
                     isArchived: v.isArchived,
                     fillUps: (v.fillUps ?? []).sorted { $0.date < $1.date }.map { f in
@@ -324,6 +327,7 @@ enum FullBackup {
             object.customGradeLabel = vehicle.customGradeLabel
             object.maintenanceInterval = vehicle.maintenanceInterval
             object.maintenanceIntervalMonths = vehicle.maintenanceIntervalMonths
+            object.maintenanceSchedulesJSON = vehicle.maintenanceSchedulesJSON
             object.purchaseDate = vehicle.purchaseDate
             object.purchasePrice = vehicle.purchasePrice
             object.currentValue = vehicle.currentValue

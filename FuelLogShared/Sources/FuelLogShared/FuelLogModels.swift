@@ -62,8 +62,16 @@ public enum EfficiencyConverter {
     /// vehicles (and older synced records) simply have none.
     public var vin: String?
 
+    /// The vehicle's main service schedule (oil changes; any service for an
+    /// EV): distance and months between services. Kept as two plain fields
+    /// for compatibility; see `primaryMaintenanceSchedule`.
     public var maintenanceInterval: Double = 5000.0
     public var maintenanceIntervalMonths: Double = 6.0
+    /// Extra schedules (tyres, brakes, inspections...) as a JSON array of
+    /// `MaintenanceSchedule`. One optional string rather than a new model so
+    /// the CloudKit schema change is a single additive field and older
+    /// builds simply ignore it. Nil means none.
+    public var maintenanceSchedulesJSON: String?
 
     public var purchaseDate: Date?
     public var purchasePrice: Double?
@@ -322,16 +330,169 @@ public enum EfficiencyConverter {
         return MaintenanceBaseline(odometer: firstOdometer, date: date)
     }
 
-    @Transient public var isMaintenanceDue: Bool {
-        guard let current = lastOdometer, let baseline = maintenanceBaseline else { return false }
-        // Distance-based: driven past the mileage interval since the baseline.
-        if (current - baseline.odometer) >= maintenanceInterval { return true }
-        // Time-based: elapsed past the month interval since the baseline.
-        // Reminders and the widget use whichever limit is reached first, so the
-        // in-app alert must too.
-        if let dueDate = Calendar.current.date(byAdding: .month, value: max(1, Int(maintenanceIntervalMonths)), to: baseline.date),
-           Date() >= dueDate { return true }
-        return false
+    // MARK: Maintenance schedules
+
+    /// The main schedule, built from `maintenanceInterval` /
+    /// `maintenanceIntervalMonths`. Oil changes reset it; for an EV, any
+    /// service does. An interval of zero means that rule is off.
+    @Transient public var primaryMaintenanceSchedule: MaintenanceSchedule {
+        MaintenanceSchedule(
+            id: MaintenanceSchedule.primaryID,
+            name: fuelType == .electric ? "Inspection" : "Oil Change",
+            serviceType: fuelType == .electric ? .general : .oilChange,
+            distanceInterval: maintenanceInterval > 0 ? maintenanceInterval : nil,
+            monthInterval: maintenanceIntervalMonths > 0 ? Int(maintenanceIntervalMonths) : nil
+        )
+    }
+
+    /// The additional schedules stored in `maintenanceSchedulesJSON`.
+    @Transient public var extraMaintenanceSchedules: [MaintenanceSchedule] {
+        get {
+            guard let json = maintenanceSchedulesJSON, let data = json.data(using: .utf8),
+                  let decoded = try? JSONDecoder().decode([MaintenanceSchedule].self, from: data) else { return [] }
+            return decoded.filter { !$0.isPrimary }
+        }
+        set {
+            let kept = newValue.filter { !$0.isPrimary }
+            if kept.isEmpty {
+                maintenanceSchedulesJSON = nil
+            } else if let data = try? JSONEncoder().encode(kept) {
+                maintenanceSchedulesJSON = String(data: data, encoding: .utf8)
+            }
+        }
+    }
+
+    /// Every schedule, main one first.
+    @Transient public var maintenanceSchedules: [MaintenanceSchedule] { [primaryMaintenanceSchedule] + extraMaintenanceSchedules }
+
+    /// The services that reset a given schedule's clock.
+    public func maintenanceResettingServices(for schedule: MaintenanceSchedule) -> [ServiceRecord] {
+        schedule.isPrimary ? maintenanceResettingServices : (services ?? []).filter { $0.type == schedule.serviceType }
+    }
+
+    /// Where a schedule is measured from: its last resetting service, else
+    /// where the log starts (see `maintenanceBaseline`).
+    public func maintenanceBaseline(for schedule: MaintenanceSchedule) -> MaintenanceBaseline? {
+        let resetting = maintenanceResettingServices(for: schedule)
+        if let lastServiceDate = resetting.map(\.date).max(), let lastServiceOdo = resetting.map(\.odometer).max() {
+            return MaintenanceBaseline(odometer: lastServiceOdo, date: lastServiceDate)
+        }
+        let odometers = (fillUps ?? []).compactMap(\.odometer) + (services ?? []).map(\.odometer)
+        guard let firstOdometer = odometers.min() else { return nil }
+        let firstLogDate = ((fillUps ?? []).map(\.date) + (services ?? []).map(\.date)).min() ?? Date()
+        let date = purchaseDate.map { max($0, firstLogDate) } ?? firstLogDate
+        return MaintenanceBaseline(odometer: firstOdometer, date: date)
+    }
+
+    /// How far along a schedule is: distance left, the time-based due date,
+    /// and whether either limit has been reached. Shared by the dashboard
+    /// banner, the reminder scheduler and the widget snapshot.
+    public func maintenanceStatus(for schedule: MaintenanceSchedule, now: Date = Date()) -> MaintenanceStatus {
+        let baseline = maintenanceBaseline(for: schedule)
+        var remaining: Double? = nil
+        var dueDate: Date? = nil
+        var due = false
+        if let baseline {
+            if let interval = schedule.distanceInterval, let current = lastOdometer {
+                let left = baseline.odometer + interval - current
+                remaining = left
+                if left <= 0 { due = true }
+            }
+            if let months = schedule.monthInterval,
+               let date = Calendar.current.date(byAdding: .month, value: max(1, months), to: baseline.date) {
+                dueDate = date
+                if now >= date { due = true }
+            }
+        }
+        return MaintenanceStatus(schedule: schedule, baseline: baseline, remainingDistance: remaining, dueDate: dueDate, isDue: due)
+    }
+
+    /// Status of every enabled schedule, main one first.
+    @Transient public var maintenanceStatuses: [MaintenanceStatus] {
+        maintenanceSchedules.filter(\.isEnabled).map { maintenanceStatus(for: $0) }
+    }
+
+    /// The schedules whose distance or time limit has been reached.
+    @Transient public var dueMaintenance: [MaintenanceStatus] { maintenanceStatuses.filter(\.isDue) }
+
+    /// Any schedule due - what the dashboard banner and widgets key off.
+    @Transient public var isMaintenanceDue: Bool { !dueMaintenance.isEmpty }
+
+    /// The schedule that will come due first (or is already due): a due one
+    /// if any, otherwise the one with the smallest share of its interval
+    /// left, by distance or by time. Drives the single reminder and the
+    /// widget's countdown.
+    @Transient public var soonestMaintenance: MaintenanceStatus? {
+        let statuses = maintenanceStatuses.filter { $0.baseline != nil }
+        if let due = statuses.first(where: \.isDue) { return due }
+        func fractionLeft(_ status: MaintenanceStatus) -> Double {
+            var fraction = Double.infinity
+            if let left = status.remainingDistance, let interval = status.schedule.distanceInterval, interval > 0 {
+                fraction = min(fraction, left / interval)
+            }
+            if let dueDate = status.dueDate, let baseline = status.baseline {
+                let total = dueDate.timeIntervalSince(baseline.date)
+                if total > 0 { fraction = min(fraction, dueDate.timeIntervalSinceNow / total) }
+            }
+            return fraction
+        }
+        return statuses.min { fractionLeft($0) < fractionLeft($1) }
+    }
+}
+
+/// One maintenance schedule: what it's for, which service resets it, and
+/// how far / how long between services. The main schedule is synthesised
+/// from the vehicle's interval fields; extras live in
+/// `Vehicle.maintenanceSchedulesJSON`.
+public struct MaintenanceSchedule: Codable, Identifiable, Equatable, Hashable, Sendable {
+    public static let primaryID = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
+
+    public var id: UUID
+    public var name: String
+    public var serviceTypeRaw: String
+    /// In the vehicle's odometer unit. Nil: no distance rule.
+    public var distanceInterval: Double?
+    /// Nil: no time rule.
+    public var monthInterval: Int?
+    public var isEnabled: Bool
+
+    public init(id: UUID = UUID(), name: String, serviceType: ServiceType, distanceInterval: Double?, monthInterval: Int?, isEnabled: Bool = true) {
+        self.id = id
+        self.name = name
+        self.serviceTypeRaw = serviceType.rawValue
+        self.distanceInterval = distanceInterval
+        self.monthInterval = monthInterval
+        self.isEnabled = isEnabled
+    }
+
+    public var serviceType: ServiceType {
+        get { ServiceType(rawValue: serviceTypeRaw) ?? .general }
+        set { serviceTypeRaw = newValue.rawValue }
+    }
+    public var isPrimary: Bool { id == Self.primaryID }
+
+    /// "Every 30,000 miles or 36 months" and the like.
+    public func intervalDescription(odometerUnit: OdometerUnit) -> String {
+        var parts: [String] = []
+        if let distanceInterval, distanceInterval > 0 {
+            parts.append("\(distanceInterval.formatted(.number.precision(.fractionLength(0)))) \(odometerUnit.rawValue.lowercased())")
+        }
+        if let monthInterval, monthInterval > 0 {
+            parts.append(monthInterval == 1 ? "1 month" : "\(monthInterval) months")
+        }
+        return parts.isEmpty ? "No interval set" : "Every " + parts.joined(separator: " or ")
+    }
+}
+
+/// See `Vehicle.maintenanceStatus(for:)`.
+public struct MaintenanceStatus: Equatable, Sendable {
+    public let schedule: MaintenanceSchedule
+    public let baseline: MaintenanceBaseline?
+    public let remainingDistance: Double?
+    public let dueDate: Date?
+    public let isDue: Bool
+    public init(schedule: MaintenanceSchedule, baseline: MaintenanceBaseline?, remainingDistance: Double?, dueDate: Date?, isDue: Bool) {
+        self.schedule = schedule; self.baseline = baseline; self.remainingDistance = remainingDistance; self.dueDate = dueDate; self.isDue = isDue
     }
 }
 

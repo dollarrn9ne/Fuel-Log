@@ -129,6 +129,10 @@ struct AddVehicleView: View {
     @State private var adBlueCapacityStr: String = ""
     @State private var maintenanceIntervalStr: String = "5000"
     @State private var maintenanceIntervalMonthsStr: String = "6"
+    /// Extra schedules beyond the main one (see Vehicle.extraMaintenanceSchedules).
+    @State private var extraSchedules: [MaintenanceSchedule] = []
+    @State private var editingSchedule: MaintenanceSchedule?
+    @State private var addingSchedule = false
     /// The dashboard shows whichever vehicle this names (see
     /// ContentView.selectedVehicle). A newly added vehicle takes it over so the
     /// user lands on the car they just created, not the one they were on.
@@ -213,10 +217,47 @@ struct AddVehicleView: View {
                 }
                 Picker("Efficiency", selection: $efficiencyUnit) { ForEach(EfficiencyUnit.allCases) { u in Text(u.rawValue).tag(u) } }
                 if serviceLoggingEnabled {
-                    FormTextField(title: "Maintenance Interval", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
-                    FormTextField(title: "Maintenance Interval (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                    // Short unit so the label stays on one line next to the field.
+                    FormTextField(title: "\(fuelType == .electric ? "Inspection" : "Oil Change") Every (\(odometerUnit == .miles ? "mi" : "km"))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
+                    FormTextField(title: "\(fuelType == .electric ? "Inspection" : "Oil Change") Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
                 }
             }
+            if serviceLoggingEnabled {
+                Section {
+                    ForEach(extraSchedules) { schedule in
+                        Button { editingSchedule = schedule } label: {
+                            HStack {
+                                Image(systemName: schedule.serviceType.icon)
+                                    .foregroundStyle(schedule.serviceType.color)
+                                    .frame(width: 24)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(schedule.name).foregroundStyle(schedule.isEnabled ? .primary : .secondary)
+                                    Text(schedule.isEnabled ? schedule.intervalDescription(odometerUnit: odometerUnit) : "Off")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+                            }
+                        }
+                        .accessibilityHint("Edits this schedule")
+                    }
+                    .onDelete { extraSchedules.remove(atOffsets: $0) }
+                    Button { addingSchedule = true } label: { Label("Add Schedule", systemImage: "plus.circle") }
+                } header: {
+                    Text("More Schedules")
+                } footer: {
+                    Text("Tyres, brakes, inspections and the like, alongside the main interval above. Each schedule resets when you log a service of its type, and the dashboard flags whichever comes due first.")
+                }
+            }
+        }
+        .sheet(item: $editingSchedule) { schedule in
+            MaintenanceScheduleEditor(schedule: schedule, odometerUnit: odometerUnit) { updated in
+                if let index = extraSchedules.firstIndex(where: { $0.id == updated.id }) { extraSchedules[index] = updated }
+            }
+        }
+        .sheet(isPresented: $addingSchedule) {
+            MaintenanceScheduleEditor(schedule: nil, odometerUnit: odometerUnit) { extraSchedules.append($0) }
         }
         .navigationTitle(editingVehicle == nil ? "Add Vehicle" : "Edit Vehicle").navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveVehicle() }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) } }
@@ -225,6 +266,7 @@ struct AddVehicleView: View {
                 name = v.name; make = v.make; model = v.model; vin = v.vin ?? ""
                 if let y = v.year { yearStr = "\(y)" };
                 fuelType = v.fuelType; odometerUnit = v.odometerUnit; fuelUnit = v.fuelUnit; efficiencyUnit = v.efficiencyUnit; currency = v.currency; maintenanceIntervalStr = "\(Int(v.maintenanceInterval))"; maintenanceIntervalMonthsStr = "\(Int(v.maintenanceIntervalMonths))"
+                extraSchedules = v.extraMaintenanceSchedules
                 if let cap = v.tankCapacity { tankCapacityStr = "\(cap)" }
                 if let cap = v.batteryCapacity { batteryCapacityStr = "\(cap)" }
                 usesAdBlue = v.usesAdBlue
@@ -270,6 +312,7 @@ struct AddVehicleView: View {
         if let v = editingVehicle {
             v.name = finalName; v.make = make; v.model = model; v.year = Int(yearStr); v.fuelType = fuelType; v.odometerUnit = odometerUnit; v.fuelUnit = fuelUnit; v.efficiencyUnit = efficiencyUnit; v.currency = currency; v.maintenanceInterval = Double(maintenanceIntervalStr) ?? 5000.0
             v.maintenanceIntervalMonths = Double(maintenanceIntervalMonthsStr) ?? 6.0
+            v.extraMaintenanceSchedules = extraSchedules
             v.tankCapacity = parsedCapacity
             v.batteryCapacity = parsedBatteryCapacity
             v.usesAdBlue = finalUsesAdBlue
@@ -283,6 +326,7 @@ struct AddVehicleView: View {
             let newVehicle = Vehicle(name: finalName, make: make, model: model, year: Int(yearStr), fuelType: fuelType, odometerUnit: odometerUnit, fuelUnit: fuelUnit, efficiencyUnit: efficiencyUnit, currency: currency, tankCapacity: parsedCapacity, batteryCapacity: parsedBatteryCapacity)
             newVehicle.maintenanceInterval = Double(maintenanceIntervalStr) ?? 5000.0
             newVehicle.maintenanceIntervalMonths = Double(maintenanceIntervalMonthsStr) ?? 6.0
+            newVehicle.extraMaintenanceSchedules = extraSchedules
             newVehicle.usesAdBlue = finalUsesAdBlue
             newVehicle.adBlueCapacity = parsedAdBlueCapacity
             newVehicle.vin = finalVIN

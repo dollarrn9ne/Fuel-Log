@@ -51,14 +51,17 @@ enum WidgetSnapshotUpdater {
         let efficiencyPoints: [Double] = sortedFills.compactMap { segmentEfficiencies[$0.id] }
         let recentEfficiencyPoints = Array(efficiencyPoints.suffix(12))
 
-        // Maintenance: whichever comes first (mirrors SmartRemindersManager),
-        // measured from the shared Vehicle.maintenanceBaseline. With nothing
-        // logged yet there's no baseline; fall back to "now" so nothing reads
-        // as due.
-        let baseline = v.maintenanceBaseline
+        // Maintenance: the schedule that comes due first (mirrors
+        // SmartRemindersManager), measured from its shared baseline. With
+        // nothing logged yet there's no baseline; fall back to "now" so
+        // nothing reads as due.
+        let soonest = v.soonestMaintenance
+        let baseline = soonest?.baseline
+        let soonestInterval = soonest?.schedule.distanceInterval ?? v.maintenanceInterval
+        let soonestMonths = soonest?.schedule.monthInterval.map(Double.init) ?? v.maintenanceIntervalMonths
         let lastServiceOdometer = baseline?.odometer ?? v.lastOdometer ?? 0
         let lastServiceDate = baseline?.date ?? now
-        let nextServiceOdometer = lastServiceOdometer + v.maintenanceInterval
+        let nextServiceOdometer = lastServiceOdometer + soonestInterval
         let currentOdometer = v.lastOdometer
         let remainingDistance = currentOdometer.map { nextServiceOdometer - $0 }
 
@@ -79,7 +82,7 @@ enum WidgetSnapshotUpdater {
             }
         }
 
-        let timeBasedDate = calendar.date(byAdding: .month, value: max(1, Int(v.maintenanceIntervalMonths)), to: lastServiceDate) ?? now
+        let timeBasedDate = calendar.date(byAdding: .month, value: max(1, Int(soonestMonths)), to: lastServiceDate) ?? now
         var maintenanceNextDate = mileagePredictedDate ?? timeBasedDate
         if let predicted = mileagePredictedDate, predicted < timeBasedDate {
             maintenanceNextDate = predicted
@@ -104,8 +107,8 @@ enum WidgetSnapshotUpdater {
             isMaintenanceDue: ServiceLogging.isEnabled && isMaintenanceDue,
             maintenanceNextDate: maintenanceNextDate,
             maintenanceRemainingDistance: remainingDistance,
-            maintenanceInterval: v.maintenanceInterval,
-            maintenanceIntervalMonths: v.maintenanceIntervalMonths,
+            maintenanceInterval: soonestInterval,
+            maintenanceIntervalMonths: soonestMonths,
             lastPricePerUnit: lastPricePerUnit,
             thisYearFuelSpend: thisYearFuelSpend,
             thisYearServiceSpend: thisYearServiceSpend,

@@ -30,6 +30,7 @@ struct VehicleCSVDetails: Codable {
     var vin: String?
     var maintenanceInterval: Double?
     var maintenanceIntervalMonths: Double?
+    var maintenanceSchedulesJSON: String?
     var purchaseDate: Date?
     var purchasePrice: Double?
     var currentValue: Double?
@@ -43,6 +44,7 @@ struct VehicleCSVDetails: Codable {
         tankCapacity = v.tankCapacity; batteryCapacity = v.batteryCapacity
         usesAdBlue = v.usesAdBlue; adBlueCapacity = v.adBlueCapacity; vin = v.vin
         maintenanceInterval = v.maintenanceInterval; maintenanceIntervalMonths = v.maintenanceIntervalMonths
+        maintenanceSchedulesJSON = v.maintenanceSchedulesJSON
         purchaseDate = v.purchaseDate; purchasePrice = v.purchasePrice; currentValue = v.currentValue
         isArchived = v.isArchived
     }
@@ -83,6 +85,7 @@ struct VehicleCSVDetails: Codable {
         if let vin { v.vin = vin }
         if let maintenanceInterval { v.maintenanceInterval = maintenanceInterval }
         if let maintenanceIntervalMonths { v.maintenanceIntervalMonths = maintenanceIntervalMonths }
+        if let maintenanceSchedulesJSON { v.maintenanceSchedulesJSON = maintenanceSchedulesJSON }
         if let purchaseDate { v.purchaseDate = purchaseDate }
         if let purchasePrice { v.purchasePrice = purchasePrice }
         if let currentValue { v.currentValue = currentValue }
