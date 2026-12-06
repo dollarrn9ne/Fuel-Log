@@ -556,6 +556,18 @@
             "state" : "machine_translated",
             "value" : "× %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "× %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "× %@"
+          }
         }
       }
     },
@@ -864,6 +876,18 @@
             "state" : "machine_translated",
             "value" : "dia"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "дн."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "день"
+          }
         }
       }
     },
@@ -891,6 +915,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "dias"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "дн."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "дн."
           }
         }
       }
@@ -1800,6 +1836,18 @@
             "state" : "machine_translated",
             "value" : "mês"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "мес."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "міс."
+          }
         }
       }
     },
@@ -2310,6 +2358,18 @@
             "state" : "machine_translated",
             "value" : "Adicione um abastecimento rapidamente no Fuel Log."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Быстро добавляйте заправку в Fuel Log."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Швидко додайте заправку в Fuel Log."
+          }
         }
       }
     },
@@ -2340,6 +2400,18 @@
             "state" : "machine_translated",
             "value" : "Agendada"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запланировано"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заплановано"
+          }
         }
       }
     },
@@ -2367,6 +2439,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Selecione um veículo para ver a manutenção."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выберите автомобиль, чтобы увидеть обслуживание."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Виберіть авто, щоб побачити обслуговування."
           }
         }
       }
@@ -2396,6 +2480,18 @@
             "state" : "machine_translated",
             "value" : "Manutenção %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Обслуживание %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Обслуговування %@"
+          }
         }
       }
     },
@@ -2423,6 +2519,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Manutenção pendente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пора на обслуживание"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Час обслуговування"
           }
         }
       }
@@ -2452,6 +2560,18 @@
             "state" : "machine_translated",
             "value" : "Manutenção em dia"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Обслуживание в норме"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Обслуговування вчасно"
+          }
         }
       }
     },
@@ -2479,6 +2599,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Mostra quanto você gastou com combustível neste mês."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показывает, сколько вы потратили на топливо в этом месяце."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показує, скільки ви витратили на пальне цього місяця."
           }
         }
       }
@@ -2508,6 +2640,18 @@
             "state" : "machine_translated",
             "value" : "Mostra quando vence sua próxima manutenção, o que ocorrer primeiro: distância ou tempo."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показывает, когда подойдёт следующее обслуживание: по пробегу или по времени, смотря что наступит раньше."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показує, коли наступне обслуговування: за пробігом або за часом, залежно від того, що настане раніше."
+          }
         }
       }
     },
@@ -2535,6 +2679,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Mostra a eficiência média de combustível ou elétrica do seu veículo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показывает средний расход топлива или электроэнергии вашего автомобиля."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показує середню витрату пального або електроенергії вашого авто."
           }
         }
       }
@@ -2564,6 +2720,18 @@
             "state" : "machine_translated",
             "value" : "O preço mais recente que você pagou, mais o gasto com combustível e manutenção neste ano."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последняя уплаченная цена, а также расходы на топливо и обслуживание за этот год."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Остання сплачена ціна, а також витрати на пальне й обслуговування цього року."
+          }
         }
       }
     },
@@ -2591,6 +2759,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Este mês"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В этом месяце"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цей місяць"
           }
         }
       }
@@ -2620,6 +2800,18 @@
             "state" : "machine_translated",
             "value" : "Este ano"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В этом году"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цей рік"
+          }
         }
       }
     },
@@ -2647,6 +2839,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Hora de abastecer?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пора заправиться?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Час заправитися?"
           }
         }
       }
@@ -2678,6 +2882,18 @@
             "state" : "machine_translated",
             "value" : "Hoje"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сегодня"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сьогодні"
+          }
         }
       }
     },
@@ -2706,6 +2922,18 @@
             "state" : "machine_translated",
             "value" : "Acompanha o custo do combustível em tempo real enquanto você registra um abastecimento."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Отслеживает текущую стоимость топлива, пока вы записываете заправку."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Відстежує поточну вартість пального, поки ви записуєте заправку."
+          }
         }
       }
     },
@@ -2733,6 +2961,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Veículo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Автомобиль"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Авто"
           }
         }
       }
@@ -2764,6 +3004,18 @@
             "state" : "machine_translated",
             "value" : "Ontem"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вчера"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Учора"
+          }
         }
       }
     },
@@ -2791,6 +3043,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "A leitura mais recente do hodômetro do seu veículo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последние показания одометра вашего автомобиля."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Останні показання одометра вашого авто."
           }
         }
       }
