@@ -15702,6 +15702,24 @@
             "state" : "machine_translated",
             "value" : "Pointe"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пиковый"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Піковий"
+          }
         }
       }
     },
@@ -15723,6 +15741,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Énergie en heures pleines"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Energia de pico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Энергия в пиковые часы"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Енергія в піковий період"
           }
         }
       }
@@ -15746,6 +15782,24 @@
             "state" : "machine_translated",
             "value" : "La consommation de chaque entrée se mesure depuis le dernier plein complet, un petit appoint ne la fausse donc plus."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A eficiência de cada registro é medida a partir do último tanque cheio, então um abastecimento parcial não a distorce mais."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расход для каждой записи считается от последнего полного бака, поэтому неполная заправка больше не искажает результат."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ефективність кожного запису обчислюється від останнього повного бака, тож дозаправка більше не спотворює її."
+          }
         }
       }
     },
@@ -15767,6 +15821,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Choisissez parmi les modèles Épingle, Pompe et Chargeur en six couleurs chacun, ou les originaux, dans Réglages › Apparence."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Escolha entre os designs Pin, Pump e Charger, em seis cores cada, ou os originais, em Ajustes › Aparência."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выберите дизайн «Метка», «Колонка» или «Зарядка» в шести цветах либо оригинальные значки в разделе «Настройки» › «Оформление»."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Обирайте дизайни «Мітка», «Колонка» та «Зарядка» в шести кольорах кожен або оригінальні в «Параметри» › Вигляд."
           }
         }
       }
@@ -15790,6 +15862,24 @@
             "state" : "machine_translated",
             "value" : "Lieux mémorisés"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lugares memorizados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запоминание мест"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Збережені місця"
+          }
         }
       }
     },
@@ -15811,6 +15901,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Les forfaits sont enregistrés sur cet appareil. Les recharges déjà enregistrées conservent le prix avec lequel elles ont été sauvegardées si un forfait change par la suite."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Os planos são salvos neste dispositivo. As recargas já registradas mantêm o preço com que foram salvas se um plano mudar depois."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тарифы сохраняются на этом устройстве. Уже записанные зарядки сохраняют цену, с которой были сохранены, если позже тариф изменится."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Плани зберігаються на цьому пристрої. Зарядки, які вже записано, зберігають ціну, з якою їх було збережено, якщо план згодом зміниться."
           }
         }
       }
@@ -15834,6 +15942,24 @@
             "state" : "machine_translated",
             "value" : "Veuillez indiquer le volume de carburant."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informe o volume de combustível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Укажите объём топлива."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вкажіть обсяг пального."
+          }
         }
       }
     },
@@ -15855,6 +15981,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Veuillez indiquer le prix unitaire."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informe o preço por unidade."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Укажите цену за единицу."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вкажіть ціну за одиницю."
           }
         }
       }
@@ -15878,6 +16022,24 @@
             "state" : "machine_translated",
             "value" : "Hybrides rechargeables et réseaux de recharge"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Híbridos plug-in e redes de carregadores"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Плагин-гибриды и сети зарядных станций"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Плагін-гібриди та мережі зарядних станцій"
+          }
         }
       }
     },
@@ -15899,6 +16061,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Pointez l’appareil photo vers un reçu pour renseigner le prix, le volume et le total, le tout sur l’appareil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aponte a câmera para um recibo para preencher o preço, o volume e o total, tudo no dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Наведите камеру на чек, чтобы заполнить цену, объём и итоговую сумму. Всё происходит на устройстве."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Наведіть камеру на чек, щоб заповнити ціну, обсяг і суму, усе на пристрої."
           }
         }
       }
@@ -15922,6 +16102,24 @@
             "state" : "machine_translated",
             "value" : "Diesel premium et consommables"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Diesel premium e consumíveis"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Премиальный дизель и расходные материалы"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Преміальне дизельне пальне та витратні матеріали"
+          }
         }
       }
     },
@@ -15943,6 +16141,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Aujourd’hui"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Atual"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Настоящее время"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сьогодні"
           }
         }
       }
@@ -15966,6 +16182,24 @@
             "state" : "machine_translated",
             "value" : "Véhicule précédent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Veículo anterior"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Предыдущий автомобиль"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Попереднє авто"
+          }
         }
       }
     },
@@ -15987,6 +16221,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Prix"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preço"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціна"
           }
         }
       }
@@ -16010,6 +16262,24 @@
             "state" : "machine_translated",
             "value" : "Prix unitaire"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preço por unidade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цена за единицу"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціна за одиницю"
+          }
         }
       }
     },
@@ -16031,6 +16301,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Prix saisi manuellement : le forfait n’est pas appliqué."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preço definido manualmente: o plano não é aplicado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цена задана вручную, тариф не применяется."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціну задано вручну, план не застосовано."
           }
         }
       }
@@ -16054,6 +16342,24 @@
             "state" : "machine_translated",
             "value" : "Prix"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preços"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цены"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціни"
+          }
         }
       }
     },
@@ -16075,6 +16381,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Les prix et les totaux s’affichent dans la devise choisie dans Réglages."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preços e totais aparecem na moeda que você escolher em Ajustes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цены и суммы отображаются в валюте, выбранной в настройках."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціни та суми відображаються у валюті, яку ви оберете в «Параметрах»."
           }
         }
       }
@@ -16098,6 +16422,24 @@
             "state" : "machine_translated",
             "value" : "Prix en centimes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preços em centavos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цены в центах"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціни в центах"
+          }
         }
       }
     },
@@ -16119,6 +16461,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Protégez vos entrées avec Face ID, Touch ID ou votre code."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Proteja seus registros com Face ID, Touch ID ou o código."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Защитите свои записи с помощью Face ID, Touch ID или код-пароля."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Захистіть свої записи за допомогою Face ID, Touch ID або коду-пароля."
           }
         }
       }
@@ -16142,6 +16502,24 @@
             "state" : "machine_translated",
             "value" : "Saisie des pleins plus rapide"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registro de abastecimento mais rápido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Быстрая запись заправки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Швидше додавання заправки"
+          }
         }
       }
     },
@@ -16163,6 +16541,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Forfait"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plano de tarifa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тариф"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тарифний план"
           }
         }
       }
@@ -16186,6 +16582,24 @@
             "state" : "machine_translated",
             "value" : "Notation disponible uniquement sur un vrai appareil"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Avaliação só em dispositivos reais"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Оценка только на реальных устройствах"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Оцінювання доступне лише на реальних пристроях"
+          }
         }
       }
     },
@@ -16207,6 +16621,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Recalculer le prix selon le forfait"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recalcular preço pelo plano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пересчитать по тарифу"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Перерахувати за планом"
           }
         }
       }
@@ -16230,85 +16662,430 @@
             "state" : "machine_translated",
             "value" : "Prêt pour l’iPhone Duo"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pronto para o iPhone Duo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Готово для iPhone Duo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Готово до iPhone Duo"
+          }
         }
       }
     },
     "Receipt" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beleg"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recibo"
+          }
+        }
+      }
     },
     "Receipt scanning requires a physical device with a camera. It isn't available in the Simulator." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Das Scannen von Belegen erfordert ein echtes Gerät mit Kamera. Im Simulator ist es nicht verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El escaneo de recibos requiere un dispositivo físico con cámara. No está disponible en el simulador."
+          }
+        }
+      }
     },
     "Receipts & CSV Drag and Drop" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Belege & CSV per Drag & Drop"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recibos y arrastrar y soltar CSV"
+          }
+        }
+      }
     },
     "Record trips by category, track start and end points, and estimate costs with the Trip Cost Calculator." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfassen Sie Fahrten nach Kategorie, halten Sie Start- und Zielpunkte fest und schätzen Sie die Kosten mit dem Fahrtkostenrechner."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registra viajes por categoría, anota los puntos de inicio y de fin, y calcula los costes con la calculadora de costes de viaje."
+          }
+        }
+      }
     },
     "Recover Previous Data" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vorherige Daten wiederherstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recuperar datos anteriores"
+          }
+        }
+      }
     },
     "Recovery Failed" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wiederherstellung fehlgeschlagen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Error en la recuperación"
+          }
+        }
+      }
     },
     "Remove Receipt" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beleg entfernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quitar recibo"
+          }
+        }
+      }
     },
     "Reports" : {
       "comment" : "A heading for the user's reports.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Berichte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informes"
+          }
+        }
+      }
     },
     "Require %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ erforderlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Requerir %@"
+          }
+        }
+      }
     },
     "Resets When Logging" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wird beim Erfassen zurückgesetzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se reinicia al registrar"
+          }
+        }
+      }
     },
     "Resize card" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kartengröße ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cambiar tamaño de la tarjeta"
+          }
+        }
+      }
     },
     "Restore Backup?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Backup wiederherstellen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "¿Restaurar la copia de seguridad?"
+          }
+        }
+      }
     },
     "Restore failed: %@" : {
       "comment" : "A message that appears when a backup restoration fails. The argument is the error as a string.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wiederherstellung fehlgeschlagen: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Error en la restauración: %@"
+          }
+        }
+      }
     },
     "Restoring will replace all current vehicles, trips, categories, and logs with the contents of the backup you select. This cannot be undone." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beim Wiederherstellen werden alle aktuellen Fahrzeuge, Fahrten, Kategorien und Logs durch den Inhalt des ausgewählten Backups ersetzt. Dies kann nicht rückgängig gemacht werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Al restaurar, se reemplazarán todos los vehículos, viajes, categorías y registros actuales por el contenido de la copia de seguridad que selecciones. Esta acción no se puede deshacer."
+          }
+        }
+      }
     },
     "Review Before Adding" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vor dem Hinzufügen prüfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Revisar antes de añadir"
+          }
+        }
+      }
     },
     "Review Fill-Ups" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tankstopps prüfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Revisar repostajes"
+          }
+        }
+      }
     },
     "Revoke" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widerrufen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Revocar"
+          }
+        }
+      }
     },
     "Revoking stops importing fill-ups from that link and turns off its notifications. Swipe left on a link to revoke or re-share it." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Durch das Widerrufen werden keine Tankstopps mehr von diesem Link importiert und die zugehörigen Mitteilungen deaktiviert. Streichen Sie bei einem Link nach links, um ihn zu widerrufen oder erneut zu teilen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Al revocar un enlace, se deja de importar repostajes desde él y se desactivan sus notificaciones. Desliza un enlace hacia la izquierda para revocarlo o volver a compartirlo."
+          }
+        }
+      }
     },
     "Richer Log Search" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Umfassendere Log-Suche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Búsqueda de registros más completa"
+          }
+        }
+      }
     },
     "Road Trips" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Roadtrips"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Viajes por carretera"
+          }
+        }
+      }
     },
     "Safer Restores" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sicherere Wiederherstellung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Restauraciones más seguras"
+          }
+        }
+      }
     },
     "Satellite Map" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Satellitenkarte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mapa satélite"
+          }
+        }
+      }
     },
     "Save" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guardar"
+          }
+        }
+      }
     },
     "Scan Receipt for Auto-Fill" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beleg für automatisches Ausfüllen scannen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Escanear recibo para autorrellenar"
+          }
+        }
+      }
     },
     "Scan Receipts" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Belege scannen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Escanear recibos"
+          }
+        }
+      }
     },
     "Scanner Unavailable" : {
 
