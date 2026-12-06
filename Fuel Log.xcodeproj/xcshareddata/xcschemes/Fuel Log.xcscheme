@@ -35,6 +35,17 @@
             parallelizable = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "77F30C8F30C4F3E800ED72F0"
+               BuildableName = "Fuel LogTests.xctest"
+               BlueprintName = "Fuel LogTests"
+               ReferencedContainer = "container:Fuel Log.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "77B556362F86D3A400649401"
                BuildableName = "Fuel LogUITests.xctest"
                BlueprintName = "Fuel LogUITests"

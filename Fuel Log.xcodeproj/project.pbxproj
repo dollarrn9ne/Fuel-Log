@@ -68,6 +68,7 @@
 		77A1D00000000000000000A4 /* Fuel Log Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Fuel Log Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		77B556372F86D3A400649401 /* Fuel LogUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Fuel LogUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		77CC00013015000000649401 /* FuelLogAppClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FuelLogAppClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		77F30C9030C4F3E800ED72F0 /* Fuel LogTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Fuel LogTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		77FBACFE2F705C6200B2CD00 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		77FBAD002F705C6200B2CD00 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -108,6 +109,7 @@
 		77A1D00000000000000000A5 /* Fuel Log Widget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (77A1D00000000000000000A6 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Fuel Log Widget"; sourceTree = "<group>"; };
 		77B556382F86D3A400649401 /* Fuel LogUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Fuel LogUITests"; sourceTree = "<group>"; };
 		77CC00093015000000649401 /* FuelLogAppClip */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (77CC00133015000000649401 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FuelLogAppClip; sourceTree = "<group>"; };
+		77F30C9130C4F3E800ED72F0 /* Fuel LogTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Fuel LogTests"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -142,6 +144,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		77F30C8D30C4F3E800ED72F0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -152,6 +161,7 @@
 				77CC00093015000000649401 /* FuelLogAppClip */,
 				77A1D00000000000000000A5 /* Fuel Log Widget */,
 				77B556382F86D3A400649401 /* Fuel LogUITests */,
+				77F30C9130C4F3E800ED72F0 /* Fuel LogTests */,
 				77FBACFD2F705C6200B2CD00 /* Frameworks */,
 				773D39932F630BD30016115D /* Products */,
 			);
@@ -164,6 +174,7 @@
 				77CC00013015000000649401 /* FuelLogAppClip.app */,
 				77A1D00000000000000000A4 /* Fuel Log Widget.appex */,
 				77B556372F86D3A400649401 /* Fuel LogUITests.xctest */,
+				77F30C9030C4F3E800ED72F0 /* Fuel LogTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -276,6 +287,28 @@
 			productReference = 77CC00013015000000649401 /* FuelLogAppClip.app */;
 			productType = "com.apple.product-type.application.on-demand-install-capable";
 		};
+		77F30C8F30C4F3E800ED72F0 /* Fuel LogTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 77F30C9430C4F3E800ED72F0 /* Build configuration list for PBXNativeTarget "Fuel LogTests" */;
+			buildPhases = (
+				77F30C8C30C4F3E800ED72F0 /* Sources */,
+				77F30C8D30C4F3E800ED72F0 /* Frameworks */,
+				77F30C8E30C4F3E800ED72F0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				77F30C9130C4F3E800ED72F0 /* Fuel LogTests */,
+			);
+			name = "Fuel LogTests";
+			packageProductDependencies = (
+			);
+			productName = "Fuel LogTests";
+			productReference = 77F30C9030C4F3E800ED72F0 /* Fuel LogTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -283,7 +316,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2640;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2640;
 				TargetAttributes = {
 					773D39912F630BD30016115D = {
@@ -299,6 +332,9 @@
 					77CC00023015000000649401 = {
 						CreatedOnToolsVersion = 26.5;
 						IsAppClip = YES;
+					};
+					77F30C8F30C4F3E800ED72F0 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -323,6 +359,7 @@
 				77CC00023015000000649401 /* FuelLogAppClip */,
 				77A1D00000000000000000A0 /* Fuel Log Widget */,
 				77B556362F86D3A400649401 /* Fuel LogUITests */,
+				77F30C8F30C4F3E800ED72F0 /* Fuel LogTests */,
 			);
 		};
 /* End PBXProject section */
@@ -356,6 +393,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		77F30C8E30C4F3E800ED72F0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -381,6 +425,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		77CC00033015000000649401 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		77F30C8C30C4F3E800ED72F0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -825,6 +876,56 @@
 			};
 			name = Release;
 		};
+		77F30C9530C4F3E800ED72F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourcompany.Fuel-LogTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fuel Log.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fuel Log";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Debug;
+		};
+		77F30C9630C4F3E800ED72F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourcompany.Fuel-LogTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fuel Log.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fuel Log";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -869,6 +970,15 @@
 			buildConfigurations = (
 				77CC00063015000000649401 /* Debug */,
 				77CC00073015000000649401 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		77F30C9430C4F3E800ED72F0 /* Build configuration list for PBXNativeTarget "Fuel LogTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77F30C9530C4F3E800ED72F0 /* Debug */,
+				77F30C9630C4F3E800ED72F0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
