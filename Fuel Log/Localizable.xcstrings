@@ -10992,10 +10992,24 @@
       }
     },
     "iPhone Duo" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iPhone Duo"
+          }
+        }
+      }
     },
     "iPhone Duo Polish" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mejoras para iPhone Duo"
+          }
+        }
+      }
     },
     "Jeremiah 29:11" : {
       "localizations" : {
@@ -11158,10 +11172,24 @@
       }
     },
     "kW" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kW"
+          }
+        }
+      }
     },
     "kWh" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
+        }
+      }
     },
     "Last import: %lld fill-ups, " : {
       "localizations" : {
@@ -21726,6 +21754,30 @@
             "state" : "machine_translated",
             "value" : "Desactiva una programación para conservarla sin recibir recordatorios."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Désactivez une échéance pour la conserver sans recevoir de rappel."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Desative um cronograma para mantê-lo sem receber lembretes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выключите график, чтобы сохранить его без напоминаний."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вимкніть графік, щоб зберегти його без нагадувань."
+          }
         }
       }
     },
@@ -21741,6 +21793,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Desactiva el registro de servicios para ocultar todo lo relacionado con el mantenimiento y ganar una segunda fila de estadísticas en el panel."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Désactivez l’enregistrement des entretiens pour masquer tout ce qui concerne l’entretien et obtenir une deuxième rangée de statistiques sur le tableau de bord."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Desative o Registro de Manutenção para ocultar tudo sobre manutenção e ganhar uma segunda linha de estatísticas no painel."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выключите учёт обслуживания, чтобы скрыть всё, что связано с обслуживанием, и получить на панели второй ряд статистики."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вимкніть запис обслуговування, щоб приховати все, що стосується обслуговування, і отримати на панелі другий рядок статистики."
           }
         }
       }
@@ -21758,6 +21834,30 @@
             "state" : "machine_translated",
             "value" : "Actívalo si la tarifa cambia con la estación, como los precios de verano e invierno."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Activez si le tarif change selon la saison, par exemple avec des prix d’été et d’hiver."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ative se a tarifa muda conforme a estação, como preços de verão e de inverno."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Включите, если тариф меняется в зависимости от сезона, например летние и зимние цены."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Увімкніть, якщо тариф змінюється залежно від сезону, наприклад літні та зимові ціни."
+          }
         }
       }
     },
@@ -21773,6 +21873,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Dos alturas en el Duo, con los botones del mapa pasando a una columna lateral cuando la tarjeta está arriba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Deux hauteurs sur le Duo, avec les boutons de carte déplacés dans une colonne latérale lorsque la pilule est relevée."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Duas alturas no Duo, com os botões do mapa passando para uma coluna lateral quando o card está elevado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Две высоты на Duo: когда карточка поднята, кнопки карты переходят в боковой столбец."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дві висоти на Duo; кнопки мапи переходять у бічний стовпець, коли картку піднято."
           }
         }
       }
@@ -21790,6 +21914,30 @@
             "state" : "machine_translated",
             "value" : "Tipo"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Type"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tipo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тип"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тип"
+          }
         }
       }
     },
@@ -21805,6 +21953,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Escribe los precios del surtidor tal como se publican en Australia y Nueva Zelanda, p. ej., 277.9 para 2.779 $ por litro. Los registros y los totales siguen mostrando dólares."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Saisissez les prix à la pompe comme ils sont affichés en Australie et en Nouvelle-Zélande, par exemple 277,9 pour 2,779 $ le litre. Les enregistrements et les totaux restent affichés en dollars."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Digite os preços da bomba como são divulgados na Austrália e na Nova Zelândia, por ex., 277,9 para US$ 2,779 por litro. Os registros e totais continuam em dólares."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вводите цены на колонке так, как их указывают в Австралии и Новой Зеландии, например 277.9 для $2.779 за литр. В записях и итогах по-прежнему показываются доллары."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вводьте ціни на АЗС так, як їх вказують в Австралії та Новій Зеландії, наприклад 277.9 для $2.779 за літр. Записи та підсумки, як і раніше, показують долари."
           }
         }
       }
@@ -21822,6 +21994,30 @@
             "state" : "machine_translated",
             "value" : "Escribe los precios del surtidor tal como se publican en Australia y Nueva Zelanda, como 277.9."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Saisissez les prix à la pompe comme ils sont affichés en Australie et en Nouvelle-Zélande, par exemple 277,9."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Digite os preços da bomba como são divulgados na Austrália e na Nova Zelândia, como 277,9."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вводите цены на колонке так, как их указывают в Австралии и Новой Зеландии, например 277.9."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вводьте ціни на АЗС так, як їх вказують в Австралії та Новій Зеландії, наприклад 277.9."
+          }
         }
       }
     },
@@ -21837,6 +22033,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Desarchivar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Désarchiver"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Desarquivar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вернуть из архива"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вилучити з архіву"
           }
         }
       }
@@ -21854,6 +22074,30 @@
             "state" : "machine_translated",
             "value" : "Desbloquear con %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Déverrouiller avec %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Desbloquear com %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Разблокировать с помощью %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Розблокувати за допомогою %@"
+          }
         }
       }
     },
@@ -21869,6 +22113,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Hasta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jusqu’à"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Até"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "До"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "До"
           }
         }
       }
@@ -21886,6 +22154,30 @@
             "state" : "machine_translated",
             "value" : "El consumo se mide entre repostajes que llenaron el depósito, así que los repostajes parciales se cuentan para el siguiente lleno."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La consommation est mesurée entre des pleins complets ; les pleins partiels sont donc comptés dans le plein complet suivant."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O consumo é medido entre abastecimentos que encheram o tanque, então os abastecimentos parciais são contados no próximo completo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расход измеряется между заправками до полного бака, поэтому неполные заправки засчитываются в следующую полную."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрата вимірюється між заправками, після яких бак був повний, тож часткові доливання зараховуються до наступної повної."
+          }
         }
       }
     },
@@ -21901,6 +22193,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Usar tarifa del plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Utiliser le tarif du forfait"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usar tarifa do plano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Использовать тариф плана"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Використати тариф плану"
           }
         }
       }
@@ -21918,6 +22234,30 @@
             "state" : "machine_translated",
             "value" : "Usa %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Utilise %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usa %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Использует: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Використовує %@"
+          }
         }
       }
     },
@@ -21933,6 +22273,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Vehículo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Véhicule"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Veículo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Автомобиль"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Авто"
           }
         }
       }
@@ -21950,6 +22314,30 @@
             "state" : "machine_translated",
             "value" : "Selección de vehículo"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sélection du véhicule"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seleção de veículo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выбор автомобиля"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вибір авто"
+          }
         }
       }
     },
@@ -21965,6 +22353,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Versión %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Version %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Versão %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Версия %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Версія %@"
           }
         }
       }
@@ -21982,6 +22394,30 @@
             "state" : "machine_translated",
             "value" : "Ver tendencias y gráficos"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Afficher les tendances et graphiques"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ver tendências e gráficos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тренды и графики"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Переглянути тенденції та діаграми"
+          }
         }
       }
     },
@@ -21997,6 +22433,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Volumen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Volume"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Volume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Объём"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Об’єм"
           }
         }
       }
@@ -22014,6 +22474,30 @@
             "state" : "machine_translated",
             "value" : "Te avisamos cuando toca el próximo servicio, según lo que ocurra primero: la distancia (p. ej., 5,000 mi) o el tiempo (p. ej., 6 meses). En los diésel que llevan control de AdBlue / DEF, también te avisamos cuando debería estar por acabarse. Todas las predicciones se ejecutan de forma privada, en el dispositivo."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nous vous rappelons l’échéance de votre prochain entretien, selon ce qui arrive en premier : la distance (p. ex. 5 000 mi) ou la durée (p. ex. 6 mois). Pour les diesels qui suivent l’AdBlue / DEF, nous vous rappelons aussi quand le niveau devrait être bas. Toutes les prévisions sont calculées en privé, sur l’appareil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Avisamos quando sua próxima manutenção estiver para vencer, o que ocorrer primeiro: distância (por ex., 5.000 mi) ou tempo (por ex., 6 meses). Para diesels que acompanham AdBlue / Arla, também avisamos quando ele deve estar acabando. Todas as previsões são feitas de forma privada, no dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Мы напоминаем, когда подходит срок следующего обслуживания: по тому, что наступит раньше, — пробегу (например, 5000 mi) или времени (например, 6 месяцев). Для дизельных автомобилей с учётом AdBlue / DEF мы также напоминаем, когда его уровень должен быть на исходе. Все прогнозы строятся конфиденциально, на устройстве."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ми нагадуємо, коли настане час наступного обслуговування, залежно від того, що станеться раніше: пробіг (наприклад, 5000 mi) або час (наприклад, 6 місяців). Для дизельних авто, що відстежують AdBlue / DEF, ми також нагадуємо, коли його рівень має бути низьким. Усі прогнози виконуються приватно, на пристрої."
+          }
         }
       }
     },
@@ -22029,6 +22513,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fines de semana todo en valle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Week-ends entièrement en heures creuses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fins de semana sempre fora de pico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выходные целиком по льготному тарифу"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вихідні повністю в позапіковий період"
           }
         }
       }
@@ -22046,6 +22554,30 @@
             "state" : "machine_translated",
             "value" : "Te damos la bienvenida a\nFuel Log"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bienvenue dans\nFuel Log"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Boas-vindas ao\nFuel Log"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добро пожаловать в\nFuel Log"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вітаємо в\nFuel Log"
+          }
         }
       }
     },
@@ -22061,6 +22593,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Te damos la bienvenida a Fuel Log"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bienvenue dans Fuel Log"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Boas-vindas ao Fuel Log"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добро пожаловать в Fuel Log"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вітаємо в Fuel Log"
           }
         }
       }
@@ -22078,6 +22634,30 @@
             "state" : "machine_translated",
             "value" : "Lo que consume la casa cada mes aparte de la carga. Una carga se tarifica según el nivel en el que cae el total del mes: esto más las cargas en casa ya registradas ese mes natural."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ce que le domicile consomme chaque mois en dehors de la recharge. Une recharge est tarifée selon le palier où se situe le total du mois : cette base plus les recharges à domicile déjà enregistrées ce mois civil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O que a casa consome por mês além da recarga. Uma carga é cobrada conforme o total do mês: este valor mais as cargas em casa já registradas naquele mês do calendário."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сколько дом потребляет за месяц помимо зарядки. Стоимость зарядки определяется тем, куда попадает итог за месяц: это значение плюс домашние зарядки, уже записанные в этом календарном месяце."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Скільки дім споживає щомісяця, окрім заряджання. Вартість заряджання визначається тим, де опиняється загальне споживання за місяць: це значення плюс домашні заряджання, уже записані за цей календарний місяць."
+          }
         }
       }
     },
@@ -22093,6 +22673,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Novedades"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nouveautés"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Novidades"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Что нового"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Що нового"
           }
         }
       }
@@ -22110,37 +22714,126 @@
             "state" : "machine_translated",
             "value" : "Lo que ocurra primero. Deja uno en blanco para usar solo el otro."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Selon ce qui arrive en premier. Laissez-en un vide pour n’utiliser que l’autre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O que ocorrer primeiro. Deixe um em branco para usar apenas o outro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Что наступит раньше. Оставьте одно поле пустым, чтобы учитывать только другое."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Що настане раніше. Залиште одне поле порожнім, щоб використовувати лише інше."
+          }
         }
       }
     },
     "While you enter a fill-up, the running total appears on the lock screen and Dynamic Island. Turn off to stop starting new Live Activities." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mientras introduces un repostaje, el total acumulado aparece en la pantalla de bloqueo y en la Dynamic Island. Desactívalo para dejar de iniciar nuevas Actividades en vivo."
+          }
+        }
+      }
     },
     "Widgets Everywhere" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets en todas partes"
+          }
+        }
+      }
     },
     "Year" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Año"
+          }
+        }
+      }
     },
     "Your %@ is estimated to be running low. Top it up soon so you don't hit a warning or a speed limit." : {
       "comment" : "The body of a notification that reminds the user to refill their vehicle's AdBlue / DEF.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se estima que tu %@ se está agotando. Rellénalo pronto para evitar que salte un aviso o se limite la velocidad."
+          }
+        }
+      }
     },
     "Your device does not support Face ID, Touch ID, or Passcode, or they are not configured." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tu dispositivo no es compatible con Face ID, Touch ID ni el código, o no están configurados."
+          }
+        }
+      }
     },
     "Your EV is approaching its next scheduled inspection interval. Time to book an appointment!" : {
       "comment" : "Text displayed in a notification reminding the user that their EV is approaching its next scheduled inspection interval.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tu EV se acerca a su próximo intervalo de revisión programado. ¡Es hora de pedir cita!"
+          }
+        }
+      }
     },
     "Your monthly reports will appear here after you log fuel or services." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tus informes mensuales aparecerán aquí después de que registres combustible o servicios."
+          }
+        }
+      }
     },
     "Your nearest saved stations come first, and duplicates are merged." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Las gasolineras guardadas más cercanas aparecen primero y los duplicados se combinan."
+          }
+        }
+      }
     },
     "Zoom controls, a compass and scale bar, pins that stay on screen, and hand-typed stations get a pin." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Controles de zoom, brújula y barra de escala, pines que permanecen en pantalla y las gasolineras escritas a mano también reciben un pin."
+          }
+        }
+      }
     }
   },
   "version" : "1.3"
