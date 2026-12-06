@@ -10288,6 +10288,24 @@
             "state" : "machine_translated",
             "value" : "Génération…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gerando…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Создание…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Створення…"
+          }
         }
       }
     },
@@ -10309,6 +10327,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "À moitié ouvert, le panneau latéral glisse vers la charnière et la carte occupe l’autre page."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Com o aparelho entreaberto, o painel lateral desliza até a dobradiça e o mapa ocupa a outra página."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В полуоткрытом положении боковая панель смещается к шарниру, а карта занимает вторую страницу."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "У напіввідкритому стані бічна панель зсувається до шарніра, а мапа займає другу сторінку."
           }
         }
       }
@@ -10332,6 +10368,24 @@
             "state" : "machine_translated",
             "value" : "Voici le bilan de %@."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Veja como foi %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Итоги периода: %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ось підсумок: %@."
+          }
         }
       }
     },
@@ -10353,6 +10407,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Masquer quand même"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ocultar mesmo assim"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всё равно скрыть"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Усе одно приховати"
           }
         }
       }
@@ -10376,6 +10448,24 @@
             "state" : "machine_translated",
             "value" : "Masquer l’enregistrement des entretiens ?"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ocultar o registro de serviços?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Скрыть запись обслуживания?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Приховати записи про обслуговування?"
+          }
         }
       }
     },
@@ -10397,6 +10487,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Les recharges à domicile de ces véhicules utilisent automatiquement ce forfait."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "As recargas em casa desses veículos usam este plano automaticamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Домашние зарядки этих автомобилей автоматически используют этот тариф."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Домашні зарядки цих авто автоматично використовують цей план."
           }
         }
       }
@@ -10420,6 +10528,24 @@
             "state" : "machine_translated",
             "value" : "Les forfaits de recharge à domicile peuvent évoluer par palier de consommation ou ne s’appliquer que certains mois, avec un forfait par défaut pour chaque véhicule."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Os planos de recarga em casa podem variar por faixa de consumo ou valer apenas em certos meses, com um plano padrão por veículo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тарифы домашней зарядки могут меняться по уровням потребления или действовать только в определённые месяцы, а для каждого автомобиля можно задать тариф по умолчанию."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Плани домашньої зарядки можуть змінюватися залежно від рівня споживання або діяти лише в певні місяці, а для кожного авто можна задати типовий план."
+          }
         }
       }
     },
@@ -10441,6 +10567,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Forfaits de recharge à domicile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Planos de tarifa de recarga em casa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тарифные планы домашней зарядки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тарифні плани домашньої зарядки"
           }
         }
       }
@@ -10464,6 +10608,24 @@
             "state" : "machine_translated",
             "value" : "Tarifs de recharge à domicile"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tarifas de recarga em casa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тарифы домашней зарядки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тарифи домашньої зарядки"
+          }
         }
       }
     },
@@ -10486,6 +10648,24 @@
             "state" : "machine_translated",
             "value" : "DOMICILE OU PUBLIC"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "EM CASA VS PÚBLICO"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ДОМА И НА СТАНЦИЯХ"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ВДОМА ЧИ НА ПУБЛІЧНИХ СТАНЦІЯХ"
+          }
         }
       }
     },
@@ -10507,6 +10687,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "La distance parcourue chaque mois, comparée à des marathons, au Grand Canyon et à la longueur de la Route 66."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quanto você dirigiu a cada mês, em comparação com maratonas, o Grand Canyon e a extensão da Rota 66."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сколько вы проезжали каждый месяц — в сравнении с марафонами, Гранд-Каньоном и длиной трассы Route 66."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Скільки ви проїхали за кожен місяць, порівняно з марафонами, Ґранд-Каньйоном і довжиною шосе Route 66."
           }
         }
       }
@@ -10532,6 +10730,24 @@
             "state" : "machine_translated",
             "value" : "Import et export"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importar e exportar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Импорт и экспорт"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Імпорт і експорт"
+          }
         }
       }
     },
@@ -10553,6 +10769,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Importer un CSV"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importar CSV"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Импортировать CSV"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Імпортувати CSV"
           }
         }
       }
@@ -10576,6 +10810,24 @@
             "state" : "machine_translated",
             "value" : "Importez des données depuis une autre app, ou exportez les vôtres pour les utiliser dans une autre app."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importe dados de outro app ou exporte os seus para usar em outro app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Импортируйте данные из другого приложения или экспортируйте свои данные для использования в другом приложении."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Імпортуйте дані з іншого застосунку або експортуйте свої дані для використання в іншому застосунку."
+          }
         }
       }
     },
@@ -10597,6 +10849,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Importer les données du véhicule (CSV)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importar dados do veículo (CSV)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Импортировать данные автомобиля (CSV)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Імпортувати дані авто (CSV)"
           }
         }
       }
@@ -10620,6 +10890,24 @@
             "state" : "machine_translated",
             "value" : "Importer les données du véhicule (CSV)…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importar dados do veículo (CSV)…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Импортировать данные автомобиля (CSV)…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Імпортувати дані авто (CSV)…"
+          }
         }
       }
     },
@@ -10642,6 +10930,24 @@
             "state" : "machine_translated",
             "value" : "En Split View, le tableau de bord occupe le volet de gauche, et les trajets ont leur propre colonne."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No Split View, o painel ocupa a área principal, com as Viagens em uma coluna própria."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В Split View панель управления занимает ведущую панель, а поездки выводятся в отдельном столбце."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "У Split View панель керування займає першу область, а поїздки відображаються в окремій колонці."
+          }
         }
       }
     },
@@ -10663,6 +10969,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Intervalle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intervalo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Интервал"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Інтервал"
           }
         }
       }
@@ -10692,6 +11016,24 @@
             "state" : "machine_translated",
             "value" : "Jeremiah 29:11"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jeremiah 29:11"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jeremiah 29:11"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jeremiah 29:11"
+          }
         }
       }
     },
@@ -10713,6 +11055,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Conservez une sauvegarde complète dans iCloud ou exportez-en une sous forme de fichier, puis restaurez-la sur un nouvel appareil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mantenha um backup completo no iCloud ou exporte um como arquivo e restaure-o em um novo aparelho."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Храните полную резервную копию в iCloud или экспортируйте её в файл и восстанавливайте на новом устройстве."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зберігайте повну резервну копію в iCloud або експортуйте її як файл і відновлюйте на новому пристрої."
           }
         }
       }
@@ -10736,6 +11096,24 @@
             "state" : "machine_translated",
             "value" : "Conserver les données actuelles"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Manter dados atuais"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Оставить текущие данные"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Залишити поточні дані"
+          }
         }
       }
     },
@@ -10758,6 +11136,24 @@
             "state" : "machine_translated",
             "value" : "Gardez la trace de chaque vidange, permutation de pneus et contrôle, avec des rappels à l’approche de chaque intervalle."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guarde cada troca de óleo, rodízio de pneus e inspeção, com lembretes quando um intervalo estiver vencendo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записывайте каждую замену масла, перестановку шин и осмотр — с напоминаниями, когда подходит срок."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зберігайте всі заміни оливи, перестановки шин і техогляди з нагадуваннями, коли настає час наступного інтервалу."
+          }
         }
       }
     },
@@ -10770,21 +11166,177 @@
     "Last import: %lld fill-ups, " : {
       "localizations" : {
         "de" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Letzter Import: %lld Tankstopps, vor "
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Letzter Import: %lld Tankstopps, vor "
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Letzter Import: %lld Tankstopps, vor "
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Letzter Import: %lld Tankstopps, vor "
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Last import: %lld fill-up, "
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Last import: %lld fill-ups, "
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Last import: %lld fill-ups, "
+                }
+              }
+            }
           }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Última importación: %lld repostajes, hace "
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Última importación: %lld repostajes, hace "
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Última importación: %lld repostajes, hace "
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Última importación: %lld repostajes, hace "
+                }
+              }
+            }
           }
         },
         "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Dernier import : %lld pleins, il y a "
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Dernier import : %lld pleins, il y a "
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Dernier import : %lld pleins, il y a "
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Dernier import : %lld pleins, il y a "
+            "value" : "Última importação: %lld abastecimentos, há "
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Последний импорт: %lld заправки, "
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Последний импорт: %lld заправок, "
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Последний импорт: %lld заправка, "
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Последний импорт: %lld заправки, "
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Последний импорт: %lld заправок, "
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Останній імпорт: %lld заправки, "
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Останній імпорт: %lld заправок, "
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Останній імпорт: %lld заправка, "
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Останній імпорт: %lld заправки, "
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Останній імпорт: %lld заправок, "
+                }
+              }
+            }
           }
         }
       }
@@ -10808,6 +11360,24 @@
             "state" : "machine_translated",
             "value" : "Dernier import : 1 plein, il y a "
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Última importação: 1 abastecimento, há "
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последний импорт: 1 заправка, "
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Останній імпорт: 1 заправка, "
+          }
         }
       }
     },
@@ -10830,177 +11400,1352 @@
             "state" : "machine_translated",
             "value" : "Dernière synchronisation"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Última sincronização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последняя синхронизация"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Остання синхронізація"
+          }
         }
       }
     },
     "Layouts and orientations adapt to the foldable's inner and outer displays." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Layouts und Ausrichtungen passen sich dem inneren und äußeren Display des faltbaren Geräts an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los diseños y las orientaciones se adaptan a las pantallas interior y exterior del plegable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les dispositions et les orientations s’adaptent aux écrans intérieur et extérieur de l’appareil pliable."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Layouts e orientações se adaptam às telas interna e externa do dobrável."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Макеты и ориентации адаптируются к внутреннему и внешнему дисплеям складного устройства."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Макети й орієнтації підлаштовуються під внутрішній і зовнішній дисплеї складного пристрою."
+          }
+        }
+      }
     },
     "Link" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enlace"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lien"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Link"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ссылка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Посилання"
+          }
+        }
+      }
     },
     "Local Backup" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lokales Backup"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Copia de seguridad local"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sauvegarde locale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Backup local"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Локальная копия"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Локальна резервна копія"
+          }
+        }
+      }
     },
     "Local Restore" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lokal wiederherstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Restauración local"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Restauration locale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Restauração local"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Локальное восстановление"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Локальне відновлення"
+          }
+        }
+      }
     },
     "Location" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Standort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ubicación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lieu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Localização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Местоположение"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Місцезнаходження"
+          }
+        }
+      }
     },
     "Location Services" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ortungsdienste"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Servicios de localización"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Service de localisation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Serviços de Localização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Службы геолокации"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Служби геолокації"
+          }
+        }
+      }
     },
     "Lock Screen Fix" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sperrbildschirm repariert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Corrección del bloqueo de la app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Correction de l’écran verrouillé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Correção da Tela Bloqueada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Исправлена блокировка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Виправлено блокування застосунку"
+          }
+        }
+      }
     },
     "Lock Screen, StandBy and Control Center widgets alongside the Home Screen ones." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets für den Sperrbildschirm, StandBy und das Kontrollzentrum, zusätzlich zu denen für den Home-Bildschirm."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets para la pantalla de bloqueo, StandBy y el Centro de control, además de los de la pantalla de inicio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Des widgets pour l’écran verrouillé, StandBy et le centre de contrôle, en plus de ceux de l’écran d’accueil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets para a Tela Bloqueada, o StandBy e a Central de Controle, além dos da Tela de Início."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Виджеты для экрана блокировки, StandBy и Пункта управления, а также для экрана «Домой»."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Віджети для замкненого екрана, StandBy і Центру керування на додачу до віджетів початкового екрана."
+          }
+        }
+      }
     },
     "Log ${type} service for ${cost}" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "${type}-Service für ${cost} erfassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar servicio de ${type} por ${cost}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer un entretien ${type} pour ${cost}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar manutenção de ${type} por ${cost}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать обслуживание «${type}» на сумму ${cost}"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати обслуговування «${type}» вартістю ${cost}"
+          }
+        }
+      }
     },
     "Log ${volume} units of fuel at ${pricePerUnit} per unit" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "${volume} Einheiten Kraftstoff zu ${pricePerUnit} pro Einheit erfassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar ${volume} unidades de combustible a ${pricePerUnit} por unidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer ${volume} unités de carburant à ${pricePerUnit} l’unité"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar ${volume} unidades de combustível a ${pricePerUnit} por unidade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать заправку: ${volume} ед. топлива по ${pricePerUnit} за единицу"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати ${volume} од. пального по ${pricePerUnit} за одиницю"
+          }
+        }
+      }
     },
     "Log a fill-up or an oil change by voice, or from the Shortcuts app." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfassen Sie einen Tankstopp oder einen Ölwechsel per Sprache oder in der Kurzbefehle-App."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registra un repostaje o un cambio de aceite por voz o desde la app Atajos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrez un plein ou une vidange à la voix, ou depuis l’app Raccourcis."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registre um abastecimento ou uma troca de óleo por voz ou pelo app Atalhos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записывайте заправку или замену масла голосом или из приложения «Быстрые команды»."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записуйте заправку чи заміну оливи голосом або із застосунку «Швидкі команди»."
+          }
+        }
+      }
     },
     "Log a fuel fill-up for one of your vehicles." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfassen Sie einen Tankstopp für eines Ihrer Fahrzeuge."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registra un repostaje de combustible para uno de tus vehículos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrez un plein pour l’un de vos véhicules."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registre um abastecimento de um dos seus veículos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишите заправку для одного из ваших автомобилей."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишіть заправку для одного з ваших авто."
+          }
+        }
+      }
     },
     "Log at least two fill-ups in this timeframe to see your charts." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfassen Sie in diesem Zeitraum mindestens zwei Tankstopps, um Ihre Diagramme zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registra al menos dos repostajes en este periodo para ver tus gráficos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrez au moins deux pleins sur cette période pour voir vos graphiques."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registre pelo menos dois abastecimentos neste período para ver seus gráficos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишите хотя бы две заправки за этот период, чтобы увидеть графики."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишіть щонайменше дві заправки за цей період, щоб побачити діаграми."
+          }
+        }
+      }
     },
     "Log Charge" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Laden erfassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar carga"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer une recharge"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar carga"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать зарядку"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати заряджання"
+          }
+        }
+      }
     },
     "Log fill-ups and watch efficiency over time in MPG, L/100 km or km/L, for gasoline, diesel and electric vehicles." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfassen Sie Tankstopps und verfolgen Sie die Effizienz im Zeitverlauf in MPG, L/100 km oder km/L, für Benziner, Diesel und Elektrofahrzeuge."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registra repostajes y sigue la eficiencia a lo largo del tiempo en MPG, L/100 km o km/L, para vehículos de gasolina, diésel y eléctricos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrez vos pleins et suivez la consommation dans le temps en MPG, L/100 km ou km/L, pour les véhicules à essence, diesel et électriques."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registre abastecimentos e acompanhe a eficiência ao longo do tempo em MPG, L/100 km ou km/L, para veículos a gasolina, diesel e elétricos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записывайте заправки и следите за расходом топлива в MPG, л/100 км или км/л для бензиновых, дизельных и электрических автомобилей."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записуйте заправки та стежте за ефективністю в MPG, L/100 km або km/L для бензинових, дизельних і електричних авто."
+          }
+        }
+      }
     },
     "Log Fuel" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tanken erfassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar combustible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer un plein"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar abastecimento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать заправку"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати заправку"
+          }
+        }
+      }
     },
     "Log Fuel…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tanken erfassen…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar combustible…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer un plein…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar abastecimento…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать заправку…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати заправку…"
+          }
+        }
+      }
     },
     "Log Information" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Eintragsinformationen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Información del registro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informations sur l’enregistrement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informações do registro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сведения о записи"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Інформація про запис"
+          }
+        }
+      }
     },
     "Log Service" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Service erfassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar servicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer un entretien"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar manutenção"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать обслуживание"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати обслуговування"
+          }
+        }
+      }
     },
     "Log Service…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Service erfassen…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar servicio…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer un entretien…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar manutenção…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать обслуживание…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати обслуговування…"
+          }
+        }
+      }
     },
     "Log Trip" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrt erfassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar viaje"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer un trajet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrar viagem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать поездку"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати поїздку"
+          }
+        }
+      }
     },
     "Log two top-ups that filled the tank to see how much you use." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfassen Sie zwei Tankstopps mit vollem Tank, um Ihren Verbrauch zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registra dos repostajes que hayan llenado el depósito para ver cuánto consumes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrez deux pleins complets pour voir votre consommation."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registre dois abastecimentos que encheram o tanque para ver quanto você consome."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишите две заправки до полного бака, чтобы увидеть, сколько вы расходуете."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишіть дві заправки до повного бака, щоб побачити, скільки ви витрачаєте."
+          }
+        }
+      }
     },
     "Log View" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Eintragsansicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vista de registros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vue des enregistrements"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vista de registros"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вид записи"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вигляд записів"
+          }
+        }
+      }
     },
     "Logged by %@" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfasst von %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrado por %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistré par %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrado por %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записал(а): %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записав(-ла): %@"
+          }
+        }
+      }
     },
     "Logged by %@\n%@" : {
       "comment" : "The text to display in the notes field of a fill-up entry. The argument is the name of the person who logged the fill-up.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfasst von %@\n%@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Logged by %1$@\n%2$@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrado por %@\n%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistré par %@\n%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrado por %@\n%@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записал(а): %@\n%@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записав(-ла): %@\n%@"
+          }
         }
       }
     },
     "Logging a service of this type starts the interval over." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Al registrar un servicio de este tipo, el intervalo empieza de nuevo."
+          }
+        }
+      }
     },
     "Looking up %lld of %lld stops..." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Looking up %1$lld of %2$lld stops..."
+            "state" : "machine_translated",
+            "value" : "Looking up %1$lld of %#@stops@..."
+          },
+          "substitutions" : {
+            "stops" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg stop"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg stops"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg stops"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Buscando %1$lld de %#@stops@..."
+          },
+          "substitutions" : {
+            "stops" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg parada"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg paradas"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg paradas"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
     },
     "Looks up map positions for stops that were imported with only a name, using Apple Maps. A stop is only placed when its name and city match, so some may stay off the map." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Busca en Apple Maps la posición en el mapa de las paradas importadas solo con un nombre. Una parada solo se coloca cuando su nombre y su ciudad coinciden, así que algunas pueden quedar fuera del mapa."
+          }
+        }
+      }
     },
     "Made for iPad" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hecho para iPad"
+          }
+        }
+      }
     },
     "Made in California, by a Ukrainian" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hecho en California, por un ucraniano"
+          }
+        }
+      }
     },
     "MAINTENANCE DUE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MANTENIMIENTO PENDIENTE"
+          }
+        }
+      }
     },
     "Maintenance Due, Fixed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mantenimiento pendiente corregido"
+          }
+        }
+      }
     },
     "Maintenance Reminders" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recordatorios de mantenimiento"
+          }
+        }
+      }
     },
     "Manage Rate Plans" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gestionar planes de tarifa"
+          }
+        }
+      }
     },
     "Map buttons stay clear of the status cluster even with Now Playing showing, and the dashboard pill and icon column line up properly." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los botones del mapa se mantienen alejados del grupo de estado incluso con Ahora suena visible, y la píldora del panel y la columna de iconos se alinean correctamente."
+          }
+        }
+      }
     },
     "Map controls and the dashboard card keep out from under the outer display's status cluster." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los controles del mapa y la tarjeta del panel ya no quedan debajo del grupo de estado de la pantalla exterior."
+          }
+        }
+      }
     },
     "Mark as Partial Fill" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Marcar como repostaje parcial"
+          }
+        }
+      }
     },
     "Month" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mes"
+          }
+        }
+      }
     },
     "Monthly Recap" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Resumen mensual"
+          }
+        }
+      }
     },
     "Monthly Recap Map" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mapa del resumen mensual"
+          }
+        }
+      }
     },
     "Monthly Reports" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informes mensuales"
+          }
+        }
+      }
     },
     "Monthly Reports & Live Activity" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informes mensuales y Actividad en directo"
+          }
+        }
+      }
     },
     "More icons are on the way." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pronto habrá más iconos."
+          }
+        }
+      }
     },
     "More Maintenance Schedules" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Más programas de mantenimiento"
+          }
+        }
+      }
     },
     "More Schedules" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Más programas"
+          }
+        }
+      }
     },
     "Name" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nombre"
+          }
+        }
+      }
     },
     "Nearby stations are suggested when you log, and previous locations are filled in for you." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Al registrar, se sugieren estaciones cercanas y se rellenan las ubicaciones anteriores por ti."
+          }
+        }
+      }
     },
     "Never" : {
       "comment" : "Text displayed in the last synced section of the settings view.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nunca"
+          }
+        }
+      }
     },
     "New Fill-Up Logged" : {
       "comment" : "Title of a notification that appears when a shared fill-up is imported.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nuevo repostaje registrado"
+          }
+        }
+      }
     },
     "New Fill-Ups Logged" : {
       "comment" : "Title of a notification that appears when a shared fill-up is imported.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nuevos repostajes registrados"
+          }
+        }
+      }
     },
     "New monthly report" : {
 
