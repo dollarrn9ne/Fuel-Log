@@ -8696,7 +8696,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заправки, які позичальник записує через ваше посилання для спільного доступу, тепер потрапляють до вашого облікового запису з маркою пального, іменем автора запису та позначкою на карті й чекають на ваше прийняття. У розділі «Спільні авто» видно, коли Fuel Log востаннє перевіряв оновлення."
+            "value" : "Заправки, які позичальник записує через ваше посилання для спільного доступу, тепер потрапляють до вашого облікового запису з маркою пального, іменем автора запису та міткою на карті й чекають на ваше схвалення. У «Спільних авто» показано, коли Fuel Log востаннє перевіряв оновлення."
           }
         }
       }
@@ -8736,7 +8736,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заправки, записані через ваші посилання для спільного доступу, з’являться тут, щоб ви могли їх прийняти."
+            "value" : "Заправки, записані через ваші посилання для спільного доступу, з’являться тут, щоб ви могли їх схвалити."
           }
         }
       }
@@ -8776,7 +8776,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заправки, позначені як повні, але значно менші за звичайні, виділяються."
+            "value" : "Заправки з позначкою «повний бак», які набагато менші за звичайні, позначаються."
           }
         }
       }
@@ -9224,7 +9224,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Іноземна одиниця"
+            "value" : "Інша одиниця виміру"
           }
         }
       }
@@ -9242,6 +9242,30 @@
             "state" : "machine_translated",
             "value" : "Formato"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Format"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Formato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Формат"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Формат"
+          }
         }
       }
     },
@@ -9257,6 +9281,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Desde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "De"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "De"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "С"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Від"
           }
         }
       }
@@ -9274,6 +9322,30 @@
             "state" : "machine_translated",
             "value" : "Combustible"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Carburant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Combustível"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Топливо"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пальне"
+          }
         }
       }
     },
@@ -9289,6 +9361,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Combustible / Carga"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Carburant / Recharge"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Combustível / recarga"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Топливо / зарядка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пальне / заряд"
           }
         }
       }
@@ -9306,6 +9402,30 @@
             "state" : "machine_translated",
             "value" : "Combustible / Energía"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Carburant / Énergie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Combustível / energia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Топливо / энергия"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пальне / енергія"
+          }
         }
       }
     },
@@ -9321,6 +9441,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Combustible y eficiencia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Carburant et consommation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Combustível e eficiência"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Топливо и расход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пальне та витрата"
           }
         }
       }
@@ -9338,6 +9482,30 @@
             "state" : "machine_translated",
             "value" : "Detalles del combustible"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Détails du carburant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Detalhes do combustível"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сведения о топливе"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Подробиці пального"
+          }
         }
       }
     },
@@ -9353,6 +9521,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Grado de combustible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Qualité de carburant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Octanagem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Марка топлива"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Марка пального"
           }
         }
       }
@@ -9370,6 +9562,30 @@
             "state" : "machine_translated",
             "value" : "Grados de combustible"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Qualités de carburant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Octanagens"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Марки топлива"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Марки пального"
+          }
         }
       }
     },
@@ -9382,6 +9598,30 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Log"
@@ -9402,6 +9642,30 @@
             "state" : "machine_translated",
             "value" : "Fuel Log %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log %@"
+          }
         }
       }
     },
@@ -9410,13 +9674,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log prüft beim Öffnen, alle 20 Sekunden bei geöffneter App und bei jeder Übermittlung durch einen Entleiher auf neue Tankstopps. Ist „Vor dem Hinzufügen prüfen“ aktiviert, wartet jeder Tankstopp auf Ihre Bestätigung; andernfalls wird er direkt ins Logbuch übernommen."
+            "value" : "Fuel Log prüft beim Öffnen, alle 20 Sekunden bei geöffneter App und sobald ein Entleiher einen Tankstopp einreicht, ob neue Tankstopps vorliegen. Ist „Vor dem Hinzufügen prüfen“ aktiviert, wartet jeder Eintrag auf Ihre Bestätigung; andernfalls landet er direkt im Protokoll."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log busca nuevos repostajes al abrirse, cada 20 segundos mientras está abierta y cuando un prestatario envía uno. Con Revisar antes de añadir activado, cada uno espera a que lo aceptes; desactivado, pasa directamente al registro."
+            "value" : "Fuel Log busca nuevos repostajes al abrirse, cada 20 segundos mientras está abierto y cuando un prestatario envía uno. Con Revisar antes de añadir activado, cada uno espera a que lo aceptes; desactivado, pasa directamente al registro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log recherche les nouveaux pleins à son ouverture, toutes les 20 secondes tant qu’il est ouvert, et lorsqu’un emprunteur en envoie un. Si « Vérifier avant d’ajouter » est activé, chaque plein attend votre acceptation ; sinon, il est ajouté directement au journal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O Fuel Log procura novos abastecimentos ao abrir, a cada 20 segundos enquanto está aberto e quando um usuário emprestado envia um. Com \"Revisar antes de adicionar\" ativado, cada um aguarda a sua aceitação; desativado, ele vai direto para o registro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log проверяет новые заправки при открытии, каждые 20 секунд, пока приложение открыто, и когда заёмщик отправляет заправку. Если включён параметр «Проверять перед добавлением», каждая заправка ждёт вашего подтверждения; если выключен, она сразу попадает в журнал."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log перевіряє нові заправки під час відкриття, кожні 20 секунд, поки застосунок відкрито, і коли позичальник надсилає заправку. Якщо «Перевіряти перед додаванням» увімкнено, кожна заправка чекає на ваше підтвердження; якщо вимкнено, вона одразу потрапляє в журнал."
           }
         }
       }
@@ -9426,13 +9714,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log berechnet, wann der Tank bald leer ist, und erinnert Sie rechtzeitig daran."
+            "value" : "Fuel Log sagt voraus, wann der Tank bald leer ist, und erinnert Sie rechtzeitig daran."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log predice cuándo se va a vaciar el depósito y te avisa con antelación."
+            "value" : "Fuel Log predice cuándo se va a agotar el depósito y te avisa con antelación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log prévoit quand le réservoir sera presque vide et vous le rappelle à l’avance."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O Fuel Log prevê quando o tanque vai ficar baixo e lembra você com antecedência."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log предсказывает, когда в баке останется мало топлива, и напоминает об этом заранее."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log прогнозує, коли в баку лишиться мало пального, і нагадує вам заздалегідь."
           }
         }
       }
@@ -9450,6 +9762,30 @@
             "state" : "machine_translated",
             "value" : "Registros de combustible"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrements de carburant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registros de combustível"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записи о заправках"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записи пального"
+          }
         }
       }
     },
@@ -9465,6 +9801,30 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Passport retirado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Passport retiré"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Passport descontinuado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Passport больше не поддерживается"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Passport більше не доступний"
           }
         }
       }
@@ -9522,6 +9882,30 @@
             "state" : "machine_translated",
             "value" : "Tipo de combustible"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Type de carburant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tipo de combustível"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вид топлива"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тип пального"
+          }
         }
       }
     },
@@ -9538,6 +9922,30 @@
             "state" : "machine_translated",
             "value" : "Modo solo combustible"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mode carburant uniquement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Modo somente combustível"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Режим «Только топливо»"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Режим лише пального"
+          }
         }
       }
     },
@@ -9546,13 +9954,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuelly-Import behoben"
+            "value" : "Fuelly-Import repariert"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Importación de Fuelly corregida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Import Fuelly corrigé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importação do Fuelly corrigida"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Исправлен импорт из Fuelly"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Імпорт із Fuelly виправлено"
           }
         }
       }
@@ -9562,13 +9994,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Volltank"
+            "value" : "Vollgetankt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Depósito lleno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plein complet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tanque cheio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Полный бак"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Повний бак"
           }
         }
       }
@@ -9586,6 +10042,30 @@
             "state" : "machine_translated",
             "value" : "Comprobación de depósito lleno"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vérification du plein complet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verificação de tanque cheio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Проверка полного бака"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Перевірка повного бака"
+          }
         }
       }
     },
@@ -9594,13 +10074,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Umfassenderer CSV-Export & -Import"
+            "value" : "Umfassenderer CSV-Export und -Import"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Exportación e importación de CSV más completas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Export et import CSV plus complets"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Exportação e importação de CSV mais completas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расширенный экспорт и импорт CSV"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Повніший експорт та імпорт CSV"
           }
         }
       }
@@ -9618,6 +10122,30 @@
             "state" : "machine_translated",
             "value" : "Garaje"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Garage"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Garagem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Гараж"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Гараж"
+          }
         }
       }
     },
@@ -9626,13 +10154,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tanken"
+            "value" : "Benzin"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Gasolina"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Essence"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gasolina"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бензин"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бензин"
           }
         }
       }
@@ -9650,6 +10202,30 @@
             "state" : "machine_translated",
             "value" : "Información general"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informations générales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informações gerais"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Общие сведения"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Загальні відомості"
+          }
         }
       }
     },
@@ -9666,63 +10242,430 @@
             "state" : "machine_translated",
             "value" : "Generar informe"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Générer le rapport"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gerar relatório"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Создать отчёт"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Створити звіт"
+          }
         }
       }
     },
     "Generating..." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wird erstellt …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Generando…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Génération…"
+          }
+        }
+      }
     },
     "Half-open, the side panel slides to the hinge and the map takes the other page." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Halb geöffnet rutscht die Seitenleiste zum Scharnier, und die Karte nimmt die andere Seite ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Con el dispositivo medio abierto, el panel lateral se desplaza hacia la bisagra y el mapa ocupa la otra página."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "À moitié ouvert, le panneau latéral glisse vers la charnière et la carte occupe l’autre page."
+          }
+        }
+      }
     },
     "Here's how %@ went." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "So lief %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Así fue %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Voici le bilan de %@."
+          }
+        }
+      }
     },
     "Hide Anyway" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trotzdem ausblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ocultar de todos modos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Masquer quand même"
+          }
+        }
+      }
     },
     "Hide Service Logging?" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Service-Erfassung ausblenden?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "¿Ocultar el registro de servicios?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Masquer l’enregistrement des entretiens ?"
+          }
+        }
+      }
     },
     "Home charges on these vehicles use this plan automatically." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heimladevorgänge dieser Fahrzeuge verwenden automatisch diesen Tarif."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Las cargas en casa de estos vehículos usan este plan automáticamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les recharges à domicile de ces véhicules utilisent automatiquement ce forfait."
+          }
+        }
+      }
     },
     "Home charging plans can step by usage tier or apply only in certain months, with a default plan per vehicle." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heimladetarife können nach Verbrauchsstufe gestaffelt sein oder nur in bestimmten Monaten gelten, mit einem Standardtarif pro Fahrzeug."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los planes de carga en casa pueden variar por nivel de consumo o aplicarse solo en ciertos meses, con un plan predeterminado por vehículo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les forfaits de recharge à domicile peuvent évoluer par palier de consommation ou ne s’appliquer que certains mois, avec un forfait par défaut pour chaque véhicule."
+          }
+        }
+      }
     },
     "Home Charging Rate Plans" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heimladetarife"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Planes de tarifa de carga en casa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Forfaits de recharge à domicile"
+          }
+        }
+      }
     },
     "Home Charging Rates" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heimladepreise"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tarifas de carga en casa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tarifs de recharge à domicile"
+          }
+        }
+      }
     },
     "HOME VS PUBLIC" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ZUHAUSE VS. ÖFFENTLICH"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CASA VS PÚBLICA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "DOMICILE OU PUBLIC"
+          }
+        }
+      }
     },
     "How far you drove each month, compared with marathons, the Grand Canyon and the length of Route 66." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wie weit Sie jeden Monat gefahren sind, im Vergleich zu Marathonstrecken, dem Grand Canyon und der Länge der Route 66."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cuánto condujiste cada mes, comparado con maratones, el Gran Cañón y la longitud de la Ruta 66."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La distance parcourue chaque mois, comparée à des marathons, au Grand Canyon et à la longueur de la Route 66."
+          }
+        }
+      }
     },
     "Import & Export" : {
       "comment" : "A button that lets you import and export your data.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Import & Export"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importar y exportar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Import et export"
+          }
+        }
+      }
     },
     "Import CSV" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CSV importieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importar CSV"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importer un CSV"
+          }
+        }
+      }
     },
     "Import data from another app, or export your data to use in another app." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importieren Sie Daten aus einer anderen App oder exportieren Sie Ihre Daten zur Verwendung in einer anderen App."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importa datos de otra app o exporta tus datos para usarlos en otra app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importez des données depuis une autre app, ou exportez les vôtres pour les utiliser dans une autre app."
+          }
+        }
+      }
     },
     "Import Vehicle Data (CSV)" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrzeugdaten importieren (CSV)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importar datos del vehículo (CSV)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importer les données du véhicule (CSV)"
+          }
+        }
+      }
     },
     "Import Vehicle Data (CSV)…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrzeugdaten importieren (CSV) …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importar datos del vehículo (CSV)…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Importer les données du véhicule (CSV)…"
+          }
+        }
+      }
     },
     "In Split View the dashboard takes the leading pane, with Trips in its own column." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "In Split View nimmt das Dashboard den vorderen Bereich ein, und die Fahrten erhalten eine eigene Spalte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "En Split View, el panel ocupa el panel principal y los viajes tienen su propia columna."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "En Split View, le tableau de bord occupe le volet de gauche, et les trajets ont leur propre colonne."
+          }
+        }
+      }
     },
     "Interval" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intervall"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intervalo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intervalle"
+          }
+        }
+      }
     },
     "iPhone Duo" : {
 
@@ -9731,16 +10674,92 @@
 
     },
     "Jeremiah 29:11" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jeremiah 29:11"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jeremiah 29:11"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jeremiah 29:11"
+          }
+        }
+      }
     },
     "Keep a full backup in iCloud or export one as a file, and restore it on a new device." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bewahren Sie ein vollständiges Backup in iCloud auf oder exportieren Sie es als Datei und stellen Sie es auf einem neuen Gerät wieder her."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guarda una copia de seguridad completa en iCloud o expórtala como archivo, y restáurala en un dispositivo nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Conservez une sauvegarde complète dans iCloud ou exportez-en une sous forme de fichier, puis restaurez-la sur un nouvel appareil."
+          }
+        }
+      }
     },
     "Keep Current Data" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aktuelle Daten behalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Conservar datos actuales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Conserver les données actuelles"
+          }
+        }
+      }
     },
     "Keep every oil change, tire rotation and inspection, with reminders when an interval is due." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Halten Sie jeden Ölwechsel, jeden Reifenwechsel und jede Inspektion fest, mit Erinnerungen, sobald ein Intervall fällig ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guarda cada cambio de aceite, rotación de neumáticos e inspección, con recordatorios cuando toca un intervalo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gardez la trace de chaque vidange, permutation de pneus et contrôle, avec des rappels à l’approche de chaque intervalle."
+          }
+        }
+      }
     },
     "kW" : {
 
@@ -9749,13 +10768,70 @@
 
     },
     "Last import: %lld fill-ups, " : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Letzter Import: %lld Tankstopps, vor "
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Última importación: %lld repostajes, hace "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dernier import : %lld pleins, il y a "
+          }
+        }
+      }
     },
     "Last import: 1 fill-up, " : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Letzter Import: 1 Tankstopp, vor "
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Última importación: 1 repostaje, hace "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dernier import : 1 plein, il y a "
+          }
+        }
+      }
     },
     "Last Synced" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zuletzt synchronisiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Última sincronización"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dernière synchronisation"
+          }
+        }
+      }
     },
     "Layouts and orientations adapt to the foldable's inner and outer displays." : {
 
