@@ -273,7 +273,7 @@ struct TripDetailView: View {
         return (f + s).sorted { $0.date > $1.date }
     }
     var totalTripCost: Double { relevantEvents.map(\.cost).reduce(0, +) }
-    var vehicleDistanceUnit: String { if let tv = trip.vehicle { return tv.odometerUnit.displayName.lowercased() }; return allFillUps.first?.vehicle?.odometerUnit.displayName.lowercased() ?? "distance" }
+    var vehicleDistanceUnit: String { if let tv = trip.vehicle { return tv.odometerUnit.displayName.lowercased() }; return allFillUps.first?.vehicle?.odometerUnit.displayName.lowercased() ?? String(localized: "distance") }
 
     /// Total fuel logged during the trip, used for the trip efficiency figure.
     var tripFuelVolume: Double {
@@ -309,7 +309,7 @@ struct TripDetailView: View {
                     }
                     HStack(spacing: 12) {
                         let code = trip.vehicle?.currencyRaw ?? "USD"
-                        FlightyStatBox(value: totalTripCost.formatted(.currency(code: code)), unit: "total \(code) cost", alignment: .center)
+                        FlightyStatBox(value: totalTripCost.formatted(.currency(code: code)), unit: String(localized: "total \(code) cost"), alignment: .center)
                         FlightyStatBox(value: tripEfficiency.map { String(format: "%.1f", $0) } ?? "-", unit: efficiencyUnitLabel, alignment: .center)
                         FlightyStatBox(value: trip.distance != nil ? "\(Int(trip.distance!).formatted())" : "-", unit: vehicleDistanceUnit, alignment: .center)
                     }.padding()

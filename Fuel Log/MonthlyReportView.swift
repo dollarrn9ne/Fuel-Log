@@ -94,7 +94,7 @@ struct MonthlyReportView: View {
     private var currencyCode: String { vehicle.currencyRaw }
 
     private var fuelUnitName: String {
-        monthFillUps.first?.unit.rawValue ?? "units"
+        monthFillUps.first?.unit.rawValue ?? String(localized: "units")
     }
 
     private var distanceUnitName: String {
@@ -132,7 +132,7 @@ struct MonthlyReportView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                             .shadow(color: .black.opacity(0.1), radius: 6, y: 2)
                         if stopsWithoutLocation > 0 {
-                            Text("\(stopsWithoutLocation) \(stopsWithoutLocation == 1 ? "stop has" : "stops have") no saved location, so \(stopsWithoutLocation == 1 ? "it isn't" : "they aren't") on the map.")
+                            Text("\(stopsWithoutLocation) stops have no saved location, so they aren't on the map.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -154,15 +154,15 @@ struct MonthlyReportView: View {
 
                     HStack(spacing: 12) {
                         FlightyStatBox(value: milesDriven.map { "\(Int($0).formatted())" } ?? "-", unit: distanceUnitName, alignment: .leading)
-                        FlightyStatBox(value: "\(monthFillUps.count)", unit: "fuel stops", alignment: .center)
-                        FlightyStatBox(value: totalFuelCost > 0 ? totalFuelCost.formatted(.currency(code: currencyCode)) : "-", unit: "fuel cost", alignment: .trailing)
+                        FlightyStatBox(value: "\(monthFillUps.count)", unit: String(localized: "fuel stops"), alignment: .center)
+                        FlightyStatBox(value: totalFuelCost > 0 ? totalFuelCost.formatted(.currency(code: currencyCode)) : "-", unit: String(localized: "fuel cost"), alignment: .trailing)
                     }
 
                     HStack(spacing: 12) {
                         FlightyStatBox(value: totalVolume > 0 ? String(format: "%.1f", totalVolume) : "-", unit: fuelUnitName, alignment: .leading)
-                        FlightyStatBox(value: avgPricePerUnit.map { String(format: "%.2f", $0) } ?? "-", unit: "avg price", alignment: .center)
+                        FlightyStatBox(value: avgPricePerUnit.map { String(format: "%.2f", $0) } ?? "-", unit: String(localized: "avg price"), alignment: .center)
                         // Service hidden: an empty box keeps the other two in place.
-                        FlightyStatBox(value: serviceLoggingEnabled ? (serviceCost > 0 ? serviceCost.formatted(.currency(code: currencyCode)) : "-") : "", unit: serviceLoggingEnabled ? "service cost" : "", alignment: .trailing)
+                        FlightyStatBox(value: serviceLoggingEnabled ? (serviceCost > 0 ? serviceCost.formatted(.currency(code: currencyCode)) : "-") : "", unit: serviceLoggingEnabled ? String(localized: "service cost") : "", alignment: .trailing)
                     }
 
                     if !monthFillUps.isEmpty {

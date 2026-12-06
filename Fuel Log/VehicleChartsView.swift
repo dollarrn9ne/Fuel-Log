@@ -513,7 +513,7 @@ struct VehicleChartsView: View {
                                 .frame(width: 24)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(entry.title).font(.subheadline.weight(.bold))
-                                Text("\(entry.sessions) \(entry.sessions == 1 ? "session" : "sessions") • \(Int(entry.kWh.rounded()).formatted()) kWh")
+                                Text("\(entry.sessions) sessions • \(Int(entry.kWh.rounded()).formatted()) kWh")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
@@ -544,7 +544,7 @@ struct VehicleChartsView: View {
 
                 if insights.speedPoints.count > 1 {
                     Divider()
-                    Text("AVERAGE SPEED PER SESSION (kW)")
+                    Text("AVERAGE POWER PER SESSION (kW)")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.secondary)
                     Chart(insights.speedPoints) { point in

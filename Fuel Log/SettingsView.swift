@@ -1056,15 +1056,20 @@ struct SharedLinksView: View {
                     // Relative and live-updating, so a "Check Now" tap visibly
                     // resets it; an absolute time with no seconds looked
                     // frozen when the poll had run less than a minute before.
-                    (Text(String(localized: "Checked ")) + Text(lastCheck, style: .relative) + Text(String(localized: " ago")))
+                    Text("Checked \(lastCheck, style: .relative) ago")
                     Text(statusText(for: result))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     if let lastImport = importer.lastImport, case .nothingNew = result {
-                        (Text(lastImport.count == 1 ? String(localized: "Last import: 1 fill-up, ") : String(localized: "Last import: \(lastImport.count) fill-ups, "))
-                            + Text(lastImport.date, style: .relative) + Text(" ago"))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                        Group {
+                            if lastImport.count == 1 {
+                                Text("Last import: 1 fill-up, \(lastImport.date, style: .relative) ago")
+                            } else {
+                                Text("Last import: \(lastImport.count) fill-ups, \(lastImport.date, style: .relative) ago")
+                            }
+                        }
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                     }
                 }
             }

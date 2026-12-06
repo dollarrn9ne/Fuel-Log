@@ -124,8 +124,8 @@ struct FlightyStatsGrid: View {
         let unit = vehicle.odometerUnit.displayName.lowercased()
         guard let last = vehicle.lastOdometer else { return ("-", unit) }
         switch mode {
-        case .tracked: return ("\(Int(vehicle.totalDistanceLogged).formatted())", "\(unit) tracked")
-        case .odometer: return ("\(Int(last).formatted())", "odometer \(unit)")
+        case .tracked: return ("\(Int(vehicle.totalDistanceLogged).formatted())", String(localized: "\(unit) tracked"))
+        case .odometer: return ("\(Int(last).formatted())", String(localized: "odometer \(unit)"))
         }
     }
 
@@ -148,7 +148,7 @@ struct FlightyStatsGrid: View {
                 let isFuelStat = selectedTab != .service
                 if isFuelStat { FlightyStatBox(value: vehicle.averageEfficiency != nil ? String(format: "%.1f", vehicle.averageEfficiency!) : "-", unit: vehicle.efficiencyUnit.rawValue, alignment: .center) }
                 
-                FlightyStatBox(value: (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost) > 0 ? (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost).formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: "total \(isFuelStat ? (vehicle.fuelType == .electric ? "energy" : "fuel") : "service") cost", alignment: selectedTab == .service ? .center : .trailing)
+                FlightyStatBox(value: (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost) > 0 ? (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost).formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: isFuelStat ? (vehicle.fuelType == .electric ? String(localized: "total energy cost") : String(localized: "total fuel cost")) : String(localized: "total service cost"), alignment: selectedTab == .service ? .center : .trailing)
             }
             if !serviceLoggingEnabled && selectedTab != .service { fuelOnlyStats }
         }
@@ -160,8 +160,8 @@ struct FlightyStatsGrid: View {
         HStack(spacing: 12) {
             let other = distanceStat(distanceStatMode == .tracked ? .odometer : .tracked)
             FlightyStatBox(value: other.value, unit: other.unit, alignment: .leading)
-            FlightyStatBox(value: lastFillUpEfficiency.map { String(format: "%.1f", $0) } ?? "-", unit: "last \(vehicle.efficiencyUnit.rawValue)", alignment: .center)
-            FlightyStatBox(value: lastFillUp.map { $0.totalCost.formatted(.currency(code: vehicle.currencyRaw)) } ?? "-", unit: "last fill-up cost", alignment: .trailing)
+            FlightyStatBox(value: lastFillUpEfficiency.map { String(format: "%.1f", $0) } ?? "-", unit: String(localized: "last \(vehicle.efficiencyUnit.rawValue)"), alignment: .center)
+            FlightyStatBox(value: lastFillUp.map { $0.totalCost.formatted(.currency(code: vehicle.currencyRaw)) } ?? "-", unit: String(localized: "last fill-up cost"), alignment: .trailing)
         }
     }
 }
