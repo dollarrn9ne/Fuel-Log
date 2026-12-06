@@ -189,6 +189,11 @@ final class SharedLoggingImporter {
     /// status survives relaunch.
     private(set) var lastCheck: Date?
     private(set) var lastResult: CheckResult?
+    /// The most recent check that actually brought something in. Kept apart
+    /// from `lastResult` because the 20-second poll overwrites that with
+    /// "nothing new" almost immediately, which made a successful import look
+    /// like it never happened (seen on the simulator).
+    private(set) var lastImport: (date: Date, count: Int)?
     /// True while a check is in flight (drives the "Check Now" spinner).
     private(set) var isChecking = false
 
@@ -203,11 +208,16 @@ final class SharedLoggingImporter {
                 lastResult = count > 0 ? .imported(count) : .nothingNew
             }
         }
+        if let date = defaults.object(forKey: Self.lastImportDateKey) as? Date {
+            lastImport = (date, max(1, defaults.integer(forKey: Self.lastImportCountKey)))
+        }
     }
 
     private static let lastCheckKey = "sharedImportLastCheck"
     private static let lastErrorKey = "sharedImportLastError"
     private static let lastImportedKey = "sharedImportLastImported"
+    private static let lastImportDateKey = "sharedImportLastImportDate"
+    private static let lastImportCountKey = "sharedImportLastImportCount"
 
     private func record(_ result: CheckResult) {
         let now = Date()
@@ -222,6 +232,9 @@ final class SharedLoggingImporter {
         case .imported(let count):
             defaults.removeObject(forKey: Self.lastErrorKey)
             defaults.set(count, forKey: Self.lastImportedKey)
+            lastImport = (now, count)
+            defaults.set(now, forKey: Self.lastImportDateKey)
+            defaults.set(count, forKey: Self.lastImportCountKey)
         case .nothingNew:
             defaults.removeObject(forKey: Self.lastErrorKey)
             defaults.set(0, forKey: Self.lastImportedKey)

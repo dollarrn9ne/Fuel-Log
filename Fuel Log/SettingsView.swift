@@ -1044,6 +1044,12 @@ struct SharedLinksView: View {
                     Text(statusText(for: result))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                    if let lastImport = importer.lastImport, case .nothingNew = result {
+                        (Text(lastImport.count == 1 ? "Last import: 1 fill-up, " : "Last import: \(lastImport.count) fill-ups, ")
+                            + Text(lastImport.date, style: .relative) + Text(" ago"))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
         } else {
