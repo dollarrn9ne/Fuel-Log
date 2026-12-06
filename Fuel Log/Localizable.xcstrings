@@ -13687,6 +13687,12 @@
             "value" : "Novo relatório mensal"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новый ежемесячный отчёт"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -13719,6 +13725,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Novo cronograma"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новый график"
           }
         },
         "uk" : {
@@ -13755,6 +13767,12 @@
             "value" : "Novo veículo…"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новый автомобиль…"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -13787,6 +13805,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Próximo veículo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Следующий автомобиль"
           }
         },
         "uk" : {
@@ -13823,6 +13847,12 @@
             "value" : "Nenhum veículo ativo encontrado."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Активный автомобиль не найден."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -13855,6 +13885,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum veículo ativo encontrado. Adicione um veículo primeiro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Активный автомобиль не найден. Сначала добавьте автомобиль."
           }
         },
         "uk" : {
@@ -13891,6 +13927,12 @@
             "value" : "Sem atividade"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет активности"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -13923,6 +13965,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum veículo arquivado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет архивных автомобилей"
           }
         },
         "uk" : {
@@ -13959,6 +14007,12 @@
             "value" : "Nenhuma duração informada, então a sessão inteira é calculada pela tarifa em vigor quando começou."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Длительность не указана, поэтому вся сессия считается по тарифу, действовавшему в момент её начала."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -13991,6 +14045,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum registro de abastecimento ou manutenção para %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет записей о заправках и обслуживании за период: %@."
           }
         },
         "uk" : {
@@ -14027,6 +14087,12 @@
             "value" : "Nenhum registro"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет записей"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14059,6 +14125,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum registro encontrado para esta viagem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Для этой поездки записей не найдено."
           }
         },
         "uk" : {
@@ -14095,6 +14167,12 @@
             "value" : "Nenhum registro corresponde à sua busca."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет записей, соответствующих поиску."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14127,6 +14205,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum registro ainda."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записей пока нет."
           }
         },
         "uk" : {
@@ -14163,6 +14247,12 @@
             "value" : "Nenhum abastecimento novo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новых заправок нет"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14195,6 +14285,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum plano de tarifa ainda. Adicione a tarifa de energia da sua casa e as recargas registradas em casa terão o preço calculado automaticamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тарифных планов пока нет. Добавьте домашний тариф на электроэнергию, и стоимость зарядок дома будет рассчитываться по нему автоматически."
           }
         },
         "uk" : {
@@ -14231,6 +14327,12 @@
             "value" : "Nenhum registro neste arquivo corresponde ao app selecionado. Verifique o app de origem ou tente a detecção automática."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В этом файле нет записей, подходящих выбранному приложению. Проверьте исходное приложение или попробуйте «Автоопределение»."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14263,6 +14365,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum relatório ainda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Отчётов пока нет"
           }
         },
         "uk" : {
@@ -14299,6 +14407,12 @@
             "value" : "Nenhum registro de manutenção ainda."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записей об обслуживании пока нет."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14331,6 +14445,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum veículo compartilhado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет общих автомобилей"
           }
         },
         "uk" : {
@@ -14367,6 +14487,12 @@
             "value" : "Sem assinatura, nunca."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Никаких подписок. Никогда."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14399,6 +14525,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhuma viagem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет поездок"
           }
         },
         "uk" : {
@@ -14435,6 +14567,12 @@
             "value" : "Nenhum"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14444,7 +14582,44 @@
       }
     },
     "Not checked yet" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Noch nicht geprüft"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aún sin comprobar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pas encore vérifié"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ainda não verificado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ещё не проверялось"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ще не перевірено"
+          }
+        }
+      }
     },
     "Not Enough Data" : {
       "localizations" : {
@@ -14472,6 +14647,12 @@
             "value" : "Dados insuficientes"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Недостаточно данных"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14482,10 +14663,46 @@
     },
     "Not recommended for this garage: %@ refills are logged as services, so hiding service logging also hides %@ logging and its refill reminder." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Für diese Garage nicht empfohlen: %1$@-Nachfüllungen werden als Wartungen erfasst. Wenn Sie die Wartungserfassung ausblenden, werden daher auch die %2$@-Erfassung und die zugehörige Nachfüllerinnerung ausgeblendet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Not recommended for this garage: %1$@ refills are logged as services, so hiding service logging also hides %2$@ logging and its refill reminder."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No recomendado para este garaje: las recargas de %1$@ se registran como servicios, así que ocultar el registro de servicios también oculta el registro de %2$@ y su recordatorio de recarga."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Déconseillé pour ce garage : les recharges %1$@ sont enregistrées comme des entretiens ; masquer l’enregistrement des entretiens masque donc aussi celui de %2$@ et son rappel de recharge."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não recomendado para esta garagem: os reabastecimentos de %1$@ são registrados como manutenções, então ocultar o registro de manutenção também oculta o registro de %2$@ e o lembrete de reabastecimento."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не рекомендуется для этого гаража: доливы %1$@ записываются как обслуживание, поэтому при скрытии записи обслуживания скрываются также запись %2$@ и напоминание о доливе."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не рекомендовано для цього гаража: доливання %1$@ записується як обслуговування, тож приховування записів про обслуговування також приховує записи про %2$@ і нагадування про доливання."
           }
         }
       }
@@ -14516,6 +14733,12 @@
             "value" : "Não registrado"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не записано"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -14525,42 +14748,449 @@
       }
     },
     "Notes" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notizen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заметки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нотатки"
+          }
+        }
+      }
     },
     "Notes & Description" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notizen & Beschreibung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notas y descripción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notes et description"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notas e descrição"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заметки и описание"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нотатки й опис"
+          }
+        }
+      }
     },
     "Nothing Imported" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nichts importiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nada importado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rien n’a été importé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nada importado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ничего не импортировано"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нічого не імпортовано"
+          }
+        }
+      }
     },
     "Nothing to Review" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nichts zu prüfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nada que revisar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rien à vérifier"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nada para revisar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нечего проверять"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нічого перевіряти"
+          }
+        }
+      }
     },
     "Notifications" : {
       "comment" : "A setting in the Settings app.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mitteilungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notifications"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notificações"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Уведомления"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сповіщення"
+          }
+        }
+      }
     },
     "Notifications when a vehicle approaches its next service interval." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mitteilungen, wenn bei einem Fahrzeug das nächste Wartungsintervall näher rückt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notificaciones cuando un vehículo se acerca a su próximo intervalo de servicio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notifications lorsqu’un véhicule approche de son prochain intervalle d’entretien."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notificações quando um veículo se aproxima do próximo intervalo de manutenção."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Уведомления, когда автомобиль приближается к следующему интервалу обслуживания."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сповіщення, коли авто наближається до наступного інтервалу обслуговування."
+          }
+        }
+      }
     },
     "Odometer" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kilometerstand"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cuentakilómetros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Compteur"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hodômetro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одометр"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одометр"
+          }
+        }
+      }
     },
     "Odometer on the Dashboard" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kilometerstand im Dashboard"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cuentakilómetros en el panel"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Compteur sur le tableau de bord"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hodômetro no painel"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одометр на панели"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одометр на панелі"
+          }
+        }
+      }
     },
     "Off hides the Service button, Service Logs, maintenance alerts and reminders. Your service records are kept and come back when you turn it on again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wenn deaktiviert, werden die Schaltfläche „Wartung“, die Wartungseinträge sowie Wartungshinweise und Erinnerungen ausgeblendet. Ihre Wartungsdaten bleiben erhalten und sind wieder da, sobald Sie die Option erneut aktivieren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Desactivado oculta el botón Servicio, los registros de servicio, las alertas de mantenimiento y los recordatorios. Tus registros de servicio se conservan y vuelven cuando lo actives de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Désactivé, le bouton Entretien, les enregistrements d’entretien, les alertes d’entretien et les rappels sont masqués. Vos données d’entretien sont conservées et reviennent quand vous le réactivez."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Desativado, oculta o botão Manutenção, os registros de manutenção, os alertas e os lembretes. Seus registros de manutenção são mantidos e voltam quando você ativar novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Если выключено, кнопка «Обслуживание», записи об обслуживании, оповещения и напоминания скрываются. Ваши записи сохраняются и вернутся, когда вы снова включите параметр."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Коли вимкнено, кнопка «Обслуговування», записи про обслуговування, сповіщення й нагадування про обслуговування приховані. Ваші записи зберігаються й повертаються, щойно ви знову ввімкнете цю функцію."
+          }
+        }
+      }
     },
     "Off-Peak" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niedertarif"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hora valle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heures creuses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fora de pico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непиковый"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непіковий"
+          }
+        }
+      }
     },
     "Off-peak %@ – %@%@" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niedertarif %1$@ – %2$@%3$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Off-peak %1$@ – %2$@%3$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hora valle %1$@ – %2$@%3$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heures creuses %1$@ – %2$@%3$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fora de pico %1$@ – %2$@%3$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непиковые часы %1$@ – %2$@%3$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непіковий %1$@ – %2$@%3$@"
           }
         }
       }
@@ -14569,121 +15199,1039 @@
       "comment" : "Text describing a time-of-use electricity rate plan.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niedertarif %1$@ • Hochtarif %2$@/kWh"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Off-peak %1$@ • Peak %2$@/kWh"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Valle %1$@ • Punta %2$@/kWh"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heures creuses %1$@ • Pointe %2$@/kWh"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fora de pico %1$@ • Pico %2$@/kWh"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непиковые %1$@ • Пиковые %2$@/kWh"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непіковий %1$@ • Піковий %2$@/kWh"
+          }
         }
       }
     },
     "Off-peak ends" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niedertarif endet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fin de la hora valle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fin des heures creuses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fim do fora de pico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непиковые часы заканчиваются"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непіковий період закінчується"
+          }
+        }
+      }
     },
     "Off-Peak Energy" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niedertarif-Energie"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Energía en hora valle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Énergie en heures creuses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Energia fora de pico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Энергия в непиковые часы"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Енергія в непіковий період"
+          }
+        }
+      }
     },
     "Off-Peak Hours" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niedertarif-Zeiten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Horas valle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plages d’heures creuses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Horário fora de pico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непиковые часы"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Години непікового періоду"
+          }
+        }
+      }
     },
     "Off-peak starts" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niedertarif beginnt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inicio de la hora valle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Début des heures creuses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Início do fora de pico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непиковые часы начинаются"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Непіковий період починається"
+          }
+        }
+      }
     },
     "OK" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ОК"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
+          }
+        }
+      }
     },
     "One borrower fill-up to review" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ein Tankstopp eines Entleihers zu prüfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Un repostaje de prestatario por revisar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Un plein d’emprunteur à vérifier"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Um abastecimento de usuário emprestado para revisar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одна заправка заёмщика для проверки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одна заправка від позичальника для перевірки"
+          }
+        }
+      }
     },
     "Only part of the year" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nur für einen Teil des Jahres"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Solo una parte del año"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Une partie de l’année seulement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apenas parte do ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Только часть года"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Лише частину року"
+          }
+        }
+      }
     },
     "Open %@ in Apple Maps" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ in Apple Maps öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abrir %@ en Apple Maps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ouvrir %@ dans Apple Maps"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abrir %@ no Apple Maps"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Открыть «%@» в Apple Maps"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Відкрити %@ в Apple Maps"
+          }
+        }
+      }
     },
     "Open in Maps" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "In Karten öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abrir en Mapas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ouvrir dans Plans"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abrir no Mapas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Открыть в Картах"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Відкрити в Картах"
+          }
+        }
+      }
     },
     "Opens this log" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Öffnet diesen Eintrag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abre este registro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ouvre cet enregistrement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abre este registro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Открывает эту запись"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Відкриває цей запис"
+          }
+        }
+      }
     },
     "Passport Photo" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passfoto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Foto del pasaporte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Photo du Passport"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Foto do Passport"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Фото Passport"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Фото для Passport"
+          }
+        }
+      }
     },
     "Peak" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hochtarif"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hora punta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pointe"
+          }
+        }
+      }
     },
     "Peak Energy" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hochtarif-Energie"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Energía en hora punta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Énergie en heures pleines"
+          }
+        }
+      }
     },
     "Per-log efficiency measures from the last full tank, so a top-up no longer skews it." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Effizienz pro Eintrag wird ab der letzten vollen Tankfüllung gemessen, sodass ein Nachtanken sie nicht mehr verfälscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La eficiencia de cada registro se mide desde el último depósito lleno, así que un repostaje parcial ya no la distorsiona."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La consommation de chaque entrée se mesure depuis le dernier plein complet, un petit appoint ne la fausse donc plus."
+          }
+        }
+      }
     },
     "Pick from the Pin, Pump and Charger designs in six colors each, or the originals, in Settings › Appearance." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wählen Sie unter Einstellungen › Erscheinungsbild zwischen den Designs „Pin“, „Zapfsäule“ und „Ladestation“ in jeweils sechs Farben oder den Originalen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Elige entre los diseños Pin, Pump y Charger en seis colores cada uno, o los originales, en Ajustes › Apariencia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choisissez parmi les modèles Épingle, Pompe et Chargeur en six couleurs chacun, ou les originaux, dans Réglages › Apparence."
+          }
+        }
+      }
     },
     "Places Remembered" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gemerkte Orte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lugares recordados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lieux mémorisés"
+          }
+        }
+      }
     },
     "Plans are saved on this device. Charges already logged keep the price they were saved with if a plan changes later." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tarife werden auf diesem Gerät gespeichert. Bereits erfasste Ladevorgänge behalten den Preis, mit dem sie gespeichert wurden, auch wenn sich ein Tarif später ändert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los planes se guardan en este dispositivo. Las cargas ya registradas conservan el precio con el que se guardaron si un plan cambia más adelante."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les forfaits sont enregistrés sur cet appareil. Les recharges déjà enregistrées conservent le prix avec lequel elles ont été sauvegardées si un forfait change par la suite."
+          }
+        }
+      }
     },
     "Please provide the fuel volume." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bitte geben Sie die Kraftstoffmenge an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indica el volumen de combustible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Veuillez indiquer le volume de carburant."
+          }
+        }
+      }
     },
     "Please provide the price per unit." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bitte geben Sie den Preis pro Einheit an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indica el precio por unidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Veuillez indiquer le prix unitaire."
+          }
+        }
+      }
     },
     "Plug-In Hybrids & Charger Networks" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plug-in-Hybride & Ladenetzwerke"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Híbridos enchufables y redes de carga"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hybrides rechargeables et réseaux de recharge"
+          }
+        }
+      }
     },
     "Point the camera at a receipt to fill in the price, volume and total, all on device." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Richten Sie die Kamera auf einen Beleg, um Preis, Menge und Gesamtbetrag einzutragen, alles direkt auf dem Gerät."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apunta la cámara a un recibo para rellenar el precio, el volumen y el total, todo en el dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pointez l’appareil photo vers un reçu pour renseigner le prix, le volume et le total, le tout sur l’appareil."
+          }
+        }
+      }
     },
     "Premium Diesel & Consumables" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Premium-Diesel & Verbrauchsmaterial"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Diésel premium y consumibles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Diesel premium et consommables"
+          }
+        }
+      }
     },
     "Present" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heute"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Actualidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aujourd’hui"
+          }
+        }
+      }
     },
     "Previous Vehicle" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vorheriges Fahrzeug"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vehículo anterior"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Véhicule précédent"
+          }
+        }
+      }
     },
     "Price" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preis"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Precio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prix"
+          }
+        }
+      }
     },
     "Price per Unit" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preis pro Einheit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Precio por unidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prix unitaire"
+          }
+        }
+      }
     },
     "Price set by hand - the plan isn't applied." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preis manuell festgelegt – der Tarif wird nicht angewendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Precio establecido a mano: no se aplica el plan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prix saisi manuellement : le forfait n’est pas appliqué."
+          }
+        }
+      }
     },
     "Prices" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preise"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Precios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prix"
+          }
+        }
+      }
     },
     "Prices and totals show in the currency you pick in Settings." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preise und Gesamtbeträge werden in der Währung angezeigt, die Sie in den Einstellungen auswählen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los precios y totales se muestran en la moneda que elijas en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les prix et les totaux s’affichent dans la devise choisie dans Réglages."
+          }
+        }
+      }
     },
     "Prices in Cents" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preise in Cent"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Precios en centavos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prix en centimes"
+          }
+        }
+      }
     },
     "Protect your logs behind Face ID, Touch ID or your passcode." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Schützen Sie Ihre Einträge mit Face ID, Touch ID oder Ihrem Code."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Protege tus registros con Face ID, Touch ID o tu código."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Protégez vos entrées avec Face ID, Touch ID ou votre code."
+          }
+        }
+      }
     },
     "Quicker Fill-Up Entry" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Schnellere Tankstopp-Eingabe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registro de repostajes más rápido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Saisie des pleins plus rapide"
+          }
+        }
+      }
     },
     "Rate Plan" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tarif"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plan de tarifa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Forfait"
+          }
+        }
+      }
     },
     "Rating Is Only on Real Devices" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bewerten nur auf echten Geräten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Las valoraciones solo en dispositivos reales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notation disponible uniquement sur un vrai appareil"
+          }
+        }
+      }
     },
     "Re-price from plan" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Neu nach Tarif bepreisen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recalcular precio según el plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recalculer le prix selon le forfait"
+          }
+        }
+      }
     },
     "Ready for iPhone Duo" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bereit für iPhone Duo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Listo para iPhone Duo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prêt pour l’iPhone Duo"
+          }
+        }
+      }
     },
     "Receipt" : {
 
