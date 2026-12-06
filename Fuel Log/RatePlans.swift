@@ -203,8 +203,8 @@ struct RatePlan: Codable, Identifiable, Equatable {
         for tier in tiers ?? [] {
             if let limit = tier.upToKWh {
                 let size = limit - lower
-                let word = parts.isEmpty ? String(localized: "first") : String(localized: "next")
-                parts.append("\(word) \(Int(size.rounded())) kWh \(RatePlan.priceText(tier.rate))")
+                let kWh = Int(size.rounded()), price = RatePlan.priceText(tier.rate)
+                parts.append(parts.isEmpty ? String(localized: "first \(kWh) kWh \(price)") : String(localized: "next \(kWh) kWh \(price)"))
                 lower = limit
             } else {
                 parts.append(String(localized: "above \(RatePlan.priceText(tier.rate))"))

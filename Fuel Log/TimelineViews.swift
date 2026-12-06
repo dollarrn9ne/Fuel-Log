@@ -121,11 +121,16 @@ struct FlightyStatsGrid: View {
     /// The caption names which figure it is, so the two modes can't be
     /// confused at a glance - "miles tracked" vs "odometer miles".
     private func distanceStat(_ mode: DistanceStatMode) -> (value: String, unit: String) {
+        let isMiles = vehicle.odometerUnit == .miles
         let unit = vehicle.odometerUnit.displayName.lowercased()
         guard let last = vehicle.lastOdometer else { return ("-", unit) }
         switch mode {
-        case .tracked: return ("\(Int(vehicle.totalDistanceLogged).formatted())", String(localized: "\(unit) tracked"))
-        case .odometer: return ("\(Int(last).formatted())", String(localized: "odometer \(unit)"))
+        case .tracked:
+            return ("\(Int(vehicle.totalDistanceLogged).formatted())",
+                    isMiles ? String(localized: "miles tracked") : String(localized: "kilometers tracked"))
+        case .odometer:
+            return ("\(Int(last).formatted())",
+                    isMiles ? String(localized: "odometer miles") : String(localized: "odometer kilometers"))
         }
     }
 

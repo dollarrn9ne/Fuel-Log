@@ -2459,13 +2459,13 @@ struct DashboardSheetContent: View {
                     fillUpEntryMode = .fuel
                     showingAddFillUp = true
                 } label: {
-                    Label("Gas", systemImage: "fuelpump.fill")
+                    Label("Log Fuel", systemImage: "fuelpump.fill")
                 }
                 Button {
                     fillUpEntryMode = .charge
                     showingAddFillUp = true
                 } label: {
-                    Label("Charge", systemImage: "bolt.car.fill")
+                    Label("Log Charge", systemImage: "bolt.car.fill")
                 }
             } label: {
                 fuelPillLabel
