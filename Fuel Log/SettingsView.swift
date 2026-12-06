@@ -554,7 +554,7 @@ struct SettingsView: View {
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.rawValue).tag(theme) } }
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.rawValue).tag($0) } }
             Toggle("Enter Prices in Cents", isOn: $priceEntryInCents)
-            Text("Type pump prices the way they're posted in Australia and New Zealand, e.g. 277.9 for $2.779 per litre. Logs and totals still show dollars.").font(.caption).foregroundStyle(.secondary)
+            Text("Type pump prices the way they're posted in Australia and New Zealand, e.g. 277.9 for $2.779 per liter. Logs and totals still show dollars.").font(.caption).foregroundStyle(.secondary)
             serviceLoggingToggle
             Text("Off hides the Service button, Service Logs, maintenance alerts and reminders. Your service records are kept and come back when you turn it on again.").font(.caption).foregroundStyle(.secondary)
         }

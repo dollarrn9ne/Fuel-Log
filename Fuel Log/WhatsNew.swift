@@ -45,22 +45,22 @@ enum ReleaseNotes {
     /// Newest first.
     static let all: [ReleaseNote] = [
         ReleaseNote(version: "2027.1.1", year: 2026, month: 12, day: 4, items: [
-            ReleaseNoteItem(icon: "app.badge", color: .purple, title: "App Icons", detail: "Pick from the Pin, Pump and Charger designs in six colours each, or the originals, in Settings › Appearance."),
-            ReleaseNoteItem(icon: "gearshape.2.fill", color: .gray, title: "Settings, Reorganised", detail: "A short list of sections like the system Settings app, with Backup & Restore right up front."),
+            ReleaseNoteItem(icon: "app.badge", color: .purple, title: "App Icons", detail: "Pick from the Pin, Pump and Charger designs in six colors each, or the originals, in Settings › Appearance."),
+            ReleaseNoteItem(icon: "gearshape.2.fill", color: .gray, title: "Settings, Reorganized", detail: "A short list of sections like the system Settings app, with Backup & Restore right up front."),
             ReleaseNoteItem(icon: "fuelpump.fill", color: .blue, title: "Fuel-Only Mode", detail: "Turn off Service Logging to hide everything about servicing and gain a second row of stats on the dashboard."),
             ReleaseNoteItem(icon: "gauge.with.dots.needle.67percent", color: .indigo, title: "Odometer on the Dashboard", detail: "Show your car's current odometer instead of the distance the app has tracked."),
             ReleaseNoteItem(icon: "centsign.circle.fill", color: .green, title: "Prices in Cents", detail: "Type pump prices the way they're posted in Australia and New Zealand, like 277.9."),
             ReleaseNoteItem(icon: "mappin.and.ellipse", color: .red, title: "Smarter Location Suggestions", detail: "Your nearest saved stations come first, and duplicates are merged."),
             ReleaseNoteItem(icon: "drop.fill", color: .orange, title: "Premium Diesel & Consumables", detail: "A Premium Diesel grade, plus Spare Fuel, Fluids and Spare Parts service types for long trips."),
             ReleaseNoteItem(icon: "wrench.and.screwdriver.fill", color: .brown, title: "Maintenance Due, Fixed", detail: "A new vehicle no longer shows Maintenance Due before its first interval is up."),
-            ReleaseNoteItem(icon: "calendar.badge.clock", color: .orange, title: "More Maintenance Schedules", detail: "Add schedules for tyres, brakes or inspections alongside the oil-change interval. Each resets when you log that service, and the dashboard says which is due."),
+            ReleaseNoteItem(icon: "calendar.badge.clock", color: .orange, title: "More Maintenance Schedules", detail: "Add schedules for tires, brakes or inspections alongside the oil-change interval. Each resets when you log that service, and the dashboard says which is due."),
             ReleaseNoteItem(icon: "person.2.fill", color: .green, title: "Shared Fill-Ups, Reviewed", detail: "Fill-ups a borrower logs through your share link now reach your account with the grade, who logged it and a map pin, and wait for you to accept them. Shared Vehicles shows when Fuel Log last checked."),
             ReleaseNoteItem(icon: "iphone.gen3", color: .teal, title: "iPhone Duo", detail: "Map buttons stay clear of the status cluster even with Now Playing showing, and the dashboard pill and icon column line up properly."),
         ]),
         ReleaseNote(version: "2026.10.23", year: 2026, month: 10, day: 23, items: [
             ReleaseNoteItem(icon: "bolt.fill", color: .orange, title: "Tiered & Seasonal Rate Plans", detail: "Home charging plans can step by usage tier or apply only in certain months, with a default plan per vehicle."),
             ReleaseNoteItem(icon: "drop.triangle.fill", color: .cyan, title: "AdBlue / DEF Refill Reminder", detail: "Fuel Log predicts when the tank will run low and reminds you ahead of time."),
-            ReleaseNoteItem(icon: "map.fill", color: .green, title: "Stops Open in Apple Maps", detail: "Tap a stop's pop-up to open it in Maps, and recentre the map with one tap."),
+            ReleaseNoteItem(icon: "map.fill", color: .green, title: "Stops Open in Apple Maps", detail: "Tap a stop's pop-up to open it in Maps, and recenter the map with one tap."),
             ReleaseNoteItem(icon: "square.and.arrow.down.fill", color: .blue, title: "Fuller CSV Export & Import", detail: "Each vehicle's own settings and every stop's coordinates travel with the file, and imported stops without a pin are looked up."),
             ReleaseNoteItem(icon: "exclamationmark.triangle.fill", color: .yellow, title: "Full Tank Check", detail: "Fill-ups marked full that are far smaller than usual are flagged."),
             ReleaseNoteItem(icon: "iphone.gen3", color: .teal, title: "iPhone Duo Polish", detail: "Book mode, Split View panes and the dashboard pill all fit the foldable's displays."),

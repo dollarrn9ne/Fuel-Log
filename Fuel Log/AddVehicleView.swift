@@ -247,7 +247,7 @@ struct AddVehicleView: View {
                 } header: {
                     Text("More Schedules")
                 } footer: {
-                    Text("Tyres, brakes, inspections and the like, alongside the main interval above. Each schedule resets when you log a service of its type, and the dashboard flags whichever comes due first.")
+                    Text("Tires, brakes, inspections and the like, alongside the main interval above. Each schedule resets when you log a service of its type, and the dashboard flags whichever comes due first.")
                 }
             }
         }
