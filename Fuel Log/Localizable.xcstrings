@@ -18715,6 +18715,12 @@
             "value" : "Ajustes e unidades"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Настройки и единицы"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -18747,6 +18753,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ajustes reorganizados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Настройки: новая структура"
           }
         },
         "uk" : {
@@ -18783,6 +18795,12 @@
             "value" : "Ajustes…"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Настройки…"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -18815,6 +18833,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Compartilhar %@ para registro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поделиться: %@ — для записи заправок"
           }
         },
         "uk" : {
@@ -18851,6 +18875,12 @@
             "value" : "Compartilhe um veículo pelo painel dele para que alguém possa registrar abastecimentos nele."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поделитесь автомобилем с его панели, чтобы другой человек мог записывать для него заправки."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -18883,6 +18913,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Compartilhe um link de veículo para que um usuário emprestado registre abastecimentos por um App Clip, sem instalar o app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поделитесь ссылкой на автомобиль, чтобы заёмщик мог записывать заправки в App Clip без установки приложения."
           }
         },
         "uk" : {
@@ -18919,6 +18955,12 @@
             "value" : "Compartilhe um veículo para que quem o pegar emprestado registre abastecimentos pelo App Clip, e os registros sejam sincronizados com você. Gerencie ou revogue seus links compartilhados aqui."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поделитесь автомобилем, чтобы тот, кто его одолжил, мог записывать заправки в App Clip, а его записи синхронизировались с вами. Здесь можно управлять ссылками для общего доступа или отзывать их."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -18951,6 +18993,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Compartilhado em %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Доступ открыт: %@"
           }
         },
         "uk" : {
@@ -18987,6 +19035,12 @@
             "value" : "Abastecimentos compartilhados, revisados"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Общие заправки: проверка перед добавлением"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19019,6 +19073,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Veículos Compartilhados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Общие автомобили"
           }
         },
         "uk" : {
@@ -19055,6 +19115,12 @@
             "value" : "Mostrar mapa de satélite"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показать спутниковую карту"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19087,6 +19153,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Mostrar mapa padrão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показать стандартную карту"
           }
         },
         "uk" : {
@@ -19123,6 +19195,12 @@
             "value" : "Mostrar tela de boas-vindas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показать экран приветствия"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19155,6 +19233,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Mostra o hodômetro atual do seu carro em vez da distância registrada pelo app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показывать текущие показания одометра автомобиля вместо расстояния, отслеженного приложением."
           }
         },
         "uk" : {
@@ -19191,6 +19275,12 @@
             "value" : "Mostrando o preço com que esta recarga foi salva."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показана цена, с которой была сохранена эта зарядка."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19225,6 +19315,12 @@
             "value" : "Cartão do painel mais simples"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Более простая плашка панели"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19257,6 +19353,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Siri e Atalhos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri и Быстрые команды"
           }
         },
         "uk" : {
@@ -19295,6 +19397,12 @@
             "value" : "Pouco para um tanque cheio. Abastecimento parcial?"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Маловато для полного бака — неполная заправка?"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19327,6 +19435,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Lembretes inteligentes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Умные напоминания"
           }
         },
         "uk" : {
@@ -19363,6 +19477,12 @@
             "value" : "Sugestões de local mais inteligentes"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Более точные подсказки мест"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19395,6 +19515,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Algo deu errado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Что-то пошло не так."
           }
         },
         "uk" : {
@@ -19431,6 +19557,12 @@
             "value" : "Painéis do Split View"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Панели Split View"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19463,6 +19595,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Data inicial"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дата начала"
           }
         },
         "uk" : {
@@ -19499,6 +19637,12 @@
             "value" : "Paradas abrem no Apple Maps"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Остановки открываются в Apple Maps"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19533,6 +19677,12 @@
             "value" : "Apoiar o desenvolvedor"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поддержать разработчика"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -19542,79 +19692,682 @@
       }
     },
     "Sync Now" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jetzt synchronisieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sincronizar ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Synchroniser maintenant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sincronizar agora"
+          }
+        }
+      }
     },
     "Tap + to log your first trip for %@." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tippen Sie auf +, um Ihre erste Fahrt für %@ zu erfassen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toca + para registrar tu primer viaje de %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Touchez + pour enregistrer votre premier trajet pour %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toque em + para registrar a primeira viagem de %@."
+          }
+        }
+      }
     },
     "Tap a stop's pop-up to open it in Maps, and recenter the map with one tap." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tippen Sie auf das Pop-up eines Stopps, um ihn in Karten zu öffnen, und zentrieren Sie die Karte mit einem Tipp neu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toca la ventana emergente de una parada para abrirla en Mapas y recentra el mapa con un solo toque."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Touchez la bulle d’un arrêt pour l’ouvrir dans Plans, et recentrez la carte d’une simple touche."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toque no pop-up de uma parada para abri-la no Mapas e recentralize o mapa com um toque."
+          }
+        }
+      }
     },
     "Tap anywhere to manually drop a pin" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tippen Sie irgendwo hin, um manuell eine Markierung zu setzen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toca en cualquier lugar para colocar un pin manualmente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Touchez n’importe où pour placer manuellement un repère"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toque em qualquer lugar para soltar um pino manualmente"
+          }
+        }
+      }
     },
     "Tap to accept or discard them." : {
       "comment" : "A description of a banner that appears in the dashboard. The argument is the number of fill-ups waiting for the owner to accept or discard.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tippen, um sie zu bestätigen oder zu verwerfen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toca para aceptarlos o descartarlos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Touchez pour les accepter ou les ignorer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toque para aceitá-los ou descartá-los."
+          }
+        }
+      }
     },
     "Tax Report" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Steuerbericht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informe fiscal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rapport fiscal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Relatório fiscal"
+          }
+        }
+      }
     },
     "Tax Report Export" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Steuerbericht-Export"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Exportación del informe fiscal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Export du rapport fiscal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Exportação do relatório fiscal"
+          }
+        }
+      }
     },
     "Tax Report…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Steuerbericht …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informe fiscal…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rapport fiscal…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Relatório fiscal…"
+          }
+        }
+      }
     },
     "Thank you for your support!" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vielen Dank für Ihre Unterstützung!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "¡Gracias por tu apoyo!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Merci pour votre soutien !"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Obrigado pelo seu apoio!"
+          }
+        }
+      }
     },
     "Thank you for your support. Without you, this wouldn't be possible." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vielen Dank für Ihre Unterstützung. Ohne Sie wäre das nicht möglich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gracias por tu apoyo. Sin ti, esto no sería posible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Merci pour votre soutien. Sans vous, rien de tout cela ne serait possible."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Obrigado pelo seu apoio. Sem você, isso não seria possível."
+          }
+        }
+      }
     },
     "The app could not load your saved data. This might be due to a schema mismatch or CloudKit error." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die App konnte Ihre gespeicherten Daten nicht laden. Möglicherweise liegt ein Schemakonflikt oder ein CloudKit-Fehler vor."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La app no pudo cargar tus datos guardados. Puede deberse a una incompatibilidad de esquema o a un error de CloudKit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "L’app n’a pas pu charger vos données enregistrées. Cela peut venir d’une incompatibilité de schéma ou d’une erreur CloudKit."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O app não conseguiu carregar seus dados salvos. Isso pode ser causado por uma incompatibilidade de esquema ou por um erro do CloudKit."
+          }
+        }
+      }
     },
     "The app lock behaves correctly when returning to Fuel Log." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die App-Sperre verhält sich beim Zurückkehren zu Fuel Log korrekt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El bloqueo de la app funciona correctamente al volver a Fuel Log."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le verrouillage de l’app fonctionne correctement lorsque vous revenez dans Fuel Log."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O bloqueio do app agora funciona corretamente ao voltar para o Fuel Log."
+          }
+        }
+      }
     },
     "The App Store rating prompt doesn't appear in the Simulator. Run Fuel Log on a real iPhone to rate and review." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Bewertungsaufforderung des App Store erscheint nicht im Simulator. Starten Sie Fuel Log auf einem echten iPhone, um eine Bewertung abzugeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El aviso de valoración de la App Store no aparece en el simulador. Ejecuta Fuel Log en un iPhone real para valorar y escribir una reseña."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La demande d’évaluation de l’App Store n’apparaît pas dans le simulateur. Lancez Fuel Log sur un vrai iPhone pour noter l’app et laisser un avis."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O pedido de avaliação da App Store não aparece no Simulador. Execute o Fuel Log em um iPhone real para avaliar e comentar."
+          }
+        }
+      }
     },
     "The backup file could not be read. It may be corrupted." : {
       "comment" : "Error message when a backup file cannot be read.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Backup-Datei konnte nicht gelesen werden. Möglicherweise ist sie beschädigt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se pudo leer el archivo de copia de seguridad. Puede que esté dañado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le fichier de sauvegarde n’a pas pu être lu. Il est peut-être corrompu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não foi possível ler o arquivo de backup. Ele pode estar corrompido."
+          }
+        }
+      }
     },
     "The dashboard sits beside the map in wide windows, Settings gets a sidebar, and Trends & Charts fill the screen." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "In breiten Fenstern erscheint das Dashboard neben der Karte, die Einstellungen erhalten eine Seitenleiste, und Trends & Diagramme füllen den Bildschirm."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "En ventanas anchas, el panel se sitúa junto al mapa, Ajustes tiene una barra lateral y Tendencias y gráficos ocupan toda la pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dans les fenêtres larges, le tableau de bord se place à côté de la carte, les réglages disposent d’une barre latérale, et Tendances et graphiques occupent tout l’écran."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Em janelas largas, o painel fica ao lado do mapa, os Ajustes ganham uma barra lateral e Tendências e Gráficos ocupam a tela inteira."
+          }
+        }
+      }
     },
     "The fill-up form moves focus between fields so you can type straight through." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Das Tankstopp-Formular springt zwischen den Feldern weiter, sodass Sie in einem Zug durchtippen können."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El formulario de repostaje pasa el foco de un campo a otro para que puedas escribir de corrido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le formulaire de plein passe automatiquement d’un champ à l’autre pour vous permettre de saisir sans interruption."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O formulário de abastecimento passa o foco de um campo para o outro, para você digitar tudo de uma vez."
+          }
+        }
+      }
     },
     "The latest top-up didn't fill the tank, so the level can't be estimated." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der letzte Nachfüllvorgang hat den Tank nicht gefüllt, daher lässt sich der Füllstand nicht schätzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El último repostaje no llenó el depósito, así que no se puede estimar el nivel."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le dernier complément n’a pas rempli le réservoir ; le niveau ne peut donc pas être estimé."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O último abastecimento não encheu o tanque, então não é possível estimar o nível."
+          }
+        }
+      }
     },
     "The passport card and monthly recap were removed to make room for the reports that followed." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Passkarte und der Monatsrückblick wurden entfernt, um Platz für die nachfolgenden Berichte zu schaffen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se quitaron la tarjeta de pasaporte y el resumen mensual para dejar sitio a los informes que llegaron después."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La carte Passeport et le récapitulatif mensuel ont été retirés pour laisser la place aux rapports qui ont suivi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O cartão de passaporte e o resumo mensal foram removidos para dar espaço aos relatórios que vieram depois."
+          }
+        }
+      }
     },
     "The price per kWh rises as the household's monthly use passes each limit. The last tier covers everything above. Swipe a tier to remove it." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der Preis pro kWh steigt, sobald der monatliche Verbrauch des Haushalts die jeweilige Grenze überschreitet. Die letzte Stufe gilt für alles darüber. Wischen Sie eine Stufe zur Seite, um sie zu entfernen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El precio por kWh sube a medida que el consumo mensual del hogar supera cada límite. El último nivel cubre todo lo que exceda. Desliza un nivel para eliminarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le prix du kWh augmente à mesure que la consommation mensuelle du foyer dépasse chaque seuil. Le dernier palier couvre tout ce qui se situe au-dessus. Balayez un palier pour le supprimer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O preço por kWh sobe conforme o consumo mensal da casa ultrapassa cada limite. A última faixa cobre tudo o que passar disso. Deslize uma faixa para removê-la."
+          }
+        }
+      }
     },
     "The saved copy couldn't be restored. It's been kept, so Fuel Log will offer it again next time you open the app." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die gesicherte Kopie konnte nicht wiederhergestellt werden. Sie wurde aufbewahrt, sodass Fuel Log sie Ihnen beim nächsten Öffnen der App erneut anbietet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se pudo restaurar la copia guardada. Se ha conservado, así que Fuel Log volverá a ofrecértela la próxima vez que abras la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La copie enregistrée n’a pas pu être restaurée. Elle a été conservée : Fuel Log vous la proposera de nouveau à la prochaine ouverture de l’app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não foi possível restaurar a cópia salva. Ela foi mantida, e o Fuel Log vai oferecê-la novamente na próxima vez que você abrir o app."
+          }
+        }
+      }
     },
     "Theme" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Design"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tema"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Thème"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tema"
+          }
+        }
+      }
     },
     "There are no logs for this vehicle." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Für dieses Fahrzeug gibt es keine Einträge."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No hay registros de este vehículo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aucun enregistrement pour ce véhicule."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não há registros para este veículo."
+          }
+        }
+      }
     },
     "This backup file is not supported by this version of Fuel Log." : {
       "comment" : "Error message when a backup file is not supported by the current version of the app.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Diese Backup-Datei wird von dieser Version von Fuel Log nicht unterstützt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Esta versión de Fuel Log no es compatible con este archivo de copia de seguridad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ce fichier de sauvegarde n’est pas pris en charge par cette version de Fuel Log."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este arquivo de backup não é compatível com esta versão do Fuel Log."
+          }
+        }
+      }
     },
     "This device doesn't let apps change their icon." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dieses Gerät erlaubt Apps nicht, ihr Symbol zu ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este dispositivo no permite que las apps cambien su icono."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cet appareil ne permet pas aux apps de changer leur icône."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este dispositivo não permite que apps alterem o próprio ícone."
+          }
+        }
+      }
     },
     "This will permanently delete all vehicles, trips, categories, and logs. This action cannot be undone." : {
 
@@ -19702,7 +20455,32 @@
 
     },
     "TRIP LOGS" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "FAHRTEINTRÄGE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "REGISTROS DE VIAJES"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ENREGISTREMENTS DE TRAJETS"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "REGISTROS DE VIAGEM"
+          }
+        }
+      }
     },
     "Trips" : {
 
