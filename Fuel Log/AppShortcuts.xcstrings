@@ -58,6 +58,28 @@
               "Adicionar uma recarga no ${applicationName}"
             ]
           }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Записать топливо в ${applicationName}",
+              "Добавить заправку в ${applicationName}",
+              "Записать бензин в ${applicationName}",
+              "Добавить зарядку в ${applicationName}"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Записати пальне в ${applicationName}",
+              "Додати заправку в ${applicationName}",
+              "Записати бензин у ${applicationName}",
+              "Додати зарядку в ${applicationName}"
+            ]
+          }
         }
       }
     },
@@ -111,6 +133,26 @@
               "Registrar um serviço no ${applicationName}",
               "Adicionar manutenção no ${applicationName}",
               "Registrar uma troca de óleo no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Записать обслуживание в ${applicationName}",
+              "Добавить ТО в ${applicationName}",
+              "Записать замену масла в ${applicationName}"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Записати обслуговування в ${applicationName}",
+              "Додати технічне обслуговування в ${applicationName}",
+              "Записати заміну оливи в ${applicationName}"
             ]
           }
         }

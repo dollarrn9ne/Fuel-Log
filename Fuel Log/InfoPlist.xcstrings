@@ -34,6 +34,18 @@
             "state" : "machine_translated",
             "value" : "Fuel Log"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
         }
       }
     },
@@ -66,6 +78,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Log"
@@ -106,6 +130,18 @@
             "state" : "machine_translated",
             "value" : "Usada para escanear recibos e extrair os dados de combustível localmente, sem que saiam do seu dispositivo."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Используется для сканирования чеков и извлечения данных о топливе локально, без передачи за пределы вашего устройства."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Використовується для сканування чеків і локального отримання даних про пальне без передавання їх за межі вашого пристрою."
+          }
         }
       }
     },
@@ -141,6 +177,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "O Fuel Log usa biometria para manter seus registros seguros"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log использует биометрию для защиты ваших записей."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log використовує біометрію, щоб захищати ваші записи."
           }
         }
       }
@@ -178,6 +226,18 @@
             "state" : "machine_translated",
             "value" : "© 2026 Motosung. Todos os direitos reservados."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "© 2026 Motosung. Все права защищены."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "© 2026 Motosung. Усі права захищено."
+          }
         }
       }
     },
@@ -213,6 +273,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "O Fuel Log usa sua localização para encontrar postos de gasolina e centros de serviço próximos e preencher automaticamente dados de pins anteriores"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log использует ваше местоположение, чтобы находить ближайшие АЗС и сервисные центры и автоматически подставлять данные из прежних отметок на карте."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log використовує ваше місцеперебування, щоб знаходити найближчі АЗС і сервісні центри та автоматично підставляти дані з попередніх міток."
           }
         }
       }

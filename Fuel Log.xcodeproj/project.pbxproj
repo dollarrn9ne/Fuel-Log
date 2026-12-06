@@ -353,6 +353,8 @@
 				de,
 				fr,
 				"pt-BR",
+				uk,
+				ru,
 			);
 			mainGroup = 773D39892F630BD30016115D;
 			minimizedProjectReferenceProxies = 1;

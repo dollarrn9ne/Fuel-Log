@@ -34,6 +34,18 @@
             "state" : "machine_translated",
             "value" : "Widget do Fuel Log"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Виджет Fuel Log"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
         }
       }
     },
@@ -69,6 +81,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Widget do Fuel Log"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Виджет Fuel Log"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
           }
         }
       }

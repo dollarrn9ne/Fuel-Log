@@ -34,6 +34,18 @@
             "state" : "machine_translated",
             "value" : "Fuel Log"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
         }
       }
     },
@@ -70,6 +82,18 @@
             "state" : "machine_translated",
             "value" : "FuelLogAppClip"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
         }
       }
     },
@@ -105,6 +129,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "O Fuel Log usa sua localização para fixar o abastecimento que você registra no posto, no mapa do proprietário."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log использует ваше местоположение, чтобы заправка, которую вы записываете, была отмечена на карте владельца на нужной АЗС."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log використовує ваше місцеперебування, щоб заправку, яку ви записуєте, було позначено на АЗС на мапі власника."
           }
         }
       }

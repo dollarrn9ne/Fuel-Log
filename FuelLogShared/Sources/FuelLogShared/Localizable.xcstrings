@@ -28,6 +28,18 @@
             "state" : "machine_translated",
             "value" : " ou "
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : " или "
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : " або "
+          }
         }
       }
     },
@@ -57,6 +69,72 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%lld meses"
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld месяца"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld месяцев"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld месяц"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld месяца"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld месяцев"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld місяці"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld місяців"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld місяць"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld місяця"
+                }
+              }
+            }
           }
         }
       }
@@ -88,6 +166,18 @@
             "state" : "machine_translated",
             "value" : "1 mês"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 месяц"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 місяць"
+          }
         }
       }
     },
@@ -117,6 +207,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "AdBlue / Arla"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "AdBlue / DEF"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "AdBlue / DEF"
           }
         }
       }
@@ -148,6 +250,18 @@
             "state" : "machine_translated",
             "value" : "Todo o período"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всё время"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Весь час"
+          }
         }
       }
     },
@@ -177,6 +291,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Detectar automaticamente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Определять автоматически"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Автовизначення"
           }
         }
       }
@@ -208,6 +334,18 @@
             "state" : "machine_translated",
             "value" : "Bateria"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Аккумулятор"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Акумулятор"
+          }
         }
       }
     },
@@ -237,6 +375,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Freios"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тормоза"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Гальма"
           }
         }
       }
@@ -268,6 +418,18 @@
             "state" : "machine_translated",
             "value" : "Personalizado"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Другое"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Власний"
+          }
         }
       }
     },
@@ -297,6 +459,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Escuro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тёмная"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Темна"
           }
         }
       }
@@ -328,6 +502,18 @@
             "state" : "machine_translated",
             "value" : "DC rápido"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Быстрая DC"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Швидка DC"
+          }
         }
       }
     },
@@ -358,6 +544,18 @@
             "state" : "machine_translated",
             "value" : "Diesel"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дизель"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дизель"
+          }
         }
       }
     },
@@ -384,6 +582,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "E85"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "E85"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "E85"
@@ -418,6 +628,18 @@
             "state" : "machine_translated",
             "value" : "Elétrico (EV)"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Электро (EV)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Електро (EV)"
+          }
         }
       }
     },
@@ -447,6 +669,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "A cada %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Интервал: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кожні %@"
           }
         }
       }
@@ -478,6 +712,18 @@
             "state" : "machine_translated",
             "value" : "Flex (E85)"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Flex-Fuel (E85)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Flex-Fuel (E85)"
+          }
         }
       }
     },
@@ -508,6 +754,18 @@
             "state" : "machine_translated",
             "value" : "Fluidos"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Жидкости"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Рідини"
+          }
         }
       }
     },
@@ -534,6 +792,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuelio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuelio"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuelio"
@@ -568,6 +838,18 @@
             "state" : "machine_translated",
             "value" : "Fuelly"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuelly"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuelly"
+          }
         }
       }
     },
@@ -597,6 +879,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Galões"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Галлоны"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Галони"
           }
         }
       }
@@ -628,6 +922,18 @@
             "state" : "machine_translated",
             "value" : "Gasolina"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бензин"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бензин"
+          }
         }
       }
     },
@@ -657,6 +963,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Geral"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Общее"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Загальне"
           }
         }
       }
@@ -688,6 +1006,18 @@
             "state" : "machine_translated",
             "value" : "Casa"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дома"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вдома"
+          }
         }
       }
     },
@@ -717,6 +1047,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Inspeção"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Техосмотр"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Техогляд"
           }
         }
       }
@@ -748,6 +1090,18 @@
             "state" : "machine_translated",
             "value" : "Quilômetros"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Километры"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кілометри"
+          }
         }
       }
     },
@@ -776,6 +1130,18 @@
             "state" : "machine_translated",
             "value" : "km/kWh"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "km/kWh"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "km/kWh"
+          }
         }
       }
     },
@@ -800,6 +1166,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "km/L"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "km/L"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "km/L"
@@ -834,6 +1212,18 @@
             "state" : "machine_translated",
             "value" : "kWh"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
         }
       }
     },
@@ -860,6 +1250,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "L/100 km"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "L/100 km"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "L/100 km"
@@ -894,6 +1296,18 @@
             "state" : "machine_translated",
             "value" : "Claro"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Светлая"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Світла"
+          }
         }
       }
     },
@@ -924,6 +1338,18 @@
             "state" : "machine_translated",
             "value" : "Litros"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Литры"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Літри"
+          }
         }
       }
     },
@@ -948,6 +1374,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "mi/kWh"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "mi/kWh"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "mi/kWh"
@@ -982,6 +1420,18 @@
             "state" : "machine_translated",
             "value" : "Intermediária"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Средний"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Середній клас"
+          }
         }
       }
     },
@@ -1008,6 +1458,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MileIQ"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MileIQ"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "MileIQ"
@@ -1042,6 +1504,18 @@
             "state" : "machine_translated",
             "value" : "Milhas"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Мили"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Милі"
+          }
         }
       }
     },
@@ -1072,6 +1546,18 @@
             "state" : "machine_translated",
             "value" : "Mês"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Месяц"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Місяць"
+          }
         }
       }
     },
@@ -1098,6 +1584,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MPG (UK)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MPG (UK)"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "MPG (UK)"
@@ -1132,6 +1630,18 @@
             "state" : "machine_translated",
             "value" : "MPG (US)"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MPG (US)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MPG (US)"
+          }
         }
       }
     },
@@ -1161,6 +1671,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nenhum intervalo definido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Интервал не задан"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Інтервал не задано"
           }
         }
       }
@@ -1192,6 +1714,18 @@
             "state" : "machine_translated",
             "value" : "Troca de óleo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Замена масла"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заміна оливи"
+          }
         }
       }
     },
@@ -1221,6 +1755,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Outro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Другое"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Інше"
           }
         }
       }
@@ -1252,6 +1798,18 @@
             "state" : "machine_translated",
             "value" : "Híbrido plug-in (PHEV)"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Плагин-гибрид (PHEV)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Плагін-гібрид (PHEV)"
+          }
         }
       }
     },
@@ -1281,6 +1839,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Premium"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Премиум"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Преміум"
           }
         }
       }
@@ -1312,6 +1882,18 @@
             "state" : "machine_translated",
             "value" : "Diesel premium"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Премиальное дизельное топливо"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Преміальне дизельне паливо"
+          }
         }
       }
     },
@@ -1341,6 +1923,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Público nível 2"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Публичная, уровень 2"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Публічна, рівень 2"
           }
         }
       }
@@ -1372,6 +1966,18 @@
             "state" : "machine_translated",
             "value" : "Comum"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Обычный"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Звичайний"
+          }
         }
       }
     },
@@ -1401,6 +2007,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Viagem de carro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поездка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Подорож"
           }
         }
       }
@@ -1432,6 +2050,18 @@
             "state" : "machine_translated",
             "value" : "Tipo de serviço"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вид обслуживания"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тип обслуговування"
+          }
         }
       }
     },
@@ -1461,6 +2091,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Faça login no iCloud neste dispositivo para ativar o backup."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Войдите в iCloud на этом устройстве, чтобы включить резервное копирование."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Увійдіть в iCloud на цьому пристрої, щоб увімкнути резервне копіювання."
           }
         }
       }
@@ -1492,6 +2134,18 @@
             "state" : "machine_translated",
             "value" : "Combustível reserva"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запасное топливо"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запасне пальне"
+          }
         }
       }
     },
@@ -1521,6 +2175,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Peças de reposição"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запчасти"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запчастини"
           }
         }
       }
@@ -1552,6 +2218,18 @@
             "state" : "machine_translated",
             "value" : "Sistema"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Системная"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Системна"
+          }
         }
       }
     },
@@ -1581,6 +2259,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Pneus"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Шины"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Шини"
           }
         }
       }
@@ -1612,6 +2302,18 @@
             "state" : "machine_translated",
             "value" : "Verificando sua conexão com o iCloud…"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Проверка подключения к iCloud…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Перевірка вашого підключення до iCloud…"
+          }
         }
       }
     },
@@ -1641,6 +2343,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Год"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Рік"
           }
         }
       }
@@ -1672,6 +2386,18 @@
             "state" : "machine_translated",
             "value" : "Seus dados estão sendo sincronizados agora."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваши данные синхронизируются прямо сейчас."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваші дані синхронізуються просто зараз."
+          }
         }
       }
     },
@@ -1701,6 +2427,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Seus registros são sincronizados de forma segura e automática entre seus dispositivos Apple em segundo plano."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваши записи надёжно и автоматически синхронизируются между вашими устройствами Apple в фоновом режиме."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваші записи безпечно й автоматично синхронізуються між вашими пристроями Apple у фоновому режимі."
           }
         }
       }

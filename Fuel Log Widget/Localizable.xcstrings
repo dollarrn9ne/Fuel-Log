@@ -26,6 +26,18 @@
             "state" : "machine_translated",
             "value" : "-"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "-"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "-"
+          }
         }
       }
     },
@@ -50,6 +62,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@"
@@ -88,6 +112,18 @@
             "state" : "machine_translated",
             "value" : "%@ %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ %@"
+          }
         }
       }
     },
@@ -115,6 +151,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@ de atraso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Просрочено: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Прострочено: %@"
           }
         }
       }
@@ -144,6 +192,18 @@
             "state" : "machine_translated",
             "value" : "%@ este mês"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ за месяц"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ цього місяця"
+          }
         }
       }
     },
@@ -171,6 +231,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Faltam %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Осталось %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Залишилось %@"
           }
         }
       }
@@ -206,6 +278,18 @@
             "state" : "machine_translated",
             "value" : "%@%@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@%@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@%@"
+          }
         }
       }
     },
@@ -230,6 +314,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%lld"
@@ -360,6 +456,78 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld дня назад"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld дней назад"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld день назад"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld дня назад"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld дн. назад"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld дні тому"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld днів тому"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld день тому"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld дня тому"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld днів тому"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -416,6 +584,18 @@
             "state" : "machine_translated",
             "value" : "Um gráfico de linha da sua eficiência recente de combustível."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Мини-график расхода топлива за последнее время."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Міні-графік вашої нещодавньої витрати пального."
+          }
         }
       }
     },
@@ -443,6 +623,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Adicione um veículo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добавьте автомобиль"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додайте авто"
           }
         }
       }
@@ -472,6 +664,18 @@
             "state" : "machine_translated",
             "value" : "Adicione um veículo para ver a manutenção."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добавьте автомобиль, чтобы видеть обслуживание."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додайте авто, щоб бачити обслуговування."
+          }
         }
       }
     },
@@ -499,6 +703,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Adicione um veículo para ver sua garagem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добавьте автомобиль, чтобы увидеть гараж."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додайте авто, щоб бачити свій гараж."
           }
         }
       }
@@ -528,6 +744,18 @@
             "state" : "machine_translated",
             "value" : "Adicione um veículo."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добавьте автомобиль."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додайте авто."
+          }
         }
       }
     },
@@ -556,6 +784,18 @@
             "state" : "machine_translated",
             "value" : "Tudo em dia"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всё в порядке"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Усе гаразд"
+          }
         }
       }
     },
@@ -583,6 +823,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Escolha qual veículo exibir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выберите автомобиль для отображения."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Виберіть, яке авто показувати."
           }
         }
       }
@@ -668,6 +920,18 @@
             "state" : "machine_translated",
             "value" : "Vence"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Срок"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Термін"
+          }
         }
       }
     },
@@ -695,6 +959,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Eficiência"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ефективність"
           }
         }
       }
@@ -724,6 +1000,18 @@
             "state" : "machine_translated",
             "value" : "Tendência de eficiência"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Динамика расхода"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тренд ефективності"
+          }
         }
       }
     },
@@ -751,6 +1039,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Gasto mensal, eficiência e status de manutenção de cada veículo num relance."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расходы за месяц, расход топлива и статус обслуживания каждого автомобиля."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Місячні витрати, ефективність і стан обслуговування кожного авто з першого погляду."
           }
         }
       }
@@ -780,6 +1080,18 @@
             "state" : "machine_translated",
             "value" : "Abastecer"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправка"
+          }
         }
       }
     },
@@ -807,6 +1119,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Abastecido %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправка: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправлено %@"
           }
         }
       }
@@ -836,6 +1160,18 @@
             "state" : "machine_translated",
             "value" : "Combustível e aditivos"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Топливо и присадки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пальне й присадки"
+          }
         }
       }
     },
@@ -863,6 +1199,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Abastecimento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправка топливом"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправка пальним"
           }
         }
       }
@@ -892,6 +1240,18 @@
             "state" : "machine_translated",
             "value" : "Abastecido %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправлено: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправлено %@"
+          }
         }
       }
     },
@@ -919,6 +1279,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Garagem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Гараж"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Гараж"
           }
         }
       }
@@ -948,6 +1320,18 @@
             "state" : "machine_translated",
             "value" : "Resumo da garagem"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сводка по гаражу"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Підсумок гаража"
+          }
         }
       }
     },
@@ -975,6 +1359,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Há quanto tempo você abasteceu pela última vez."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сколько времени прошло с последней заправки."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Скільки часу минуло з останньої заправки."
           }
         }
       }
@@ -1004,6 +1400,18 @@
             "state" : "machine_translated",
             "value" : "Último abastecimento"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последняя заправка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Остання заправка"
+          }
         }
       }
     },
@@ -1031,6 +1439,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Último preço"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последняя цена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Остання ціна"
           }
         }
       }
@@ -1060,6 +1480,18 @@
             "state" : "machine_translated",
             "value" : "Último preço / Gasto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последняя цена / расходы"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Остання ціна / витрати"
+          }
         }
       }
     },
@@ -1087,6 +1519,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Registre alguns abastecimentos com tanque cheio para ver a tendência."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишите несколько заправок до полного бака, чтобы увидеть динамику."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишіть кілька заправок до повного бака, щоб побачити тенденцію."
           }
         }
       }
@@ -1116,6 +1560,18 @@
             "state" : "machine_translated",
             "value" : "Registre um abastecimento para ver o preço."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишите заправку, чтобы увидеть цену."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишіть заправку, щоб побачити ціну."
+          }
         }
       }
     },
@@ -1143,6 +1599,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Registre um abastecimento com a leitura do odômetro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишите заправку с показанием одометра."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишіть заправку з показаннями одометра."
           }
         }
       }
@@ -1172,6 +1640,18 @@
             "state" : "machine_translated",
             "value" : "Registrar abastecimento"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать заправку"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записати заправку"
+          }
         }
       }
     },
@@ -1199,6 +1679,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Registre dois tanques cheios"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишите два полных бака"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишіть два повні баки"
           }
         }
       }
@@ -1228,6 +1720,18 @@
             "state" : "machine_translated",
             "value" : "Registre dois abastecimentos com tanque cheio para ver a eficiência."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишите две заправки до полного бака, чтобы увидеть расход топлива."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запишіть дві заправки до повного бака, щоб побачити витрату."
+          }
         }
       }
     },
@@ -1255,6 +1759,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Manutenção pendente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Скоро обслуживание"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Потрібне обслуговування"
           }
         }
       }
@@ -1312,6 +1828,18 @@
             "state" : "machine_translated",
             "value" : "Gasto mensal"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расходы за месяц"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрати за місяць"
+          }
         }
       }
     },
@@ -1340,6 +1868,18 @@
             "state" : "machine_translated",
             "value" : "Próxima manutenção"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Следующее обслуживание"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Наступне обслуговування"
+          }
         }
       }
     },
@@ -1367,6 +1907,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sem eficiência ainda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расхода пока нет"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрати ще немає"
           }
         }
       }
@@ -1398,6 +1950,18 @@
             "state" : "machine_translated",
             "value" : "Sem abastecimentos"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет заправок"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Немає заправок"
+          }
         }
       }
     },
@@ -1425,6 +1989,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sem abastecimentos este mês"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В этом месяце заправок нет"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цього місяця заправок немає"
           }
         }
       }
@@ -1454,6 +2030,18 @@
             "state" : "machine_translated",
             "value" : "Sem abastecimentos este mês."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В этом месяце заправок нет."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цього місяця заправок немає."
+          }
         }
       }
     },
@@ -1481,6 +2069,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sem abastecimentos ainda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправок пока нет"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправок ще немає"
           }
         }
       }
@@ -1510,6 +2110,18 @@
             "state" : "machine_translated",
             "value" : "Sem odômetro"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет данных одометра"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Немає одометра"
+          }
         }
       }
     },
@@ -1537,6 +2149,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sem preço"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нет цены"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Немає ціни"
           }
         }
       }
@@ -1566,6 +2190,18 @@
             "state" : "machine_translated",
             "value" : "Sem gastos ainda"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расходов пока нет"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрат ще немає"
+          }
         }
       }
     },
@@ -1594,6 +2230,18 @@
             "state" : "machine_translated",
             "value" : "Odômetro"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одометр"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одометр"
+          }
         }
       }
     },
@@ -1621,6 +2269,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Abre o Fuel Log para adicionar um abastecimento."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Открывает Fuel Log, чтобы добавить заправку."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Відкриває Fuel Log, щоб додати заправку."
           }
         }
       }
