@@ -984,6 +984,17 @@ struct SharedLinksView: View {
                 // (which went unnoticed for months when it only hit the log).
                 Section {
                     importStatusRow
+                    if !importer.pending.isEmpty {
+                        NavigationLink {
+                            PendingSubmissionsView()
+                        } label: {
+                            Label(importer.pending.count == 1 ? "1 fill-up waiting for review" : "\(importer.pending.count) fill-ups waiting for review", systemImage: "person.crop.circle.badge.clock")
+                        }
+                    }
+                    Toggle("Review Before Adding", isOn: Binding(
+                        get: { importer.reviewBeforeImport },
+                        set: { importer.reviewBeforeImport = $0 }
+                    ))
                     Button {
                         Task { await importer.importNow() }
                     } label: {
@@ -997,7 +1008,7 @@ struct SharedLinksView: View {
                 } header: {
                     Text("Borrower Fill-Ups")
                 } footer: {
-                    Text("Fuel Log checks for new fill-ups when it opens, every 20 seconds while open, and when a borrower submits one.")
+                    Text("Fuel Log checks for new fill-ups when it opens, every 20 seconds while open, and when a borrower submits one. With Review Before Adding on, each one waits for you to accept it; off, it goes straight into the log.")
                 }
                 Section {
                     ForEach(tokens) { token in
@@ -1067,6 +1078,7 @@ struct SharedLinksView: View {
         switch result {
         case .nothingNew: return "checkmark.circle"
         case .imported: return "checkmark.circle.fill"
+        case .awaitingReview: return "person.crop.circle.badge.clock"
         case .failed: return "exclamationmark.triangle.fill"
         }
     }
@@ -1075,6 +1087,7 @@ struct SharedLinksView: View {
         switch result {
         case .nothingNew: return .secondary
         case .imported: return .green
+        case .awaitingReview: return .accentColor
         case .failed: return .orange
         }
     }
@@ -1083,6 +1096,7 @@ struct SharedLinksView: View {
         switch result {
         case .nothingNew: return "No new fill-ups"
         case .imported(let count): return count == 1 ? "1 fill-up imported" : "\(count) fill-ups imported"
+        case .awaitingReview(let count): return count == 1 ? "1 fill-up waiting for review" : "\(count) fill-ups waiting for review"
         case .failed(let message): return "Check failed: \(message)"
         }
     }

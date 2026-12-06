@@ -268,6 +268,9 @@ public struct FuelSubmissionPayload: Sendable, Equatable {
     }
 }
 
+/// Stored locally by the owner's app while a submission waits for review.
+extension FuelSubmissionPayload: Codable {}
+
 // MARK: - Relay JSON Mapping
 
 public extension FuelSubmissionPayload {

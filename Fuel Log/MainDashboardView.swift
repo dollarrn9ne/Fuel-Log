@@ -1749,6 +1749,9 @@ struct DashboardSheetContent: View {
     @Binding var eventToEdit: VehicleEvent?
     @Binding var vehicleToEdit: Vehicle?
     @State private var vehicleShareItem: VehicleShareItem?
+    /// Borrower fill-ups awaiting review (see BorrowerReviewBanner).
+    @State private var showingPendingReview = false
+    private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
     @State private var searchText: String = ""
     @StateObject private var sheetMenuCommands = MenuCommandBus.shared
@@ -1826,6 +1829,10 @@ struct DashboardSheetContent: View {
                 VStack(spacing: 0) {
                     FlightyStatsGrid(vehicle: vehicle, selectedTab: selectedLogTab).padding(.horizontal, 24).padding(.bottom, 24)
                     quickActionButtons
+                    if !importer.pending.isEmpty {
+                        BorrowerReviewBanner(count: importer.pending.count, firstName: importer.pending.first?.payload.loggedBy) { showingPendingReview = true }
+                            .padding(.horizontal, 24).padding(.bottom, 16)
+                    }
                     if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
 
                     // Above View Trends & Charts (requested directly), so the
@@ -1990,6 +1997,7 @@ struct DashboardSheetContent: View {
         .sheet(item: $vehicleToEdit) { v in NavigationStack { AddVehicleView(editingVehicle: v) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(isPresented: $showingArchivedVehicles) { ArchivedVehiclesView().roomySheetOnPad() }
         .sheet(item: $vehicleShareItem) { item in ActivityView(activityItems: [item.url]) }
+        .sheet(isPresented: $showingPendingReview) { NavigationStack { PendingSubmissionsView() }.roomySheetOnPad() }
         .alert("Delete \(vehicle.name)?", isPresented: $showingDeleteConfirmation) { Button("Cancel", role: .cancel) {}; Button("Delete", role: .destructive) { deleteVehicle() } } message: { Text("This will permanently delete this vehicle and all logs.") }
         .sheet(isPresented: $showingMonthlyReport) { NavigationStack { MonthlyReportView(month: monthlyReportMonth, vehicle: vehicle, isModal: true) }.roomySheetOnPad() }
         // A pop-up sheet rather than a full-screen cover on real iPad/phone:

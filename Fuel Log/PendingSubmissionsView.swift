@@ -1,0 +1,141 @@
+//
+//  PendingSubmissionsView.swift
+//  Fuel Log
+//
+//  Borrower fill-ups waiting for the owner to accept or discard them. Reached
+//  from the dashboard banner and from Settings > Shared Vehicles.
+//
+
+import SwiftUI
+import SwiftData
+import FuelLogShared
+
+struct PendingSubmissionsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Query private var vehicles: [Vehicle]
+    private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
+
+    var body: some View {
+        Group {
+            if importer.pending.isEmpty {
+                ContentUnavailableView(
+                    "Nothing to Review",
+                    systemImage: "checkmark.circle",
+                    description: Text("Fill-ups logged through your share links will appear here for you to accept.")
+                )
+            } else {
+                List {
+                    ForEach(importer.pending) { item in
+                        PendingSubmissionRow(item: item, vehicle: vehicles.first { $0.id == item.payload.vehicleID })
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button(role: .destructive) { importer.discard(item) } label: {
+                                    Label("Discard", systemImage: "trash")
+                                }
+                            }
+                            .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                                Button { importer.accept(item) } label: {
+                                    Label("Accept", systemImage: "checkmark")
+                                }
+                                .tint(.green)
+                            }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Review Fill-Ups")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
+            if importer.pending.count > 1 {
+                ToolbarItem(placement: .confirmationAction) { Button("Accept All") { importer.acceptAll() } }
+            }
+        }
+    }
+}
+
+struct PendingSubmissionRow: View {
+    let item: SharedLoggingImporter.PendingSubmission
+    let vehicle: Vehicle?
+    private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
+
+    private var payload: FuelSubmissionPayload { item.payload }
+    private var currencyCode: String { vehicle?.currencyRaw ?? Currency.usd.rawValue }
+    private var unit: String { payload.unitRaw }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(vehicle?.name ?? "Vehicle").font(.headline)
+                    if let name = payload.loggedBy, !name.isEmpty {
+                        Text("Logged by \(name)").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                Text((payload.volume * payload.pricePerUnit).formatted(.currency(code: currencyCode)))
+                    .font(.title3.weight(.semibold))
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                detail("calendar", payload.date.formatted(date: .abbreviated, time: .shortened))
+                if !payload.locationName.isEmpty { detail("mappin.and.ellipse", payload.locationName) }
+                detail("fuelpump.fill", "\(payload.volume.formatted(.number.precision(.fractionLength(0...2)))) \(unit) at \(payload.pricePerUnit.formatted(.currency(code: currencyCode)))\(payload.gradeRaw.map { " · \($0)" } ?? "")\(payload.isFullTank ? "" : " · partial")")
+                if let odo = payload.odometer {
+                    detail("gauge.with.dots.needle.67percent", "\(odo.formatted(.number.precision(.fractionLength(0)))) \(vehicle?.odometerUnitRaw.lowercased() ?? "miles")")
+                }
+                if !payload.notes.isEmpty { detail("note.text", payload.notes) }
+            }
+            HStack(spacing: 12) {
+                Button { importer.accept(item) } label: {
+                    Label("Accept", systemImage: "checkmark")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                Button(role: .destructive) { importer.discard(item) } label: {
+                    Label("Discard", systemImage: "trash")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+            }
+            .padding(.top, 2)
+        }
+        .padding(.vertical, 6)
+    }
+
+    private func detail(_ symbol: String, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: symbol).frame(width: 18).foregroundStyle(.secondary).accessibilityHidden(true)
+            Text(text).font(.subheadline)
+        }
+    }
+}
+
+/// Dashboard banner: borrower fill-ups are waiting. Styled like the
+/// maintenance banner so it reads as something to act on.
+struct BorrowerReviewBanner: View {
+    let count: Int
+    let firstName: String?
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                Image(systemName: "person.crop.circle.badge.clock").foregroundStyle(.white).font(.title3)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(count == 1 ? "FILL-UP TO REVIEW" : "\(count) FILL-UPS TO REVIEW").font(.subheadline.weight(.heavy)).foregroundStyle(.white)
+                    Text(subtitle).font(.body).foregroundStyle(.white.opacity(0.85))
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.white.opacity(0.8))
+            }
+            .padding()
+            .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(count == 1 ? "One borrower fill-up to review" : "\(count) borrower fill-ups to review")
+    }
+
+    private var subtitle: String {
+        if count == 1, let firstName, !firstName.isEmpty { return "\(firstName) logged a fill-up. Tap to accept or discard it." }
+        return count == 1 ? "A borrower logged a fill-up. Tap to accept or discard it." : "Tap to accept or discard them."
+    }
+}

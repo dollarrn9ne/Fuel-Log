@@ -182,8 +182,32 @@ final class SharedLoggingImporter {
     enum CheckResult: Equatable {
         case nothingNew
         case imported(Int)
+        /// New submissions were parked for the owner to accept or discard.
+        case awaitingReview(Int)
         case failed(String)
     }
+
+    /// A borrower's submission the owner hasn't accepted or discarded yet.
+    /// Kept on this device (app group defaults) so the CloudKit record can be
+    /// cleaned up either way once a decision is made.
+    struct PendingSubmission: Codable, Identifiable, Equatable {
+        let recordName: String
+        let payload: FuelSubmissionPayload
+        let receivedAt: Date
+        var id: String { payload.clientSubmissionID }
+    }
+
+    /// Submissions waiting for the owner's decision, oldest first.
+    private(set) var pending: [PendingSubmission] = []
+
+    /// Whether borrower fill-ups wait for the owner to accept them (default)
+    /// or go straight into the log. A mistyped odometer from a borrower can
+    /// wreck the MPG figures, so the owner gets a look first.
+    var reviewBeforeImport: Bool {
+        didSet { UserDefaults.standard.set(reviewBeforeImport, forKey: Self.reviewKey) }
+    }
+    private static let reviewKey = "reviewBorrowerFillUps"
+    private static let pendingKey = "pendingSubmissions"
 
     /// When the last check ran, or nil if none has yet. Persisted so the
     /// status survives relaunch.
@@ -199,6 +223,11 @@ final class SharedLoggingImporter {
 
     private init() {
         let defaults = UserDefaults.standard
+        reviewBeforeImport = defaults.object(forKey: Self.reviewKey) as? Bool ?? true
+        if let data = UserDefaults(suiteName: FuelLogWidgetSnapshot.appGroupIdentifier)?.data(forKey: Self.pendingKey),
+           let saved = try? JSONDecoder().decode([PendingSubmission].self, from: data) {
+            pending = saved
+        }
         if let date = defaults.object(forKey: Self.lastCheckKey) as? Date {
             lastCheck = date
             if let error = defaults.string(forKey: Self.lastErrorKey) {
@@ -207,6 +236,9 @@ final class SharedLoggingImporter {
                 let count = defaults.integer(forKey: Self.lastImportedKey)
                 lastResult = count > 0 ? .imported(count) : .nothingNew
             }
+        }
+        if !pending.isEmpty, lastResult == .nothingNew || lastResult == nil {
+            lastResult = .awaitingReview(pending.count)
         }
         if let date = defaults.object(forKey: Self.lastImportDateKey) as? Date {
             lastImport = (date, max(1, defaults.integer(forKey: Self.lastImportCountKey)))
@@ -235,9 +267,18 @@ final class SharedLoggingImporter {
             lastImport = (now, count)
             defaults.set(now, forKey: Self.lastImportDateKey)
             defaults.set(count, forKey: Self.lastImportCountKey)
-        case .nothingNew:
+        case .nothingNew, .awaitingReview:
             defaults.removeObject(forKey: Self.lastErrorKey)
             defaults.set(0, forKey: Self.lastImportedKey)
+        }
+    }
+
+    private func savePending() {
+        let defaults = sharedDefaults
+        if let data = try? JSONEncoder().encode(pending) {
+            defaults?.set(data, forKey: Self.pendingKey)
+        } else {
+            defaults?.removeObject(forKey: Self.pendingKey)
         }
     }
 
@@ -359,6 +400,8 @@ final class SharedLoggingImporter {
         var imported = Set(sharedDefaults?.stringArray(forKey: importedIDsKey) ?? [])
         var recordsToDelete: [CKRecord.ID] = []
         var importedVehicleNames: [String] = []
+        var queued: [(vehicle: String, by: String?)] = []
+        var changedStore = false
 
         for (recordID, record) in fetched {
             guard let payload = FuelSubmissionPayload(record: record) else {
@@ -371,6 +414,9 @@ final class SharedLoggingImporter {
                 recordsToDelete.append(recordID) // already imported; just clean up
                 continue
             }
+            if pending.contains(where: { $0.id == payload.clientSubmissionID }) {
+                continue // still waiting on the owner; leave the record until they decide
+            }
             guard let vehicle = vehiclesByID[payload.vehicleID] else {
                 // Vehicle no longer exists locally; drop the submission.
                 sharedImportLog.error("importNow: no local vehicle for id \(payload.vehicleID.uuidString, privacy: .public), dropping \(payload.clientSubmissionID, privacy: .public)")
@@ -379,57 +425,40 @@ final class SharedLoggingImporter {
                 continue
             }
 
-            var location: GasLocation? = nil
-            let station = payload.locationName.trimmingCharacters(in: .whitespacesAndNewlines)
-            let lat = payload.hasCoordinates ? (payload.latitude ?? 0) : 0
-            let lon = payload.hasCoordinates ? (payload.longitude ?? 0) : 0
-            if !station.isEmpty || payload.hasCoordinates {
-                if let existing = GasLocation.matching(name: station, latitude: lat, longitude: lon, in: stations) {
-                    location = existing
-                } else {
-                    let loc = GasLocation(name: station, latitude: lat, longitude: lon)
-                    context.insert(loc)
-                    stations.append(loc)
-                    location = loc
-                }
+            if reviewBeforeImport {
+                pending.append(PendingSubmission(recordName: recordID.recordName, payload: payload, receivedAt: Date()))
+                queued.append((vehicle.name, payload.loggedBy))
+            } else {
+                apply(payload, to: vehicle, in: context, stations: &stations)
+                changedStore = true
+                imported.insert(payload.clientSubmissionID)
+                recordsToDelete.append(recordID)
+                importedVehicleNames.append(vehicle.name)
             }
-
-            // Who logged it goes at the top of the notes - no model change,
-            // and it reads naturally on the log row.
-            var notes = payload.notes
-            if let name = payload.loggedBy?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
-                notes = notes.isEmpty ? "Logged by \(name)" : "Logged by \(name)\n\(notes)"
-            }
-
-            let fill = FillUp(
-                date: payload.date,
-                odometer: payload.odometer,
-                volume: payload.volume,
-                pricePerUnit: payload.pricePerUnit,
-                isFullTank: payload.isFullTank,
-                notes: notes,
-                unit: FuelUnit(rawValue: payload.unitRaw) ?? .gallons,
-                grade: payload.gradeRaw.flatMap { FuelGrade(rawValue: $0) },
-                vehicle: vehicle,
-                location: location
-            )
-            context.insert(fill)
-            if vehicle.fillUps == nil { vehicle.fillUps = [] }
-            vehicle.fillUps?.append(fill)
-
-            imported.insert(payload.clientSubmissionID)
-            recordsToDelete.append(recordID)
-            importedVehicleNames.append(vehicle.name)
         }
 
-        if !importedVehicleNames.isEmpty {
+        if changedStore {
             try? context.save()
-            sharedDefaults?.set(Array(imported), forKey: importedIDsKey)
             WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
+        }
+        if !importedVehicleNames.isEmpty || !recordsToDelete.isEmpty {
+            sharedDefaults?.set(Array(imported), forKey: importedIDsKey)
+        }
+        if !queued.isEmpty {
+            savePending()
+            await postReviewNotification(queued: queued)
+        }
+        if !importedVehicleNames.isEmpty {
             await postImportNotification(vehicleNames: importedVehicleNames)
         }
         if firstFailure == nil {
-            record(importedVehicleNames.isEmpty ? .nothingNew : .imported(importedVehicleNames.count))
+            if !importedVehicleNames.isEmpty {
+                record(.imported(importedVehicleNames.count))
+            } else if !pending.isEmpty {
+                record(.awaitingReview(pending.count))
+            } else {
+                record(.nothingNew)
+            }
         }
 
         // Best-effort cleanup. The owner may lack delete permission on records a
@@ -438,6 +467,113 @@ final class SharedLoggingImporter {
         if !recordsToDelete.isEmpty {
             _ = try? await database.modifyRecords(saving: [], deleting: recordsToDelete)
         }
+    }
+
+    /// Turns a borrower's submission into a fill-up on the owner's vehicle:
+    /// grade, station (reusing an existing pin for the same forecourt, the
+    /// Log Fuel form's rule) and a "Logged by" line at the top of the notes.
+    private func apply(_ payload: FuelSubmissionPayload, to vehicle: Vehicle, in context: ModelContext, stations: inout [GasLocation]) {
+        var location: GasLocation? = nil
+        let station = payload.locationName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lat = payload.hasCoordinates ? (payload.latitude ?? 0) : 0
+        let lon = payload.hasCoordinates ? (payload.longitude ?? 0) : 0
+        if !station.isEmpty || payload.hasCoordinates {
+            if let existing = GasLocation.matching(name: station, latitude: lat, longitude: lon, in: stations) {
+                location = existing
+            } else {
+                let loc = GasLocation(name: station, latitude: lat, longitude: lon)
+                context.insert(loc)
+                stations.append(loc)
+                location = loc
+            }
+        }
+
+        var notes = payload.notes
+        if let name = payload.loggedBy?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
+            notes = notes.isEmpty ? "Logged by \(name)" : "Logged by \(name)\n\(notes)"
+        }
+
+        let fill = FillUp(
+            date: payload.date,
+            odometer: payload.odometer,
+            volume: payload.volume,
+            pricePerUnit: payload.pricePerUnit,
+            isFullTank: payload.isFullTank,
+            notes: notes,
+            unit: FuelUnit(rawValue: payload.unitRaw) ?? .gallons,
+            grade: payload.gradeRaw.flatMap { FuelGrade(rawValue: $0) },
+            vehicle: vehicle,
+            location: location
+        )
+        context.insert(fill)
+        if vehicle.fillUps == nil { vehicle.fillUps = [] }
+        vehicle.fillUps?.append(fill)
+    }
+
+    // MARK: Review decisions
+
+    /// Adds the waiting submission to its vehicle. Returns false if the
+    /// vehicle has since been deleted (the submission is dropped either way).
+    @discardableResult
+    func accept(_ item: PendingSubmission) -> Bool {
+        guard let container else { return false }
+        let context = ModelContext(container)
+        var applied = false
+        if let vehicle = ((try? context.fetch(FetchDescriptor<Vehicle>())) ?? []).first(where: { $0.id == item.payload.vehicleID }) {
+            var stations = (try? context.fetch(FetchDescriptor<GasLocation>())) ?? []
+            apply(item.payload, to: vehicle, in: context, stations: &stations)
+            try? context.save()
+            WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
+            applied = true
+        }
+        finish(item)
+        if applied { record(.imported(1)) }
+        return applied
+    }
+
+    /// Throws the waiting submission away. It will not be offered again.
+    func discard(_ item: PendingSubmission) {
+        finish(item)
+        if pending.isEmpty, lastResult != nil, case .awaitingReview = lastResult! { record(.nothingNew) }
+    }
+
+    func acceptAll() {
+        for item in pending { accept(item) }
+    }
+
+    /// Marks the submission as handled so it is never re-imported, removes it
+    /// from the queue, and deletes its CloudKit record (best effort).
+    private func finish(_ item: PendingSubmission) {
+        var imported = Set(sharedDefaults?.stringArray(forKey: importedIDsKey) ?? [])
+        imported.insert(item.id)
+        sharedDefaults?.set(Array(imported), forKey: importedIDsKey)
+        pending.removeAll { $0.id == item.id }
+        savePending()
+        let db = database
+        let recordID = CKRecord.ID(recordName: item.recordName)
+        Task { _ = try? await db.modifyRecords(saving: [], deleting: [recordID]) }
+    }
+
+    private func postReviewNotification(queued: [(vehicle: String, by: String?)]) async {
+        let center = UNUserNotificationCenter.current()
+        let settings = await center.notificationSettings()
+        guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return }
+
+        let content = UNMutableNotificationContent()
+        if queued.count == 1, let first = queued.first {
+            content.title = "Fill-Up to Review"
+            if let name = first.by, !name.isEmpty {
+                content.body = "\(name) logged a fill-up for \(first.vehicle). Open Fuel Log to add it."
+            } else {
+                content.body = "A borrower logged a fill-up for \(first.vehicle). Open Fuel Log to add it."
+            }
+        } else {
+            content.title = "Fill-Ups to Review"
+            content.body = "\(queued.count) borrower fill-ups are waiting in Fuel Log."
+        }
+        content.sound = .default
+        let request = UNNotificationRequest(identifier: "sharedReview-\(UUID().uuidString)", content: content, trigger: nil)
+        try? await center.add(request)
     }
 
     private func postImportNotification(vehicleNames: [String]) async {
