@@ -19716,6 +19716,18 @@
             "state" : "machine_translated",
             "value" : "Sincronizar agora"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Синхронизировать сейчас"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Синхронізувати зараз"
+          }
         }
       }
     },
@@ -19743,6 +19755,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Toque em + para registrar a primeira viagem de %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нажмите +, чтобы записать первую поездку для «%@»."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Торкніться +, щоб записати першу поїздку для %@."
           }
         }
       }
@@ -19772,6 +19796,18 @@
             "state" : "machine_translated",
             "value" : "Toque no pop-up de uma parada para abri-la no Mapas e recentralize o mapa com um toque."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нажмите на всплывающую подсказку остановки, чтобы открыть её в Картах, и центрируйте карту одним касанием."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Торкніться спливного вікна зупинки, щоб відкрити її в Картах, і відцентруйте мапу одним дотиком."
+          }
         }
       }
     },
@@ -19799,6 +19835,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Toque em qualquer lugar para soltar um pino manualmente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нажмите в любом месте, чтобы вручную поставить метку"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Торкніться будь-де, щоб поставити мітку вручну"
           }
         }
       }
@@ -19830,6 +19878,18 @@
             "state" : "machine_translated",
             "value" : "Toque para aceitá-los ou descartá-los."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нажмите, чтобы принять или отклонить их."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Торкніться, щоб прийняти або відхилити їх."
+          }
         }
       }
     },
@@ -19857,6 +19917,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Relatório fiscal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Налоговый отчёт"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Податковий звіт"
           }
         }
       }
@@ -19886,6 +19958,18 @@
             "state" : "machine_translated",
             "value" : "Exportação do relatório fiscal"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Экспорт налогового отчёта"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Експорт податкового звіту"
+          }
         }
       }
     },
@@ -19913,6 +19997,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Relatório fiscal…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Налоговый отчёт…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Податковий звіт…"
           }
         }
       }
@@ -19942,6 +20038,18 @@
             "state" : "machine_translated",
             "value" : "Obrigado pelo seu apoio!"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Спасибо за вашу поддержку!"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дякуємо за вашу підтримку!"
+          }
         }
       }
     },
@@ -19969,6 +20077,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Obrigado pelo seu apoio. Sem você, isso não seria possível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Спасибо за вашу поддержку. Без вас всё это было бы невозможно."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дякуємо за вашу підтримку. Без вас це було б неможливо."
           }
         }
       }
@@ -19998,6 +20118,18 @@
             "state" : "machine_translated",
             "value" : "O app não conseguiu carregar seus dados salvos. Isso pode ser causado por uma incompatibilidade de esquema ou por um erro do CloudKit."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не удалось загрузить сохранённые данные. Возможно, причина в несоответствии схемы или ошибке CloudKit."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Застосунок не зміг завантажити ваші збережені дані. Імовірна причина: невідповідність схеми або помилка CloudKit."
+          }
         }
       }
     },
@@ -20026,6 +20158,18 @@
             "state" : "machine_translated",
             "value" : "O bloqueio do app agora funciona corretamente ao voltar para o Fuel Log."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Блокировка приложения теперь корректно работает при возврате в Fuel Log."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Блокування застосунку тепер працює правильно під час повернення до Fuel Log."
+          }
         }
       }
     },
@@ -20053,6 +20197,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "O pedido de avaliação da App Store não aparece no Simulador. Execute o Fuel Log em um iPhone real para avaliar e comentar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запрос оценки App Store не появляется в Симуляторе. Запустите Fuel Log на реальном iPhone, чтобы оценить приложение и оставить отзыв."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запит на оцінювання в App Store не з’являється в Симуляторі. Запустіть Fuel Log на справжньому iPhone, щоб оцінити застосунок і залишити відгук."
           }
         }
       }
@@ -20084,6 +20240,18 @@
             "state" : "machine_translated",
             "value" : "Não foi possível ler o arquivo de backup. Ele pode estar corrompido."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не удалось прочитать файл резервной копии. Возможно, он повреждён."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не вдалося прочитати файл резервної копії. Можливо, його пошкоджено."
+          }
         }
       }
     },
@@ -20111,6 +20279,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Em janelas largas, o painel fica ao lado do mapa, os Ajustes ganham uma barra lateral e Tendências e Gráficos ocupam a tela inteira."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В широких окнах панель располагается рядом с картой, в настройках появляется боковое меню, а тренды и графики занимают весь экран."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "У широких вікнах панель розташовується поруч із мапою, налаштування отримують бічну панель, а розділ «Тенденції та діаграми» заповнює екран."
           }
         }
       }
@@ -20140,6 +20320,18 @@
             "state" : "machine_translated",
             "value" : "O formulário de abastecimento passa o foco de um campo para o outro, para você digitar tudo de uma vez."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В форме заправки фокус переходит от поля к полю, так что можно вводить данные без остановок."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Форма заправки переводить фокус між полями, тож ви можете вводити дані без перерви."
+          }
         }
       }
     },
@@ -20167,6 +20359,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "O último abastecimento não encheu o tanque, então não é possível estimar o nível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последняя дозаправка не заполнила бак, поэтому уровень топлива оценить нельзя."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Остання дозаправка не заповнила бак повністю, тому рівень пального оцінити неможливо."
           }
         }
       }
@@ -20196,6 +20400,18 @@
             "state" : "machine_translated",
             "value" : "O cartão de passaporte e o resumo mensal foram removidos para dar espaço aos relatórios que vieram depois."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Карточка «паспорт» и ежемесячные итоги удалены, чтобы освободить место для отчётов, появившихся позже."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Картку-паспорт і місячний підсумок вилучено, щоб звільнити місце для звітів, які з’явилися згодом."
+          }
         }
       }
     },
@@ -20223,6 +20439,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "O preço por kWh sobe conforme o consumo mensal da casa ultrapassa cada limite. A última faixa cobre tudo o que passar disso. Deslize uma faixa para removê-la."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цена за кВт·ч растёт по мере того, как ежемесячное потребление домохозяйства превышает каждый из пределов. Последний уровень охватывает всё, что выше. Смахните уровень, чтобы удалить его."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціна за кВт·год зростає, коли місячне споживання домогосподарства перевищує кожен ліміт. Останній рівень охоплює все, що вище. Проведіть по рівню, щоб видалити його."
           }
         }
       }
@@ -20252,6 +20480,18 @@
             "state" : "machine_translated",
             "value" : "Não foi possível restaurar a cópia salva. Ela foi mantida, e o Fuel Log vai oferecê-la novamente na próxima vez que você abrir o app."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не удалось восстановить сохранённую копию. Она сохранена, поэтому Fuel Log предложит восстановить её снова при следующем открытии приложения."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не вдалося відновити збережену копію. Її збережено, тож Fuel Log запропонує відновлення знову під час наступного відкриття застосунку."
+          }
         }
       }
     },
@@ -20280,6 +20520,18 @@
             "state" : "machine_translated",
             "value" : "Tema"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тема"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Тема"
+          }
         }
       }
     },
@@ -20307,6 +20559,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Não há registros para este veículo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Для этого автомобиля нет записей."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Для цього авто немає записів."
           }
         }
       }
@@ -20338,6 +20602,18 @@
             "state" : "machine_translated",
             "value" : "Este arquivo de backup não é compatível com esta versão do Fuel Log."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Этот файл резервной копии не поддерживается данной версией Fuel Log."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цей файл резервної копії не підтримується цією версією Fuel Log."
+          }
         }
       }
     },
@@ -20366,93 +20642,564 @@
             "state" : "machine_translated",
             "value" : "Este dispositivo não permite que apps alterem o próprio ícone."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Это устройство не позволяет приложениям менять свой значок."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цей пристрій не дозволяє застосункам змінювати свою піктограму."
+          }
         }
       }
     },
     "This will permanently delete all vehicles, trips, categories, and logs. This action cannot be undone." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dadurch werden alle Fahrzeuge, Fahrten, Kategorien und Logs unwiderruflich gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se eliminarán de forma permanente todos los vehículos, viajes, categorías y registros. Esta acción no se puede deshacer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cela supprimera définitivement tous les véhicules, trajets, catégories et enregistrements. Cette action est irréversible."
+          }
+        }
+      }
     },
     "This will permanently delete this vehicle and all logs." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dadurch werden dieses Fahrzeug und alle Logs unwiderruflich gelöscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se eliminarán de forma permanente este vehículo y todos sus registros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cela supprimera définitivement ce véhicule et tous ses enregistrements."
+          }
+        }
+      }
     },
     "Through" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bis einschließlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hasta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jusqu’à"
+          }
+        }
+      }
     },
     "Tier %lld" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stufe %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nivel %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Palier %lld"
+          }
+        }
+      }
     },
     "Tiered" : {
       "comment" : "Display name for a rate plan that charges based on tiers.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gestaffelt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Por tramos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Par paliers"
+          }
+        }
+      }
     },
     "Tiered & Seasonal Rate Plans" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gestaffelte und saisonale Tarife"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Planes de tarifa por tramos y estacionales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Forfaits par paliers et saisonniers"
+          }
+        }
+      }
     },
     "Tiered %@ – %@/kWh" : {
       "comment" : "A summary of a tiered rate plan. The first argument is the lowest price. The second argument is the highest price.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gestaffelt %1$@ – %2$@/kWh"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Tiered %1$@ – %2$@/kWh"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Por tramos %@ – %@/kWh"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Par paliers %1$@ – %2$@/kWh"
+          }
         }
       }
     },
     "Tiers (per month)" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stufen (pro Monat)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niveles (por mes)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paliers (par mois)"
+          }
+        }
+      }
     },
     "Tiers use the calendar month: this plan's baseline plus home charges already logged this month." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Stufen richten sich nach dem Kalendermonat: Grundverbrauch dieses Tarifs plus die in diesem Monat bereits erfassten Heimladevorgänge."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los niveles usan el mes natural: el consumo base de este plan más las cargas en casa ya registradas este mes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les paliers suivent le mois civil : la base de ce forfait plus les recharges à domicile déjà enregistrées ce mois-ci."
+          }
+        }
+      }
     },
     "Time for a routine inspection." : {
       "comment" : "Text displayed in a maintenance alert.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zeit für eine routinemäßige Inspektion."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Es hora de una revisión de rutina."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "C’est l’heure d’une inspection de routine."
+          }
+        }
+      }
     },
     "Time for an oil change & inspection." : {
       "comment" : "Text displayed in a maintenance alert.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zeit für Ölwechsel und Inspektion."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Es hora de un cambio de aceite y una revisión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "C’est l’heure d’une vidange et d’une inspection."
+          }
+        }
+      }
     },
     "Time of Use" : {
       "comment" : "Display name for a rate plan kind.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zeitvariabel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Por franjas horarias"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Horaire"
+          }
+        }
+      }
     },
     "Timeframe" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zeitraum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Periodo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Période"
+          }
+        }
+      }
     },
     "Tires, brakes, inspections and the like, alongside the main interval above. Each schedule resets when you log a service of its type, and the dashboard flags whichever comes due first." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reifen, Bremsen, Inspektionen und Ähnliches, zusätzlich zum Hauptintervall oben. Jeder Zeitplan wird zurückgesetzt, sobald Sie einen Service dieser Art erfassen, und das Dashboard weist auf den zuerst fälligen hin."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Neumáticos, frenos, revisiones y similares, además del intervalo principal de arriba. Cada programación se reinicia al registrar un servicio de su tipo, y el panel avisa de la que venza primero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pneus, freins, inspections et autres, en plus de l’intervalle principal ci-dessus. Chaque échéance est réinitialisée lorsque vous enregistrez un entretien de ce type, et le tableau de bord signale celle qui arrive à échéance en premier."
+          }
+        }
+      }
     },
     "To" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bis"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hasta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "À"
+          }
+        }
+      }
     },
     "Topped up to full" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Voll aufgefüllt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rellenado hasta el máximo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Complété jusqu’au plein"
+          }
+        }
+      }
     },
     "Track the grade on each fill-up, including Flex-Fuel and custom grades, with a default per vehicle." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Halten Sie bei jedem Tankstopp die Sorte fest, auch Flex-Fuel und eigene Sorten, mit einer Standardsorte pro Fahrzeug."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registra el tipo de combustible en cada repostaje, incluidos Flex-Fuel y tipos personalizados, con uno predeterminado por vehículo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Suivez la qualité de carburant à chaque plein, y compris Flex-Fuel et les qualités personnalisées, avec une valeur par défaut pour chaque véhicule."
+          }
+        }
+      }
     },
     "Trends & Charts" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trends und Diagramme"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tendencias y gráficos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tendances et graphiques"
+          }
+        }
+      }
     },
     "Trends & Charts can be narrowed to a period instead of always showing all time." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trends und Diagramme lassen sich auf einen Zeitraum eingrenzen, statt immer die gesamte Zeit zu zeigen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tendencias y gráficos se pueden limitar a un periodo en lugar de mostrar siempre todo el historial."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les tendances et graphiques peuvent être limités à une période au lieu d’afficher systématiquement tout l’historique."
+          }
+        }
+      }
     },
     "Trip Cost Calculator" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrtkostenrechner"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Calculadora de coste del viaje"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Calculateur de coût de trajet"
+          }
+        }
+      }
     },
     "Trip Deleted" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrt gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Viaje eliminado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trajet supprimé"
+          }
+        }
+      }
     },
     "Trip Details" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrtdetails"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Detalles del viaje"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Détails du trajet"
+          }
+        }
+      }
     },
     "Trip Identity" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrtidentität"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Identificación del viaje"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Identité du trajet"
+          }
+        }
+      }
     },
     "Trip Log" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrtenbuch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registro de viaje"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Journal des trajets"
+          }
+        }
+      }
     },
     "TRIP LOGS" : {
       "localizations" : {
@@ -20479,11 +21226,42 @@
             "state" : "machine_translated",
             "value" : "REGISTROS DE VIAGEM"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ЗАПИСИ О ПОЕЗДКАХ"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ЗАПИСИ ПОЇЗДОК"
+          }
         }
       }
     },
     "Trips" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Viajes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trajets"
+          }
+        }
+      }
     },
     "Turn a schedule off to keep it without being reminded." : {
 
