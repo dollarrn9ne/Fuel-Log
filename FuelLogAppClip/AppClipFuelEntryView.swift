@@ -1,6 +1,45 @@
 import SwiftUI
 import SwiftData
+import CoreLocation
 import FuelLogShared
+
+/// One-shot "where am I" for the clip, so a borrower's entry can carry
+/// coordinates and draw a pin on the owner's map. Asks for when-in-use
+/// permission the first time; a refusal just means no coordinates.
+@Observable
+@MainActor
+final class ClipLocationProvider: NSObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private(set) var location: CLLocation?
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+    }
+
+    func start() {
+        switch manager.authorizationStatus {
+        case .notDetermined: manager.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse, .authorizedAlways: manager.requestLocation()
+        default: break
+        }
+    }
+
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        let status = manager.authorizationStatus
+        Task { @MainActor in
+            if status == .authorizedWhenInUse || status == .authorizedAlways { self.manager.requestLocation() }
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard let last = locations.last else { return }
+        Task { @MainActor in self.location = last }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
+}
 
 struct AppClipFuelEntryView: View {
     @Environment(\.modelContext) private var modelContext
@@ -38,8 +77,17 @@ struct AppClipFuelEntryView: View {
     @State private var submitError: String?
     @State private var didSubmitShared = false
 
+    /// What went in the tank. Preselected from the vehicle's default grade
+    /// (own vehicle) or the one the owner put in the share link.
+    @State private var grade: FuelGrade?
+    /// Shared mode only: who's logging, remembered for next time.
+    @State private var loggedBy: String = UserDefaults.standard.string(forKey: Self.loggedByKey) ?? ""
+    @State private var locationProvider = ClipLocationProvider()
+    private static let loggedByKey = "borrowerName"
+
     init(vehicle: Vehicle, prefill: AppClipPrefill? = nil) {
         self.mode = .local(vehicle)
+        _grade = State(initialValue: vehicle.fuelType == .electric ? nil : vehicle.defaultFuelGrade)
         _volumeStr = State(initialValue: prefill?.volume.map(Self.numberString) ?? "")
         _pricePerUnitStr = State(initialValue: prefill?.price.map(Self.numberString) ?? "")
         _odometerStr = State(initialValue: prefill?.odometer.map(Self.numberString) ?? "")
@@ -49,6 +97,7 @@ struct AppClipFuelEntryView: View {
 
     init(descriptor: SharedVehicleDescriptor) {
         self.mode = .shared(descriptor)
+        _grade = State(initialValue: descriptor.isElectric ? nil : descriptor.defaultGradeRaw.flatMap { FuelGrade(rawValue: $0) })
     }
 
     /// Compact numeric string (no trailing ".0") for seeding text fields.
@@ -163,6 +212,13 @@ struct AppClipFuelEntryView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 }
+                HStack {
+                    Text("Your Name")
+                    TextField("Optional", text: $loggedBy)
+                        .multilineTextAlignment(.trailing)
+                        .textContentType(.givenName)
+                        .textInputAutocapitalization(.words)
+                }
             }
 
             Section("General Info") {
@@ -200,6 +256,12 @@ struct AppClipFuelEntryView: View {
                         .keyboardType(.decimalPad)
                 }
                 if !isElectric {
+                    Picker("Grade", selection: $grade) {
+                        Text("Not Recorded").tag(nil as FuelGrade?)
+                        ForEach(FuelGrade.allCases) { g in
+                            Text(g.rawValue).tag(g as FuelGrade?)
+                        }
+                    }
                     Toggle("Full Tank", isOn: $isFullTank)
                     if let warning = smallFullTankWarning {
                         VStack(alignment: .leading, spacing: 8) {
@@ -283,6 +345,7 @@ struct AppClipFuelEntryView: View {
                 }
             }
         }
+        .onAppear { locationProvider.start() }
         .onChange(of: volumeStr) { _, _ in recalculate() }
         .onChange(of: pricePerUnitStr) { _, _ in recalculate() }
         .onChange(of: totalCostStr) { _, _ in recalculate() }
@@ -360,6 +423,7 @@ struct AppClipFuelEntryView: View {
             isFullTank: isElectric ? true : isFullTank,
             notes: values.notes,
             unit: modelFuelUnit,
+            grade: isElectric ? nil : grade,
             vehicle: vehicle,
             location: location,
             receiptData: nil,
@@ -380,6 +444,12 @@ struct AppClipFuelEntryView: View {
     /// Submits the fill-up to the owner's account via the public-database relay.
     private func submitShared(descriptor: SharedVehicleDescriptor, values: (volume: Double, pricePerUnit: Double, odometer: Double?, notes: String, station: String)) {
         isSubmitting = true
+        let name = loggedBy.trimmingCharacters(in: .whitespacesAndNewlines)
+        UserDefaults.standard.set(name, forKey: Self.loggedByKey)
+        // Coordinates only for an entry dated today - the same rule as the
+        // main app's Log Fuel form, since a backdated entry pinned to wherever
+        // the borrower is now would be worse than no pin.
+        let fix = Calendar.current.isDateInToday(date) ? locationProvider.location : nil
         let payload = FuelSubmissionPayload(
             token: descriptor.token,
             vehicleID: descriptor.vehicleID,
@@ -390,7 +460,11 @@ struct AppClipFuelEntryView: View {
             isFullTank: isElectric ? true : isFullTank,
             unitRaw: descriptor.fuelUnitRaw,
             notes: values.notes,
-            locationName: values.station
+            locationName: values.station,
+            gradeRaw: isElectric ? nil : grade?.rawValue,
+            loggedBy: name.isEmpty ? nil : name,
+            latitude: fix?.coordinate.latitude,
+            longitude: fix?.coordinate.longitude
         )
         Task {
             do {

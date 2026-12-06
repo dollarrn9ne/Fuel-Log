@@ -2405,7 +2405,8 @@ struct DashboardSheetContent: View {
             fuelTypeRaw: vehicle.fuelTypeRaw,
             fuelUnitRaw: vehicle.fuelUnitRaw,
             odometerUnitRaw: vehicle.odometerUnitRaw,
-            currencyRaw: vehicle.currencyRaw
+            currencyRaw: vehicle.currencyRaw,
+            defaultGradeRaw: vehicle.fuelType == .electric ? nil : vehicle.defaultFuelGrade?.rawValue
         )
         vehicleShareItem = VehicleShareItem(url: descriptor.shareURL)
     }

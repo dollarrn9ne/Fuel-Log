@@ -65,6 +65,8 @@ public enum SharedLogging {
         public static let fuelUnit = "fuelUnit"
         public static let odometerUnit = "odoUnit"
         public static let currency = "currency"
+        /// The vehicle's default fuel grade, so the clip can preselect it.
+        public static let grade = "grade"
     }
 
     /// Field keys on the CloudKit `FuelSubmission` record.
@@ -81,6 +83,13 @@ public enum SharedLogging {
         public static let locationName = "locationName"
         public static let submittedAt = "submittedAt"
         public static let clientSubmissionID = "clientSubmissionID"
+        // Added 2026-12-05 so a borrower's entry carries what an owner's own
+        // fill-up would: the grade, where it was, and who logged it. All
+        // optional; older clips simply don't send them.
+        public static let gradeRaw = "gradeRaw"
+        public static let loggedBy = "loggedBy"
+        public static let latitude = "latitude"
+        public static let longitude = "longitude"
     }
 }
 
@@ -100,6 +109,8 @@ public struct SharedVehicleDescriptor: Sendable, Equatable {
     public var fuelUnitRaw: String
     public var odometerUnitRaw: String
     public var currencyRaw: String
+    /// The owner's default grade for this vehicle, preselected in the clip.
+    public var defaultGradeRaw: String?
 
     public init(
         token: UUID,
@@ -111,7 +122,8 @@ public struct SharedVehicleDescriptor: Sendable, Equatable {
         fuelTypeRaw: String,
         fuelUnitRaw: String,
         odometerUnitRaw: String,
-        currencyRaw: String
+        currencyRaw: String,
+        defaultGradeRaw: String? = nil
     ) {
         self.token = token
         self.vehicleID = vehicleID
@@ -123,6 +135,7 @@ public struct SharedVehicleDescriptor: Sendable, Equatable {
         self.fuelUnitRaw = fuelUnitRaw
         self.odometerUnitRaw = odometerUnitRaw
         self.currencyRaw = currencyRaw
+        self.defaultGradeRaw = defaultGradeRaw
     }
 
     // Convenience typed accessors.
@@ -150,6 +163,7 @@ public struct SharedVehicleDescriptor: Sendable, Equatable {
         if !make.isEmpty { items.append(URLQueryItem(name: SharedLogging.LinkKey.make, value: make)) }
         if !model.isEmpty { items.append(URLQueryItem(name: SharedLogging.LinkKey.model, value: model)) }
         if let year { items.append(URLQueryItem(name: SharedLogging.LinkKey.year, value: String(year))) }
+        if let defaultGradeRaw, !defaultGradeRaw.isEmpty { items.append(URLQueryItem(name: SharedLogging.LinkKey.grade, value: defaultGradeRaw)) }
         components.queryItems = items
         return components.url ?? URL(string: "\(SharedLogging.linkScheme)://\(SharedLogging.linkHost)/")!
     }
@@ -180,6 +194,7 @@ public struct SharedVehicleDescriptor: Sendable, Equatable {
         self.fuelUnitRaw = value(SharedLogging.LinkKey.fuelUnit) ?? FuelUnit.gallons.rawValue
         self.odometerUnitRaw = value(SharedLogging.LinkKey.odometerUnit) ?? OdometerUnit.miles.rawValue
         self.currencyRaw = value(SharedLogging.LinkKey.currency) ?? Currency.usd.rawValue
+        self.defaultGradeRaw = value(SharedLogging.LinkKey.grade)
     }
 }
 
@@ -201,6 +216,14 @@ public struct FuelSubmissionPayload: Sendable, Equatable {
     public var submittedAt: Date
     /// Stable per-submission id so the owner's importer can dedupe.
     public var clientSubmissionID: String
+    /// `FuelGrade` raw value, if the borrower picked one.
+    public var gradeRaw: String?
+    /// The borrower's name as they typed it, if they gave one.
+    public var loggedBy: String?
+    /// Where the clip was when the entry was saved (same day only), so the
+    /// owner's map gets a pin. Nil when unknown or not permitted.
+    public var latitude: Double?
+    public var longitude: Double?
 
     public init(
         token: UUID,
@@ -214,7 +237,11 @@ public struct FuelSubmissionPayload: Sendable, Equatable {
         notes: String,
         locationName: String,
         submittedAt: Date = Date(),
-        clientSubmissionID: String = UUID().uuidString
+        clientSubmissionID: String = UUID().uuidString,
+        gradeRaw: String? = nil,
+        loggedBy: String? = nil,
+        latitude: Double? = nil,
+        longitude: Double? = nil
     ) {
         self.token = token
         self.vehicleID = vehicleID
@@ -228,6 +255,16 @@ public struct FuelSubmissionPayload: Sendable, Equatable {
         self.locationName = locationName
         self.submittedAt = submittedAt
         self.clientSubmissionID = clientSubmissionID
+        self.gradeRaw = gradeRaw
+        self.loggedBy = loggedBy
+        self.latitude = latitude
+        self.longitude = longitude
+    }
+
+    /// Both coordinates present and not the 0,0 placeholder.
+    public var hasCoordinates: Bool {
+        guard let latitude, let longitude else { return false }
+        return latitude != 0 || longitude != 0
     }
 }
 
@@ -256,6 +293,12 @@ public extension FuelSubmissionPayload {
             "clientSubmissionID": clientSubmissionID
         ]
         if let odometer { dict["odometer"] = odometer }
+        if let gradeRaw, !gradeRaw.isEmpty { dict["gradeRaw"] = gradeRaw }
+        if let loggedBy, !loggedBy.isEmpty { dict["loggedBy"] = loggedBy }
+        if hasCoordinates, let latitude, let longitude {
+            dict["latitude"] = latitude
+            dict["longitude"] = longitude
+        }
         return dict
     }
 }
@@ -281,6 +324,12 @@ public extension FuelSubmissionPayload {
         record[SharedLogging.Field.locationName] = locationName as CKRecordValue
         record[SharedLogging.Field.submittedAt] = submittedAt as CKRecordValue
         record[SharedLogging.Field.clientSubmissionID] = clientSubmissionID as CKRecordValue
+        if let gradeRaw { record[SharedLogging.Field.gradeRaw] = gradeRaw as CKRecordValue }
+        if let loggedBy { record[SharedLogging.Field.loggedBy] = loggedBy as CKRecordValue }
+        if hasCoordinates, let latitude, let longitude {
+            record[SharedLogging.Field.latitude] = latitude as CKRecordValue
+            record[SharedLogging.Field.longitude] = longitude as CKRecordValue
+        }
         return record
     }
 
@@ -306,5 +355,9 @@ public extension FuelSubmissionPayload {
         self.locationName = (record[SharedLogging.Field.locationName] as? String) ?? ""
         self.submittedAt = (record[SharedLogging.Field.submittedAt] as? Date) ?? date
         self.clientSubmissionID = clientSubmissionID
+        self.gradeRaw = record[SharedLogging.Field.gradeRaw] as? String
+        self.loggedBy = record[SharedLogging.Field.loggedBy] as? String
+        self.latitude = record[SharedLogging.Field.latitude] as? Double
+        self.longitude = record[SharedLogging.Field.longitude] as? Double
     }
 }

@@ -338,6 +338,10 @@ final class SharedLoggingImporter {
         let vehicles = (try? context.fetch(FetchDescriptor<Vehicle>())) ?? []
         var vehiclesByID: [UUID: Vehicle] = [:]
         for vehicle in vehicles { vehiclesByID[vehicle.id] = vehicle }
+        // Existing stations, so a borrower's stop reuses the owner's pin for
+        // the same forecourt instead of adding a duplicate (same rule as the
+        // Log Fuel form).
+        var stations = (try? context.fetch(FetchDescriptor<GasLocation>())) ?? []
 
         var imported = Set(sharedDefaults?.stringArray(forKey: importedIDsKey) ?? [])
         var recordsToDelete: [CKRecord.ID] = []
@@ -364,10 +368,24 @@ final class SharedLoggingImporter {
 
             var location: GasLocation? = nil
             let station = payload.locationName.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !station.isEmpty {
-                let loc = GasLocation(name: station, latitude: 0, longitude: 0)
-                context.insert(loc)
-                location = loc
+            let lat = payload.hasCoordinates ? (payload.latitude ?? 0) : 0
+            let lon = payload.hasCoordinates ? (payload.longitude ?? 0) : 0
+            if !station.isEmpty || payload.hasCoordinates {
+                if let existing = GasLocation.matching(name: station, latitude: lat, longitude: lon, in: stations) {
+                    location = existing
+                } else {
+                    let loc = GasLocation(name: station, latitude: lat, longitude: lon)
+                    context.insert(loc)
+                    stations.append(loc)
+                    location = loc
+                }
+            }
+
+            // Who logged it goes at the top of the notes - no model change,
+            // and it reads naturally on the log row.
+            var notes = payload.notes
+            if let name = payload.loggedBy?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
+                notes = notes.isEmpty ? "Logged by \(name)" : "Logged by \(name)\n\(notes)"
             }
 
             let fill = FillUp(
@@ -376,8 +394,9 @@ final class SharedLoggingImporter {
                 volume: payload.volume,
                 pricePerUnit: payload.pricePerUnit,
                 isFullTank: payload.isFullTank,
-                notes: payload.notes,
+                notes: notes,
                 unit: FuelUnit(rawValue: payload.unitRaw) ?? .gallons,
+                grade: payload.gradeRaw.flatMap { FuelGrade(rawValue: $0) },
                 vehicle: vehicle,
                 location: location
             )

@@ -1099,7 +1099,8 @@ struct SharedLinksView: View {
             fuelTypeRaw: vehicle.fuelTypeRaw,
             fuelUnitRaw: vehicle.fuelUnitRaw,
             odometerUnitRaw: vehicle.odometerUnitRaw,
-            currencyRaw: vehicle.currencyRaw
+            currencyRaw: vehicle.currencyRaw,
+            defaultGradeRaw: vehicle.fuelType == .electric ? nil : vehicle.defaultFuelGrade?.rawValue
         )
         shareItem = VehicleShareItem(url: descriptor.shareURL)
     }
