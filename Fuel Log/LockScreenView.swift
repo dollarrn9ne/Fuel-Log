@@ -43,7 +43,7 @@ extension LAContext {
                     return "Optic ID"
                 }
             }
-            return "Passcode"
+            return String(localized: "Passcode")
         }
     }
 }
@@ -99,7 +99,7 @@ final class LockOverlayWindow {
 // MARK: - Lock Screen View
 struct LockScreenView: View {
     @Binding var isUnlocked: Bool
-    @State private var unlockMethodName = "Biometrics"
+    @State private var unlockMethodName = String(localized: "Biometrics")
 
     var body: some View {
         ZStack {
@@ -142,7 +142,7 @@ struct LockScreenView: View {
         var error: NSError?
         
         if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
-            context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "Unlock Fuel Log") { success, _ in
+            context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: String(localized: "Unlock Fuel Log")) { success, _ in
                 DispatchQueue.main.async {
                     if success {
                         isUnlocked = true
@@ -151,7 +151,7 @@ struct LockScreenView: View {
             }
         } else if context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) {
             // Fallback to passcode if biometrics are disabled but passcode is set
-            context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock Fuel Log") { success, _ in
+            context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: String(localized: "Unlock Fuel Log")) { success, _ in
                 DispatchQueue.main.async {
                     if success {
                         isUnlocked = true

@@ -43,6 +43,18 @@ struct AppIconOption: Identifiable, Hashable {
     /// alphabetically.
     static let familyOrder = ["Original", "Pin", "Pump", "Charger"]
 
+    /// The family name as shown to the person. `family` itself stays the
+    /// untranslated asset-name key.
+    static func displayName(forFamily family: String) -> String {
+        switch family {
+        case "Original": return String(localized: "Original")
+        case "Pin": return String(localized: "Pin")
+        case "Pump": return String(localized: "Pump")
+        case "Charger": return String(localized: "Charger")
+        default: return family
+        }
+    }
+
     /// Friendlier titles than the asset name alone would give, keyed by the
     /// alternate icon's full asset name.
     static let titleOverrides: [String: String] = [:]
@@ -229,7 +241,7 @@ struct AppIconPickerView: View {
                     .minimumScaleFactor(0.75)
             }
             ForEach(families, id: \.name) { family in
-                Section(family.name) {
+                Section(AppIconOption.displayName(forFamily: family.name)) {
                     LazyVGrid(columns: columns, spacing: 20) {
                         ForEach(family.options) { option in iconTile(option) }
                     }
@@ -281,7 +293,7 @@ struct AppIconPickerView: View {
         // otherwise each be read, with the checkmark announcing "Selected"
         // a second time.
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(option.family.map { "\($0) \(option.title)" } ?? option.title)
+        .accessibilityLabel(option.family.map { Text("\(AppIconOption.displayName(forFamily: $0)) \(option.title)") } ?? Text(verbatim: option.title))
         // `.ignore` makes a fresh element, so the button trait must be
         // restated along with the selection state.
         .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : [.isButton])

@@ -144,7 +144,7 @@ struct LogFuelIntent: AppIntent {
         // Keep the widgets in sync after logging outside the app (Siri/Shortcuts).
         WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
 
-        return .result(value: "Logged \(volume.formatted()) \(resolvedVehicle.fuelUnit.rawValue) for \(resolvedVehicle.name). Total cost: \((volume * pricePerUnit).formatted(.currency(code: resolvedVehicle.currencyRaw))).")
+        return .result(value: String(localized: "Logged \(volume.formatted()) \(resolvedVehicle.fuelUnit.displayName) for \(resolvedVehicle.name). Total cost: \((volume * pricePerUnit).formatted(.currency(code: resolvedVehicle.currencyRaw)))."))
     }
 
     enum IntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
@@ -231,7 +231,7 @@ struct LogServiceIntent: AppIntent {
         // Keep the widgets in sync after logging outside the app (Siri/Shortcuts).
         WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
 
-        return .result(value: "Logged \(type.rawValue) for \(resolvedVehicle.name) at \(cost.formatted(.currency(code: resolvedVehicle.currencyRaw))).")
+        return .result(value: String(localized: "Logged \(type.displayName) for \(resolvedVehicle.name) at \(cost.formatted(.currency(code: resolvedVehicle.currencyRaw)))."))
     }
 
     enum IntentError: Swift.Error, CustomLocalizedStringResourceConvertible {

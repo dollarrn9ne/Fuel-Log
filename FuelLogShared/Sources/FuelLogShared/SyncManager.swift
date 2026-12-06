@@ -19,13 +19,13 @@ public final class SyncManager: ObservableObject {
 
         public var label: String {
             switch self {
-            case .checking: return "Checking iCloud…"
-            case .syncing: return "Syncing…"
-            case .active: return "iCloud Sync is Active"
-            case .notSignedIn: return "Not Signed In to iCloud"
-            case .restricted: return "iCloud is Restricted"
-            case .unavailable: return "iCloud Unavailable"
-            case .error: return "Sync Error"
+            case .checking: return String(localized: "Checking iCloud…", bundle: sharedLocalizationBundle)
+            case .syncing: return String(localized: "Syncing…", bundle: sharedLocalizationBundle)
+            case .active: return String(localized: "iCloud Sync is Active", bundle: sharedLocalizationBundle)
+            case .notSignedIn: return String(localized: "Not Signed In to iCloud", bundle: sharedLocalizationBundle)
+            case .restricted: return String(localized: "iCloud is Restricted", bundle: sharedLocalizationBundle)
+            case .unavailable: return String(localized: "iCloud Unavailable", bundle: sharedLocalizationBundle)
+            case .error: return String(localized: "Sync Error", bundle: sharedLocalizationBundle)
             }
         }
 
@@ -40,9 +40,9 @@ public final class SyncManager: ObservableObject {
             case .notSignedIn:
                 return String(localized: "Sign in to iCloud on this device to enable backup.", bundle: sharedLocalizationBundle)
             case .restricted:
-                return "iCloud access is restricted on this device (for example, by parental controls)."
+                return String(localized: "iCloud access is restricted on this device (for example, by parental controls).", bundle: sharedLocalizationBundle)
             case .unavailable:
-                return "iCloud is temporarily unavailable. Your data is safe on this device and will sync when iCloud returns."
+                return String(localized: "iCloud is temporarily unavailable. Your data is safe on this device and will sync when iCloud returns.", bundle: sharedLocalizationBundle)
             case .error(let message):
                 return message
             }
@@ -106,7 +106,7 @@ public final class SyncManager: ObservableObject {
                 status = .unavailable
             }
         } catch {
-            status = .error("Could not verify iCloud status: \(error.localizedDescription)")
+            status = .error(String(localized: "Could not verify iCloud status: \(error.localizedDescription)", bundle: sharedLocalizationBundle))
         }
     }
 
@@ -129,7 +129,7 @@ public final class SyncManager: ObservableObject {
             lastSuccessfulSync = now
             UserDefaults.standard.set(now.timeIntervalSince1970, forKey: Self.lastSyncUserDefaultsKey)
         } catch {
-            status = .error("Sync failed: \(error.localizedDescription)")
+            status = .error(String(localized: "Sync failed: \(error.localizedDescription)", bundle: sharedLocalizationBundle))
         }
     }
 

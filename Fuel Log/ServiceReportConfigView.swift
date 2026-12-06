@@ -11,6 +11,8 @@ private struct ServiceReportRecord {
     let location: String
     let notes: String
     let vehicleName: String
+    /// Localized type for the PDF only; the CSV keeps `type`.
+    var pdfType: String? = nil
 }
 
 struct ServiceReportConfigView: View {
@@ -163,7 +165,7 @@ struct ServiceReportConfigView: View {
 
         let targetVehicles = selectedVehicleID != nil ? vehicles.filter { $0.id == selectedVehicleID } : vehicles
         let currencyCode = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.currencyRaw ?? "USD") : "USD"
-        let vehicleLabel = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.name ?? "Vehicle") : "All Vehicles"
+        let vehicleLabel = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.name ?? String(localized: "Vehicle")) : String(localized: "All Vehicles")
 
         for vehicle in targetVehicles {
             let escapedVehicleName = vehicle.name.replacingOccurrences(of: "\"", with: "\"\"")
@@ -177,7 +179,8 @@ struct ServiceReportConfigView: View {
                     cost: s.cost,
                     location: s.location?.name ?? "",
                     notes: s.notes,
-                    vehicleName: escapedVehicleName
+                    vehicleName: escapedVehicleName,
+                    pdfType: s.type.displayName
                 )
                 allRecords.append((s.date, record))
             }
@@ -204,7 +207,7 @@ struct ServiceReportConfigView: View {
 
     private var timeframeLabelText: String {
         switch timeframe {
-        case .allTime: return "All Time"
+        case .allTime: return String(localized: "All Time")
         case .year: return String(selectedYear)
         case .month: return "\(Calendar.current.monthSymbols[selectedMonth - 1]) \(selectedYear)"
         case .custom: return "\(startDate.formatted(date: .abbreviated, time: .omitted)) - \(endDate.formatted(date: .abbreviated, time: .omitted))"
@@ -250,15 +253,15 @@ struct ServiceReportConfigView: View {
             context.beginPage()
             var y: CGFloat = 40
 
-            ("Fuel Log Service Report").draw(at: CGPoint(x: 40, y: y), withAttributes: titleAttrs)
+            (String(localized: "Fuel Log Service Report")).draw(at: CGPoint(x: 40, y: y), withAttributes: titleAttrs)
             y += 26
             ("\(vehicleLabel) • \(timeframeLabel)").draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
             y += 16
-            ("Generated: \(df.string(from: Date()))").draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
+            (String(localized: "Generated: \(df.string(from: Date()))")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
             y += 14
-            ("Total Service Cost: \(costFormatter.string(from: NSNumber(value: totalCost)) ?? "\(totalCost)")").draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
+            (String(localized: "Total Service Cost: \(costFormatter.string(from: NSNumber(value: totalCost)) ?? "\(totalCost)")")).draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
             y += 16
-            ("\(records.count) service records").draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
+            (String(localized: "\(records.count) service records")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
             y += 28
 
             func drawRow(_ text: String, at x: CGFloat, width: CGFloat, align: NSTextAlignment, attrs: [NSAttributedString.Key: Any]) {
@@ -266,11 +269,11 @@ struct ServiceReportConfigView: View {
                 (text as NSString).draw(in: rect, withAttributes: attrs)
             }
 
-            drawRow("Date", at: 40, width: 70, align: .left, attrs: headerAttrs)
-            drawRow("Type", at: 110, width: 95, align: .left, attrs: headerAttrs)
-            drawRow("Location", at: 205, width: 160, align: .left, attrs: headerAttrs)
-            drawRow("Odometer", at: 365, width: 65, align: .right, attrs: headerAttrs)
-            drawRow("Cost", at: 430, width: 142, align: .right, attrs: headerAttrs)
+            drawRow(String(localized: "Date"), at: 40, width: 70, align: .left, attrs: headerAttrs)
+            drawRow(String(localized: "Type"), at: 110, width: 95, align: .left, attrs: headerAttrs)
+            drawRow(String(localized: "Location"), at: 205, width: 160, align: .left, attrs: headerAttrs)
+            drawRow(String(localized: "Odometer"), at: 365, width: 65, align: .right, attrs: headerAttrs)
+            drawRow(String(localized: "Cost"), at: 430, width: 142, align: .right, attrs: headerAttrs)
             y += 16
             context.cgContext.setStrokeColor(UIColor.systemGray4.cgColor)
             context.cgContext.setLineWidth(0.5)
@@ -287,7 +290,7 @@ struct ServiceReportConfigView: View {
                 let costText = record.cost > 0 ? (costFormatter.string(from: NSNumber(value: record.cost)) ?? "\(record.cost)") : ""
 
                 drawRow(df.string(from: record.date), at: 40, width: 70, align: .left, attrs: cellAttrs)
-                drawRow(record.type, at: 110, width: 95, align: .left, attrs: cellAttrs)
+                drawRow(record.pdfType ?? record.type, at: 110, width: 95, align: .left, attrs: cellAttrs)
                 drawRow(truncatedLocation, at: 205, width: 160, align: .left, attrs: cellAttrs)
                 drawRow(record.odometer, at: 365, width: 65, align: .right, attrs: cellAttrs)
                 drawRow(costText, at: 430, width: 142, align: .right, attrs: cellAttrs)

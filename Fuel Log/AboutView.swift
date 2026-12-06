@@ -106,8 +106,8 @@ struct AboutView: View {
                             Text("Support Developer")
                                 .foregroundStyle(.primary)
                             Text(storeKit.hasPurchasedSupport
-                                 ? "Thank you for your support!"
-                                 : "Choose an amount to tip")
+                                 ? LocalizedStringKey("Thank you for your support!")
+                                 : LocalizedStringKey("Choose an amount to tip"))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -173,7 +173,7 @@ struct AboutView: View {
     }
 
     @ViewBuilder
-    private func aboutRow(systemImage: String, title: String, action: @escaping () -> Void) -> some View {
+    private func aboutRow(systemImage: String, title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 16) {
                 Image(systemName: systemImage)

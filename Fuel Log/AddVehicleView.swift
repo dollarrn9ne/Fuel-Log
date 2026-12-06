@@ -204,7 +204,7 @@ struct AddVehicleView: View {
                         FormTextField(title: "Grade Name", placeholder: "e.g. Race Fuel", text: $customGradeLabel)
                     }
                 }
-                FormTextField(title: "Capacity (\(fuelUnit.rawValue))", placeholder: "e.g., 14.5", text: $tankCapacityStr, keyboardType: .decimalPad)
+                FormTextField(title: "Capacity (\(fuelUnit.displayName))", placeholder: "e.g., 14.5", text: $tankCapacityStr, keyboardType: .decimalPad)
                 if fuelType == .plugInHybrid {
                     FormTextField(title: "Capacity (kWh)", placeholder: "e.g., 8.8", text: $batteryCapacityStr, keyboardType: .decimalPad)
                 }
@@ -212,14 +212,20 @@ struct AddVehicleView: View {
                 if fuelType == .diesel {
                     Toggle("Uses \(AdBlueNaming.name)", isOn: $usesAdBlue)
                     if usesAdBlue {
-                        FormTextField(title: "\(AdBlueNaming.name) Tank (\(fuelUnit == .gallons ? "gal" : "L"))", placeholder: fuelUnit == .gallons ? "e.g., 5" : "e.g., 12", text: $adBlueCapacityStr, keyboardType: .decimalPad)
+                        FormTextField(title: "\(AdBlueNaming.name) Tank (\(fuelUnit == .gallons ? String(localized: "gal") : String(localized: "L")))", placeholder: fuelUnit == .gallons ? "e.g., 5" : "e.g., 12", text: $adBlueCapacityStr, keyboardType: .decimalPad)
                     }
                 }
                 Picker("Efficiency", selection: $efficiencyUnit) { ForEach(EfficiencyUnit.allCases) { u in Text(u.displayName).tag(u) } }
                 if serviceLoggingEnabled {
                     // Short unit so the label stays on one line next to the field.
-                    FormTextField(title: "\(fuelType == .electric ? "Inspection" : "Oil Change") Every (\(odometerUnit == .miles ? "mi" : "km"))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
-                    FormTextField(title: "\(fuelType == .electric ? "Inspection" : "Oil Change") Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                    let distUnitShort = odometerUnit == .miles ? String(localized: "mi") : String(localized: "km")
+                    if fuelType == .electric {
+                        FormTextField(title: "Inspection Every (\(distUnitShort))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
+                        FormTextField(title: "Inspection Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                    } else {
+                        FormTextField(title: "Oil Change Every (\(distUnitShort))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
+                        FormTextField(title: "Oil Change Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                    }
                 }
             }
             if serviceLoggingEnabled {
@@ -233,7 +239,7 @@ struct AddVehicleView: View {
                                     .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(schedule.name).foregroundStyle(schedule.isEnabled ? .primary : .secondary)
-                                    Text(schedule.isEnabled ? schedule.intervalDescription(odometerUnit: odometerUnit) : "Off")
+                                    Text(schedule.isEnabled ? schedule.intervalDescription(odometerUnit: odometerUnit) : String(localized: "Off"))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer()
@@ -259,7 +265,7 @@ struct AddVehicleView: View {
         .sheet(isPresented: $addingSchedule) {
             MaintenanceScheduleEditor(schedule: nil, odometerUnit: odometerUnit) { extraSchedules.append($0) }
         }
-        .navigationTitle(editingVehicle == nil ? "Add Vehicle" : "Edit Vehicle").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(editingVehicle == nil ? Text("Add Vehicle") : Text("Edit Vehicle")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveVehicle() }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) } }
         .onAppear {
             if let v = editingVehicle {

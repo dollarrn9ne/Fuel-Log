@@ -215,7 +215,7 @@ struct AddFillUpView: View {
                     }
                 }
                 if planPriceOverridden {
-                    Text(planPriceIsSaved ? "Showing the price this charge was saved with." : "Price set by hand - the plan isn't applied.")
+                    Text(planPriceIsSaved ? LocalizedStringKey("Showing the price this charge was saved with.") : LocalizedStringKey("Price set by hand - the plan isn't applied."))
                         .font(.footnote).foregroundStyle(.secondary)
                     Button {
                         focusedField = nil
@@ -225,7 +225,7 @@ struct AddFillUpView: View {
                     } label: {
                         // The whole row, not just the words: a borderless button in a
                         // Form row only responded to taps on its text.
-                        Text(planPriceIsSaved ? "Re-price from plan" : "Use plan rate")
+                        Text(planPriceIsSaved ? LocalizedStringKey("Re-price from plan") : LocalizedStringKey("Use plan rate"))
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .contentShape(Rectangle())
                     }
@@ -409,7 +409,7 @@ struct AddFillUpView: View {
                     .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 12, trailing: 16))
                 }
                 
-                FormTextField(title: "Odometer (\(vehicle.odometerUnit.rawValue))", placeholder: "0.0", text: $odometerStr, keyboardType: .decimalPad)
+                FormTextField(title: "Odometer (\(vehicle.odometerUnit.displayName))", placeholder: "0.0", text: $odometerStr, keyboardType: .decimalPad)
                     .focused($focusedField, equals: .odometer)
             }
             
@@ -433,11 +433,11 @@ struct AddFillUpView: View {
                 let currentUnit = isChargeMode ? FuelUnit.kwh : (isCrossBorder ? foreignUnit : vehicle.fuelUnit)
                 let currentCurrency = isCrossBorder ? foreignCurrency : vehicle.currency
                 
-                FormTextField(title: "Price / \(currentUnit.rawValue)\(priceEntryInCents ? " (¢)" : "")", placeholder: priceEntryInCents ? "0.0" : "0.00", text: $pricePerUnitStr, keyboardType: .decimalPad)
+                FormTextField(title: "Price / \(currentUnit.displayName)\(priceEntryInCents ? " (¢)" : "")", placeholder: priceEntryInCents ? "0.0" : "0.00", text: $pricePerUnitStr, keyboardType: .decimalPad)
                     .focused($focusedField, equals: .price)
                     .onChange(of: pricePerUnitStr) { _, _ in if focusedField == .price { fieldEdited(.price); if selectedRatePlan != nil, pricePerUnitStr != lastPlanPrice { planPriceOverridden = true; planPriceIsSaved = false } } }
                 
-                FormTextField(title: "Volume (\(currentUnit.rawValue))", placeholder: "0.0", text: $volumeStr, keyboardType: .decimalPad)
+                FormTextField(title: "Volume (\(currentUnit.displayName))", placeholder: "0.0", text: $volumeStr, keyboardType: .decimalPad)
                     .focused($focusedField, equals: .volume)
                     .onChange(of: volumeStr) { _, _ in if focusedField == .volume { fieldEdited(.volume) } }
                 
@@ -476,7 +476,7 @@ struct AddFillUpView: View {
                     Picker("Charger Type", selection: $chargerType) {
                         Text("Not Recorded").tag(nil as ChargerType?)
                         ForEach(ChargerType.allCases) { type in
-                            Label(type.rawValue, systemImage: type.systemImage).tag(type as ChargerType?)
+                            Label(type.displayName, systemImage: type.systemImage).tag(type as ChargerType?)
                         }
                     }
                     ratePlanRows
@@ -507,7 +507,7 @@ struct AddFillUpView: View {
             Section("Notes") { TextEditor(text: $notes).frame(minHeight: 80) }
         }
         .onChange(of: ratePlanInputs) { _, _ in applyRatePlan() }
-        .navigationTitle(editingFillUp == nil ? (isChargeMode ? "Log Charge" : "Log Fuel") : "Edit Log").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(editingFillUp == nil ? (isChargeMode ? Text("Log Charge") : Text("Log Fuel")) : Text("Edit Log")).navigationBarTitleDisplayMode(.inline)
         .toolbar { 
             ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) { 
@@ -780,7 +780,7 @@ struct AddFillUpView: View {
             let nativeTC = tc / safeRate
             let nativePPU = nativeVol > 0 ? (nativeTC / nativeVol) : 0
             
-            appendedNotes = (notes.isEmpty ? "" : "\n\n") + "🌍 Cross Border Log:\n• \(vol.formatted()) \(foreignUnit.rawValue)\n• \(tc.formatted(.currency(code: foreignCurrency.rawValue)))\n• Exchange Rate: \(exRate)"
+            appendedNotes = (notes.isEmpty ? "" : "\n\n") + "🌍 " + String(localized: "Cross Border Log:") + "\n• \(vol.formatted()) \(foreignUnit.displayName)\n• \(tc.formatted(.currency(code: foreignCurrency.rawValue)))\n• " + String(localized: "Exchange Rate:") + " \(exRate)"
             
             finalVol = nativeVol
             finalPPU = nativePPU

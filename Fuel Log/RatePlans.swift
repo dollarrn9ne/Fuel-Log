@@ -203,10 +203,11 @@ struct RatePlan: Codable, Identifiable, Equatable {
         for tier in tiers ?? [] {
             if let limit = tier.upToKWh {
                 let size = limit - lower
-                parts.append("\(parts.isEmpty ? "first" : "next") \(Int(size.rounded())) kWh \(RatePlan.priceText(tier.rate))")
+                let word = parts.isEmpty ? String(localized: "first") : String(localized: "next")
+                parts.append("\(word) \(Int(size.rounded())) kWh \(RatePlan.priceText(tier.rate))")
                 lower = limit
             } else {
-                parts.append("above \(RatePlan.priceText(tier.rate))")
+                parts.append(String(localized: "above \(RatePlan.priceText(tier.rate))"))
             }
         }
         return parts.joined(separator: " • ")
@@ -429,7 +430,7 @@ struct RatePlansView: View {
                                     .foregroundStyle(.secondary)
                             }
                             if plan.kind == .timeOfUse {
-                                Text("Off-peak \(RatePlan.timeText(minute: plan.offPeakStartMinute)) – \(RatePlan.timeText(minute: plan.offPeakEndMinute))\(plan.weekendsAllOffPeak ? " and weekends" : "")")
+                                Text("Off-peak \(RatePlan.timeText(minute: plan.offPeakStartMinute)) – \(RatePlan.timeText(minute: plan.offPeakEndMinute))\(plan.weekendsAllOffPeak ? String(localized: " and weekends") : "")")
                                     .font(.footnote)
                                     .foregroundStyle(.secondary)
                             }
@@ -576,7 +577,7 @@ private struct RatePlanEditor: View {
                     ForEach($tierRows) { $row in
                         HStack {
                             if row.id == tierRows.last?.id {
-                                Text(tierRows.count == 1 ? "All usage" : "Above")
+                                Text(tierRows.count == 1 ? LocalizedStringKey("All usage") : LocalizedStringKey("Above"))
                                 Spacer()
                             } else {
                                 Text("Up to")
@@ -666,11 +667,11 @@ private struct RatePlanEditor: View {
                 Text("Season")
             } footer: {
                 Text(draft.hasSeason
-                     ? "Charges logged in these months use this plan automatically. Add another plan for the rest of the year, such as a winter rate. Whole months only."
-                     : "Turn on if the rate changes with the season, such as summer and winter prices.")
+                     ? LocalizedStringKey("Charges logged in these months use this plan automatically. Add another plan for the rest of the year, such as a winter rate. Whole months only.")
+                     : LocalizedStringKey("Turn on if the rate changes with the season, such as summer and winter prices."))
             }
         }
-        .navigationTitle(draft.name.isEmpty ? "Rate Plan" : draft.name)
+        .navigationTitle(draft.name.isEmpty ? Text("Rate Plan") : Text(verbatim: draft.name))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

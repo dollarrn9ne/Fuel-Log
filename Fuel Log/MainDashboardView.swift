@@ -36,7 +36,7 @@ import FuelLogShared
 /// Applies an accessibility label only when one is given, so a button that
 /// doesn't pass one keeps the label the system derives from its symbol.
 private struct OptionalAccessibilityLabel: ViewModifier {
-    let label: String?
+    let label: LocalizedStringKey?
     @ViewBuilder func body(content: Content) -> some View {
         if let label { content.accessibilityLabel(label) } else { content }
     }
@@ -310,7 +310,7 @@ struct MainDashboardView: View {
     /// shape drawn inside it. Sizing the label to `mapControlButtonDiameter`
     /// *before* the glassEffect is what actually forces a true circle.
     @ViewBuilder
-    private func mapControlButton(systemImage: String, accessibilityLabel: String? = nil, action: @escaping () -> Void) -> some View {
+    private func mapControlButton(systemImage: String, accessibilityLabel: LocalizedStringKey? = nil, action: @escaping () -> Void) -> some View {
         if #available(iOS 26.0, *) {
             Button(action: action) {
                 Image(systemName: systemImage).font(.title3).foregroundColor(.primary)
@@ -411,7 +411,7 @@ struct MainDashboardView: View {
                 // back into the stack as soon as the cluster shrinks.
                 VStack(alignment: .trailing, spacing: 12) {
                     if colorScheme != .dark {
-                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? "Show Standard Map" : "Show Satellite Map") { useSatellite.toggle() }
+                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? LocalizedStringKey("Show Standard Map") : LocalizedStringKey("Show Satellite Map")) { useSatellite.toggle() }
                     }
                     if trailingClusterIsExpanded && colorScheme != .dark {
                         HStack(spacing: 12) {
@@ -1239,7 +1239,7 @@ struct MainDashboardView: View {
                 Spacer()
                 VStack(spacing: 12) {
                     if colorScheme != .dark {
-                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? "Show Standard Map" : "Show Satellite Map") { useSatellite.toggle() }
+                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? LocalizedStringKey("Show Standard Map") : LocalizedStringKey("Show Satellite Map")) { useSatellite.toggle() }
                     }
                     mapControlButton(systemImage: "location.fill", accessibilityLabel: "Show My Location") {
                         if let loc = locationManager.location { withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) } } else {
@@ -1281,7 +1281,7 @@ struct MainDashboardView: View {
             HStack {
                 VStack(spacing: 12) {
                     if colorScheme != .dark {
-                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? "Show Standard Map" : "Show Satellite Map") { useSatellite.toggle() }
+                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? LocalizedStringKey("Show Standard Map") : LocalizedStringKey("Show Satellite Map")) { useSatellite.toggle() }
                     }
                     mapControlButton(systemImage: "location.fill", accessibilityLabel: "Show My Location") {
                         if let loc = locationManager.location { withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) } } else {
@@ -2368,7 +2368,7 @@ struct DashboardSheetContent: View {
                 .symbolEffect(.pulse, options: .repeating, isActive: newReportMonth != nil)
         }
         .accessibilityIdentifier("TripsButton")
-        .accessibilityLabel(newReportMonth != nil ? "New monthly report" : "Trips")
+        .accessibilityLabel(newReportMonth != nil ? Text("New monthly report") : Text("Trips"))
         // Share for logging: was greyed out and disabled while the App Clip's
         // share-for-logging flow was parked (2026-10 to 2026-12); re-enabled
         // on request to resume App Clip work.
@@ -2486,7 +2486,13 @@ struct DashboardSheetContent: View {
     }
 
     private var fuelPillLabel: some View {
-        Label(vehicle.fuelType == .electric ? "Charge" : (vehicle.fuelType == .plugInHybrid ? "Fuel / Charge" : "Fuel"), systemImage: vehicle.fuelType == .electric ? "bolt.car.fill" : "fuelpump.fill")
+        Label {
+            if vehicle.fuelType == .electric { Text("Charge") }
+            else if vehicle.fuelType == .plugInHybrid { Text("Fuel / Charge") }
+            else { Text("Fuel") }
+        } icon: {
+            Image(systemName: vehicle.fuelType == .electric ? "bolt.car.fill" : "fuelpump.fill")
+        }
             .font(.headline.weight(.bold))
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
@@ -2572,7 +2578,11 @@ struct DashboardSheetContent: View {
     private var logViewArea: some View {
         VStack(spacing: 0) {
             if filteredEvents.isEmpty {
-                Text(searchText.isEmpty ? (selectedLogTab == .fuel ? "No logs yet." : "No service logs yet.") : "No logs match your search.")
+                Group {
+                    if !searchText.isEmpty { Text("No logs match your search.") }
+                    else if selectedLogTab == .fuel { Text("No logs yet.") }
+                    else { Text("No service logs yet.") }
+                }
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 24)
@@ -2655,7 +2665,7 @@ struct MaintenanceAlertView: View {
             Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.white).font(.title3)
             VStack(alignment: .leading, spacing: 2) {
                 let due = vehicle.dueMaintenance.map(\.schedule.name)
-                Text(due.count > 1 ? "\(due.count) SERVICES DUE" : "MAINTENANCE DUE").font(.subheadline.weight(.heavy)).foregroundStyle(.white)
+                Text(due.count > 1 ? LocalizedStringKey("\(due.count) SERVICES DUE") : LocalizedStringKey("MAINTENANCE DUE")).font(.subheadline.weight(.heavy)).foregroundStyle(.white)
                 Text(dueText(due)).font(.body).foregroundStyle(.white.opacity(0.8))
             }
             Spacer()

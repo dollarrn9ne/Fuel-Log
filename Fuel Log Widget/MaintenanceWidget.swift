@@ -162,7 +162,7 @@ struct MaintenanceWidgetView: View {
             Image(systemName: "car.fill")
                 .font(.title2)
                 .foregroundStyle(.secondary)
-            Text(entry.hasAnyVehicle ? "Select a vehicle to see maintenance." : "Add a vehicle to see maintenance.")
+            (entry.hasAnyVehicle ? Text("Select a vehicle to see maintenance.") : Text("Add a vehicle to see maintenance."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

@@ -89,7 +89,7 @@ struct SpendWidgetView: View {
                 Image(systemName: "dollarsign.circle.fill")
                     .font(.title2)
                     .foregroundStyle(.secondary)
-                Text(entry.vehicle == nil ? "Add a vehicle." : "No fill-ups this month.")
+                (entry.vehicle == nil ? Text("Add a vehicle.") : Text("No fill-ups this month."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

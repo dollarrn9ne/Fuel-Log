@@ -74,7 +74,7 @@ struct TripsListView: View {
         }
         .sheet(isPresented: $showingAdd) { NavigationStack { AddTripView(defaultVehicle: vehicle) } }
         .sheet(item: $tripToEdit) { t in NavigationStack { AddTripView(editingTrip: t) } }
-        .onAppear { if categories.isEmpty { ["Business", "Personal", "Vacation"].forEach { modelContext.insert(TripCategory(name: $0)) }; try? modelContext.save() } }
+        .onAppear { if categories.isEmpty { [String(localized: "Business"), String(localized: "Personal"), String(localized: "Vacation")].forEach { modelContext.insert(TripCategory(name: $0)) }; try? modelContext.save() } }
     }
 
     /// One list that pushes to its destinations, the way it always has. Right
@@ -358,7 +358,7 @@ struct AddTripView: View {
                 FormTextField(title: "End Odometer", placeholder: "0.0", text: $endOdoStr, keyboardType: .decimalPad)
             }
         }
-        .navigationTitle(editingTrip == nil ? "Log Trip" : "Edit Trip").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(editingTrip == nil ? Text("Log Trip") : Text("Edit Trip")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveTrip() }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) } }
         .onAppear { if let t = editingTrip { name = t.name; startDate = t.startDate; endDate = t.endDate; if let so = t.startOdometer { startOdoStr = so.odometerString }; if let eo = t.endOdometer { endOdoStr = eo.odometerString }; selectedVehicle = t.vehicle; selectedCategory = t.category } else { selectedVehicle = defaultVehicle ?? allVehicles.first } }
     }

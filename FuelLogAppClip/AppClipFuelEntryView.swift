@@ -171,7 +171,7 @@ struct AppClipFuelEntryView: View {
         return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), vol, vehicle.fuelUnit.rawValue.lowercased(), usual)
     }
 
-    private var navigationTitleText: String { isElectric ? "Log Charge" : "Log Fuel" }
+    private var navigationTitleText: Text { isElectric ? Text("Log Charge") : Text("Log Fuel") }
 
     private var isFormValid: Bool {
         let filled = [volumeStr, pricePerUnitStr, totalCostStr].filter { !$0.isEmpty }.count
@@ -281,7 +281,7 @@ struct AppClipFuelEntryView: View {
                     Picker("Charger Type", selection: $chargerType) {
                         Text("Not Recorded").tag(nil as ChargerType?)
                         ForEach(ChargerType.allCases) { type in
-                            Label(type.rawValue, systemImage: type.systemImage).tag(type as ChargerType?)
+                            Label { Text(type.displayName) } icon: { Image(systemName: type.systemImage) }.tag(type as ChargerType?)
                         }
                     }
                     HStack {
@@ -479,7 +479,7 @@ struct AppClipFuelEntryView: View {
 
                 let (data, response) = try await URLSession.shared.data(for: request)
                 guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-                    let detail = String(data: data, encoding: .utf8) ?? "unknown error"
+                    let detail = String(data: data, encoding: .utf8) ?? String(localized: "unknown error")
                     throw URLError(.badServerResponse, userInfo: [NSLocalizedDescriptionKey: detail])
                 }
 

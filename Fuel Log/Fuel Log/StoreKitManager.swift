@@ -104,7 +104,7 @@ final class StoreKitManager: ObservableObject {
     func purchase(_ tier: SupportTier) async {
         if products[tier.rawValue] == nil { await loadProducts() }
         guard let product = products[tier.rawValue] else {
-            errorMessage = "That support option isn't available right now. Please try again later."
+            errorMessage = String(localized: "That support option isn't available right now. Please try again later.")
             return
         }
         isPurchasing = true
@@ -119,14 +119,14 @@ final class StoreKitManager: ObservableObject {
                     purchaseCompleted = true
                 }
             case .pending:
-                errorMessage = "Your purchase is pending approval. You'll be notified when it completes."
+                errorMessage = String(localized: "Your purchase is pending approval. You'll be notified when it completes.")
             case .userCancelled:
                 break
             @unknown default:
                 break
             }
         } catch {
-            errorMessage = "Purchase failed: \(error.localizedDescription)"
+            errorMessage = String(localized: "Purchase failed: \(error.localizedDescription)")
         }
     }
 

@@ -87,7 +87,7 @@ struct SettingsView: View {
     @State private var showExportSuccess = false
     @State private var showImportSuccess = false
     @State private var showingBiometricError = false
-    @State private var unlockMethodName = "Face ID / Touch ID"
+    @State private var unlockMethodName = String(localized: "Biometrics")
     /// Sidebar selection on iPad. Unused on iPhone, which shows every section.
     @State private var selectedSection: SettingsSection? = .appearance
     
@@ -648,7 +648,7 @@ struct SettingsView: View {
                             let context = LAContext()
                             var error: NSError?
                             if context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) {
-                                context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Enable App Lock") { success, _ in
+                                context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: String(localized: "Enable App Lock")) { success, _ in
                                     DispatchQueue.main.async {
                                         if success {
                                             appLockEnabled = true
@@ -993,7 +993,7 @@ struct SharedLinksView: View {
                         NavigationLink {
                             PendingSubmissionsView()
                         } label: {
-                            Label(importer.pending.count == 1 ? "1 fill-up waiting for review" : "\(importer.pending.count) fill-ups waiting for review", systemImage: "person.crop.circle.badge.clock")
+                            Label("\(importer.pending.count) fill-ups waiting for review", systemImage: "person.crop.circle.badge.clock")
                         }
                     }
                     Toggle("Review Before Adding", isOn: Binding(
@@ -1018,7 +1018,7 @@ struct SharedLinksView: View {
                 Section {
                     ForEach(tokens) { token in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(token.vehicleName.isEmpty ? "Vehicle" : token.vehicleName)
+                            Text(token.vehicleName.isEmpty ? String(localized: "Vehicle") : token.vehicleName)
                                 .font(.headline)
                             Text("Shared \(token.createdAt.formatted(date: .abbreviated, time: .shortened))")
                                 .font(.caption)

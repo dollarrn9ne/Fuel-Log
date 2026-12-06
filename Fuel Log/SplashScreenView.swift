@@ -135,14 +135,27 @@ struct SplashScreenView: View {
 struct FeatureRow: View {
     let icon: String
     let color: Color
-    let title: String
-    let description: String
+    private let title: Text
+    private let description: Text
     @ScaledMetric(relativeTo: .title) private var iconSize: CGFloat = 36
     @ScaledMetric(relativeTo: .title) private var iconColumn: CGFloat = 44
+
+    /// Literal titles go through the String Catalog.
+    init(icon: String, color: Color, title: LocalizedStringKey, description: LocalizedStringKey) {
+        self.icon = icon; self.color = color
+        self.title = Text(title); self.description = Text(description)
+    }
+
+    /// For text that is already localized (the What's New notes).
+    init(icon: String, color: Color, verbatimTitle: String, verbatimDescription: String) {
+        self.icon = icon; self.color = color
+        self.title = Text(verbatim: verbatimTitle); self.description = Text(verbatim: verbatimDescription)
+    }
+
     var body: some View {
         HStack(spacing: 16) {
             Image(systemName: icon).font(.system(size: iconSize)).foregroundColor(color).frame(width: iconColumn).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) { Text(title).font(.headline.weight(.bold)); Text(description).font(.subheadline).foregroundColor(.secondary) }
+            VStack(alignment: .leading, spacing: 4) { title.font(.headline.weight(.bold)); description.font(.subheadline).foregroundColor(.secondary) }
         }
     }
 }

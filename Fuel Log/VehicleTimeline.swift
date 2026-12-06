@@ -140,8 +140,8 @@ enum VehicleEvent: Identifiable, Hashable, Equatable {
     var vehicle: Vehicle? { switch self { case .fillUp(let f): return f.vehicle; case .service(let s): return s.vehicle } }
     var title: String {
         switch self {
-        case .fillUp(let f): return f.location?.name.isEmpty == false ? f.location!.name : "Fuel Station"
-        case .service(let s): return s.location?.name.isEmpty == false ? s.location!.name : "Service"
+        case .fillUp(let f): return f.location?.name.isEmpty == false ? f.location!.name : String(localized: "Fuel Station")
+        case .service(let s): return s.location?.name.isEmpty == false ? s.location!.name : String(localized: "Service")
         }
     }
     var receiptData: Data? {

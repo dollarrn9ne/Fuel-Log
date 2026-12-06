@@ -170,8 +170,8 @@ final class LocationGeocoder {
         try? modelContext.save()
         UserDefaults.standard.set(Array(misses), forKey: Self.missesKey)
         lastResult = stoppedEarly
-            ? "Placed \(found) of \(total) stops before Apple Maps asked to slow down. Run it again later for the rest."
-            : "Placed \(found) of \(total) stops. The rest couldn't be matched by name and city."
+            ? String(localized: "Placed \(found) of \(total) stops before Apple Maps asked to slow down. Run it again later for the rest.")
+            : String(localized: "Placed \(found) of \(total) stops. The rest couldn't be matched by name and city.")
     }
 
     /// The middle of the placed stops (median, so one far-off pin doesn't drag it).

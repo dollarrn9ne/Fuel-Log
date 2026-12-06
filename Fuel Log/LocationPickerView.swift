@@ -94,7 +94,7 @@ struct LocationPickerView: View {
                             selectSearchResult(item)
                         } label: {
                             VStack(alignment: .leading) {
-                                Text(item.name ?? "Unknown").font(.headline).foregroundColor(.primary)
+                                Text(item.name ?? String(localized: "Unknown")).font(.headline).foregroundColor(.primary)
                                 Text(item.placemark.title ?? "").font(.caption).foregroundColor(.secondary)
                             }
                         }

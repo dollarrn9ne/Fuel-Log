@@ -36,6 +36,8 @@ private struct TaxRecord {
     let cost: Double
     let notes: String
     let vehicleName: String
+    /// Localized description for the PDF only; the CSV keeps `description`.
+    var pdfDescription: String? = nil
 }
 
 struct TaxReportConfigView: View {
@@ -192,7 +194,7 @@ struct TaxReportConfigView: View {
         
         let targetVehicles = selectedVehicleID != nil ? vehicles.filter { $0.id == selectedVehicleID } : vehicles
         let currencyCode = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.currencyRaw ?? "USD") : "USD"
-        let vehicleLabel = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.name ?? "Vehicle") : "All Vehicles"
+        let vehicleLabel = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.name ?? String(localized: "Vehicle")) : String(localized: "All Vehicles")
         
         for vehicle in targetVehicles {
             let escapedVehicleName = vehicle.name.replacingOccurrences(of: "\"", with: "\"\"")
@@ -211,7 +213,8 @@ struct TaxReportConfigView: View {
                     distance: "",
                     cost: f.totalCost,
                     notes: f.notes,
-                    vehicleName: escapedVehicleName
+                    vehicleName: escapedVehicleName,
+                    pdfDescription: f.location?.name ?? String(localized: "Fuel Station")
                 )
                 allRecords.append((f.date, record))
             }
@@ -228,7 +231,8 @@ struct TaxReportConfigView: View {
                     distance: "",
                     cost: s.cost,
                     notes: s.notes,
-                    vehicleName: escapedVehicleName
+                    vehicleName: escapedVehicleName,
+                    pdfDescription: s.type.displayName
                 )
                 allRecords.append((s.date, record))
             }
@@ -276,7 +280,7 @@ struct TaxReportConfigView: View {
     
     private var timeframeLabelText: String {
         switch timeframe {
-        case .allTime: return "All Time"
+        case .allTime: return String(localized: "All Time")
         case .year: return String(selectedYear)
         case .month: return "\(Calendar.current.monthSymbols[selectedMonth - 1]) \(selectedYear)"
         case .custom: return "\(startDate.formatted(date: .abbreviated, time: .omitted)) - \(endDate.formatted(date: .abbreviated, time: .omitted))"
@@ -311,7 +315,7 @@ struct TaxReportConfigView: View {
         
         let totalCost = records.reduce(0) { $0 + $1.cost }
         let totalDistance = records.compactMap { Double($0.distance) }.reduce(0, +)
-        let distanceUnit = vehicles.first(where: { $0.id == selectedVehicleID })?.odometerUnit.rawValue ?? "mi"
+        let distanceUnit = vehicles.first(where: { $0.id == selectedVehicleID })?.odometerUnit.displayName ?? String(localized: "mi")
         
         let titleAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 18)]
         let sectionAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 12)]
@@ -323,15 +327,15 @@ struct TaxReportConfigView: View {
             context.beginPage()
             var y: CGFloat = 40
             
-            ("Fuel Log Tax Report").draw(at: CGPoint(x: 40, y: y), withAttributes: titleAttrs)
+            (String(localized: "Fuel Log Tax Report")).draw(at: CGPoint(x: 40, y: y), withAttributes: titleAttrs)
             y += 26
             ("\(vehicleLabel) • \(timeframeLabel)").draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
             y += 16
-            ("Generated: \(df.string(from: Date()))").draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
+            (String(localized: "Generated: \(df.string(from: Date()))")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
             y += 14
-            ("Total Expenses: \(costFormatter.string(from: NSNumber(value: totalCost)) ?? "\(totalCost)")").draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
+            (String(localized: "Total Expenses: \(costFormatter.string(from: NSNumber(value: totalCost)) ?? "\(totalCost)")")).draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
             y += 16
-            ("Total Distance: \(Int(totalDistance)) \(distanceUnit) • \(records.count) records").draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
+            (String(localized: "Total Distance: \(Int(totalDistance)) \(distanceUnit) • \(records.count) records")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
             y += 28
             
             func drawRow(_ text: String, at x: CGFloat, width: CGFloat, align: NSTextAlignment, attrs: [NSAttributedString.Key: Any]) {
@@ -340,12 +344,12 @@ struct TaxReportConfigView: View {
             }
             
             // Header row
-            drawRow("Date", at: 40, width: 75, align: .left, attrs: headerAttrs)
-            drawRow("Type", at: 115, width: 55, align: .left, attrs: headerAttrs)
-            drawRow("Category", at: 170, width: 60, align: .left, attrs: headerAttrs)
-            drawRow("Description", at: 230, width: 150, align: .left, attrs: headerAttrs)
-            drawRow("Odometer", at: 380, width: 62, align: .right, attrs: headerAttrs)
-            drawRow("Cost", at: 442, width: 130, align: .right, attrs: headerAttrs)
+            drawRow(String(localized: "Date"), at: 40, width: 75, align: .left, attrs: headerAttrs)
+            drawRow(String(localized: "Type"), at: 115, width: 55, align: .left, attrs: headerAttrs)
+            drawRow(String(localized: "Category"), at: 170, width: 60, align: .left, attrs: headerAttrs)
+            drawRow(String(localized: "Description"), at: 230, width: 150, align: .left, attrs: headerAttrs)
+            drawRow(String(localized: "Odometer"), at: 380, width: 62, align: .right, attrs: headerAttrs)
+            drawRow(String(localized: "Cost"), at: 442, width: 130, align: .right, attrs: headerAttrs)
             y += 16
             // Separator line
             context.cgContext.setStrokeColor(UIColor.systemGray4.cgColor)
@@ -354,18 +358,35 @@ struct TaxReportConfigView: View {
             context.cgContext.addLine(to: CGPoint(x: 572, y: y - 3))
             context.cgContext.strokePath()
             
+            func pdfKind(_ kind: String) -> String {
+                switch kind {
+                case "Expense": return String(localized: "Expense")
+                case "Trip": return String(localized: "Trip")
+                default: return kind
+                }
+            }
+            func pdfCategory(_ category: String) -> String {
+                switch category {
+                case "Fuel": return String(localized: "Fuel")
+                case "Maintenance": return String(localized: "Maintenance")
+                case "Uncategorized": return String(localized: "Uncategorized")
+                default: return category
+                }
+            }
+
             for record in records {
                 if y > 750 {
                     context.beginPage()
                     y = 40
                 }
-                let truncatedDesc = record.description.count > 24 ? String(record.description.prefix(23)) + "…" : record.description
+                let pdfDesc = record.pdfDescription ?? record.description
+                let truncatedDesc = pdfDesc.count > 24 ? String(pdfDesc.prefix(23)) + "…" : pdfDesc
                 let odoText = record.endOdometer.isEmpty ? record.startOdometer : record.endOdometer
                 let costText = record.cost > 0 ? (costFormatter.string(from: NSNumber(value: record.cost)) ?? "\(record.cost)") : ""
                 
                 drawRow(df.string(from: record.date), at: 40, width: 75, align: .left, attrs: cellAttrs)
-                drawRow(record.kind, at: 115, width: 55, align: .left, attrs: cellAttrs)
-                drawRow(record.category, at: 170, width: 60, align: .left, attrs: cellAttrs)
+                drawRow(pdfKind(record.kind), at: 115, width: 55, align: .left, attrs: cellAttrs)
+                drawRow(pdfCategory(record.category), at: 170, width: 60, align: .left, attrs: cellAttrs)
                 drawRow(truncatedDesc, at: 230, width: 150, align: .left, attrs: cellAttrs)
                 drawRow(odoText, at: 380, width: 62, align: .right, attrs: cellAttrs)
                 drawRow(costText, at: 442, width: 130, align: .right, attrs: cellAttrs)

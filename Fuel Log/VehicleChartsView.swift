@@ -338,7 +338,7 @@ struct VehicleChartsView: View {
                 }
                 .frame(height: priceHeight)
                 .overlay(alignment: .topLeading) {
-                    Text("\(vehicle.currencyRaw)/\(vehicle.fuelUnit.rawValue.prefix(3).lowercased())")
+                    Text("\(vehicle.currencyRaw)/\(vehicle.fuelUnit == .gallons ? "gal" : vehicle.fuelUnit == .liters ? "L" : "kWh")")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(Color.yellow)
                         .padding([.top, .leading], 8)
@@ -434,21 +434,21 @@ struct VehicleChartsView: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columns), spacing: 12) {
             StatTile(icon: "dollarsign.circle.fill", tint: .green,
                       value: totalCost.formatted(.currency(code: vehicle.currencyRaw)),
-                      label: vehicle.fuelType == .electric ? "Total Energy Cost" : "Total Fuel Cost")
+                      label: vehicle.fuelType == .electric ? LocalizedStringKey("Total Energy Cost") : LocalizedStringKey("Total Fuel Cost"))
             StatTile(icon: vehicle.fuelType == .electric ? "bolt.fill" : "fuelpump.fill", tint: .blue,
                       value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
                       label: "Total Volume")
             StatTile(icon: "tag.fill", tint: .orange,
-                      value: avgPrice.formatted(.currency(code: vehicle.currencyRaw)) + "/\(vehicle.fuelUnit.rawValue.prefix(3).lowercased())",
+                      value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit == .gallons ? "gal" : vehicle.fuelUnit == .liters ? "L" : "kWh")"),
                       label: "Avg Price")
             StatTile(icon: "point.topleft.down.curvedto.point.bottomright.up", tint: .purple,
                       value: "\(Int(totalDistance).formatted()) \(vehicle.odometerUnit.displayName.lowercased())",
                       label: "Total Distance")
             StatTile(icon: "calendar", tint: .teal,
-                      value: String(format: "%.1f", distPerDay) + " \(vehicle.odometerUnit.rawValue.prefix(2).lowercased())/day",
+                      value: String(localized: "\(String(format: "%.1f", distPerDay)) \(vehicle.odometerUnit == .miles ? "mi" : "km")/day"),
                       label: "Distance / Day")
             StatTile(icon: "creditcard.fill", tint: .pink,
-                      value: costPerDay.formatted(.currency(code: vehicle.currencyRaw)) + "/day",
+                      value: String(localized: "\(costPerDay.formatted(.currency(code: vehicle.currencyRaw)))/day"),
                       label: "Cost / Day")
         }
     }
@@ -489,7 +489,7 @@ struct VehicleChartsView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     StatTile(icon: "bolt.fill", tint: .yellow,
                              value: "\(Int(insights.totalKWh.rounded()).formatted()) kWh",
-                             label: insights.sessions == 1 ? "1 Session" : "\(insights.sessions) Sessions")
+                             label: "\(insights.sessions) Sessions")
                     if let cost = insights.avgCostPerKWh {
                         StatTile(icon: "tag.fill", tint: .orange, value: perKWh(cost), label: "Avg Cost (fees incl.)")
                     }
@@ -549,13 +549,13 @@ struct VehicleChartsView: View {
                         .foregroundStyle(.secondary)
                     Chart(insights.speedPoints) { point in
                         PointMark(x: .value("Date", point.date), y: .value("kW", point.kW))
-                            .foregroundStyle(by: .value("Charger", point.type?.rawValue ?? "Not Recorded"))
+                            .foregroundStyle(by: .value("Charger", point.type?.displayName ?? String(localized: "Not Recorded")))
                     }
                     .chartForegroundStyleScale([
-                        ChargerType.home.rawValue: Color.green,
-                        ChargerType.publicLevel2.rawValue: Color.blue,
-                        ChargerType.dcFast.rawValue: Color.orange,
-                        "Not Recorded": Color.gray
+                        ChargerType.home.displayName: Color.green,
+                        ChargerType.publicLevel2.displayName: Color.blue,
+                        ChargerType.dcFast.displayName: Color.orange,
+                        String(localized: "Not Recorded"): Color.gray
                     ])
                     .chartLegend(position: .bottom)
                     // Keeps the first and last points off the plot's edges and clear of the axis labels.
@@ -597,7 +597,7 @@ struct VehicleChartsView: View {
                     }
                     StatTile(icon: "drop.fill", tint: .blue,
                              value: String(format: "%.1f %@", insights.totalVolume, volumeUnit),
-                             label: insights.topUps == 1 ? "1 Top-up" : "\(insights.topUps) Top-ups")
+                             label: "\(insights.topUps) Top-ups")
                     if let range = insights.rangeLeft {
                         StatTile(icon: "road.lanes", tint: insights.isLow ? .red : .green,
                                  value: "≈ \(Int((range / 100).rounded() * 100).formatted()) \(distanceUnit)",
@@ -715,7 +715,7 @@ private struct StatTile: View {
     let icon: String
     let tint: Color
     let value: String
-    let label: String
+    let label: LocalizedStringKey
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

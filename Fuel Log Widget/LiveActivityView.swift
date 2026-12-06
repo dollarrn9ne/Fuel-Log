@@ -91,6 +91,6 @@ struct FuelLogLiveActivity: Widget {
     }
 
     private func unitText(_ state: FuelFillUpAttributes.ContentState) -> String {
-        FuelUnit(rawValue: state.unitRaw)?.rawValue ?? "units"
+        FuelUnit(rawValue: state.unitRaw)?.displayName ?? String(localized: "units")
     }
 }

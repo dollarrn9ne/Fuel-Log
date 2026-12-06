@@ -569,9 +569,9 @@ public struct MaintenanceBaseline: Sendable, Equatable {
     public static func durationText(minutes: Int) -> String {
         let hours = minutes / 60, rest = minutes % 60
         switch (hours, rest) {
-        case (0, _): return "\(rest) min"
-        case (_, 0): return "\(hours) h"
-        default: return "\(hours) h \(rest) min"
+        case (0, _): return String(localized: "\(rest) min", bundle: sharedLocalizationBundle)
+        case (_, 0): return String(localized: "\(hours) h", bundle: sharedLocalizationBundle)
+        default: return String(localized: "\(hours) h \(rest) min", bundle: sharedLocalizationBundle)
         }
     }
 
@@ -602,14 +602,14 @@ public struct MaintenanceBaseline: Sendable, Equatable {
     /// configured label for entries that predate per-fill grade tracking.
     @Transient public var effectiveGradeName: String? {
         guard let grade = effectiveGrade else { return nil }
-        guard grade == .other else { return grade.rawValue }
+        guard grade == .other else { return grade.displayName }
         let own = customGradeLabel?.trimmingCharacters(in: .whitespacesAndNewlines)
         if let own, !own.isEmpty { return own }
         // Inherited from the vehicle only when this fill-up has no grade of its own.
         if fuelGrade == nil, let inherited = vehicle?.customGradeLabel?.trimmingCharacters(in: .whitespacesAndNewlines), !inherited.isEmpty {
             return inherited
         }
-        return grade.rawValue
+        return grade.displayName
     }
 
     public init(id: UUID = UUID(), date: Date = .now, odometer: Double? = nil, volume: Double, pricePerUnit: Double, isFullTank: Bool = true, notes: String = "", unit: FuelUnit = .gallons, grade: FuelGrade? = nil, vehicle: Vehicle? = nil, location: GasLocation? = nil, receiptData: Data? = nil, chargerType: ChargerType? = nil, startSoC: Double? = nil, endSoC: Double? = nil, durationMinutes: Int? = nil, sessionFee: Double? = nil, ratePlanName: String? = nil, offPeakKWh: Double? = nil) {
@@ -720,7 +720,7 @@ public struct ChargingInsights {
         /// Energy-weighted average over sessions that recorded a duration.
         public let avgKW: Double?
         public var id: String { type?.rawValue ?? "Not Recorded" }
-        public var title: String { type?.rawValue ?? "Not Recorded" }
+        public var title: String { type?.displayName ?? String(localized: "Not Recorded", bundle: sharedLocalizationBundle) }
         public var avgCostPerKWh: Double? { kWh > 0 ? cost / kWh : nil }
     }
 

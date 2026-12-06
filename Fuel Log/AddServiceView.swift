@@ -156,7 +156,7 @@ struct AddServiceView: View {
                     .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 12, trailing: 16))
                 }
                 
-                FormTextField(title: "Odometer (\(vehicle.odometerUnit.rawValue))", placeholder: "0.0", text: $odometerStr, keyboardType: .decimalPad)
+                FormTextField(title: "Odometer (\(vehicle.odometerUnit.displayName))", placeholder: "0.0", text: $odometerStr, keyboardType: .decimalPad)
                 Picker("Service Type", selection: $type) { ForEach(offeredTypes) { t in Text(t.displayName).tag(t) } }
                 if type == .adBlue {
                     FormTextField(title: "\(AdBlueNaming.name) Added (\(vehicle.fluidUnitLabel))", placeholder: vehicle.fuelUnit == .gallons ? "e.g., 2.5" : "e.g., 10", text: $volumeStr, keyboardType: .decimalPad)
@@ -166,7 +166,7 @@ struct AddServiceView: View {
             }
             Section("Notes & Description") { TextEditor(text: $notes).frame(minHeight: 80) }
         }
-        .navigationTitle(editingService == nil ? "Log Service" : "Edit Service").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(editingService == nil ? Text("Log Service") : Text("Edit Service")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveService() }.disabled(odometerStr.isEmpty || costStr.isEmpty || (type == .adBlue && volumeValue == nil)) } }
         .sheet(isPresented: $showingMapPicker) { NavigationStack { LocationPickerView(latitude: $latitude, longitude: $longitude, locationName: $locationName) } }
         .fullScreenCover(isPresented: $isScanningReceipt) {

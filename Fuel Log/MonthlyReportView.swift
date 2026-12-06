@@ -94,7 +94,7 @@ struct MonthlyReportView: View {
     private var currencyCode: String { vehicle.currencyRaw }
 
     private var fuelUnitName: String {
-        monthFillUps.first?.unit.rawValue ?? String(localized: "units")
+        monthFillUps.first?.unit.displayName ?? String(localized: "units")
     }
 
     private var distanceUnitName: String {
@@ -170,7 +170,7 @@ struct MonthlyReportView: View {
                         ForEach(monthFillUps) { fillUp in
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(fillUp.location?.name.isEmpty == false ? fillUp.location!.name : "Fuel Station")
+                                    Text(fillUp.location?.name.isEmpty == false ? fillUp.location!.name : String(localized: "Fuel Station"))
                                         .font(.headline.weight(.bold))
                                     Text([fillUp.date.formatted(date: .abbreviated, time: .omitted), fillUp.effectiveGradeName]
                                         .compactMap { $0 }
@@ -180,7 +180,7 @@ struct MonthlyReportView: View {
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 2) {
-                                    Text(String(format: "%.1f %@", fillUp.volume, fillUp.unit.rawValue))
+                                    Text(String(format: "%.1f %@", fillUp.volume, fillUp.unit.displayName))
                                         .font(.subheadline.weight(.bold))
                                     Text(fillUp.totalCost.formatted(.currency(code: currencyCode)))
                                         .font(.subheadline.weight(.bold))

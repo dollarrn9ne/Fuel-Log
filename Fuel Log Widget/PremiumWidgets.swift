@@ -58,7 +58,7 @@ struct LastPriceWidgetView: View {
     @ViewBuilder private var content: some View {
         switch family {
         case .accessoryInline:
-            Label(priceText.map { "\($0)\(perUnit)" } ?? "No price", systemImage: "tag.fill")
+            Label { Text(priceText.map { "\($0)\(perUnit)" } ?? String(localized: "No price")) } icon: { Image(systemName: "tag.fill") }
         case .accessoryCircular:
             VStack(spacing: 0) {
                 if let price = priceText {
@@ -94,7 +94,7 @@ struct LastPriceWidgetView: View {
         } else {
             VStack(alignment: .leading, spacing: 4) {
                 Image(systemName: "tag.fill").font(.title2).foregroundStyle(.secondary)
-                Text(entry.vehicle == nil ? "Add a vehicle." : "Log a fill-up to see price.").font(.caption).foregroundStyle(.secondary)
+                (entry.vehicle == nil ? Text("Add a vehicle.") : Text("Log a fill-up to see price.")).font(.caption).foregroundStyle(.secondary)
             }
         }
     }
@@ -124,7 +124,7 @@ struct LastPriceWidgetView: View {
         }
     }
 
-    @ViewBuilder private func ytdRow(label: String, value: Double, raw: String, color: Color, bold: Bool = false) -> some View {
+    @ViewBuilder private func ytdRow(label: LocalizedStringKey, value: Double, raw: String, color: Color, bold: Bool = false) -> some View {
         HStack {
             Circle().fill(color).frame(width: 7, height: 7)
             Text(label).font(.caption)
@@ -182,7 +182,7 @@ struct EfficiencyTrendWidgetView: View {
             } else {
                 VStack(alignment: .leading, spacing: 4) {
                     Image(systemName: "chart.line.uptrend.xyaxis").font(.title2).foregroundStyle(.secondary)
-                    Text(entry.vehicle == nil ? "Add a vehicle." : "Log a few full-tank fill-ups to see a trend.")
+                    (entry.vehicle == nil ? Text("Add a vehicle.") : Text("Log a few full-tank fill-ups to see a trend."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

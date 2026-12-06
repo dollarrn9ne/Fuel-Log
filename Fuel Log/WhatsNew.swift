@@ -248,7 +248,7 @@ struct WhatsNewView: View {
 
     private var rows: some View {
         ForEach(note.items) { item in
-            FeatureRow(icon: item.icon, color: item.color, title: item.title, description: item.detail)
+            FeatureRow(icon: item.icon, color: item.color, verbatimTitle: item.title, verbatimDescription: item.detail)
         }
     }
 

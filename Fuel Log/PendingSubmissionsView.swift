@@ -60,13 +60,13 @@ struct PendingSubmissionRow: View {
 
     private var payload: FuelSubmissionPayload { item.payload }
     private var currencyCode: String { vehicle?.currencyRaw ?? Currency.usd.rawValue }
-    private var unit: String { payload.unitRaw }
+    private var unit: String { FuelUnit(rawValue: payload.unitRaw)?.displayName ?? payload.unitRaw }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(vehicle?.name ?? "Vehicle").font(.headline)
+                    Text(vehicle?.name ?? String(localized: "Vehicle")).font(.headline)
                     if let name = payload.loggedBy, !name.isEmpty {
                         Text("Logged by \(name)").font(.subheadline).foregroundStyle(.secondary)
                     }
@@ -78,9 +78,9 @@ struct PendingSubmissionRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 detail("calendar", payload.date.formatted(date: .abbreviated, time: .shortened))
                 if !payload.locationName.isEmpty { detail("mappin.and.ellipse", payload.locationName) }
-                detail("fuelpump.fill", "\(payload.volume.formatted(.number.precision(.fractionLength(0...2)))) \(unit) at \(payload.pricePerUnit.formatted(.currency(code: currencyCode)))\(payload.gradeRaw.map { " · \($0)" } ?? "")\(payload.isFullTank ? "" : " · partial")")
+                detail("fuelpump.fill", fillUpDetail)
                 if let odo = payload.odometer {
-                    detail("gauge.with.dots.needle.67percent", "\(odo.formatted(.number.precision(.fractionLength(0)))) \(vehicle?.odometerUnitRaw.lowercased() ?? "miles")")
+                    detail("gauge.with.dots.needle.67percent", "\(odo.formatted(.number.precision(.fractionLength(0)))) \(odometerUnitName)")
                 }
                 if !payload.notes.isEmpty { detail("note.text", payload.notes) }
             }
@@ -99,6 +99,22 @@ struct PendingSubmissionRow: View {
             .padding(.top, 2)
         }
         .padding(.vertical, 6)
+    }
+
+    private var fillUpDetail: String {
+        let vol = payload.volume.formatted(.number.precision(.fractionLength(0...2)))
+        let price = payload.pricePerUnit.formatted(.currency(code: currencyCode))
+        var text = String(localized: "\(vol) \(unit) at \(price)")
+        if let raw = payload.gradeRaw {
+            text += " · " + (FuelGrade(rawValue: raw)?.displayName ?? raw)
+        }
+        if !payload.isFullTank { text += " · " + String(localized: "partial") }
+        return text
+    }
+
+    private var odometerUnitName: String {
+        guard let raw = vehicle?.odometerUnitRaw else { return String(localized: "miles") }
+        return OdometerUnit(rawValue: raw)?.displayName.lowercased() ?? raw.lowercased()
     }
 
     private func detail(_ symbol: String, _ text: String) -> some View {
@@ -121,7 +137,7 @@ struct BorrowerReviewBanner: View {
             HStack {
                 Image(systemName: "person.crop.circle.badge.clock").foregroundStyle(.white).font(.title3)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(count == 1 ? "FILL-UP TO REVIEW" : "\(count) FILL-UPS TO REVIEW").font(.subheadline.weight(.heavy)).foregroundStyle(.white)
+                    Text("\(count) FILL-UPS TO REVIEW").font(.subheadline.weight(.heavy)).foregroundStyle(.white)
                     Text(subtitle).font(.body).foregroundStyle(.white.opacity(0.85))
                 }
                 Spacer()
@@ -131,7 +147,7 @@ struct BorrowerReviewBanner: View {
             .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(count == 1 ? "One borrower fill-up to review" : "\(count) borrower fill-ups to review")
+        .accessibilityLabel(Text("\(count) borrower fill-ups to review"))
     }
 
     private var subtitle: String {

@@ -88,7 +88,7 @@ struct EfficiencyWidgetView: View {
                 Image(systemName: "fuelpump.fill")
                     .font(.title2)
                     .foregroundStyle(.secondary)
-                Text(entry.vehicle == nil ? "Add a vehicle." : "Log two full-tank fill-ups to see efficiency.")
+                (entry.vehicle == nil ? Text("Add a vehicle.") : Text("Log two full-tank fill-ups to see efficiency."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

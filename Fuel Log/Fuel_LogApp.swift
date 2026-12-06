@@ -102,11 +102,11 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         let serviceIcon = UIApplicationShortcutIcon(systemImageName: "wrench.and.screwdriver.fill")
         let vehicleIcon = UIApplicationShortcutIcon(systemImageName: "car.fill")
 
-        var items = [UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addFuel.rawValue, localizedTitle: "Add New Fuel Log", localizedSubtitle: nil, icon: fuelIcon, userInfo: nil)]
+        var items = [UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addFuel.rawValue, localizedTitle: String(localized: "Add New Fuel Log"), localizedSubtitle: nil, icon: fuelIcon, userInfo: nil)]
         if ServiceLogging.isEnabled {
-            items.append(UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addService.rawValue, localizedTitle: "Add New Service Log", localizedSubtitle: nil, icon: serviceIcon, userInfo: nil))
+            items.append(UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addService.rawValue, localizedTitle: String(localized: "Add New Service Log"), localizedSubtitle: nil, icon: serviceIcon, userInfo: nil))
         }
-        items.append(UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addVehicle.rawValue, localizedTitle: "Add New Vehicle", localizedSubtitle: nil, icon: vehicleIcon, userInfo: nil))
+        items.append(UIApplicationShortcutItem(type: QuickActionManager.QuickAction.addVehicle.rawValue, localizedTitle: String(localized: "Add New Vehicle"), localizedSubtitle: nil, icon: vehicleIcon, userInfo: nil))
         UIApplication.shared.shortcutItems = items
     }
 
@@ -288,15 +288,15 @@ final class SharedLoggingImporter {
         guard let ck = error as? CKError else { return error.localizedDescription }
         let hint: String?
         switch ck.code {
-        case .notAuthenticated: hint = "Not signed in to iCloud"
-        case .networkUnavailable, .networkFailure: hint = "No internet connection"
-        case .permissionFailure: hint = "iCloud permission denied"
-        case .serviceUnavailable, .requestRateLimited, .zoneBusy: hint = "iCloud is temporarily unavailable"
-        case .quotaExceeded: hint = "iCloud storage is full"
-        case .invalidArguments, .serverRejectedRequest: hint = "The server rejected the request"
+        case .notAuthenticated: hint = String(localized: "Not signed in to iCloud")
+        case .networkUnavailable, .networkFailure: hint = String(localized: "No internet connection")
+        case .permissionFailure: hint = String(localized: "iCloud permission denied")
+        case .serviceUnavailable, .requestRateLimited, .zoneBusy: hint = String(localized: "iCloud is temporarily unavailable")
+        case .quotaExceeded: hint = String(localized: "iCloud storage is full")
+        case .invalidArguments, .serverRejectedRequest: hint = String(localized: "The server rejected the request")
         default: hint = nil
         }
-        if let hint { return "\(hint) (\(ck.localizedDescription))" }
+        if let hint { return String(localized: "\(hint) (\(ck.localizedDescription))") }
         return ck.localizedDescription
     }
 

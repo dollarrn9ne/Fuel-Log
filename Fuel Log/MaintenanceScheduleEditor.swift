@@ -61,7 +61,7 @@ struct MaintenanceScheduleEditor: View {
                         .textInputAutocapitalization(.words)
                     Picker("Resets When Logging", selection: $serviceType) {
                         ForEach(Self.schedulableTypes) { type in
-                            Label(type.rawValue, systemImage: type.icon).tag(type)
+                            Label(type.displayName, systemImage: type.icon).tag(type)
                         }
                     }
                     .onChange(of: serviceType) { old, new in
@@ -87,7 +87,7 @@ struct MaintenanceScheduleEditor: View {
                     }
                 }
             }
-            .navigationTitle(isNew ? "New Schedule" : "Edit Schedule")
+            .navigationTitle(isNew ? Text("New Schedule") : Text("Edit Schedule"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

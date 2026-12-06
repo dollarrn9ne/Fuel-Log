@@ -96,7 +96,7 @@ struct OdometerWidgetView: View {
         } else {
             VStack(alignment: .leading, spacing: 4) {
                 Image(systemName: "gauge.open.with.lines.needle.33percent").font(.title2).foregroundStyle(.secondary)
-                Text(entry.vehicle == nil ? "Add a vehicle." : "Log a fill-up with an odometer reading.").font(.caption).foregroundStyle(.secondary)
+                (entry.vehicle == nil ? Text("Add a vehicle.") : Text("Log a fill-up with an odometer reading.")).font(.caption).foregroundStyle(.secondary)
             }
         }
     }
@@ -144,7 +144,7 @@ struct RecencyWidgetView: View {
             VStack(spacing: 0) {
                 if let days = daysSince {
                     Text("\(max(0, days))").font(.system(size: 22, weight: .bold, design: .rounded))
-                    Text(days == 1 ? "day" : "days").font(.system(size: 9)).foregroundStyle(.secondary)
+                    (days == 1 ? Text("day") : Text("days")).font(.system(size: 9)).foregroundStyle(.secondary)
                 } else { Image(systemName: "fuelpump").font(.title3) }
             }
         case .accessoryRectangular:

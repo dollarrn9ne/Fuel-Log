@@ -202,7 +202,7 @@ struct TimelineRow: View {
             // lower MPG on an E85 tank is self-explanatory. Falls back to the
             // vehicle's usual grade for entries logged before grade tracking.
             if let gradeName = f.effectiveGradeName { parts.append(gradeName) }
-            if let charger = f.chargerType { parts.append(charger.rawValue) }
+            if let charger = f.chargerType { parts.append(charger.displayName) }
         }
         return parts.joined(separator: " • ")
     }
@@ -236,7 +236,8 @@ struct TimelineRow: View {
     
     var tripDistanceText: String? {
         if case .fillUp = event, let odo = event.odometer, let prev = previousOdometer, odo > prev {
-            return "\(Int(odo - prev).formatted()) \(distanceUnit == "miles" ? "mile" : "km") trip"
+            let distanceText = "\(Int(odo - prev).formatted()) \(distanceUnit == "miles" ? String(localized: "mile") : String(localized: "km"))"
+            return String(localized: "\(distanceText) trip")
         }
         return nil
     }
@@ -395,7 +396,7 @@ struct VehicleMapView: View {
         .animation(.easeInOut, value: selectedItemID).navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }.accessibilityLabel("Close") }
-            if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) }.accessibilityLabel(useSatellite ? "Show Standard Map" : "Show Satellite Map") } }
+            if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) }.accessibilityLabel(useSatellite ? Text("Show Standard Map") : Text("Show Satellite Map")) } }
         }
     }
 }
@@ -428,7 +429,7 @@ struct TripMapView: View {
         .animation(.easeInOut, value: selectedItemID).navigationTitle(trip.name).navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }.accessibilityLabel("Close") }
-            if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) }.accessibilityLabel(useSatellite ? "Show Standard Map" : "Show Satellite Map") } }
+            if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) }.accessibilityLabel(useSatellite ? Text("Show Standard Map") : Text("Show Satellite Map")) } }
         }
     }
 }
@@ -484,10 +485,10 @@ struct RecordReadOnlyDetailView: View {
                 Section("Log Information") { LabeledContent("Location", value: event.title); LabeledContent("Date", value: event.date.formatted(date: .abbreviated, time: .shortened)); LabeledContent("Cost", value: event.cost.formatted(.currency(code: event.vehicle?.currencyRaw ?? "USD"))); if let odo = event.odometer { LabeledContent("Odometer", value: "\(Int(odo).formatted())") } }
                 switch event {
                 case .fillUp(let f):
-                    Section("Fuel Details") { LabeledContent("Volume", value: "\(f.volume) \(f.unit.rawValue)"); if let gradeName = f.effectiveGradeName { LabeledContent("Fuel Grade", value: gradeName) };LabeledContent("Price per Unit", value: f.pricePerUnit.formatted(.currency(code: event.vehicle?.currencyRaw ?? "USD"))); if f.isFullTank { LabeledContent("Fill Type", value: "Full Tank") } }
+                    Section("Fuel Details") { LabeledContent("Volume", value: "\(f.volume) \(f.unit.displayName)"); if let gradeName = f.effectiveGradeName { LabeledContent("Fuel Grade", value: gradeName) };LabeledContent("Price per Unit", value: f.pricePerUnit.formatted(.currency(code: event.vehicle?.currencyRaw ?? "USD"))); if f.isFullTank { LabeledContent("Fill Type", value: "Full Tank") } }
                     if f.unit == .kwh, f.chargerType != nil || f.startSoC != nil || f.durationMinutes != nil || (f.sessionFee ?? 0) > 0 || f.ratePlanName != nil {
                         Section("Charging Session") {
-                            if let charger = f.chargerType { LabeledContent("Charger Type", value: charger.rawValue) }
+                            if let charger = f.chargerType { LabeledContent("Charger Type", value: charger.displayName) }
                             if let start = f.startSoC, let end = f.endSoC { LabeledContent("Battery", value: "\(Int(start.rounded()))% → \(Int(end.rounded()))%") }
                             if let minutes = f.durationMinutes { LabeledContent("Duration", value: FillUp.durationText(minutes: minutes)) }
                             if let kw = f.averageChargingKW { LabeledContent("Average Speed", value: String(format: "%.1f kW", kw)) }

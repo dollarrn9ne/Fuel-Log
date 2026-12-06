@@ -69,7 +69,7 @@ struct AllVehiclesWidgetView: View {
                 .frame(width: 8, height: 8)
             VStack(alignment: .leading, spacing: 1) {
                 Text(vehicle.name).font(.subheadline.weight(.semibold)).lineLimit(1)
-                Text(WidgetFormatting.currency(vehicle.thisMonthSpend, raw: vehicle.currencyRaw) + " this month")
+                Text("\(WidgetFormatting.currency(vehicle.thisMonthSpend, raw: vehicle.currencyRaw)) this month")
                     .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)

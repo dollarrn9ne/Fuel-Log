@@ -28,8 +28,8 @@ import FuelLogShared
 
 // MARK: - Reusable UI Components
 struct FormTextField: View {
-    let title: String
-    let placeholder: String
+    let title: LocalizedStringKey
+    let placeholder: LocalizedStringKey
     @Binding var text: String
     var keyboardType: UIKeyboardType = .default
 
@@ -44,8 +44,8 @@ struct FormTextField: View {
 }
 
 struct LocationField: View {
-    let title: String
-    let placeholder: String
+    let title: LocalizedStringKey
+    let placeholder: LocalizedStringKey
     @Binding var text: String
     let onMapTap: () -> Void
     
@@ -63,7 +63,7 @@ struct LocationField: View {
 }
 
 struct ProgressOverlay: View {
-    let title: String
+    let title: LocalizedStringKey
     let progress: Double
     
     var body: some View {
@@ -83,7 +83,7 @@ struct ProgressOverlay: View {
 }
 
 struct SuccessOverlay: View {
-    let title: String
+    let title: LocalizedStringKey
     
     var body: some View {
         ZStack {
