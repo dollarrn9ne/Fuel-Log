@@ -10993,7 +10993,37 @@
     },
     "iPhone Duo" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iPhone Duo"
+          }
+        },
         "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iPhone Duo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iPhone Duo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iPhone Duo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iPhone Duo"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "iPhone Duo"
@@ -11003,10 +11033,40 @@
     },
     "iPhone Duo Polish" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Feinschliff für iPhone Duo"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Mejoras para iPhone Duo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Finitions pour iPhone Duo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Refinamentos para o iPhone Duo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Доработка для iPhone Duo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вдосконалення для iPhone Duo"
           }
         }
       }
@@ -11173,7 +11233,37 @@
     },
     "kW" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kW"
+          }
+        },
         "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kW"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kW"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kW"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kW"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "kW"
@@ -11183,7 +11273,37 @@
     },
     "kWh" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
+        },
         "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "kWh"
@@ -22743,30 +22863,120 @@
     },
     "While you enter a fill-up, the running total appears on the lock screen and Dynamic Island. Turn off to stop starting new Live Activities." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Während Sie einen Tankstopp eingeben, erscheint die laufende Summe auf dem Sperrbildschirm und in der Dynamic Island. Deaktivieren Sie die Option, um keine neuen Live-Aktivitäten mehr zu starten."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Mientras introduces un repostaje, el total acumulado aparece en la pantalla de bloqueo y en la Dynamic Island. Desactívalo para dejar de iniciar nuevas Actividades en vivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pendant la saisie d’un plein, le total en cours s’affiche sur l’écran verrouillé et dans la Dynamic Island. Désactivez pour ne plus démarrer de nouvelles Live Activities."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enquanto você registra um abastecimento, o total parcial aparece na Tela Bloqueada e na Dynamic Island. Desative para parar de iniciar novas Atividades ao Vivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пока вы вводите заправку, текущая сумма отображается на экране блокировки и в Dynamic Island. Выключите, чтобы больше не запускать новые Live Activity."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поки ви вводите заправку, поточна сума відображається на замкненому екрані та в Dynamic Island. Вимкніть, щоб більше не запускати нові активності в реальному часі."
           }
         }
       }
     },
     "Widgets Everywhere" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets überall"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Widgets en todas partes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Des widgets partout"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets em Todo Lugar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Виджеты везде"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Віджети всюди"
           }
         }
       }
     },
     "Year" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jahr"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Año"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Année"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Год"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Рік"
           }
         }
       }
@@ -22775,20 +22985,80 @@
       "comment" : "The body of a notification that reminds the user to refill their vehicle's AdBlue / DEF.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ihr Vorrat an %@ geht voraussichtlich zur Neige. Füllen Sie bald nach, damit keine Warnung erscheint und die Geschwindigkeit nicht begrenzt wird."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Se estima que tu %@ se está agotando. Rellénalo pronto para evitar que salte un aviso o se limite la velocidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le niveau de %@ est estimé bas. Faites l’appoint bientôt pour éviter un avertissement ou une limitation de vitesse."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seu %@ deve estar acabando. Complete logo para não ativar um aviso nem um limite de velocidade."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "По оценке, запас («%@») скоро закончится. Пополните его в ближайшее время, чтобы не получить предупреждение или ограничение скорости."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "За оцінками, %@ закінчується. Дозаправте його найближчим часом, щоб не отримати попередження чи обмеження швидкості."
           }
         }
       }
     },
     "Your device does not support Face ID, Touch ID, or Passcode, or they are not configured." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ihr Gerät unterstützt weder Face ID, Touch ID noch einen Code, oder diese sind nicht eingerichtet."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tu dispositivo no es compatible con Face ID, Touch ID ni el código, o no están configurados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Votre appareil ne prend pas en charge Face ID, Touch ID ou le code, ou ils ne sont pas configurés."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seu dispositivo não é compatível com Face ID, Touch ID ou Código, ou eles não estão configurados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваше устройство не поддерживает Face ID, Touch ID или код-пароль, либо они не настроены."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваш пристрій не підтримує Face ID, Touch ID чи код-пароль, або їх не налаштовано."
           }
         }
       }
@@ -22797,40 +23067,160 @@
       "comment" : "Text displayed in a notification reminding the user that their EV is approaching its next scheduled inspection interval.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bei Ihrem Elektrofahrzeug steht bald die nächste planmäßige Inspektion an. Zeit, einen Termin zu vereinbaren!"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tu EV se acerca a su próximo intervalo de revisión programado. ¡Es hora de pedir cita!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Votre EV approche de son prochain intervalle de contrôle prévu. Il est temps de prendre rendez-vous !"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seu EV está chegando ao próximo intervalo de inspeção programado. Hora de agendar um horário!"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваш электромобиль приближается к следующему плановому техосмотру. Пора записаться!"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваш електромобіль наближається до наступного планового огляду. Час записатися на сервіс!"
           }
         }
       }
     },
     "Your monthly reports will appear here after you log fuel or services." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ihre Monatsberichte erscheinen hier, sobald Sie Tankstopps oder Wartungen erfasst haben."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tus informes mensuales aparecerán aquí después de que registres combustible o servicios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vos rapports mensuels apparaîtront ici une fois que vous aurez enregistré du carburant ou des entretiens."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seus relatórios mensais aparecerão aqui depois que você registrar combustível ou serviços."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ежемесячные отчёты появятся здесь после того, как вы запишете заправку или обслуживание."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваші щомісячні звіти з’являться тут, після того як ви запишете заправки чи обслуговування."
           }
         }
       }
     },
     "Your nearest saved stations come first, and duplicates are merged." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ihre nächstgelegenen gespeicherten Tankstellen stehen an erster Stelle, und Duplikate werden zusammengeführt."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Las gasolineras guardadas más cercanas aparecen primero y los duplicados se combinan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vos stations enregistrées les plus proches arrivent en premier, et les doublons sont fusionnés."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seus postos salvos mais próximos vêm primeiro, e os duplicados são mesclados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сначала показываются ближайшие сохранённые АЗС, а дубликаты объединяются."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Спершу йдуть найближчі збережені АЗС, а дублікати об’єднуються."
           }
         }
       }
     },
     "Zoom controls, a compass and scale bar, pins that stay on screen, and hand-typed stations get a pin." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoom-Steuerung, Kompass und Maßstabsleiste, Pins, die auf dem Bildschirm bleiben, und von Hand eingegebene Tankstellen erhalten einen Pin."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Controles de zoom, brújula y barra de escala, pines que permanecen en pantalla y las gasolineras escritas a mano también reciben un pin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Des commandes de zoom, une boussole et une échelle, des repères qui restent à l’écran, et un repère pour les stations saisies à la main."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Controles de zoom, bússola e barra de escala, pinos que permanecem na tela e postos digitados à mão ganham um pino."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кнопки масштабирования, компас и масштабная линейка, метки, которые остаются на экране, и метки для АЗС, введённых вручную."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Елементи керування масштабом, компас і шкала масштабу, піни, що залишаються на екрані, а станції, введені вручну, отримують пін."
           }
         }
       }
