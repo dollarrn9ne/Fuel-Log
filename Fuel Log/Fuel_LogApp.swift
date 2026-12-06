@@ -490,7 +490,7 @@ final class SharedLoggingImporter {
 
         var notes = payload.notes
         if let name = payload.loggedBy?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
-            notes = notes.isEmpty ? "Logged by \(name)" : "Logged by \(name)\n\(notes)"
+            notes = notes.isEmpty ? String(localized: "Logged by \(name)") : String(localized: "Logged by \(name)\n\(notes)")
         }
 
         let fill = FillUp(
@@ -561,15 +561,15 @@ final class SharedLoggingImporter {
 
         let content = UNMutableNotificationContent()
         if queued.count == 1, let first = queued.first {
-            content.title = "Fill-Up to Review"
+            content.title = String(localized: "Fill-Up to Review")
             if let name = first.by, !name.isEmpty {
-                content.body = "\(name) logged a fill-up for \(first.vehicle). Open Fuel Log to add it."
+                content.body = String(localized: "\(name) logged a fill-up for \(first.vehicle). Open Fuel Log to add it.")
             } else {
-                content.body = "A borrower logged a fill-up for \(first.vehicle). Open Fuel Log to add it."
+                content.body = String(localized: "A borrower logged a fill-up for \(first.vehicle). Open Fuel Log to add it.")
             }
         } else {
-            content.title = "Fill-Ups to Review"
-            content.body = "\(queued.count) borrower fill-ups are waiting in Fuel Log."
+            content.title = String(localized: "Fill-Ups to Review")
+            content.body = String(localized: "\(queued.count) borrower fill-ups are waiting in Fuel Log.")
         }
         content.sound = .default
         let request = UNNotificationRequest(identifier: "sharedReview-\(UUID().uuidString)", content: content, trigger: nil)
@@ -584,11 +584,11 @@ final class SharedLoggingImporter {
         let content = UNMutableNotificationContent()
         let unique = Array(Set(vehicleNames))
         if unique.count == 1, let name = unique.first {
-            content.title = "New Fill-Up Logged"
-            content.body = "A shared fill-up was added to \(name)."
+            content.title = String(localized: "New Fill-Up Logged")
+            content.body = String(localized: "A shared fill-up was added to \(name).")
         } else {
-            content.title = "New Fill-Ups Logged"
-            content.body = "\(vehicleNames.count) shared fill-ups were imported."
+            content.title = String(localized: "New Fill-Ups Logged")
+            content.body = String(localized: "\(vehicleNames.count) shared fill-ups were imported.")
         }
         content.sound = .default
         let request = UNNotificationRequest(identifier: "sharedImport-\(UUID().uuidString)", content: content, trigger: nil)

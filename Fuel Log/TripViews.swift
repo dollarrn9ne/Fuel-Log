@@ -273,7 +273,7 @@ struct TripDetailView: View {
         return (f + s).sorted { $0.date > $1.date }
     }
     var totalTripCost: Double { relevantEvents.map(\.cost).reduce(0, +) }
-    var vehicleDistanceUnit: String { if let tv = trip.vehicle { return tv.odometerUnit.rawValue.lowercased() }; return allFillUps.first?.vehicle?.odometerUnit.rawValue.lowercased() ?? "distance" }
+    var vehicleDistanceUnit: String { if let tv = trip.vehicle { return tv.odometerUnit.displayName.lowercased() }; return allFillUps.first?.vehicle?.odometerUnit.displayName.lowercased() ?? "distance" }
 
     /// Total fuel logged during the trip, used for the trip efficiency figure.
     var tripFuelVolume: Double {

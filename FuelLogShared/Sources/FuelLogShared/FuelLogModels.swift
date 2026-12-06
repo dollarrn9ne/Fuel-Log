@@ -338,7 +338,7 @@ public enum EfficiencyConverter {
     @Transient public var primaryMaintenanceSchedule: MaintenanceSchedule {
         MaintenanceSchedule(
             id: MaintenanceSchedule.primaryID,
-            name: fuelType == .electric ? "Inspection" : "Oil Change",
+            name: fuelType == .electric ? String(localized: "Inspection", bundle: sharedLocalizationBundle) : String(localized: "Oil Change", bundle: sharedLocalizationBundle),
             serviceType: fuelType == .electric ? .general : .oilChange,
             distanceInterval: maintenanceInterval > 0 ? maintenanceInterval : nil,
             monthInterval: maintenanceIntervalMonths > 0 ? Int(maintenanceIntervalMonths) : nil
@@ -475,12 +475,13 @@ public struct MaintenanceSchedule: Codable, Identifiable, Equatable, Hashable, S
     public func intervalDescription(odometerUnit: OdometerUnit) -> String {
         var parts: [String] = []
         if let distanceInterval, distanceInterval > 0 {
-            parts.append("\(distanceInterval.formatted(.number.precision(.fractionLength(0)))) \(odometerUnit.rawValue.lowercased())")
+            parts.append("\(distanceInterval.formatted(.number.precision(.fractionLength(0)))) \(odometerUnit.displayName.lowercased())")
         }
         if let monthInterval, monthInterval > 0 {
-            parts.append(monthInterval == 1 ? "1 month" : "\(monthInterval) months")
+            parts.append(monthInterval == 1 ? String(localized: "1 month", bundle: sharedLocalizationBundle) : String(localized: "\(monthInterval) months", bundle: sharedLocalizationBundle))
         }
-        return parts.isEmpty ? "No interval set" : "Every " + parts.joined(separator: " or ")
+        if parts.isEmpty { return String(localized: "No interval set", bundle: sharedLocalizationBundle) }
+        return String(localized: "Every \(parts.joined(separator: String(localized: " or ", bundle: sharedLocalizationBundle)))", bundle: sharedLocalizationBundle)
     }
 }
 

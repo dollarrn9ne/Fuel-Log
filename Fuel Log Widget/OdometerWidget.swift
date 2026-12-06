@@ -125,7 +125,7 @@ struct RecencyWidgetView: View {
         return Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: date), to: Calendar.current.startOfDay(for: Date())).day
     }
     private var recencyText: String {
-        guard let date = entry.vehicle?.lastFillUpDate else { return "No fill-ups" }
+        guard let date = entry.vehicle?.lastFillUpDate else { return String(localized: "No fill-ups") }
         return WidgetFormatting.daysAgoText(date)
     }
 

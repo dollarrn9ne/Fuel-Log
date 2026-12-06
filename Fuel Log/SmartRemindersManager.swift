@@ -69,12 +69,12 @@ final class SmartRemindersManager: Sendable {
         if targetDate > maxDate { targetDate = maxDate }
 
         let content = UNMutableNotificationContent()
-        content.title = "\(vehicle.name) Maintenance"
+        content.title = String(localized: "\(vehicle.name) Maintenance")
         let interval = schedule.intervalDescription(odometerUnit: vehicle.odometerUnit).lowercased()
         if vehicle.fuelType == .electric && schedule.isPrimary {
-            content.body = "Your EV is approaching its next scheduled inspection interval. Time to book an appointment!"
+            content.body = String(localized: "Your EV is approaching its next scheduled inspection interval. Time to book an appointment!")
         } else {
-            content.body = "\(schedule.name) is due soon (\(interval), whichever comes first). Based on your recent driving, time to book an appointment!"
+            content.body = String(localized: "\(schedule.name) is due soon (\(interval), whichever comes first). Based on your recent driving, time to book an appointment!")
         }
         content.sound = .default
         
@@ -143,8 +143,8 @@ final class SmartRemindersManager: Sendable {
 
         let fluid = AdBlueNaming.name
         let content = UNMutableNotificationContent()
-        content.title = "\(vehicle.name) \(fluid)"
-        content.body = "Your \(fluid) is estimated to be running low. Top it up soon so you don't hit a warning or a speed limit."
+        content.title = String(localized: "\(vehicle.name) \(fluid)")
+        content.body = String(localized: "Your \(fluid) is estimated to be running low. Top it up soon so you don't hit a warning or a speed limit.")
         content.sound = .default
 
         let day = Calendar.current.dateComponents([.year, .month, .day], from: target)

@@ -99,17 +99,17 @@ struct SettingsView: View {
 
         var title: String {
             switch self {
-            case .appearance: return "Appearance"
-            case .backup: return "Backup & Restore"
-            case .security: return "Security"
-            case .notifications: return "Notifications"
-            case .reports: return "Reports"
-            case .charging: return "Home Charging Rates"
-            case .transfer: return "Import & Export"
-            case .sharing: return "Shared Vehicles"
-            case .danger: return "Danger Zone"
-            case .whatsNew: return "What's New"
-            case .about: return "About Fuel Log"
+            case .appearance: return String(localized: "Appearance")
+            case .backup: return String(localized: "Backup & Restore")
+            case .security: return String(localized: "Security")
+            case .notifications: return String(localized: "Notifications")
+            case .reports: return String(localized: "Reports")
+            case .charging: return String(localized: "Home Charging Rates")
+            case .transfer: return String(localized: "Import & Export")
+            case .sharing: return String(localized: "Shared Vehicles")
+            case .danger: return String(localized: "Danger Zone")
+            case .whatsNew: return String(localized: "What's New")
+            case .about: return String(localized: "About Fuel Log")
             }
         }
 
@@ -274,7 +274,7 @@ struct SettingsView: View {
         .alert("Backup & Restore", isPresented: $showingBackupError) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text(backupErrorMessage ?? "Something went wrong.")
+            Text(backupErrorMessage ?? String(localized: "Something went wrong."))
         }
         .overlay {
             if isImporting { ProgressOverlay(title: "Importing Data...", progress: importProgress) }
@@ -551,8 +551,8 @@ struct SettingsView: View {
                     Text(AppIconState.shared.current.title).foregroundStyle(.secondary)
                 }
             }
-            Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.rawValue).tag(theme) } }
-            Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.rawValue).tag($0) } }
+            Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.displayName).tag(theme) } }
+            Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.displayName).tag($0) } }
             Toggle("Enter Prices in Cents", isOn: $priceEntryInCents)
             Text("Type pump prices the way they're posted in Australia and New Zealand, e.g. 277.9 for $2.779 per liter. Logs and totals still show dollars.").font(.caption).foregroundStyle(.secondary)
             serviceLoggingToggle
@@ -799,7 +799,7 @@ struct SettingsView: View {
     }
     
     private var lastSyncedText: String {
-        guard let date = syncManager.lastSuccessfulSync else { return "Never" }
+        guard let date = syncManager.lastSuccessfulSync else { return String(localized: "Never") }
         return date.formatted(date: .abbreviated, time: .shortened)
     }
 
@@ -937,7 +937,7 @@ struct SettingsView: View {
             backupDocument = JSONDocument(data: data)
             showingBackupExporter = true
         } catch {
-            backupErrorMessage = "Backup failed: \(error.localizedDescription)"
+            backupErrorMessage = String(localized: "Backup failed: \(error.localizedDescription)")
             showingBackupError = true
         }
     }
@@ -956,7 +956,7 @@ struct SettingsView: View {
                 withAnimation { showRestoreSuccess = false }
             }
         } catch {
-            backupErrorMessage = "Restore failed: \(error.localizedDescription)"
+            backupErrorMessage = String(localized: "Restore failed: \(error.localizedDescription)")
             showingBackupError = true
         }
     }
@@ -1056,12 +1056,12 @@ struct SharedLinksView: View {
                     // Relative and live-updating, so a "Check Now" tap visibly
                     // resets it; an absolute time with no seconds looked
                     // frozen when the poll had run less than a minute before.
-                    (Text("Checked ") + Text(lastCheck, style: .relative) + Text(" ago"))
+                    (Text(String(localized: "Checked ")) + Text(lastCheck, style: .relative) + Text(String(localized: " ago")))
                     Text(statusText(for: result))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     if let lastImport = importer.lastImport, case .nothingNew = result {
-                        (Text(lastImport.count == 1 ? "Last import: 1 fill-up, " : "Last import: \(lastImport.count) fill-ups, ")
+                        (Text(lastImport.count == 1 ? String(localized: "Last import: 1 fill-up, ") : String(localized: "Last import: \(lastImport.count) fill-ups, "))
                             + Text(lastImport.date, style: .relative) + Text(" ago"))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -1099,10 +1099,10 @@ struct SharedLinksView: View {
 
     private func statusText(for result: SharedLoggingImporter.CheckResult) -> String {
         switch result {
-        case .nothingNew: return "No new fill-ups"
-        case .imported(let count): return count == 1 ? "1 fill-up imported" : "\(count) fill-ups imported"
-        case .awaitingReview(let count): return count == 1 ? "1 fill-up waiting for review" : "\(count) fill-ups waiting for review"
-        case .failed(let message): return "Check failed: \(message)"
+        case .nothingNew: return String(localized: "No new fill-ups")
+        case .imported(let count): return count == 1 ? String(localized: "1 fill-up imported") : String(localized: "\(count) fill-ups imported")
+        case .awaitingReview(let count): return count == 1 ? String(localized: "1 fill-up waiting for review") : String(localized: "\(count) fill-ups waiting for review")
+        case .failed(let message): return String(localized: "Check failed: \(message)")
         }
     }
 

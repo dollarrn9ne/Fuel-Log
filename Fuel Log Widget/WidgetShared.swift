@@ -107,10 +107,10 @@ enum WidgetFormatting {
     static func daysAgoText(_ date: Date) -> String {
         let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: date), to: Calendar.current.startOfDay(for: Date())).day ?? 0
         switch days {
-        case ..<0: return "Scheduled"
-        case 0: return "Today"
-        case 1: return "Yesterday"
-        default: return "\(days) days ago"
+        case ..<0: return String(localized: "Scheduled")
+        case 0: return String(localized: "Today")
+        case 1: return String(localized: "Yesterday")
+        default: return String(localized: "\(days) days ago")
         }
     }
 

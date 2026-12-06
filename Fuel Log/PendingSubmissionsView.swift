@@ -135,7 +135,7 @@ struct BorrowerReviewBanner: View {
     }
 
     private var subtitle: String {
-        if count == 1, let firstName, !firstName.isEmpty { return "\(firstName) logged a fill-up. Tap to accept or discard it." }
-        return count == 1 ? "A borrower logged a fill-up. Tap to accept or discard it." : "Tap to accept or discard them."
+        if count == 1, let firstName, !firstName.isEmpty { return String(localized: "\(firstName) logged a fill-up. Tap to accept or discard it.") }
+        return count == 1 ? String(localized: "A borrower logged a fill-up. Tap to accept or discard it.") : String(localized: "Tap to accept or discard them.")
     }
 }

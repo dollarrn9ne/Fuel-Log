@@ -205,9 +205,9 @@ struct AppIconPickerView: View {
     /// One line above the icons (requested directly, pared down from a
     /// two-sentence footer).
     private var introduction: String {
-        if !hasAlternates { return "More icons are on the way." }
-        if !supportsAlternateIcons { return "This device doesn't let apps change their icon." }
-        return "Dark, Clear and Tinted looks follow your Home Screen appearance."
+        if !hasAlternates { return String(localized: "More icons are on the way.") }
+        if !supportsAlternateIcons { return String(localized: "This device doesn't let apps change their icon.") }
+        return String(localized: "Dark, Clear and Tinted looks follow your Home Screen appearance.")
     }
 
     var body: some View {

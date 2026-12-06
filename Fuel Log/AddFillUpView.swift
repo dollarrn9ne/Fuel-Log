@@ -307,8 +307,8 @@ struct AddFillUpView: View {
               let vol = enteredVolumeInVehicleUnit,
               vehicle.isSuspiciouslySmallFullTank(volume: vol, excluding: editingFillUp?.id),
               let usual = vehicle.usualFullTankVolume(excluding: editingFillUp?.id) else { return nil }
-        let unit = vehicle.fuelUnit.rawValue.lowercased()
-        return String(format: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off.", vol, unit, usual)
+        let unit = vehicle.fuelUnit.displayName.lowercased()
+        return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), vol, unit, usual)
     }
 
     var body: some View {
@@ -418,7 +418,7 @@ struct AddFillUpView: View {
                     Toggle("Enable Cross Border", isOn: $isCrossBorder)
                     if isCrossBorder {
                         Picker("Foreign Unit", selection: $foreignUnit) {
-                            ForEach(FuelUnit.allCases.filter { $0 != .kwh }) { u in Text(u.rawValue).tag(u) }
+                            ForEach(FuelUnit.allCases.filter { $0 != .kwh }) { u in Text(u.displayName).tag(u) }
                         }
                         Picker("Foreign Currency", selection: $foreignCurrency) {
                             ForEach(Currency.allCases) { c in Text(c.rawValue).tag(c) }
@@ -450,7 +450,7 @@ struct AddFillUpView: View {
                         Picker("Fuel Grade", selection: $fuelGrade) {
                             Text("Not Recorded").tag(nil as FuelGrade?)
                             ForEach(grades) { grade in
-                                Text(grade.rawValue).tag(grade as FuelGrade?)
+                                Text(grade.displayName).tag(grade as FuelGrade?)
                             }
                         }
                         if fuelGrade == .other {

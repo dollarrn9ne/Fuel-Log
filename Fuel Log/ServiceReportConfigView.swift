@@ -59,7 +59,7 @@ struct ServiceReportConfigView: View {
             Section("Timeframe") {
                 Picker("Timeframe", selection: $timeframe) {
                     ForEach(TaxTimeframe.allCases) { tf in
-                        Text(tf.rawValue).tag(tf)
+                        Text(tf.displayName).tag(tf)
                     }
                 }
                 .pickerStyle(.segmented)

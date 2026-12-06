@@ -185,19 +185,19 @@ struct AddVehicleView: View {
                 FormTextField(title: "Make", placeholder: "e.g., Honda", text: $make)
                 FormTextField(title: "Model", placeholder: "e.g., Civic", text: $model)
                 FormTextField(title: "Year", placeholder: "e.g., 2018", text: $yearStr, keyboardType: .numberPad)
-                Picker("Fuel Type", selection: $fuelType) { ForEach(FuelType.allCases) { t in Text(t.rawValue).tag(t) } }
+                Picker("Fuel Type", selection: $fuelType) { ForEach(FuelType.allCases) { t in Text(t.displayName).tag(t) } }
             }
             Section("Settings & Units") {
                 Picker("Currency", selection: $currency) { ForEach(Currency.allCases) { c in Text(c.rawValue).tag(c) } }
-                Picker("Distance", selection: $odometerUnit) { ForEach(OdometerUnit.allCases) { u in Text(u.rawValue).tag(u) } }
-                Picker("Fuel / Energy", selection: $fuelUnit) { ForEach(FuelUnit.allCases) { u in Text(u.rawValue).tag(u) } }
+                Picker("Distance", selection: $odometerUnit) { ForEach(OdometerUnit.allCases) { u in Text(u.displayName).tag(u) } }
+                Picker("Fuel / Energy", selection: $fuelUnit) { ForEach(FuelUnit.allCases) { u in Text(u.displayName).tag(u) } }
                 // Vehicles that always take the same fuel set it once here
                 // instead of on every fill-up. Flex-fuel is excluded on purpose:
                 // choosing per fill-up is the whole point for those.
                 if fuelType == .gas || fuelType == .plugInHybrid {
                     Picker("Fuel Grade", selection: $defaultGrade) {
                         ForEach(fuelType.availableGrades) { grade in
-                            Text(grade.rawValue).tag(grade as FuelGrade?)
+                            Text(grade.displayName).tag(grade as FuelGrade?)
                         }
                     }
                     if defaultGrade == .other {
@@ -215,7 +215,7 @@ struct AddVehicleView: View {
                         FormTextField(title: "\(AdBlueNaming.name) Tank (\(fuelUnit == .gallons ? "gal" : "L"))", placeholder: fuelUnit == .gallons ? "e.g., 5" : "e.g., 12", text: $adBlueCapacityStr, keyboardType: .decimalPad)
                     }
                 }
-                Picker("Efficiency", selection: $efficiencyUnit) { ForEach(EfficiencyUnit.allCases) { u in Text(u.rawValue).tag(u) } }
+                Picker("Efficiency", selection: $efficiencyUnit) { ForEach(EfficiencyUnit.allCases) { u in Text(u.displayName).tag(u) } }
                 if serviceLoggingEnabled {
                     // Short unit so the label stays on one line next to the field.
                     FormTextField(title: "\(fuelType == .electric ? "Inspection" : "Oil Change") Every (\(odometerUnit == .miles ? "mi" : "km"))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)

@@ -1576,7 +1576,11 @@ struct MainDashboardView: View {
     }
 }
 
-enum LogTabChoice: String, CaseIterable, Identifiable { case fuel = "Fuel Logs", service = "Service Logs"; var id: String { rawValue } }
+enum LogTabChoice: String, CaseIterable, Identifiable {
+    case fuel = "Fuel Logs", service = "Service Logs"
+    var id: String { rawValue }
+    var displayName: String { self == .fuel ? String(localized: "Fuel Logs") : String(localized: "Service Logs") }
+}
 
 /// Identifiable wrapper so the share sheet can be presented with `.sheet(item:)`.
 struct VehicleShareItem: Identifiable {
@@ -1843,7 +1847,7 @@ struct DashboardSheetContent: View {
                     // goes and the stop ends at the quick-action row instead
                     // (see smallStopBottom).
                     if serviceLoggingEnabled {
-                        Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.rawValue).tag(tab) } }
+                        Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.displayName).tag(tab) } }
                             .pickerStyle(.segmented)
                             // The pill turns near-white over a pale map and the native
                             // control's selected segment is white too, so the active tab
@@ -2595,7 +2599,7 @@ struct DashboardSheetContent: View {
 
     private func logRow(index: Int, event: VehicleEvent) -> some View {
         let prevOdo: Double? = selectedLogTab == .fuel ? filteredEvents[(index + 1)...].first(where: { $0.odometer != nil })?.odometer : nil
-        return TimelineRow(event: event, isFirst: index == 0, isLast: index == filteredEvents.count - 1, previousOdometer: prevOdo, distanceUnit: vehicle.odometerUnit.rawValue.lowercased())
+        return TimelineRow(event: event, isFirst: index == 0, isLast: index == filteredEvents.count - 1, previousOdometer: prevOdo, distanceUnit: vehicle.odometerUnit.displayName.lowercased())
             .contentShape(Rectangle())
             .onTapGesture { eventToEdit = event }
             .contextMenu { Button("Edit") { eventToEdit = event }; Button("Delete", role: .destructive) { deleteEvent(event) } }
@@ -2664,9 +2668,9 @@ struct MaintenanceAlertView: View {
     /// the old wording if nothing specific is known.
     private func dueText(_ names: [String]) -> String {
         switch names.count {
-        case 0: return vehicle.fuelType == .electric ? "Time for a routine inspection." : "Time for an oil change & inspection."
-        case 1: return "\(names[0]) is due."
-        default: return "\(names.formatted(.list(type: .and))) are due."
+        case 0: return vehicle.fuelType == .electric ? String(localized: "Time for a routine inspection.") : String(localized: "Time for an oil change & inspection.")
+        case 1: return String(localized: "\(names[0]) is due.")
+        default: return String(localized: "\(names.formatted(.list(type: .and))) are due.")
         }
     }
 }

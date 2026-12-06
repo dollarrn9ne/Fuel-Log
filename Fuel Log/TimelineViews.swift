@@ -98,6 +98,7 @@ enum DistanceStatMode: String, CaseIterable, Identifiable {
     /// The newest odometer reading logged.
     case odometer = "Odometer"
     var id: String { rawValue }
+    var displayName: String { self == .tracked ? String(localized: "Distance Tracked") : String(localized: "Odometer") }
 
     static let storageKey = "distanceStatMode"
 }
@@ -120,7 +121,7 @@ struct FlightyStatsGrid: View {
     /// The caption names which figure it is, so the two modes can't be
     /// confused at a glance - "miles tracked" vs "odometer miles".
     private func distanceStat(_ mode: DistanceStatMode) -> (value: String, unit: String) {
-        let unit = vehicle.odometerUnit.rawValue.lowercased()
+        let unit = vehicle.odometerUnit.displayName.lowercased()
         guard let last = vehicle.lastOdometer else { return ("-", unit) }
         switch mode {
         case .tracked: return ("\(Int(vehicle.totalDistanceLogged).formatted())", "\(unit) tracked")
@@ -225,12 +226,12 @@ struct TimelineRow: View {
     var smallFullTankFlag: String? {
         guard case .fillUp(let f) = event, f.isFullTank, f.unit != .kwh,
               event.vehicle?.isSuspiciouslySmallFullTank(volume: f.volume, excluding: f.id) == true else { return nil }
-        return "Small for a full tank - partial fill?"
+        return String(localized: "Small for a full tank - partial fill?")
     }
 
     var chargeSpeedText: String? {
         guard case .fillUp(let f) = event, let kw = f.averageChargingKW else { return nil }
-        return String(format: "%.1f kW avg", kw)
+        return String(format: String(localized: "%.1f kW avg"), kw)
     }
     
     var tripDistanceText: String? {

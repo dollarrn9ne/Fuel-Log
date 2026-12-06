@@ -1,0 +1,37 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Log fuel in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Log fuel in ${applicationName}",
+              "Add a fill up to ${applicationName}",
+              "Log gas in ${applicationName}",
+              "Add a charge to ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Log service in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Log service in ${applicationName}",
+              "Add maintenance to ${applicationName}",
+              "Log an oil change in ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

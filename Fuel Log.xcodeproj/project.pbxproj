@@ -78,6 +78,8 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				Resources/InfoPlist.xcstrings,
+				Resources/Localizable.xcstrings,
 			);
 			target = 773D39912F630BD30016115D /* Fuel Log */;
 		};
@@ -85,6 +87,8 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Assets.xcassets,
+				Resources/InfoPlist.xcstrings,
+				Resources/Localizable.xcstrings,
 			);
 			target = 77CC00023015000000649401 /* FuelLogAppClip */;
 		};
@@ -345,6 +349,10 @@
 			knownRegions = (
 				en,
 				Base,
+				es,
+				de,
+				fr,
+				"pt-BR",
 			);
 			mainGroup = 773D39892F630BD30016115D;
 			minimizedProjectReferenceProxies = 1;

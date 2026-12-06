@@ -139,9 +139,9 @@ enum BackupError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unsupportedFormat:
-            return "This backup file is not supported by this version of Fuel Log."
+            return String(localized: "This backup file is not supported by this version of Fuel Log.")
         case .invalidData:
-            return "The backup file could not be read. It may be corrupted."
+            return String(localized: "The backup file could not be read. It may be corrupted.")
         }
     }
 }

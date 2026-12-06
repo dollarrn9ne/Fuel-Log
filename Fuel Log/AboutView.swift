@@ -35,7 +35,7 @@ struct AboutView: View {
 
     private var appVersion: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
-        return "Version \(version)"
+        return String(localized: "Version \(version)")
     }
 
     private var isErrorPresented: Binding<Bool> {

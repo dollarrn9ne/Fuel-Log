@@ -17,6 +17,7 @@ struct RatePlan: Codable, Identifiable, Equatable {
         case fixed = "Fixed Rate"
         case timeOfUse = "Time of Use"
         var id: String { rawValue }
+        var displayName: String { self == .fixed ? String(localized: "Fixed Rate") : String(localized: "Time of Use") }
     }
 
     var id = UUID()
@@ -187,11 +188,11 @@ struct RatePlan: Codable, Identifiable, Equatable {
         switch kind {
         case .fixed where isTiered:
             let rates = (tiers ?? []).map(\.rate)
-            return "Tiered \(RatePlan.priceText(rates.min() ?? 0)) – \(RatePlan.priceText(rates.max() ?? 0))/kWh"
+            return String(localized: "Tiered \(RatePlan.priceText(rates.min() ?? 0)) – \(RatePlan.priceText(rates.max() ?? 0))/kWh")
         case .fixed:
-            return "Fixed \(RatePlan.priceText(fixedRate))/kWh"
+            return String(localized: "Fixed \(RatePlan.priceText(fixedRate))/kWh")
         case .timeOfUse:
-            return "Off-peak \(RatePlan.priceText(offPeakRate)) • Peak \(RatePlan.priceText(peakRate))/kWh"
+            return String(localized: "Off-peak \(RatePlan.priceText(offPeakRate)) • Peak \(RatePlan.priceText(peakRate))/kWh")
         }
     }
 
@@ -480,6 +481,13 @@ private struct RatePlanEditor: View {
         case timeOfUse = "Time of Use"
         case tiered = "Tiered"
         var id: String { rawValue }
+        var displayName: String {
+            switch self {
+            case .fixed: return String(localized: "Fixed")
+            case .timeOfUse: return String(localized: "Time of Use")
+            case .tiered: return String(localized: "Tiered")
+            }
+        }
     }
 
     private struct TierRow: Identifiable {
@@ -554,7 +562,7 @@ private struct RatePlanEditor: View {
             Section {
                 TextField("Name", text: $draft.name)
                 Picker("Type", selection: $style) {
-                    ForEach(Style.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(Style.allCases) { Text($0.displayName).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .onChange(of: style) { _, newStyle in

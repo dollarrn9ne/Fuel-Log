@@ -116,8 +116,8 @@ struct AppClipFuelEntryView: View {
 
     private var fuelUnitLabel: String {
         switch mode {
-        case .local(let v): return v.fuelUnit.rawValue
-        case .shared(let d): return d.fuelUnitRaw
+        case .local(let v): return v.fuelUnit.displayName
+        case .shared(let d): return FuelUnit(rawValue: d.fuelUnitRaw)?.displayName ?? d.fuelUnitRaw
         }
     }
 
@@ -168,7 +168,7 @@ struct AppClipFuelEntryView: View {
               let vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")),
               vehicle.isSuspiciouslySmallFullTank(volume: vol),
               let usual = vehicle.usualFullTankVolume() else { return nil }
-        return String(format: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off.", vol, vehicle.fuelUnit.rawValue.lowercased(), usual)
+        return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), vol, vehicle.fuelUnit.rawValue.lowercased(), usual)
     }
 
     private var navigationTitleText: String { isElectric ? "Log Charge" : "Log Fuel" }
@@ -259,7 +259,7 @@ struct AppClipFuelEntryView: View {
                     Picker("Grade", selection: $grade) {
                         Text("Not Recorded").tag(nil as FuelGrade?)
                         ForEach(FuelGrade.allCases) { g in
-                            Text(g.rawValue).tag(g as FuelGrade?)
+                            Text(g.displayName).tag(g as FuelGrade?)
                         }
                     }
                     Toggle("Full Tank", isOn: $isFullTank)
@@ -490,7 +490,7 @@ struct AppClipFuelEntryView: View {
             } catch {
                 await MainActor.run {
                     isSubmitting = false
-                    submitError = "Your fill-up couldn’t be sent. Make sure you’re connected to the internet, then try again.\n\n(\(error.localizedDescription))"
+                    submitError = String(localized: "Your fill-up couldn’t be sent. Make sure you’re connected to the internet, then try again.\n\n(\(error.localizedDescription))")
                 }
             }
         }

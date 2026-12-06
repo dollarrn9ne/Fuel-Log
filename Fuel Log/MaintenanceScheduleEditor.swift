@@ -72,7 +72,7 @@ struct MaintenanceScheduleEditor: View {
                     Text("Logging a service of this type starts the interval over.")
                 }
                 Section {
-                    FormTextField(title: "Every (\(odometerUnit.rawValue.lowercased()))", placeholder: "e.g., 30000", text: $distanceStr, keyboardType: .numberPad)
+                    FormTextField(title: "Every (\(odometerUnit.displayName.lowercased()))", placeholder: "e.g., 30000", text: $distanceStr, keyboardType: .numberPad)
                     FormTextField(title: "Every (months)", placeholder: "e.g., 36", text: $monthsStr, keyboardType: .numberPad)
                 } header: {
                     Text("Interval")

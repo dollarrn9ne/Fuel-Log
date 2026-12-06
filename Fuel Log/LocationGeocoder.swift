@@ -112,7 +112,7 @@ final class LocationGeocoder {
         }
         let names = byName.keys.filter { !$0.isEmpty && !misses.contains($0) }.sorted()
         guard !names.isEmpty else {
-            lastResult = "Every stop already has a map position, or was already tried."
+            lastResult = String(localized: "Every stop already has a map position, or was already tried.")
             return
         }
 

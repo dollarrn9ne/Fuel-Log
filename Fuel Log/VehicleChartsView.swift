@@ -24,6 +24,13 @@ struct VehicleChartsView: View {
         case all = "All"
         case custom = "Custom"
         var id: String { rawValue }
+        var displayName: String {
+            switch self {
+            case .all: return String(localized: "All")
+            case .custom: return String(localized: "Custom")
+            default: return rawValue
+            }
+        }
     }
     
     var filteredFills: [FillUp] {
@@ -142,7 +149,7 @@ struct VehicleChartsView: View {
                     VStack(spacing: 20) {
                         Picker("Timeframe", selection: $timeframe) {
                             ForEach(ChartTimeframe.allCases) { tf in
-                                Text(tf.rawValue).tag(tf)
+                                Text(tf.displayName).tag(tf)
                             }
                         }
                         .pickerStyle(.segmented)
@@ -429,13 +436,13 @@ struct VehicleChartsView: View {
                       value: totalCost.formatted(.currency(code: vehicle.currencyRaw)),
                       label: vehicle.fuelType == .electric ? "Total Energy Cost" : "Total Fuel Cost")
             StatTile(icon: vehicle.fuelType == .electric ? "bolt.fill" : "fuelpump.fill", tint: .blue,
-                      value: "\(Int(totalVolume)) \(vehicle.fuelUnit.rawValue.lowercased())",
+                      value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
                       label: "Total Volume")
             StatTile(icon: "tag.fill", tint: .orange,
                       value: avgPrice.formatted(.currency(code: vehicle.currencyRaw)) + "/\(vehicle.fuelUnit.rawValue.prefix(3).lowercased())",
                       label: "Avg Price")
             StatTile(icon: "point.topleft.down.curvedto.point.bottomright.up", tint: .purple,
-                      value: "\(Int(totalDistance).formatted()) \(vehicle.odometerUnit.rawValue.lowercased())",
+                      value: "\(Int(totalDistance).formatted()) \(vehicle.odometerUnit.displayName.lowercased())",
                       label: "Total Distance")
             StatTile(icon: "calendar", tint: .teal,
                       value: String(format: "%.1f", distPerDay) + " \(vehicle.odometerUnit.rawValue.prefix(2).lowercased())/day",
@@ -512,7 +519,7 @@ struct VehicleChartsView: View {
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {
                                 if let cost = entry.avgCostPerKWh { Text(perKWh(cost)).font(.subheadline.weight(.medium)).monospacedDigit() }
-                                if let kw = entry.avgKW { Text(String(format: "%.1f kW avg", kw)).font(.caption).foregroundStyle(.secondary).monospacedDigit() }
+                                if let kw = entry.avgKW { Text(String(format: String(localized: "%.1f kW avg"), kw)).font(.caption).foregroundStyle(.secondary).monospacedDigit() }
                             }
                         }
                     }

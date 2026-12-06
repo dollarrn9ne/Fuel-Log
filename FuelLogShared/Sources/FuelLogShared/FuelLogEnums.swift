@@ -11,6 +11,15 @@ public enum AppTheme: String, Codable, CaseIterable, Identifiable {
     case dark = "Dark"
     public var id: String { rawValue }
 
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .system: return String(localized: "System", bundle: sharedLocalizationBundle)
+        case .light: return String(localized: "Light", bundle: sharedLocalizationBundle)
+        case .dark: return String(localized: "Dark", bundle: sharedLocalizationBundle)
+        }
+    }
+
     public var colorScheme: ColorScheme? {
         switch self {
         case .system: return nil
@@ -29,6 +38,17 @@ public enum FuelType: String, Codable, CaseIterable, Identifiable {
     case plugInHybrid = "Plug-In Hybrid (PHEV)"
     case electric = "Electric (EV)"
     public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .gas: return String(localized: "Gasoline", bundle: sharedLocalizationBundle)
+        case .diesel: return String(localized: "Diesel", bundle: sharedLocalizationBundle)
+        case .flexFuel: return String(localized: "Flex-Fuel (E85)", bundle: sharedLocalizationBundle)
+        case .plugInHybrid: return String(localized: "Plug-In Hybrid (PHEV)", bundle: sharedLocalizationBundle)
+        case .electric: return String(localized: "Electric (EV)", bundle: sharedLocalizationBundle)
+        }
+    }
 
     /// Grades that make sense to offer for this vehicle at the pump.
     public var availableGrades: [FuelGrade] {
@@ -67,6 +87,19 @@ public enum FuelGrade: String, Codable, CaseIterable, Identifiable {
     case premiumDiesel = "Premium Diesel"
     case other = "Other"
     public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .regular: return String(localized: "Regular", bundle: sharedLocalizationBundle)
+        case .midgrade: return String(localized: "Midgrade", bundle: sharedLocalizationBundle)
+        case .premium: return String(localized: "Premium", bundle: sharedLocalizationBundle)
+        case .e85: return String(localized: "E85", bundle: sharedLocalizationBundle)
+        case .diesel: return String(localized: "Diesel", bundle: sharedLocalizationBundle)
+        case .premiumDiesel: return String(localized: "Premium Diesel", bundle: sharedLocalizationBundle)
+        case .other: return String(localized: "Other", bundle: sharedLocalizationBundle)
+        }
+    }
 }
 
 public enum FuelUnit: String, Codable, CaseIterable, Identifiable {
@@ -74,6 +107,15 @@ public enum FuelUnit: String, Codable, CaseIterable, Identifiable {
     case liters = "Liters"
     case kwh = "kWh"
     public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .gallons: return String(localized: "Gallons", bundle: sharedLocalizationBundle)
+        case .liters: return String(localized: "Liters", bundle: sharedLocalizationBundle)
+        case .kwh: return String(localized: "kWh", bundle: sharedLocalizationBundle)
+        }
+    }
 }
 
 /// Where an EV charging session happened. Each behaves differently for cost:
@@ -85,6 +127,15 @@ public enum ChargerType: String, Codable, CaseIterable, Identifiable {
     case publicLevel2 = "Public Level 2"
     case dcFast = "DC Fast"
     public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .home: return String(localized: "Home", bundle: sharedLocalizationBundle)
+        case .publicLevel2: return String(localized: "Public Level 2", bundle: sharedLocalizationBundle)
+        case .dcFast: return String(localized: "DC Fast", bundle: sharedLocalizationBundle)
+        }
+    }
 
     public var systemImage: String {
         switch self {
@@ -105,6 +156,14 @@ public enum OdometerUnit: String, Codable, CaseIterable, Identifiable {
     case miles = "Miles"
     case kilometers = "Kilometers"
     public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .miles: return String(localized: "Miles", bundle: sharedLocalizationBundle)
+        case .kilometers: return String(localized: "Kilometers", bundle: sharedLocalizationBundle)
+        }
+    }
 }
 
 public enum EfficiencyUnit: String, Codable, CaseIterable, Identifiable {
@@ -115,6 +174,18 @@ public enum EfficiencyUnit: String, Codable, CaseIterable, Identifiable {
     case miPerKWh = "mi/kWh"
     case kmPerKWh = "km/kWh"
     public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .mpgUS: return String(localized: "MPG (US)", bundle: sharedLocalizationBundle)
+        case .mpgUK: return String(localized: "MPG (UK)", bundle: sharedLocalizationBundle)
+        case .l100km: return String(localized: "L/100 km", bundle: sharedLocalizationBundle)
+        case .kmPerLitre: return String(localized: "km/L", bundle: sharedLocalizationBundle)
+        case .miPerKWh: return String(localized: "mi/kWh", bundle: sharedLocalizationBundle)
+        case .kmPerKWh: return String(localized: "km/kWh", bundle: sharedLocalizationBundle)
+        }
+    }
 }
 
 // MARK: - Currency
@@ -250,8 +321,20 @@ public enum AdBlueNaming {
 }
 
 public extension ServiceType {
-    /// What to call this type on screen. Everything but AdBlue is its own name.
-    var displayName: String { self == .adBlue ? AdBlueNaming.name : rawValue }
+    /// What to call this type on screen. AdBlue follows the user's region.
+    var displayName: String {
+        switch self {
+        case .oilChange: return String(localized: "Oil Change", bundle: sharedLocalizationBundle)
+        case .tires: return String(localized: "Tires", bundle: sharedLocalizationBundle)
+        case .brakes: return String(localized: "Brakes", bundle: sharedLocalizationBundle)
+        case .battery: return String(localized: "Battery", bundle: sharedLocalizationBundle)
+        case .general: return String(localized: "General", bundle: sharedLocalizationBundle)
+        case .adBlue: return AdBlueNaming.name
+        case .spareFuel: return String(localized: "Spare Fuel", bundle: sharedLocalizationBundle)
+        case .fluids: return String(localized: "Fluids", bundle: sharedLocalizationBundle)
+        case .spareParts: return String(localized: "Spare Parts", bundle: sharedLocalizationBundle)
+        }
+    }
 }
 
 // MARK: - Import / Export
@@ -293,6 +376,17 @@ public enum ImportSource: String, CaseIterable, Identifiable {
     case none = "Auto-Detect"
 
     public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .fuelio: return String(localized: "Fuelio", bundle: sharedLocalizationBundle)
+        case .fuelly: return String(localized: "Fuelly", bundle: sharedLocalizationBundle)
+        case .mileIQ: return String(localized: "MileIQ", bundle: sharedLocalizationBundle)
+        case .roadTrip: return String(localized: "Road Trip", bundle: sharedLocalizationBundle)
+        case .none: return String(localized: "Auto-Detect", bundle: sharedLocalizationBundle)
+        }
+    }
 }
 
 // MARK: - Tax
@@ -303,4 +397,14 @@ public enum TaxTimeframe: String, CaseIterable, Identifiable {
     case month = "Month"
     case custom = "Custom"
     public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .allTime: return String(localized: "All Time", bundle: sharedLocalizationBundle)
+        case .year: return String(localized: "Year", bundle: sharedLocalizationBundle)
+        case .month: return String(localized: "Month", bundle: sharedLocalizationBundle)
+        case .custom: return String(localized: "Custom", bundle: sharedLocalizationBundle)
+        }
+    }
 }

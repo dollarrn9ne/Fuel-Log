@@ -32,13 +32,13 @@ public final class SyncManager: ObservableObject {
         public var detail: String {
             switch self {
             case .checking:
-                return "Verifying your iCloud connection…"
+                return String(localized: "Verifying your iCloud connection…", bundle: sharedLocalizationBundle)
             case .syncing:
-                return "Your data is being synced right now."
+                return String(localized: "Your data is being synced right now.", bundle: sharedLocalizationBundle)
             case .active:
-                return "Your logs are securely and automatically synced across your Apple devices in the background."
+                return String(localized: "Your logs are securely and automatically synced across your Apple devices in the background.", bundle: sharedLocalizationBundle)
             case .notSignedIn:
-                return "Sign in to iCloud on this device to enable backup."
+                return String(localized: "Sign in to iCloud on this device to enable backup.", bundle: sharedLocalizationBundle)
             case .restricted:
                 return "iCloud access is restricted on this device (for example, by parental controls)."
             case .unavailable:

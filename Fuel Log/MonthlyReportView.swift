@@ -98,7 +98,7 @@ struct MonthlyReportView: View {
     }
 
     private var distanceUnitName: String {
-        vehicle.odometerUnit.rawValue.lowercased()
+        vehicle.odometerUnit.displayName.lowercased()
     }
 
     /// Every stop this month that has a saved place - fuel or charging, and now

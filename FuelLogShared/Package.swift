@@ -4,6 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "FuelLogShared",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v17)
     ],
@@ -15,7 +16,8 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "FuelLogShared"
+            name: "FuelLogShared",
+            resources: [.process("Localizable.xcstrings")]
         )
     ]
 )
