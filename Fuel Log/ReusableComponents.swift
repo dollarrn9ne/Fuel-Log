@@ -57,6 +57,7 @@ struct LocationField: View {
             Button(action: onMapTap) {
                 Image(systemName: "map.fill").foregroundColor(.accentColor)
             }
+            .accessibilityLabel("Choose on Map")
         }
     }
 }
@@ -126,6 +127,9 @@ struct SelectedEventCard: View {
         .transition(.move(edge: .bottom).combined(with: .opacity))
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint("Opens this log")
     }
 }
 

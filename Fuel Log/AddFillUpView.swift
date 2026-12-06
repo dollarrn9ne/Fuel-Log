@@ -330,6 +330,7 @@ struct AddFillUpView: View {
                                 .background(Color.white.clipShape(Circle()))
                                 .padding(8)
                         }
+                        .accessibilityLabel("Remove Receipt")
                     }
                     .onDrop(of: [.image], isTargeted: $isTargetingReceiptDrop) { handleReceiptDrop($0) }
                 } else {

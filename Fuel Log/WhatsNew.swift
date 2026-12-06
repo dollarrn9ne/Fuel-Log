@@ -151,6 +151,8 @@ enum ReleaseNotes {
 struct WhatsNewView: View {
     let note: ReleaseNote
     let onContinue: () -> Void
+    /// 36pt at the default text size, growing with the user's setting.
+    @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 36
 
     var body: some View {
         GeometryReader { proxy in
@@ -234,7 +236,7 @@ struct WhatsNewView: View {
                 .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 8)
                 .padding(.bottom, 20)
             Text("What's New")
-                .font(.system(size: 36, weight: .heavy, design: .rounded))
+                .font(.system(size: titleSize, weight: .heavy, design: .rounded))
                 .multilineTextAlignment(.center)
             Text("Fuel Log \(note.version)")
                 .font(.subheadline.weight(.semibold))
@@ -274,7 +276,7 @@ struct WhatsNewHistoryView: View {
                     ForEach(note.items) { item in
                         HStack(alignment: .top, spacing: 14) {
                             Image(systemName: item.icon)
-                                .font(.system(size: 17, weight: .medium))
+                                .font(.body.weight(.medium))
                                 .foregroundStyle(item.color)
                                 .frame(width: 29, height: 29)
                                 .accessibilityHidden(true)

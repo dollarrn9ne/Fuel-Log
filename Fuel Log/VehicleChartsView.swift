@@ -243,6 +243,8 @@ struct VehicleChartsView: View {
     /// Width of Duo's reserved trailing column (status cluster) when one
     /// exists, else 0 - same >70pt threshold as the dashboard and Trips.
     @State private var trailingInset: CGFloat = 0
+    /// Display sizes that keep their look but follow the user's text size.
+    @ScaledMetric(relativeTo: .largeTitle) private var heroValueSize: CGFloat = 40
     private var trailingClusterWidth: CGFloat { trailingInset > 70 ? trailingInset : 0 }
 
     /// Close as an X in Duo's reserved trailing column, at the bottom -
@@ -253,7 +255,7 @@ struct VehicleChartsView: View {
     private var relocatedCloseButton: some View {
         Button { dismiss() } label: {
             let icon = Image(systemName: "xmark")
-                .font(.system(size: 20, weight: .semibold))
+                .font(.title3.weight(.semibold))
                 .foregroundStyle(.primary)
                 .frame(width: 44, height: 44)
             if #available(iOS 26.0, *) {
@@ -396,13 +398,14 @@ struct VehicleChartsView: View {
         if let eff = avgEff {
             HStack(spacing: 16) {
                 Image(systemName: vehicle.fuelType == .electric ? "bolt.car.fill" : "gauge.with.dots.needle.67percent")
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.title.weight(.bold))
+                    .accessibilityHidden(true)
                     .foregroundStyle(Color.accentColor)
                     .frame(width: 52, height: 52)
                     .background(Color.accentColor.opacity(0.15), in: Circle())
                 VStack(alignment: .leading, spacing: 0) {
                     Text(String(format: "%.2f", eff))
-                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .font(.system(size: heroValueSize, weight: .bold, design: .rounded))
                         .monospacedDigit()
                     Text(vehicle.efficiencyUnit.rawValue)
                         .font(.subheadline.weight(.semibold))

@@ -211,7 +211,7 @@ struct TripsListView: View {
     @ViewBuilder
     private func relocatedButtonLabel(_ systemImage: String) -> some View {
         let icon = Image(systemName: systemImage)
-            .font(.system(size: 20, weight: .semibold))
+            .font(.title3.weight(.semibold))
             .foregroundStyle(.primary)
             .frame(width: Self.relocatedButtonDiameter, height: Self.relocatedButtonDiameter)
         if #available(iOS 26.0, *) {
@@ -224,12 +224,14 @@ struct TripsListView: View {
     private var closeButton: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
             Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }
+                .accessibilityLabel("Close")
         }
     }
 
     private var addButton: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Button { showingAdd = true } label: { Image(systemName: "plus.circle.fill").font(.title2) }
+                .accessibilityLabel("Add Trip")
         }
     }
 
@@ -302,7 +304,7 @@ struct TripDetailView: View {
                             FlightPathMap(events: relevantEvents, showLines: true, mapStyle: .standard, bottomPadding: 0, selectedItemID: $selectedEventID, position: .constant(.automatic), reservesRoomForAnnotationLabels: true)
                                 .frame(height: 250).clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous)).padding(.horizontal, 8).padding(.top, 8)
                                 .onChange(of: selectedEventID) { _, newID in if let id = newID, let ev = relevantEvents.first(where: { $0.id == id }) { mapEventToView = ev; selectedEventID = nil } }
-                            Button { showFullScreenMap = true } label: { Image(systemName: "arrow.up.left.and.arrow.down.right").font(.subheadline.weight(.bold)).foregroundColor(.primary).padding(10).background(.regularMaterial).clipShape(Circle()).shadow(radius: 2) }.padding(16).hoverEffect(.highlight)
+                            Button { showFullScreenMap = true } label: { Image(systemName: "arrow.up.left.and.arrow.down.right").font(.subheadline.weight(.bold)).foregroundColor(.primary).padding(10).background(.regularMaterial).clipShape(Circle()).shadow(radius: 2) }.padding(16).hoverEffect(.highlight).accessibilityLabel("Expand Map")
                         }.padding(.horizontal, 8).padding(.top, 8)
                     }
                     HStack(spacing: 12) {
@@ -318,6 +320,7 @@ struct TripDetailView: View {
                             ForEach(Array(relevantEvents.enumerated()), id: \.element.id) { index, event in
                                 TimelineRow(event: event, isFirst: index == 0, isLast: index == relevantEvents.count - 1, previousOdometer: relevantEvents[(index + 1)...].first(where: { $0.odometer != nil })?.odometer, distanceUnit: vehicleDistanceUnit, useGlassBackground: false)
                                 .contentShape(Rectangle()).onTapGesture { eventToEdit = event }
+                                .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton).accessibilityHint("Edits this log")
                             }
                         }
                     }

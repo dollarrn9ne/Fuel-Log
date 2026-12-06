@@ -172,8 +172,10 @@ struct FlightyStatBox: View {
     
     var body: some View {
         VStack(alignment: alignment, spacing: -2) {
-            Text(value).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
-            if !unit.isEmpty { Text(unit).font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.5) }
+            // Text styles so the stats grow with the user's text size; the
+            // scale factor still lets a long value fit its column.
+            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+            if !unit.isEmpty { Text(unit).font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.5) }
         }.frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center)).padding(.vertical, 12)
     }
 }
@@ -272,7 +274,7 @@ struct TimelineRow: View {
         HStack(spacing: 0) {
             VStack(spacing: 0) {
                 Rectangle().fill(isFirst ? Color.clear : Color(uiColor: .separator)).frame(width: 3)
-                ZStack { Circle().fill(event.color).frame(width: 28, height: 28); Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white) }.padding(.vertical, 8)
+                ZStack { Circle().fill(event.color).frame(width: 28, height: 28); Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white) }.padding(.vertical, 8).accessibilityHidden(true)
                 Rectangle().fill(isLast ? Color.clear : Color(uiColor: .separator)).frame(width: 3)
             }.frame(width: 44)
             
@@ -391,8 +393,8 @@ struct VehicleMapView: View {
         }
         .animation(.easeInOut, value: selectedItemID).navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) } }
-            if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) } } }
+            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }.accessibilityLabel("Close") }
+            if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) }.accessibilityLabel(useSatellite ? "Show Standard Map" : "Show Satellite Map") } }
         }
     }
 }
@@ -424,8 +426,8 @@ struct TripMapView: View {
         }
         .animation(.easeInOut, value: selectedItemID).navigationTitle(trip.name).navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) } }
-            if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) } } }
+            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }.accessibilityLabel("Close") }
+            if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) }.accessibilityLabel(useSatellite ? "Show Standard Map" : "Show Satellite Map") } }
         }
     }
 }

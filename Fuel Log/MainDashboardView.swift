@@ -357,7 +357,7 @@ struct MainDashboardView: View {
     @ViewBuilder
     /// Jumps the map to the user. Asks for a fix first if there isn't one yet.
     private var locateMapButton: some View {
-        mapControlButton(systemImage: "location.fill") {
+        mapControlButton(systemImage: "location.fill", accessibilityLabel: "Show My Location") {
             if let loc = locationManager.location { withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) } } else {
                 locationManager.onLocationUpdate = { loc in withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) }; locationManager.onLocationUpdate = nil }
                 locationManager.requestLocation()
@@ -411,7 +411,7 @@ struct MainDashboardView: View {
                 // back into the stack as soon as the cluster shrinks.
                 VStack(alignment: .trailing, spacing: 12) {
                     if colorScheme != .dark {
-                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill") { useSatellite.toggle() }
+                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? "Show Standard Map" : "Show Satellite Map") { useSatellite.toggle() }
                     }
                     if trailingClusterIsExpanded && colorScheme != .dark {
                         HStack(spacing: 12) {
@@ -1239,9 +1239,9 @@ struct MainDashboardView: View {
                 Spacer()
                 VStack(spacing: 12) {
                     if colorScheme != .dark {
-                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill") { useSatellite.toggle() }
+                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? "Show Standard Map" : "Show Satellite Map") { useSatellite.toggle() }
                     }
-                    mapControlButton(systemImage: "location.fill") {
+                    mapControlButton(systemImage: "location.fill", accessibilityLabel: "Show My Location") {
                         if let loc = locationManager.location { withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) } } else {
                             locationManager.onLocationUpdate = { loc in withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) }; locationManager.onLocationUpdate = nil }
                             locationManager.requestLocation()
@@ -1281,9 +1281,9 @@ struct MainDashboardView: View {
             HStack {
                 VStack(spacing: 12) {
                     if colorScheme != .dark {
-                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill") { useSatellite.toggle() }
+                        mapControlButton(systemImage: useSatellite ? "map.fill" : "globe.americas.fill", accessibilityLabel: useSatellite ? "Show Standard Map" : "Show Satellite Map") { useSatellite.toggle() }
                     }
-                    mapControlButton(systemImage: "location.fill") {
+                    mapControlButton(systemImage: "location.fill", accessibilityLabel: "Show My Location") {
                         if let loc = locationManager.location { withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) } } else {
                             locationManager.onLocationUpdate = { loc in withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 1000, longitudinalMeters: 1000)) }; locationManager.onLocationUpdate = nil }
                             locationManager.requestLocation()
@@ -1598,6 +1598,7 @@ struct ActivityView: UIViewControllerRepresentable {
 struct DashboardSheetContent: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let vehicle: Vehicle
     let allVehicles: [Vehicle]
     let events: [VehicleEvent]
@@ -2286,14 +2287,18 @@ struct DashboardSheetContent: View {
                 // wrapping it - wrapping pushed the header taller and
                 // crowded the row below it.
                 let chevron = Image(systemName: "chevron.down").font(.subheadline.weight(.bold)).foregroundColor(.secondary)
+                // At accessibility text sizes a single shrunk line still
+                // truncated ("Prius Pri..."), so the name may take two lines
+                // there; the pill's height is measured, not fixed.
+                let nameLines = dynamicTypeSize.isAccessibilitySize ? 2 : 1
                 if chevronBelow {
                     VStack(alignment: .leading, spacing: 0) {
-                        nameText.lineLimit(1).minimumScaleFactor(0.75).allowsTightening(true)
+                        nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
                         chevron
                     }
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        nameText.lineLimit(1).minimumScaleFactor(0.75).allowsTightening(true)
+                        nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
                         chevron
                     }
                 }
@@ -2342,8 +2347,9 @@ struct DashboardSheetContent: View {
     @ViewBuilder
     private var quickIconButtons: some View {
         quickIconButton(action: { showingAddVehicle = true }) {
-            Image(systemName: "plus").font(.system(size: 20, weight: .semibold)).foregroundStyle(.primary)
+            Image(systemName: "plus").font(.title3.weight(.semibold)).foregroundStyle(.primary)
         }
+        .accessibilityLabel("Add Vehicle")
         quickIconButton(action: {
             if let month = newReportMonth {
                 onAcknowledgeReport()
@@ -2353,22 +2359,24 @@ struct DashboardSheetContent: View {
                 showingTrips = true
             }
         }) {
-            Image(systemName: "map.fill").font(.system(size: 20))
+            Image(systemName: "map.fill").font(.title3)
                 .foregroundStyle(newReportMonth != nil ? Color.accentColor : .primary)
                 .symbolEffect(.pulse, options: .repeating, isActive: newReportMonth != nil)
         }
         .accessibilityIdentifier("TripsButton")
+        .accessibilityLabel(newReportMonth != nil ? "New monthly report" : "Trips")
         // Share for logging: was greyed out and disabled while the App Clip's
         // share-for-logging flow was parked (2026-10 to 2026-12); re-enabled
         // on request to resume App Clip work.
         quickIconButton(action: { shareVehicleForLogging() }) {
-            Image(systemName: "square.and.arrow.up").font(.system(size: 20)).foregroundStyle(.primary)
+            Image(systemName: "square.and.arrow.up").font(.title3).foregroundStyle(.primary)
         }
         .accessibilityIdentifier("ShareVehicleButton")
         .accessibilityLabel("Share \(vehicle.name) for logging")
         quickIconButton(action: { showingSettings = true }) {
-            Image(systemName: "gearshape.fill").font(.system(size: 20)).foregroundStyle(.primary)
+            Image(systemName: "gearshape.fill").font(.title3).foregroundStyle(.primary)
         }
+        .accessibilityLabel("Settings")
     }
 
     /// Used inline in the header everywhere the icon row isn't relocated (a
@@ -2591,6 +2599,12 @@ struct DashboardSheetContent: View {
             .contentShape(Rectangle())
             .onTapGesture { eventToEdit = event }
             .contextMenu { Button("Edit") { eventToEdit = event }; Button("Delete", role: .destructive) { deleteEvent(event) } }
+            // One VoiceOver element per log, announced as a button, with the
+            // context-menu actions reachable from the rotor.
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint("Edits this log")
+            .accessibilityAction(named: "Delete") { deleteEvent(event) }
     }
     
     /// Archives the current vehicle and moves to another, if there is one.

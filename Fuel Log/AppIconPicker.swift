@@ -190,6 +190,7 @@ struct AppIconThumbnail: View {
 
 /// The picker screen: the Original on its own, then one group per design.
 struct AppIconPickerView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let families = AppIconOption.families
     /// False both on hardware that forbids icon changes and when the build
     /// declares no alternates at all (iOS reports the same flag for both), so
@@ -221,8 +222,10 @@ struct AppIconPickerView: View {
                     .foregroundStyle(.secondary)
                     .textCase(nil)
                     // Kept to one line (requested directly); shrinks a little
-                    // on narrow displays rather than wrapping.
-                    .lineLimit(1)
+                    // on narrow displays rather than wrapping - except at
+                    // accessibility text sizes, where it wraps instead of
+                    // being cut off.
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                     .minimumScaleFactor(0.75)
             }
             ForEach(families, id: \.name) { family in
@@ -255,6 +258,7 @@ struct AppIconPickerView: View {
                                 .symbolRenderingMode(.palette)
                                 .foregroundStyle(.white, Color.accentColor)
                                 .offset(x: 6, y: 6)
+                                .accessibilityHidden(true)
                         }
                     }
                 Text(option.title)
@@ -273,8 +277,14 @@ struct AppIconPickerView: View {
         // Left enabled with a lone icon: tapping the current one is a no-op,
         // and a disabled button would dim the artwork for no reason.
         .disabled(isSwitching || (hasAlternates && !supportsAlternateIcons))
+        // One element per tile: the thumbnail, title and checkmark would
+        // otherwise each be read, with the checkmark announcing "Selected"
+        // a second time.
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel(option.family.map { "\($0) \(option.title)" } ?? option.title)
-        .accessibilityAddTraits(isCurrent ? .isSelected : [])
+        // `.ignore` makes a fresh element, so the button trait must be
+        // restated along with the selection state.
+        .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : [.isButton])
     }
 
     private func select(_ option: AppIconOption) {

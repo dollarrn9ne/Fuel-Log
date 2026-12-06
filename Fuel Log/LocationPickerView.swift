@@ -81,6 +81,7 @@ struct LocationPickerView: View {
                         } label: {
                             Image(systemName: "xmark.circle.fill").foregroundColor(.secondary)
                         }
+                        .accessibilityLabel("Clear Search")
                     }
                 }
                 .padding(12)

@@ -352,6 +352,7 @@ struct SettingsView: View {
                         .glassEffect(.regular, in: Circle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Close")
             } else {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark").font(.title3).foregroundStyle(.primary)
@@ -359,6 +360,7 @@ struct SettingsView: View {
                         .background(.regularMaterial, in: Circle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Close")
             }
         }
         // Lowered from 32, then further still, then raised back up a bit,
@@ -437,6 +439,7 @@ struct SettingsView: View {
                                 .glassEffect(.regular, in: Circle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Close")
                     } else {
                         Button { dismiss() } label: {
                             Image(systemName: "xmark").font(.title3).foregroundStyle(.primary)
@@ -444,6 +447,7 @@ struct SettingsView: View {
                                 .background(.regularMaterial, in: Circle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Close")
                     }
                 }
                 .padding(.bottom, 32)
@@ -504,7 +508,7 @@ struct SettingsView: View {
     private func sectionRow(_ section: SettingsSection) -> some View {
         HStack(spacing: 14) {
             Image(systemName: section.icon)
-                .font(.system(size: 17, weight: .medium))
+                .font(.body.weight(.medium))
                 .foregroundStyle(section.tileColor)
                 .frame(width: 29, height: 29)
                 .accessibilityHidden(true)
@@ -529,6 +533,7 @@ struct SettingsView: View {
             Button { dismiss() } label: {
                 Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3)
             }
+            .accessibilityLabel("Close")
         }
     }
 

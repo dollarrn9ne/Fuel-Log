@@ -42,6 +42,8 @@ struct AppLogoIcon: View {
 // MARK: - Splash Screen
 struct SplashScreenView: View {
     @Binding var hasSeenSplash: Bool
+    /// Keeps the 40pt look at the default text size and grows with it.
+    @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 40
     @State private var currentStep = 0
     @StateObject private var locationManager = CurrentLocationManager()
 
@@ -67,7 +69,7 @@ struct SplashScreenView: View {
                 .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 8)
                 .padding(.bottom, 24)
             Text("Welcome to\nFuel Log")
-                .font(.system(size: 40, weight: .heavy, design: .rounded))
+                .font(.system(size: titleSize, weight: .heavy, design: .rounded))
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 48)
             VStack(alignment: .leading, spacing: 32) {
@@ -103,7 +105,7 @@ struct SplashScreenView: View {
                 .shadow(color: .blue.opacity(0.3), radius: 15, x: 0, y: 8)
                 .padding(.bottom, 24)
             Text("Location Services")
-                .font(.system(size: 40, weight: .heavy, design: .rounded))
+                .font(.system(size: titleSize, weight: .heavy, design: .rounded))
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 48)
             VStack(alignment: .leading, spacing: 32) {
@@ -135,9 +137,11 @@ struct FeatureRow: View {
     let color: Color
     let title: String
     let description: String
+    @ScaledMetric(relativeTo: .title) private var iconSize: CGFloat = 36
+    @ScaledMetric(relativeTo: .title) private var iconColumn: CGFloat = 44
     var body: some View {
         HStack(spacing: 16) {
-            Image(systemName: icon).font(.system(size: 36)).foregroundColor(color).frame(width: 44)
+            Image(systemName: icon).font(.system(size: iconSize)).foregroundColor(color).frame(width: iconColumn).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) { Text(title).font(.headline.weight(.bold)); Text(description).font(.subheadline).foregroundColor(.secondary) }
         }
     }
