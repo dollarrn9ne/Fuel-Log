@@ -10,50 +10,154 @@
             "state" : "new",
             "value" : "%1$.1f %2$@ is much less than this vehicle's usual full tank (about %3$.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$.1f %2$@ es mucho menos que el depósito lleno habitual de este vehículo (unos %3$.1f). Si no lo llenaste del todo, márcalo como repostaje parcial para que el MPG no salga alterado."
+          }
         }
       }
     },
     "%@ Details" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Detalles de %@"
+          }
+        }
+      }
     },
     "0" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0"
+          }
+        }
+      }
     },
     "0000" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        }
+      }
     },
     "0.0" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0.0"
+          }
+        }
+      }
     },
     "0.00" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0.00"
+          }
+        }
+      }
     },
     "Average Speed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Velocidad media"
+          }
+        }
+      }
     },
     "Battery End (%)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Batería final (%)"
+          }
+        }
+      }
     },
     "Battery Start (%)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Batería inicial (%)"
+          }
+        }
+      }
     },
     "Cancel" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
     },
     "Charger Type" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tipo de cargador"
+          }
+        }
+      }
     },
     "Charging Session" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sesión de carga"
+          }
+        }
+      }
     },
     "Couldn’t Submit" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se pudo enviar"
+          }
+        }
+      }
     },
     "Date" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fecha"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Listo"
+          }
+        }
+      }
     },
     "e.g., 20" : {
 
@@ -65,34 +169,104 @@
 
     },
     "Fill-Up Sent" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Repostaje enviado"
+          }
+        }
+      }
     },
     "Fuel Log" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        }
+      }
     },
     "Full Tank" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Depósito lleno"
+          }
+        }
+      }
     },
     "General Info" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Información general"
+          }
+        }
+      }
     },
     "Grade" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Grado"
+          }
+        }
+      }
     },
     "Hours" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Horas"
+          }
+        }
+      }
     },
     "Location" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ubicación"
+          }
+        }
+      }
     },
     "Logging for %@." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrando para %@."
+          }
+        }
+      }
     },
     "Mark as Partial Fill" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Marcar como repostaje parcial"
+          }
+        }
+      }
     },
     "Minutes" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Minutos"
+          }
+        }
+      }
     },
     "No Vehicles Found" : {
 

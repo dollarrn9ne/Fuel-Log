@@ -4,6 +4,17 @@
     "Log fuel in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Tanken in ${applicationName} loggen",
+              "Tankstopp zu ${applicationName} hinzufügen",
+              "Benzin in ${applicationName} loggen",
+              "Ladevorgang zu ${applicationName} hinzufügen"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -14,12 +25,55 @@
               "Add a charge to ${applicationName}"
             ]
           }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Registrar combustible en ${applicationName}",
+              "Añadir una recarga en ${applicationName}",
+              "Registrar gasolina en ${applicationName}",
+              "Añadir una carga en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Enregistrer un plein dans ${applicationName}",
+              "Ajouter un plein dans ${applicationName}",
+              "Enregistrer de l’essence dans ${applicationName}",
+              "Ajouter une recharge dans ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Registrar combustível no ${applicationName}",
+              "Adicionar um abastecimento no ${applicationName}",
+              "Registrar gasolina no ${applicationName}",
+              "Adicionar uma recarga no ${applicationName}"
+            ]
+          }
         }
       }
     },
     "Log service in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Service in ${applicationName} loggen",
+              "Wartung zu ${applicationName} hinzufügen",
+              "Ölwechsel in ${applicationName} loggen"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -27,6 +81,36 @@
               "Log service in ${applicationName}",
               "Add maintenance to ${applicationName}",
               "Log an oil change in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Registrar un servicio en ${applicationName}",
+              "Añadir mantenimiento en ${applicationName}",
+              "Registrar un cambio de aceite en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Enregistrer un entretien dans ${applicationName}",
+              "Ajouter une opération d’entretien dans ${applicationName}",
+              "Enregistrer une vidange dans ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Registrar um serviço no ${applicationName}",
+              "Adicionar manutenção no ${applicationName}",
+              "Registrar uma troca de óleo no ${applicationName}"
             ]
           }
         }
