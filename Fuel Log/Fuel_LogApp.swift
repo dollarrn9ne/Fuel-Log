@@ -35,6 +35,8 @@ class QuickActionManager: ObservableObject {
         case addFuel = "com.motosung.fuellog.addFuel"
         case addService = "com.motosung.fuellog.addService"
         case addVehicle = "com.motosung.fuellog.addVehicle"
+        /// A charging session just ended: open Add Charge prefilled from it.
+        case finishCharging = "com.motosung.fuellog.finishCharging"
         
         var id: String { rawValue }
     }

@@ -181,7 +181,7 @@ struct AddServiceView: View {
         .onChange(of: scannedImage) { _, newImage in
             guard let newImage = newImage else { return }
             isParsingReceipt = true
-            ReceiptParser.parse(image: newImage, isFuel: false) { t, _, _ in
+            ReceiptParser.parse(image: newImage, isFuel: false) { t, _, _, _ in
                 Task { @MainActor in
                     if let t, costStr.isEmpty { costStr = String(format: "%.2f", t) }
                     isParsingReceipt = false

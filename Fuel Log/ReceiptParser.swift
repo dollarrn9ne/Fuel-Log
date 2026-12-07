@@ -15,19 +15,19 @@ import UIKit
 import FoundationModels
 
 class ReceiptParser {
-    typealias Reading = (total: Double?, volume: Double?, price: Double?)
+    typealias Reading = (total: Double?, volume: Double?, price: Double?, station: String?)
 
     /// Completion form kept for the Add Fill-Up / Add Service forms; the
     /// callback arrives on the main actor.
-    static func parse(image: UIImage, isFuel: Bool, completion: @escaping @Sendable (Double?, Double?, Double?) -> Void) {
+    static func parse(image: UIImage, isFuel: Bool, completion: @escaping @Sendable (Double?, Double?, Double?, String?) -> Void) {
         Task.detached(priority: .userInitiated) {
             let reading = await parse(image: image, isFuel: isFuel)
-            await MainActor.run { completion(reading.total, reading.volume, reading.price) }
+            await MainActor.run { completion(reading.total, reading.volume, reading.price, reading.station) }
         }
     }
 
     static func parse(image: UIImage, isFuel: Bool) async -> Reading {
-        guard let lines = await recognizeText(in: image), !lines.isEmpty else { return (nil, nil, nil) }
+        guard let lines = await recognizeText(in: image), !lines.isEmpty else { return (nil, nil, nil, nil) }
         let heuristic = heuristicReading(lines: lines, isFuel: isFuel)
         if #available(iOS 26.0, *), SystemLanguageModel.default.isAvailable,
            let smart = await ReceiptReader.read(lines: lines, isFuel: isFuel) {
@@ -57,6 +57,7 @@ class ReceiptParser {
     /// Takes the model's figures when they hang together (volume × price ≈
     /// total), otherwise falls back field by field to the heuristics.
     private static func merge(smart: Reading, heuristic: Reading, isFuel: Bool) -> Reading {
+        let station = smart.station ?? heuristic.station
         var total = smart.total ?? heuristic.total
         var volume = smart.volume ?? heuristic.volume
         var price = smart.price ?? heuristic.price
@@ -73,7 +74,7 @@ class ReceiptParser {
                 }
             }
         }
-        return (total, volume, price)
+        return (total, volume, price, station)
     }
 
     // MARK: Heuristics (pre-Apple Intelligence behaviour)
@@ -114,7 +115,18 @@ class ReceiptParser {
                 price = candidates.first { $0 > 0.5 && $0 < 10.0 }
             }
         }
-        return (total, volume, price)
+        return (total, volume, price, heuristicStation(lines: lines))
+    }
+
+    /// The first line that looks like a name: mostly letters, no amounts.
+    private static func heuristicStation(lines: [String]) -> String? {
+        for line in lines.prefix(4) {
+            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+            let letters = trimmed.filter(\.isLetter).count
+            guard letters >= 4, !trimmed.contains("$"), trimmed.filter(\.isNumber).count <= letters / 2 else { continue }
+            return trimmed.capitalized
+        }
+        return nil
     }
 }
 
@@ -128,6 +140,8 @@ enum ReceiptReader {
         var volume: Double
         @Guide(description: "Price per gallon, litre or kWh. 0 if not on the receipt.")
         var pricePerUnit: Double
+        @Guide(description: "Name of the station, shop or charging network as printed, without address or store number. Empty if unclear.")
+        var station: String
     }
 
     static func read(lines: [String], isFuel: Bool) async -> ReceiptParser.Reading? {
@@ -142,6 +156,7 @@ enum ReceiptReader {
             : "This is a vehicle service or parts receipt. Find the total paid.\n\n\(text)"
         guard let reading = try? await session.respond(to: prompt, generating: Reading.self).content else { return nil }
         func positive(_ value: Double) -> Double? { value > 0 ? value : nil }
-        return (positive(reading.total), isFuel ? positive(reading.volume) : nil, isFuel ? positive(reading.pricePerUnit) : nil)
+        let station = reading.station.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (positive(reading.total), isFuel ? positive(reading.volume) : nil, isFuel ? positive(reading.pricePerUnit) : nil, station.count >= 2 ? station : nil)
     }
 }

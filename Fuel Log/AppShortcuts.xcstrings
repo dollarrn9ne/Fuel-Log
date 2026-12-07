@@ -1,6 +1,78 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "${action} charging in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Ladevorgang ${action} in ${applicationName}",
+              "Laden ${action} in ${applicationName}",
+              "${action} Ladevorgang in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "${action} charging in ${applicationName}",
+              "${action} a charging session in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${action} la carga en ${applicationName}",
+              "${action} una sesión de carga en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${action} la recharge dans ${applicationName}",
+              "${action} la recharge avec ${applicationName}",
+              "${action} une recharge dans ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${action} carregamento no ${applicationName}",
+              "${action} uma sessão de carregamento no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${action} зарядку в ${applicationName}",
+              "${action} зарядку через ${applicationName}",
+              "${action} зарядку с помощью ${applicationName}"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${action} заряджання в ${applicationName}",
+              "${action} заряджання через ${applicationName}",
+              "${action} заряджання у застосунку ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
     "Ask ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {

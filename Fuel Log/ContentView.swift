@@ -164,6 +164,12 @@ struct ContentView: View {
         }
         .onChange(of: appTheme) { _, newTheme in applyTheme(newTheme) }
         .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                ChargingSessionCoordinator.shared.refresh()
+                if ChargingSessionCoordinator.shared.pendingLog != nil, quickActionManager.action == nil {
+                    quickActionManager.action = .finishCharging
+                }
+            }
             if newPhase == .background {
                 // Deliberately does NOT re-lock here: locking only on a genuine
                 // cold launch (AppLockState.isUnlocked starts false and is only
@@ -226,6 +232,11 @@ struct ContentView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 if url.host == "addFuel" { quickActionManager.action = .addFuel }
                 else if url.host == "addService" { quickActionManager.action = .addService }
+                else if url.host == "finishCharging" {
+                    // From the charging Live Activity: end the session, log it.
+                    ChargingSessionCoordinator.shared.finish()
+                    quickActionManager.action = .finishCharging
+                }
             }
         }
     }

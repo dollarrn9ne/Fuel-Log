@@ -154,6 +154,7 @@ enum FuelLogIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
     case serviceLoggingOff
     case vehicleCannotCharge(String)
     case assistantUnavailable
+    case noChargingSession
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -164,6 +165,7 @@ enum FuelLogIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
         case .serviceLoggingOff: return "Service logging is turned off in Fuel Log's settings."
         case .vehicleCannotCharge(let name): return "\(name) isn't a plug-in vehicle, so a charge can't be logged for it."
         case .assistantUnavailable: return "Ask Fuel Log needs Apple Intelligence, which isn't available on this device."
+        case .noChargingSession: return "No charging session is running."
         }
     }
 }
@@ -636,6 +638,83 @@ enum IntentDonations {
     }
 }
 
+// MARK: - Charging session (Live Activity)
+
+enum ChargingAction: String, AppEnum {
+    case start
+    case stop
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Charging Action"
+    static let caseDisplayRepresentations: [ChargingAction: DisplayRepresentation] = [
+        .start: "Start",
+        .stop: "Stop"
+    ]
+}
+
+/// "Start charging" / "Stop charging": runs the charging session that the
+/// Live Activity tracks. Opens the app so the activity can start, and so a
+/// stop lands straight in the prefilled Add Charge form.
+struct ChargingSessionIntent: AppIntent {
+    static let title: LocalizedStringResource = "Charging Session"
+    static let description = IntentDescription("Starts or stops a charging session for a plug-in vehicle. While charging, a Live Activity shows the elapsed time and estimated energy; stopping opens the charge ready to log.")
+    static let openAppWhenRun = true
+
+    @Parameter(title: "Action", description: "Start a new charging session or stop the current one.")
+    var action: ChargingAction
+
+    @Parameter(title: "Vehicle", description: "The plug-in vehicle to charge. Leave empty for the vehicle shown on the dashboard.")
+    var vehicle: VehicleEntity?
+
+    @Parameter(title: "Charger", description: "Where the car is charging: at home, a public Level 2 charger or a DC fast charger.", default: .home)
+    var chargerType: ChargerType
+
+    @Parameter(title: "Power (kW)", description: "Charger power in kilowatts, used to estimate the energy added.")
+    var powerKW: Double?
+
+    @Parameter(title: "Starting Charge (%)", description: "Battery level when plugged in, in percent.")
+    var startSoC: Double?
+
+    static var parameterSummary: some ParameterSummary {
+        Switch(\.$action) {
+            Case(.start) {
+                Summary("\(\.$action) charging \(\.$vehicle)") {
+                    \.$chargerType
+                    \.$powerKW
+                    \.$startSoC
+                }
+            }
+            DefaultCase {
+                Summary("\(\.$action) charging")
+            }
+        }
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let coordinator = ChargingSessionCoordinator.shared
+        switch action {
+        case .start:
+            let context = try openContext()
+            let resolvedVehicle = try resolveVehicle(vehicle, in: context, preferPlugIn: true)
+            guard resolvedVehicle.fuelType == .electric || resolvedVehicle.fuelType == .plugInHybrid else {
+                throw FuelLogIntentError.vehicleCannotCharge(resolvedVehicle.name)
+            }
+            coordinator.start(vehicle: resolvedVehicle, chargerType: chargerType, powerKW: powerKW ?? chargerType.typicalPowerKW, startSoC: startSoC, pricePerKWh: nil, ratePlanName: nil)
+            return .result(dialog: "Charging \(resolvedVehicle.name). I'll keep track of the time; say stop charging when you unplug.")
+        case .stop:
+            guard let session = coordinator.finish() else { throw FuelLogIntentError.noChargingSession }
+            QuickActionManager.shared.requestFromMenu(.finishCharging)
+            let estimate = session.estimate()
+            let duration = FillUp.durationText(minutes: estimate.elapsedMinutes)
+            if let kWh = estimate.kWh {
+                let energy = "\(VehicleFacts.volume(kWh)) kWh"
+                return .result(dialog: "Stopped charging \(session.vehicleName) after \(duration), about \(energy). The charge is ready to log.")
+            }
+            return .result(dialog: "Stopped charging \(session.vehicleName) after \(duration). The charge is ready to log.")
+        }
+    }
+}
+
 // MARK: - App Shortcuts
 
 struct FuelLogShortcuts: AppShortcutsProvider {
@@ -729,6 +808,15 @@ struct FuelLogShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Ask Fuel Log",
             systemImageName: "apple.intelligence"
+        )
+        AppShortcut(
+            intent: ChargingSessionIntent(),
+            phrases: [
+                "\(\.$action) charging in \(.applicationName)",
+                "\(\.$action) a charging session in \(.applicationName)"
+            ],
+            shortTitle: "Charging Session",
+            systemImageName: "bolt.car.fill"
         )
     }
 }

@@ -17,6 +17,7 @@ struct FuelLogWidgetsBundle: WidgetBundle {
         LastPriceWidget()
         EfficiencyTrendWidget()
         FuelLogLiveActivity()
+        ChargingLiveActivity()
         if #available(iOS 18.0, *) {
             LogFuelControl()
         }

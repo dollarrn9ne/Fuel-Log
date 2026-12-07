@@ -21,6 +21,8 @@ struct AddFillUpView: View {
     let vehicle: Vehicle
     var editingFillUp: FillUp?
     var entryMode: FillUpEntryMode? = nil
+    /// Values from a charging session that just ended (see ChargingSessionCoordinator).
+    var prefill: ChargePrefill? = nil
     
     private var isChargeMode: Bool {
         // A new log for an electric vehicle is always a charge, whatever way the
@@ -528,8 +530,9 @@ struct AddFillUpView: View {
         .onChange(of: scannedImage) { _, newImage in
             guard let newImage = newImage else { return }
             isParsingReceipt = true
-            ReceiptParser.parse(image: newImage, isFuel: true) { t, v, p in
+            ReceiptParser.parse(image: newImage, isFuel: true) { t, v, p, station in
                 Task { @MainActor in
+                    if let station, locationName.isEmpty { locationName = station }
                     if let t, totalCostStr.isEmpty { totalCostStr = String(format: "%.2f", t); recentEdits.append(.totalCost) }
                     if let v, volumeStr.isEmpty { volumeStr = String(format: "%.3f", v); recentEdits.append(.volume) }
                     if let p, pricePerUnitStr.isEmpty { pricePerUnitStr = priceFieldText(p); recentEdits.append(.price) }
@@ -546,7 +549,30 @@ struct AddFillUpView: View {
                 receiptPickerItem = nil
             }
         }
+        .onDisappear {
+            // Whether saved or cancelled, the ended session has been dealt with.
+            if prefill != nil { ChargingSessionCoordinator.shared.consumePending() }
+        }
         .onAppear {
+            if let prefill, editingFillUp == nil {
+                date = prefill.date
+                chargerType = prefill.chargerType
+                if let kWh = prefill.kWh { volumeStr = formatNumber(kWh) }
+                if let price = prefill.pricePerKWh {
+                    pricePerUnitStr = priceFieldText(price)
+                    planPriceOverridden = true
+                    if let kWh = prefill.kWh { totalCostStr = String(format: "%.2f", kWh * price) }
+                }
+                if let v = prefill.startSoC { startSoCStr = formatNumber(v) }
+                if let v = prefill.endSoC { endSoCStr = formatNumber(v) }
+                hoursStr = prefill.durationMinutes >= 60 ? String(prefill.durationMinutes / 60) : ""
+                minutesStr = prefill.durationMinutes % 60 > 0 ? String(prefill.durationMinutes % 60) : ""
+                if let name = prefill.ratePlanName, let plan = ratePlans.first(where: { $0.name == name }) {
+                    selectedRatePlanID = plan.id
+                    ratePlanPickedByHand = true
+                }
+                recalculateFields()
+            }
             if let f = editingFillUp { 
                 date = f.date
                 locationName = f.location?.name ?? ""

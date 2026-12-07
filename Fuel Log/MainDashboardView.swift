@@ -1046,6 +1046,10 @@ struct MainDashboardView: View {
             case .addFuel: showingAddFillUp = true
             case .addService: if serviceLoggingEnabled { showingAddService = true }
             case .addVehicle: showingAddVehicle = true
+            case .finishCharging:
+                if let pending = ChargingSessionCoordinator.shared.pendingLog, pending.vehicleID != vehicle.id {
+                    onSelectVehicle(pending.vehicleID)
+                }
             }
             quickActionManager.action = nil
             quickActionManager.actionIsImmediate = false
@@ -1757,6 +1761,11 @@ struct DashboardSheetContent: View {
     /// Borrower fill-ups awaiting review (see BorrowerReviewBanner).
     @State private var showingPendingReview = false
     @State private var showingAssistant = false
+    @State private var showingStartCharging = false
+    /// The ended charging session being logged; drives an item sheet so the
+    /// form always opens in charge mode with this session's values.
+    @State private var chargeToLog: ChargingSession?
+    private var charging: ChargingSessionCoordinator { ChargingSessionCoordinator.shared }
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
     @State private var searchText: String = ""
@@ -1997,6 +2006,12 @@ struct DashboardSheetContent: View {
         // this view being torn down and rebuilt when iPad's layout swaps
         // between the side panel and the bottom panel.
         .sheet(isPresented: $showingAddFillUp) { NavigationStack { AddFillUpView(vehicle: vehicle, entryMode: fillUpEntryMode) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
+        .sheet(item: $chargeToLog) { session in NavigationStack { AddFillUpView(vehicle: vehicle, entryMode: .charge, prefill: charging.prefill(for: session)) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
+        // A session ended elsewhere (Live Activity link, Siri, a relaunch) is
+        // waiting to be logged: open the form for it once this vehicle shows.
+        .onChange(of: charging.pendingLog) { _, pending in surfacePendingCharge(pending) }
+        .onAppear { surfacePendingCharge(charging.pendingLog) }
+        .sheet(isPresented: $showingStartCharging) { NavigationStack { StartChargingView(vehicle: vehicle) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(isPresented: $showingAddService) { NavigationStack { AddServiceView(vehicle: vehicle) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(item: $eventToEdit) { ev in NavigationStack { switch ev { case .fillUp(let f): AddFillUpView(vehicle: vehicle, editingFillUp: f); case .service(let s): AddServiceView(vehicle: vehicle, editingService: s) } }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(isPresented: $showingAddVehicle) { NavigationStack { AddVehicleView() }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
@@ -2284,6 +2299,18 @@ struct DashboardSheetContent: View {
                     }
                 }
 
+                if vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
+                    Section {
+                        if charging.isCharging(vehicle) {
+                            Button {
+                                if let session = charging.finish() { chargeToLog = session }
+                            } label: { Label("Finish Charging", systemImage: "stop.circle.fill") }
+                        } else if charging.activeSession == nil {
+                            Button { showingStartCharging = true } label: { Label("Start Charging Session", systemImage: "bolt.car.fill") }
+                        }
+                    }
+                }
+
                 Section {
                     Button { vehicleToEdit = vehicle } label: { Label("Edit Vehicle...", systemImage: "pencil") }
                     Button { archiveCurrentVehicle() } label: { Label("Archive Vehicle", systemImage: "archivebox") }
@@ -2413,6 +2440,11 @@ struct DashboardSheetContent: View {
     /// inner display - not `private` for that second case.
     var quickIconColumn: some View {
         VStack(spacing: 12) { quickIconButtons }
+    }
+
+    private func surfacePendingCharge(_ pending: ChargingSession?) {
+        guard let pending, pending.vehicleID == vehicle.id, chargeToLog == nil, !showingAddFillUp else { return }
+        chargeToLog = pending
     }
 
     /// Creates a "share for logging" link for the current vehicle and presents
