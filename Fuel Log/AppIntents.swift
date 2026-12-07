@@ -607,14 +607,14 @@ enum IntentDonations {
     static func fillUpLogged(_ fillUp: FillUp, vehicle: Vehicle) {
         let entity = VehicleEntity(vehicle: vehicle)
         if fillUp.unit == .kwh {
-            var intent = LogChargeIntent()
+            let intent = LogChargeIntent()
             intent.vehicle = entity
             intent.energy = fillUp.volume
             intent.pricePerKWh = fillUp.pricePerUnit
             intent.chargerType = fillUp.chargerType
             donate(intent)
         } else {
-            var intent = LogFuelIntent()
+            let intent = LogFuelIntent()
             intent.vehicle = entity
             intent.volume = fillUp.volume
             intent.pricePerUnit = fillUp.pricePerUnit
@@ -625,7 +625,7 @@ enum IntentDonations {
 
     @MainActor
     static func serviceLogged(_ record: ServiceRecord, vehicle: Vehicle) {
-        var intent = LogServiceIntent()
+        let intent = LogServiceIntent()
         intent.vehicle = VehicleEntity(vehicle: vehicle)
         intent.type = record.type
         intent.cost = record.cost
