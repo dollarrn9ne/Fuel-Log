@@ -282,9 +282,18 @@ struct TripDetailView: View {
             return total
         }
     }
+    /// The trip's own odometer span when both readings were entered, else the
+    /// span of the odometer readings on the fill-ups and services inside it -
+    /// so an "all time" trip without start/end readings still has a distance.
+    var derivedDistance: Double? {
+        if let d = trip.distance { return d }
+        let odos = relevantEvents.compactMap(\.odometer)
+        guard let lo = odos.min(), let hi = odos.max(), hi > lo else { return nil }
+        return hi - lo
+    }
     /// Trip efficiency (distance / fuel logged), in the vehicle's efficiency unit.
     var tripEfficiency: Double? {
-        guard let v = trip.vehicle, let dist = trip.distance, dist > 0, tripFuelVolume > 0 else { return nil }
+        guard let v = trip.vehicle, let dist = derivedDistance, dist > 0, tripFuelVolume > 0 else { return nil }
         return EfficiencyConverter.convert(distance: dist, odometerUnit: v.odometerUnit, volume: tripFuelVolume, fuelUnit: v.fuelUnit, to: v.efficiencyUnit)
     }
     var efficiencyUnitLabel: String { trip.vehicle?.efficiencyUnit.rawValue ?? "MPG (US)" }
@@ -311,7 +320,7 @@ struct TripDetailView: View {
                         let code = trip.vehicle?.currencyRaw ?? "USD"
                         FlightyStatBox(value: totalTripCost.formatted(.currency(code: code)), unit: String(localized: "total \(code) cost"), alignment: .center)
                         FlightyStatBox(value: tripEfficiency.map { String(format: "%.1f", $0) } ?? "-", unit: efficiencyUnitLabel, alignment: .center)
-                        FlightyStatBox(value: trip.distance != nil ? "\(Int(trip.distance!).formatted())" : "-", unit: vehicleDistanceUnit, alignment: .center)
+                        FlightyStatBox(value: derivedDistance.map { "\(Int($0).formatted())" } ?? "-", unit: vehicleDistanceUnit, alignment: .center)
                     }.padding()
                     
                     VStack(alignment: .leading, spacing: 0) {

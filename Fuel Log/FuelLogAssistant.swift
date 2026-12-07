@@ -18,20 +18,86 @@ import FuelLogShared
 @MainActor
 @Observable
 final class FuelLogAssistant {
-    struct Message: Identifiable, Equatable {
-        enum Role { case user, assistant }
-        let id = UUID()
+    struct Message: Identifiable, Equatable, Codable {
+        enum Role: String, Codable { case user, assistant }
+        var id = UUID()
         let role: Role
         var text: String
     }
 
+    /// A saved chat. The title is the first question.
+    struct Conversation: Identifiable, Equatable, Codable {
+        var id = UUID()
+        var createdAt = Date()
+        var updatedAt = Date()
+        var messages: [Message]
+        var title: String { messages.first(where: { $0.role == .user })?.text ?? "" }
+    }
+
+    /// One assistant for the whole app, so the transcript survives the chat
+    /// sheet being rebuilt or re-presented.
+    static let shared = FuelLogAssistant()
+
     private(set) var messages: [Message] = []
     private(set) var isResponding = false
-    private var session: LanguageModelSession
+    /// Previous chats, newest first (the open one included once it has an answer).
+    private(set) var conversations: [Conversation] = []
+    private var currentID: UUID?
 
-    init() {
-        session = Self.makeSession()
+    private static let storageKey = "assistantConversations"
+    private static let keepCount = 50
+
+    private init() {
+        if let data = UserDefaults.standard.data(forKey: Self.storageKey),
+           let saved = try? JSONDecoder().decode([Conversation].self, from: data) {
+            conversations = saved
+        }
     }
+
+    // MARK: Conversations
+
+    /// Archives the open chat (already saved) and starts an empty one.
+    func startNewConversation() {
+        messages.removeAll()
+        currentID = nil
+    }
+
+    func open(_ conversation: Conversation) {
+        messages = conversation.messages
+        currentID = conversation.id
+    }
+
+    func delete(_ conversation: Conversation) {
+        conversations.removeAll { $0.id == conversation.id }
+        if currentID == conversation.id { startNewConversation() }
+        persist()
+    }
+
+    private func saveCurrent() {
+        guard messages.contains(where: { $0.role == .assistant && !$0.text.isEmpty }) else { return }
+        if let id = currentID, let index = conversations.firstIndex(where: { $0.id == id }) {
+            conversations[index].messages = messages
+            conversations[index].updatedAt = .now
+            let updated = conversations.remove(at: index)
+            conversations.insert(updated, at: 0)
+        } else {
+            let conversation = Conversation(messages: messages)
+            currentID = conversation.id
+            conversations.insert(conversation, at: 0)
+        }
+        if conversations.count > Self.keepCount { conversations.removeLast(conversations.count - Self.keepCount) }
+        persist()
+    }
+
+    private func persist() {
+        if let data = try? JSONEncoder().encode(conversations) {
+            UserDefaults.standard.set(data, forKey: Self.storageKey)
+        }
+    }
+
+    /// Keeps the model's answers tied to tool results: low temperature, and
+    /// a cap so a verbose reply can't run away.
+    private static let options = GenerationOptions(temperature: 0.2, maximumResponseTokens: 400)
 
     // MARK: Availability
 
@@ -75,6 +141,7 @@ final class FuelLogAssistant {
             "You are the assistant inside Fuel Log, an app that tracks a person's vehicles: fuel fill-ups, EV charging sessions, service and maintenance records, AdBlue top-ups, maintenance schedules, odometer readings, trips, stations, home charging rate plans and shared borrower links.",
             "Every question about the person's data must be answered by calling a tool first; never answer from memory and never say something is not logged unless a tool returned that. Never invent numbers, dates, names or vehicles.",
             "Tools: vehicles (every detail, lifetime totals, maintenance status, AdBlue); logs (fill-ups, charges, services with date, station, type, sort and limit filters, plus totals for the matching set); trips (named journeys: longest, newest, most expensive); stats (month-by-month spend, economy, prices, distance, station rankings, yearly totals); appInfo (rate plans, shared links and pending borrower fill-ups, the running charging session, app version and what is new).",
+            "If the tool result does not contain the figure asked for, say that the app does not have it; never estimate, round up from another number, or reuse a figure from a different question. Pick the tool by what is asked: distance driven in a period -> stats distanceByMonth or logs with that month; most or least expensive, cheapest, biggest, best or worst entry -> logs with the matching sort; anything per month or per year -> stats; trips only when the person says trip or journey.",
             "Be brief: one to three sentences of plain text, no markdown or lists unless the person asks for a list. Use the currency and units exactly as the tools return them.",
             "Reply in the language the question is asked in.",
             "Today is \(Date.now.formatted(date: .complete, time: .omitted))."
@@ -95,20 +162,18 @@ final class FuelLogAssistant {
     }
 
     func prewarm() {
-        session.prewarm()
+        Self.makeSession().prewarm()
     }
 
-    /// Clears the conversation (and the model's context) so a long chat
-    /// can't run into the context-window limit.
-    func reset() {
-        messages.removeAll()
-        session = Self.makeSession()
-    }
-
-    /// Streams the answer into the transcript as it is generated.
+    /// Streams the answer into the transcript as it is generated. Every
+    /// question runs in a fresh session: the on-device model has a small
+    /// context window and, when earlier answers stay in it, it tends to reuse
+    /// their numbers for unrelated questions. The previous exchange is passed
+    /// along as text so follow-ups like "and in November?" still work.
     func ask(_ question: String) async {
         let trimmed = question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !isResponding else { return }
+        let prompt = Self.prompt(for: trimmed, previous: messages)
         messages.append(Message(role: .user, text: trimmed))
         messages.append(Message(role: .assistant, text: ""))
         let index = messages.count - 1
@@ -116,7 +181,7 @@ final class FuelLogAssistant {
         defer { isResponding = false }
 
         do {
-            let stream = session.streamResponse(to: trimmed)
+            let stream = Self.makeSession().streamResponse(to: prompt, options: Self.options)
             for try await snapshot in stream {
                 messages[index].text = snapshot.content
             }
@@ -125,33 +190,31 @@ final class FuelLogAssistant {
             }
         } catch {
             messages[index].text = Self.message(for: error)
-            if Self.isContextExhausted(error) {
-                // The transcript is full; start fresh so the next question works.
-                session = Self.makeSession()
-            }
         }
+        saveCurrent()
+    }
+
+    /// The question, preceded by the last exchange for follow-ups.
+    private static func prompt(for question: String, previous: [Message]) -> String {
+        let pair = previous.suffix(2)
+        guard pair.count == 2, let q = pair.first, let a = pair.last, q.role == .user, a.role == .assistant, !a.text.isEmpty else { return question }
+        return "For context only, the previous question was: \(q.text)\nAnd the previous answer was: \(a.text)\n\nNew question: \(question)"
     }
 
     /// One-shot answer for Siri and Shortcuts: a fresh session, no streaming
     /// (streaming in the background risks the rate limiter).
     static func answer(_ question: String) async throws -> String {
-        let session = makeSession()
-        let response = try await session.respond(to: question)
+        let response = try await makeSession().respond(to: question, options: options)
         return response.content.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     // MARK: Errors
 
-    private static func isContextExhausted(_ error: Error) -> Bool {
-        if case .exceededContextWindowSize = error as? LanguageModelSession.GenerationError { return true }
-        return false
-    }
-
     static func message(for error: Error) -> String {
         if let generation = error as? LanguageModelSession.GenerationError {
             switch generation {
             case .exceededContextWindowSize:
-                return String(localized: "This conversation got too long for me to follow. I've started a new one, so please ask again.")
+                return String(localized: "That question pulled in more of your log than I can read at once. Try narrowing it to one vehicle or period.")
             case .guardrailViolation, .refusal:
                 return String(localized: "Sorry, I can't help with that one. Try asking about your fuel, charging or service history.")
             case .rateLimited:
@@ -329,10 +392,10 @@ struct LogsTool: Tool {
         var month: Int
         @Guide(description: "Four-digit year to restrict to, otherwise 0.")
         var year: Int
-        @Guide(description: "Only entries whose station or place name contains this text; empty for all.")
-        var station: String
-        @Guide(description: "Only services whose type contains this text (oil, tires, brakes, battery, AdBlue...); empty for all.")
-        var serviceType: String
+        @Guide(description: "Only when the person names a station or place: part of its name. Otherwise leave it out.")
+        var station: String?
+        @Guide(description: "Only when the person names a kind of service (oil, tires, brakes, battery, AdBlue...). Otherwise leave it out.")
+        var serviceType: String?
         @Guide(description: "Order of the entries returned.")
         var sort: Sort
         @Guide(description: "How many entries to list in detail; totals always cover every match.", .range(1...20))
@@ -359,23 +422,29 @@ struct LogsTool: Tool {
             case .service: fills = []
             case .all: break
             }
-            let station = arguments.station.trimmingCharacters(in: .whitespacesAndNewlines)
+            // Text filters are lenient: a filter that matches nothing is dropped
+            // and reported, because the model sometimes fills them with words
+            // from the question ("most expensive") rather than a real name.
+            var notes: [String] = []
+            let station = (arguments.station ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             if !station.isEmpty {
-                fills = fills.filter { $0.location?.name.localizedCaseInsensitiveContains(station) ?? false }
-                services = services.filter { $0.location?.name.localizedCaseInsensitiveContains(station) ?? false }
+                let f2 = fills.filter { $0.location?.name.localizedCaseInsensitiveContains(station) ?? false }
+                let s2 = services.filter { $0.location?.name.localizedCaseInsensitiveContains(station) ?? false }
+                if f2.isEmpty && s2.isEmpty { notes.append("No station named like '\(station)'; showing all stations.") } else { fills = f2; services = s2 }
             }
-            let type = arguments.serviceType.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !type.isEmpty {
-                services = services.filter { $0.type.displayName.localizedCaseInsensitiveContains(type) || $0.notes.localizedCaseInsensitiveContains(type) }
+            let type = (arguments.serviceType ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            if !type.isEmpty, !services.isEmpty {
+                let s2 = services.filter { $0.type.displayName.localizedCaseInsensitiveContains(type) || $0.notes.localizedCaseInsensitiveContains(type) }
+                if s2.isEmpty { notes.append("No service type like '\(type)'; showing all services.") } else { services = s2 }
             }
             guard !fills.isEmpty || !services.isEmpty else {
-                return "Nothing matched for \(v.name)" + (interval.map { " between \(ToolText.day($0.start)) and \(ToolText.day($0.end))" } ?? "") + "."
+                return "Nothing logged for \(v.name)" + (interval.map { " between \(ToolText.day($0.start)) and \(ToolText.day($0.end))" } ?? "") + " of that kind."
             }
 
             // Totals over every match.
             let economies = v.segmentEfficiencies()
             let fuel = fills.filter { $0.unit != .kwh }, charges = fills.filter { $0.unit == .kwh }
-            var totals: [String] = ["Matched \(fills.count + services.count) entries for \(v.name)" + (interval.map { " between \(ToolText.day($0.start)) and \(ToolText.day($0.end))" } ?? "") + "."]
+            var totals: [String] = notes + ["Matched \(fills.count + services.count) entries for \(v.name)" + (interval.map { " between \(ToolText.day($0.start)) and \(ToolText.day($0.end))" } ?? "") + "."]
             if !fuel.isEmpty {
                 let cost = fuel.map(\.totalCost).reduce(0, +), volume = fuel.map(\.volume).reduce(0, +)
                 let avgPrice = volume > 0 ? cost / volume : 0
@@ -494,44 +563,77 @@ struct TripsTool: Tool {
             // services between the trip's dates (and odometer range when set).
             let fillUps = try context.fetch(FetchDescriptor<FillUp>())
             let services = try context.fetch(FetchDescriptor<ServiceRecord>())
-            func cost(of trip: Trip) -> (cost: Double, fuelVolume: Double) {
-                var total = 0.0, volume = 0.0
+            struct TripFacts { var cost = 0.0; var fuelVolume = 0.0; var odometers: [Double] = []; var dates: [Date] = []; var entries = 0 }
+            func facts(of trip: Trip) -> TripFacts {
+                var f = TripFacts()
                 for fill in fillUps where trip.vehicle == nil || fill.vehicle?.id == trip.vehicle?.id {
                     guard fill.date >= trip.startDate, fill.date <= trip.endDate else { continue }
                     if let s = trip.startOdometer, let e = trip.endOdometer, let o = fill.odometer, !(o >= s && o <= e) { continue }
-                    total += fill.totalCost; volume += fill.volume
+                    f.cost += fill.totalCost; f.fuelVolume += fill.volume; f.entries += 1; f.dates.append(fill.date)
+                    if let o = fill.odometer { f.odometers.append(o) }
                 }
                 for service in services where trip.vehicle == nil || service.vehicle?.id == trip.vehicle?.id {
                     guard service.date >= trip.startDate, service.date <= trip.endDate else { continue }
                     if let s = trip.startOdometer, let e = trip.endOdometer, !(service.odometer >= s && service.odometer <= e) { continue }
-                    total += service.cost
+                    f.cost += service.cost; f.entries += 1; f.odometers.append(service.odometer); f.dates.append(service.date)
                 }
-                return (total, volume)
+                return f
             }
-            let costs = Dictionary(uniqueKeysWithValues: trips.map { ($0.id, cost(of: $0)) })
+            let all = Dictionary(uniqueKeysWithValues: trips.map { ($0.id, facts(of: $0)) })
+            // Distance: the trip's own odometer span, else the span of the
+            // readings logged inside it (same rule as the Trips screen).
+            func distance(of trip: Trip) -> Double? {
+                if let d = trip.distance { return d }
+                guard let f = all[trip.id], let lo = f.odometers.min(), let hi = f.odometers.max(), hi > lo else { return nil }
+                return hi - lo
+            }
             switch arguments.sort {
             case .newest: trips.sort { $0.startDate > $1.startDate }
-            case .longest: trips.sort { ($0.distance ?? -1) > ($1.distance ?? -1) }
-            case .mostExpensive: trips.sort { (costs[$0.id]?.cost ?? 0) > (costs[$1.id]?.cost ?? 0) }
+            case .longest: trips.sort { (distance(of: $0) ?? -1) > (distance(of: $1) ?? -1) }
+            case .mostExpensive: trips.sort { (all[$0.id]?.cost ?? 0) > (all[$1.id]?.cost ?? 0) }
             }
-            let lines = trips.prefix(arguments.limit).map { trip -> String in
+            // Short labeled lines per trip: the on-device model misreads long
+            // comma-joined sentences (it turned "74,350 miles ... 2024 to 2026"
+            // into "4,000 miles in December 2024").
+            let blocks = trips.prefix(arguments.limit).map { trip -> String in
                 let vehicle = trip.vehicle
                 let currency = vehicle?.currencyRaw ?? "USD"
                 let distanceUnit = vehicle?.odometerUnit.displayName.lowercased() ?? "distance"
-                var line = "\(trip.name.isEmpty ? "Unnamed trip" : trip.name): \(ToolText.day(trip.startDate)) to \(ToolText.day(trip.endDate))"
-                if let vehicle { line += ", \(vehicle.name)" }
-                if let distance = trip.distance { line += ", \(Int(distance).formatted()) \(distanceUnit)" } else { line += ", distance not recorded" }
-                if let category = trip.category?.name, !category.isEmpty { line += ", category \(category)" }
-                if let c = costs[trip.id] {
-                    line += ", spent \(ToolText.money(c.cost, currency)) during the trip"
-                    if let vehicle, let distance = trip.distance, distance > 0, c.fuelVolume > 0 {
-                        let efficiency = EfficiencyConverter.convert(distance: distance, odometerUnit: vehicle.odometerUnit, volume: c.fuelVolume, fuelUnit: vehicle.fuelUnit, to: vehicle.efficiencyUnit)
-                        line += ", trip economy \(efficiency.formatted(.number.precision(.fractionLength(1)))) \(vehicle.efficiencyUnit.displayName)"
+                // "Since Day One" trips are open-ended (distant past to distant
+                // future); describe them by the entries they actually cover.
+                let isOpenEnded = trip.startDate == .distantPast || trip.endDate == .distantFuture
+                let logged = all[trip.id]?.dates ?? []
+                let from = trip.startDate == .distantPast ? logged.min() : trip.startDate
+                let to = trip.endDate == .distantFuture ? nil : trip.endDate
+                var lines = ["Trip: \(trip.name.isEmpty ? "Unnamed trip" : trip.name)" + (isOpenEnded ? " (an all-time trip that covers the whole log and is still ongoing)" : "")]
+                if let vehicle { lines.append("Vehicle: \(vehicle.name)") }
+                if let from {
+                    lines.append("From: \(ToolText.day(from))" + (trip.startDate == .distantPast ? " (first logged entry)" : ""))
+                } else {
+                    lines.append("From: nothing logged yet")
+                }
+                lines.append(to.map { "To: \(ToolText.day($0))" } ?? "To: present, still ongoing")
+                if let from {
+                    let end = to ?? .now
+                    let days = max(1, (Calendar.current.dateComponents([.day], from: from, to: end).day ?? 0) + 1)
+                    lines.append("Duration: \(days) days" + (to == nil ? " so far" : ""))
+                }
+                if let distance = distance(of: trip) {
+                    lines.append("Distance: \(Int(distance).formatted()) \(distanceUnit)" + (trip.distance == nil ? " (from the odometer readings logged during the trip)" : ""))
+                } else {
+                    lines.append("Distance: unknown, no odometer readings")
+                }
+                if let category = trip.category?.name, !category.isEmpty { lines.append("Category: \(category)") }
+                if let f = all[trip.id] {
+                    lines.append("Spent during the trip: \(ToolText.money(f.cost, currency)) over \(f.entries) entries")
+                    if let vehicle, let distance = distance(of: trip), distance > 0, f.fuelVolume > 0 {
+                        let efficiency = EfficiencyConverter.convert(distance: distance, odometerUnit: vehicle.odometerUnit, volume: f.fuelVolume, fuelUnit: vehicle.fuelUnit, to: vehicle.efficiencyUnit)
+                        lines.append("Trip economy: \(efficiency.formatted(.number.precision(.fractionLength(1)))) \(vehicle.efficiencyUnit.displayName)")
                     }
                 }
-                return line
+                return lines.joined(separator: "\n")
             }
-            return "Trips (\(arguments.sort.rawValue), \(trips.count) matched of \(allTrips.count)):\n" + lines.joined(separator: "\n")
+            return "Trips sorted \(arguments.sort.rawValue), \(trips.count) matched of \(allTrips.count) total:\n\n" + blocks.joined(separator: "\n\n")
         }
     }
 }
@@ -577,19 +679,33 @@ struct StatsTool: Tool {
 
             switch arguments.metric {
             case .spendByMonth:
+                // The model is poor at sorting, so the ranking is pre-computed.
+                var fuelByMonth: [(Date, Double)] = [], totalByMonth: [(Date, Double)] = []
                 let rows = monthStarts().map { start -> String in
                     let (f, s) = inMonth(start)
                     let fuel = f.filter { $0.unit != .kwh }, charge = f.filter { $0.unit == .kwh }
+                    let fuelCost = fuel.map(\.totalCost).reduce(0, +)
                     let total = f.map(\.totalCost).reduce(0, +) + s.map(\.cost).reduce(0, +)
-                    return "\(ToolText.month(start)): total \(ToolText.money(total, cur)) = fuel \(ToolText.money(fuel.map(\.totalCost).reduce(0, +), cur)) (\(fuel.count) fill-ups, \(ToolText.qty(fuel.map(\.volume).reduce(0, +))) \(unit)) + charging \(ToolText.money(charge.map(\.totalCost).reduce(0, +), cur)) (\(charge.count)) + services \(ToolText.money(s.map(\.cost).reduce(0, +), cur)) (\(s.count))"
+                    fuelByMonth.append((start, fuelCost)); totalByMonth.append((start, total))
+                    return "\(ToolText.month(start)): total \(ToolText.money(total, cur)) = fuel \(ToolText.money(fuelCost, cur)) (\(fuel.count) fill-ups, \(ToolText.qty(fuel.map(\.volume).reduce(0, +))) \(unit)) + charging \(ToolText.money(charge.map(\.totalCost).reduce(0, +), cur)) (\(charge.count)) + services \(ToolText.money(s.map(\.cost).reduce(0, +), cur)) (\(s.count))"
                 }
-                return "Spend by month for \(v.name):\n" + rows.joined(separator: "\n")
+                let rankedFuel = fuelByMonth.filter { $0.1 > 0 }.sorted { $0.1 > $1.1 }.map { "\(ToolText.month($0.0)) \(ToolText.money($0.1, cur))" }
+                let rankedTotal = totalByMonth.filter { $0.1 > 0 }.sorted { $0.1 > $1.1 }.map { "\(ToolText.month($0.0)) \(ToolText.money($0.1, cur))" }
+                let sum = totalByMonth.map(\.1).reduce(0, +)
+                return "Spend by month for \(v.name) (chronological):\n" + rows.joined(separator: "\n")
+                    + "\nRanked by fuel spend, highest first: " + (rankedFuel.isEmpty ? "none" : rankedFuel.joined(separator: "; "))
+                    + "\nRanked by total spend, highest first: " + (rankedTotal.isEmpty ? "none" : rankedTotal.joined(separator: "; "))
+                    + "\nSum of these months: \(ToolText.money(sum, cur))."
             case .economyByMonth:
                 let rows = monthStarts().map { start -> String in
                     let measured = inMonth(start).0.compactMap { economies[$0.id] }
                     return measured.isEmpty ? "\(ToolText.month(start)): no full-tank measurement" : "\(ToolText.month(start)): \((measured.reduce(0, +) / Double(measured.count)).formatted(.number.precision(.fractionLength(1)))) \(v.efficiencyUnit.displayName) over \(measured.count) fill-ups (best \(measured.max()!.formatted(.number.precision(.fractionLength(1)))), worst \(measured.min()!.formatted(.number.precision(.fractionLength(1)))))"
                 }
-                return "Economy by month for \(v.name):\n" + rows.joined(separator: "\n")
+                let ranked = monthStarts().compactMap { start -> (Date, Double)? in
+                    let m = inMonth(start).0.compactMap { economies[$0.id] }
+                    return m.isEmpty ? nil : (start, m.reduce(0, +) / Double(m.count))
+                }.sorted { $0.1 > $1.1 }.map { "\(ToolText.month($0.0)) \($0.1.formatted(.number.precision(.fractionLength(1))))" }
+                return "Economy by month for \(v.name) (chronological):\n" + rows.joined(separator: "\n") + "\nRanked best to worst: " + (ranked.isEmpty ? "none" : ranked.joined(separator: "; "))
             case .priceByMonth:
                 let rows = monthStarts().map { start -> String in
                     let fuel = inMonth(start).0.filter { $0.unit != .kwh }
@@ -599,7 +715,12 @@ struct StatsTool: Tool {
                     let weighted = volume > 0 ? fuel.map(\.totalCost).reduce(0, +) / volume : prices.reduce(0, +) / Double(prices.count)
                     return "\(ToolText.month(start)): average \(weighted.formatted(.currency(code: cur).precision(.fractionLength(2...3)))) per \(unit), lowest \(prices.min()!.formatted(.currency(code: cur).precision(.fractionLength(2...3)))), highest \(prices.max()!.formatted(.currency(code: cur).precision(.fractionLength(2...3))))"
                 }
-                return "Price per \(unit) by month for \(v.name):\n" + rows.joined(separator: "\n")
+                let ranked = monthStarts().compactMap { start -> (Date, Double)? in
+                    let fuel = inMonth(start).0.filter { $0.unit != .kwh }
+                    let volume = fuel.map(\.volume).reduce(0, +)
+                    return volume > 0 ? (start, fuel.map(\.totalCost).reduce(0, +) / volume) : nil
+                }.sorted { $0.1 > $1.1 }.map { "\(ToolText.month($0.0)) \($0.1.formatted(.currency(code: cur).precision(.fractionLength(2...3))))" }
+                return "Price per \(unit) by month for \(v.name) (chronological):\n" + rows.joined(separator: "\n") + "\nRanked most to least expensive: " + (ranked.isEmpty ? "none" : ranked.joined(separator: "; "))
             case .distanceByMonth:
                 let rows = monthStarts().map { start -> String in
                     let (f, s) = inMonth(start)
@@ -607,7 +728,13 @@ struct StatsTool: Tool {
                     guard let lo = odos.min(), let hi = odos.max(), hi > lo else { return "\(ToolText.month(start)): not enough odometer readings" }
                     return "\(ToolText.month(start)): about \(Int(hi - lo).formatted()) \(dist) between first and last reading"
                 }
-                return "Distance by month for \(v.name) (between the month's first and last odometer readings):\n" + rows.joined(separator: "\n")
+                let ranked = monthStarts().compactMap { start -> (Date, Double)? in
+                    let (f, sv) = inMonth(start)
+                    let odos = f.compactMap(\.odometer) + sv.map(\.odometer)
+                    guard let lo = odos.min(), let hi = odos.max(), hi > lo else { return nil }
+                    return (start, hi - lo)
+                }.sorted { $0.1 > $1.1 }.map { "\(ToolText.month($0.0)) \(Int($0.1).formatted()) \(dist)" }
+                return "Distance by month for \(v.name) (between the month's first and last odometer readings, chronological):\n" + rows.joined(separator: "\n") + "\nRanked most to least driven: " + (ranked.isEmpty ? "none" : ranked.joined(separator: "; "))
             case .stations:
                 var groups: [String: [FillUp]] = [:]
                 for f in fills { groups[f.location?.name.isEmpty == false ? f.location!.name : "Unknown station", default: []].append(f) }
@@ -704,7 +831,7 @@ struct AppInfoTool: Tool {
             if arguments.topic == .all || arguments.topic == .whatsNew {
                 let version = ReleaseNotes.currentVersion
                 if let note = ReleaseNotes.current {
-                    blocks.append("Fuel Log version \(version). New in this version: " + note.items.map(\.title).joined(separator: ", ") + ".")
+                    blocks.append("Fuel Log version \(version), released \(ToolText.day(note.date)). New in this version: " + note.items.map { "'\($0.title)' (\($0.detail))" }.joined(separator: "; ") + ".")
                 } else {
                     blocks.append("Fuel Log version \(version).")
                 }
