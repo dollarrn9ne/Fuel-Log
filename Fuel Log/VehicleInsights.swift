@@ -118,7 +118,7 @@ struct ReportWindow: Equatable {
 extension DateInterval {
     /// Half-open containment: `start <= date < end`. `DateInterval.contains`
     /// includes the end instant, which would count midnight on the 1st twice.
-    func containsExclusive(_ date: Date) -> Bool { date >= start && date < end }
+    nonisolated func containsExclusive(_ date: Date) -> Bool { date >= start && date < end }
 }
 
 /// Fuel and charging spend for one vehicle over a window. Charges (kWh
