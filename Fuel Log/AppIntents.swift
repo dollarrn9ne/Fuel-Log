@@ -164,7 +164,7 @@ enum FuelLogIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
         case .missingEnergy: return "Please provide the energy added, in kWh."
         case .serviceLoggingOff: return "Service logging is turned off in Fuel Log's settings."
         case .vehicleCannotCharge(let name): return "\(name) isn't a plug-in vehicle, so a charge can't be logged for it."
-        case .assistantUnavailable: return "Ask Fuel Log needs Apple Intelligence, which isn't available on this device."
+        case .assistantUnavailable: return "Ask Fuel Log needs Foundation Intelligence, which isn't available on this device."
         case .noChargingSession: return "No charging session is running."
         }
     }
@@ -578,7 +578,7 @@ struct OpenVehicleIntent: OpenIntent {
 
 struct AskFuelLogIntent: AppIntent {
     static let title: LocalizedStringResource = "Ask Fuel Log"
-    static let description = IntentDescription("Ask a question about your fuel, charging, service history or vehicles. Answered on-device by Apple Intelligence from your own log.")
+    static let description = IntentDescription("Ask a question about your fuel, charging, service history or vehicles. Answered on-device by Foundation Intelligence from your own log.")
 
     @Parameter(title: "Question", description: "The question, in plain language.", requestValueDialog: "What would you like to know?")
     var question: String
