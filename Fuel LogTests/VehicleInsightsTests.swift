@@ -1,0 +1,81 @@
+//
+//  VehicleInsightsTests.swift
+//  Fuel LogTests
+//
+//  The period windows and spend summary behind the Siri intents and the
+//  on-device assistant.
+//
+
+import Testing
+import Foundation
+import SwiftData
+import FuelLogShared
+@testable import Fuel_Log
+
+struct VehicleInsightsTests {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Los_Angeles")!
+        return calendar
+    }
+
+    @Test("Last month covers the whole previous calendar month")
+    func lastMonthInterval() throws {
+        let now = TestStore.date(2026, 12, 6)
+        let interval = try #require(ReportPeriod.lastMonth.dateInterval(now: now, calendar: calendar))
+        #expect(interval.start == TestStore.date(2026, 11, 1, hour: 0))
+        #expect(interval.end == TestStore.date(2026, 12, 1, hour: 0))
+        // The end instant belongs to the next month.
+        #expect(interval.containsExclusive(TestStore.date(2026, 11, 30, hour: 23)))
+        #expect(!interval.containsExclusive(interval.end))
+    }
+
+    @Test("Last year is the previous calendar year; all time has no bounds")
+    func yearIntervals() throws {
+        let now = TestStore.date(2026, 12, 6)
+        let lastYear = try #require(ReportPeriod.lastYear.dateInterval(now: now, calendar: calendar))
+        #expect(lastYear.start == TestStore.date(2025, 1, 1, hour: 0))
+        #expect(lastYear.end == TestStore.date(2026, 1, 1, hour: 0))
+        #expect(ReportPeriod.allTime.dateInterval(now: now, calendar: calendar) == nil)
+    }
+
+    @Test("Spend summary counts only entries inside the period and splits fuel from charging")
+    func spendSummary() throws {
+        let context = try TestStore.makeContext()
+        let vehicle = Vehicle(name: "Prius", fuelType: .plugInHybrid)
+        context.insert(vehicle)
+        vehicle.addFillUp(in: context, date: TestStore.date(2026, 11, 3), odometer: 1000, volume: 10, price: 4)   // $40
+        vehicle.addFillUp(in: context, date: TestStore.date(2026, 11, 20), odometer: 1300, volume: 5, price: 4)   // $20
+        vehicle.addFillUp(in: context, date: TestStore.date(2026, 12, 2), odometer: 1500, volume: 8, price: 4)    // outside the window
+        let charge = FillUp(date: TestStore.date(2026, 11, 10), volume: 20, pricePerUnit: 0.5, unit: .kwh, vehicle: vehicle, sessionFee: 2) // $12 incl. fee
+        context.insert(charge)
+        vehicle.fillUps?.append(charge)
+
+        let interval = ReportPeriod.lastMonth.dateInterval(now: TestStore.date(2026, 12, 6), calendar: calendar)
+        let summary = FuelSpendSummary(vehicle: vehicle, interval: interval)
+        #expect(summary.fillUpCount == 2)
+        #expect(summary.fuelVolume == 15)
+        #expect(summary.fuelCost == 60)
+        #expect(summary.chargeCount == 1)
+        #expect(summary.energyKWh == 20)
+        #expect(summary.chargeCost == 12)
+        #expect(summary.totalCost == 72)
+
+        let everything = FuelSpendSummary(vehicle: vehicle, interval: nil)
+        #expect(everything.fillUpCount == 3)
+        #expect(everything.totalCost == 104)
+    }
+
+    @Test("Maintenance sentence reports the soonest schedule")
+    func maintenanceSentence() throws {
+        let context = try TestStore.makeContext()
+        let vehicle = Vehicle(name: "Prius")
+        vehicle.maintenanceInterval = 5000
+        vehicle.maintenanceIntervalMonths = 0
+        context.insert(vehicle)
+        vehicle.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 10_000, volume: 10)
+        vehicle.addFillUp(in: context, date: TestStore.date(2026, 6, 1), odometer: 13_000, volume: 10)
+        let sentence = VehicleFacts.maintenanceSentence(for: vehicle, now: TestStore.date(2026, 6, 2))
+        #expect(sentence.contains("2,000"))
+    }
+}

@@ -85,6 +85,12 @@ struct ContentView: View {
         "\(vehicles.count)-\(fillUps.count)-\(services.count)-\(lastSelectedVehicleID)"
     }
 
+    /// Changes whenever a vehicle is added, renamed, re-badged or archived -
+    /// the facts Spotlight indexes (see `VehicleSpotlightIndexer`).
+    private var spotlightSignature: String {
+        vehicles.map { "\($0.id.uuidString)|\($0.name)|\($0.make)|\($0.model)|\($0.year ?? 0)|\($0.isArchived)" }.joined(separator: ",")
+    }
+
     var body: some View {
         ZStack {
             // Main Dashboard Content
@@ -105,6 +111,16 @@ struct ContentView: View {
                         EmptyGarageView(showingAdd: $showingAddVehicle)
                     } else if let vehicle = selectedVehicle {
                         MainDashboardView(vehicle: vehicle, allVehicles: unarchivedVehicles, onSelectVehicle: { newID in lastSelectedVehicleID = newID.uuidString }, newReportMonth: newReportMonth, onAcknowledgeReport: { acknowledgedReportMonth = Date().monthIdentifier })
+                            // Tells Siri and Apple Intelligence which vehicle is on
+                            // screen, so "log fuel for this car" resolves to it.
+                            .userActivity(VehicleEntity.viewActivityType, element: vehicle.id) { id, activity in
+                                activity.title = vehicle.name
+                                if #available(iOS 18.2, *) {
+                                    activity.appEntityIdentifier = EntityIdentifier(for: VehicleEntity.self, identifier: id)
+                                }
+                                activity.isEligibleForHandoff = false
+                                activity.isEligibleForSearch = false
+                            }
                     }
                 } else {
                     Color(uiColor: .systemGroupedBackground).ignoresSafeArea()
@@ -163,6 +179,9 @@ struct ContentView: View {
         }
         .onChange(of: lockState.isUnlocked) { _, _ in updateLockOverlay() }
         .onChange(of: appLockEnabled) { _, _ in updateLockOverlay() }
+        .task(id: spotlightSignature) {
+            await VehicleSpotlightIndexer.reindex(vehicles)
+        }
         .onChange(of: widgetDataSignature) {
             WidgetSnapshotUpdater.update(from: modelContext, lastSelectedVehicleID: lastSelectedVehicleID)
         }

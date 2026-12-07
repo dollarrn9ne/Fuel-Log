@@ -6,68 +6,208 @@
 //
 //  Created by Denis Yeremuk on 3/12/26.
 //
+//  Siri, Shortcuts and Apple Intelligence surface. Vehicles are app entities
+//  (indexed in Spotlight so Siri can find "my Prius" however it's described),
+//  and the intents cover logging (fuel, charge, service), questions (spend,
+//  economy, last fill-up, status) and opening a vehicle.
+//
+//  Type names, entity ids, enum raw values and shortcut phrases are a public
+//  contract with saved shortcuts - add to them, don't rename.
+//
 
 import SwiftUI
 import SwiftData
-import Charts
-import CoreLocation
-import MapKit
-import PhotosUI
-import StoreKit
-import UniformTypeIdentifiers
-import Combine
-#if canImport(UIKit)
-import UIKit
-#endif
-import UserNotifications
-@preconcurrency import Vision
-import VisionKit
+import CoreSpotlight
 import AppIntents
-import LocalAuthentication
 import FuelLogShared
 
-// MARK: - Vehicle Entity (for Siri / Shortcuts)
+// MARK: - Vehicle Entity (for Siri / Shortcuts / Spotlight)
 
-struct VehicleEntity: AppEntity {
+struct VehicleEntity: AppEntity, IndexedEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Vehicle")
     static let defaultQuery = VehicleQuery()
+    /// NSUserActivity type the dashboard publishes for the vehicle on screen.
+    static let viewActivityType = "com.motosung.fuellog.viewVehicle"
 
     let id: UUID
-    let name: String
+    @Property(title: "Name") var name: String
+    @Property(title: "Make") var make: String
+    @Property(title: "Model") var model: String
+    @Property(title: "Year") var year: Int?
+    @Property(title: "Fuel Type") var fuelType: String
+    @Property(title: "Odometer") var odometer: Double?
+
+    init(vehicle: Vehicle) {
+        id = vehicle.id
+        name = vehicle.name
+        make = vehicle.make
+        model = vehicle.model
+        year = vehicle.year
+        fuelType = vehicle.fuelType.displayName
+        odometer = vehicle.lastOdometer
+        isElectric = vehicle.fuelType == .electric
+    }
+
+    private var isElectric = false
+
+    /// "2024 Toyota Prius Prime", or whatever parts are filled in.
+    var subtitle: String {
+        [year.map(String.init), make, model].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " ")
+    }
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(name)")
+        DisplayRepresentation(
+            title: "\(name)",
+            subtitle: subtitle.isEmpty ? nil : "\(subtitle)",
+            image: .init(systemName: isElectric ? "bolt.car.fill" : "car.fill")
+        )
+    }
+
+    var attributeSet: CSSearchableItemAttributeSet {
+        let attributes = CSSearchableItemAttributeSet(contentType: .content)
+        attributes.title = name
+        attributes.displayName = name
+        attributes.contentDescription = subtitle
+        attributes.keywords = [make, model, fuelType].filter { !$0.isEmpty }
+        return attributes
     }
 }
 
-struct VehicleQuery: EntityQuery {
+struct VehicleQuery: EntityStringQuery {
     @MainActor
     private func openContext() throws -> ModelContext {
         try FuelLogContainer.makeContainer().get().mainContext
     }
 
     @MainActor
-    func entities(for identifiers: [VehicleEntity.ID]) async throws -> [VehicleEntity] {
-        let context = try openContext()
-        let vehicles = try context.fetch(FetchDescriptor<Vehicle>())
-        return vehicles
-            .filter { !$0.isArchived && identifiers.contains($0.id) }
+    private func activeVehicles() throws -> [Vehicle] {
+        try openContext().fetch(FetchDescriptor<Vehicle>())
+            .filter { !$0.isArchived }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-            .map { VehicleEntity(id: $0.id, name: $0.name) }
+    }
+
+    @MainActor
+    func entities(for identifiers: [VehicleEntity.ID]) async throws -> [VehicleEntity] {
+        try activeVehicles().filter { identifiers.contains($0.id) }.map(VehicleEntity.init)
+    }
+
+    /// Siri passes what the person said ("my Prius", "the truck"); match on
+    /// any of the name, make or model.
+    @MainActor
+    func entities(matching string: String) async throws -> [VehicleEntity] {
+        let needle = string.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !needle.isEmpty else { return try await suggestedEntities() }
+        return try activeVehicles().filter { vehicle in
+            [vehicle.name, vehicle.make, vehicle.model, "\(vehicle.make) \(vehicle.model)"]
+                .contains { $0.localizedCaseInsensitiveContains(needle) }
+        }.map(VehicleEntity.init)
     }
 
     @MainActor
     func suggestedEntities() async throws -> [VehicleEntity] {
-        let context = try openContext()
-        let vehicles = try context.fetch(FetchDescriptor<Vehicle>())
-        return vehicles
-            .filter { !$0.isArchived }
-            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-            .map { VehicleEntity(id: $0.id, name: $0.name) }
+        try activeVehicles().map(VehicleEntity.init)
     }
 }
 
-// MARK: - App Intents
+@available(iOS 27.0, *)
+extension VehicleQuery: IndexedEntityQuery {
+    func reindexEntities(for identifiers: [VehicleEntity.ID], indexDescription: CSSearchableIndexDescription) async throws {
+        try await CSSearchableIndex.default().indexAppEntities(entities(for: identifiers))
+    }
+
+    func reindexAllEntities(indexDescription: CSSearchableIndexDescription) async throws {
+        try await CSSearchableIndex.default().indexAppEntities(suggestedEntities())
+    }
+}
+
+/// Keeps Spotlight's copy of the garage current. Apple Intelligence finds
+/// vehicles through Spotlight's semantic index, so this runs at launch and
+/// whenever a vehicle changes (see ContentView).
+enum VehicleSpotlightIndexer {
+    @MainActor
+    static func reindex(_ vehicles: [Vehicle]) async {
+        let entities = vehicles.filter { !$0.isArchived }.map(VehicleEntity.init)
+        let index = CSSearchableIndex.default()
+        try? await index.deleteAppEntities(ofType: VehicleEntity.self)
+        guard !entities.isEmpty else { return }
+        try? await index.indexAppEntities(entities)
+    }
+}
+
+// MARK: - Errors
+
+enum FuelLogIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
+    case noVehicle
+    case missingVolume
+    case missingPrice
+    case missingEnergy
+    case serviceLoggingOff
+    case vehicleCannotCharge(String)
+
+    var localizedStringResource: LocalizedStringResource {
+        switch self {
+        case .noVehicle: return "No active vehicle found. Please add a vehicle first."
+        case .missingVolume: return "Please provide the fuel volume."
+        case .missingPrice: return "Please provide the price per unit."
+        case .missingEnergy: return "Please provide the energy added, in kWh."
+        case .serviceLoggingOff: return "Service logging is turned off in Fuel Log's settings."
+        case .vehicleCannotCharge(let name): return "\(name) isn't a plug-in vehicle, so a charge can't be logged for it."
+        }
+    }
+}
+
+// MARK: - Shared helpers
+
+@MainActor
+private func openContext() throws -> ModelContext {
+    try FuelLogContainer.makeContainer().get().mainContext
+}
+
+/// The vehicle an intent should act on: the one named, else the one shown on
+/// the dashboard, else the first in the garage. `preferPlugIn` steers a
+/// charge logged with no vehicle named to something that can actually charge.
+@MainActor
+private func resolveVehicle(_ entity: VehicleEntity?, in context: ModelContext, preferPlugIn: Bool = false) throws -> Vehicle {
+    let unarchived = try context.fetch(FetchDescriptor<Vehicle>()).filter { !$0.isArchived }
+    if let id = entity?.id, let match = unarchived.first(where: { $0.id == id }) { return match }
+    let selectedID = UUID(uuidString: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
+    if preferPlugIn {
+        let plugIns = unarchived.filter { $0.fuelType == .electric || $0.fuelType == .plugInHybrid }
+        if let selected = plugIns.first(where: { $0.id == selectedID }) { return selected }
+        if let first = plugIns.first { return first }
+    }
+    if let selected = unarchived.first(where: { $0.id == selectedID }) { return selected }
+    if let first = unarchived.first { return first }
+    throw FuelLogIntentError.noVehicle
+}
+
+private func resolveLocation(named name: String?, in context: ModelContext) throws -> GasLocation? {
+    guard let rawName = name, !rawName.isEmpty else { return nil }
+    let trimmed = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return nil }
+
+    let locations = try context.fetch(FetchDescriptor<GasLocation>())
+    if let existing = locations.first(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+        return existing
+    }
+
+    let newLocation = GasLocation(name: trimmed, latitude: 0, longitude: 0)
+    context.insert(newLocation)
+    return newLocation
+}
+
+/// Save, then the same follow-ups the in-app forms run: smart reminders and
+/// the widget snapshot (logging from Siri must not leave widgets stale).
+@MainActor
+private func finishLogging(for vehicle: Vehicle, in context: ModelContext) throws {
+    try context.save()
+    if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
+        SmartRemindersManager.shared.updateReminders(for: vehicle)
+    }
+    WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
+}
+
+// MARK: - Logging intents
 
 struct LogFuelIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Fuel"
@@ -109,60 +249,108 @@ struct LogFuelIntent: AppIntent {
     }
 
     @MainActor
-    func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        guard volume > 0 else { throw IntentError.missingVolume }
-        guard pricePerUnit >= 0 else { throw IntentError.missingPrice }
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        guard volume > 0 else { throw FuelLogIntentError.missingVolume }
+        guard pricePerUnit >= 0 else { throw FuelLogIntentError.missingPrice }
 
-        let container = try FuelLogContainer.makeContainer().get()
-        let context = container.mainContext
-
-        let vehicles = try context.fetch(FetchDescriptor<Vehicle>())
-        let unarchived = vehicles.filter { !$0.isArchived }
-
-        let resolvedVehicle: Vehicle
-        if let vehicleID = vehicle?.id, let match = unarchived.first(where: { $0.id == vehicleID }) {
-            resolvedVehicle = match
-        } else if let first = unarchived.first {
-            resolvedVehicle = first
-        } else {
-            throw IntentError.noVehicle
-        }
-
+        let context = try openContext()
+        let resolvedVehicle = try resolveVehicle(vehicle, in: context)
         let resolvedLocation = try resolveLocation(named: location, in: context)
 
         let fillUp = FillUp(date: date ?? Date(), odometer: odometer, volume: volume, pricePerUnit: pricePerUnit, isFullTank: isFullTank, notes: notes ?? "", unit: resolvedVehicle.fuelUnit, vehicle: resolvedVehicle, location: resolvedLocation)
         context.insert(fillUp)
         if resolvedVehicle.fillUps == nil { resolvedVehicle.fillUps = [] }
         resolvedVehicle.fillUps?.append(fillUp)
+        try finishLogging(for: resolvedVehicle, in: context)
 
-        try context.save()
+        let summary = String(localized: "Logged \(volume.formatted()) \(resolvedVehicle.fuelUnit.displayName) for \(resolvedVehicle.name). Total cost: \((volume * pricePerUnit).formatted(.currency(code: resolvedVehicle.currencyRaw))).")
+        return .result(value: summary, dialog: "\(summary)")
+    }
+}
 
-        if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
-            SmartRemindersManager.shared.updateReminders(for: resolvedVehicle)
+struct LogChargeIntent: AppIntent {
+    static let title: LocalizedStringResource = "Log Charge"
+    static let description = IntentDescription("Log an EV charging session for one of your plug-in vehicles.")
+
+    @Parameter(title: "Vehicle")
+    var vehicle: VehicleEntity?
+
+    @Parameter(title: "Energy (kWh)")
+    var energy: Double
+
+    @Parameter(title: "Price per kWh")
+    var pricePerKWh: Double
+
+    @Parameter(title: "Charger")
+    var chargerType: ChargerType?
+
+    @Parameter(title: "Odometer")
+    var odometer: Double?
+
+    @Parameter(title: "Starting Charge (%)")
+    var startSoC: Double?
+
+    @Parameter(title: "Ending Charge (%)")
+    var endSoC: Double?
+
+    @Parameter(title: "Duration (minutes)")
+    var durationMinutes: Int?
+
+    @Parameter(title: "Session Fee")
+    var sessionFee: Double?
+
+    @Parameter(title: "Location")
+    var location: String?
+
+    @Parameter(title: "Date")
+    var date: Date?
+
+    @Parameter(title: "Notes")
+    var notes: String?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Log \(\.$energy) kWh at \(\.$pricePerKWh) per kWh") {
+            \.$vehicle
+            \.$chargerType
+            \.$location
+            \.$odometer
+            \.$startSoC
+            \.$endSoC
+            \.$durationMinutes
+            \.$sessionFee
+            \.$date
+            \.$notes
         }
-
-        // Keep the widgets in sync after logging outside the app (Siri/Shortcuts).
-        WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
-
-        return .result(value: String(localized: "Logged \(volume.formatted()) \(resolvedVehicle.fuelUnit.displayName) for \(resolvedVehicle.name). Total cost: \((volume * pricePerUnit).formatted(.currency(code: resolvedVehicle.currencyRaw)))."))
     }
 
-    enum IntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
-        case noVehicle
-        case missingVolume
-        case missingPrice
-        var localizedStringResource: LocalizedStringResource {
-            switch self {
-            case .noVehicle: return "No active vehicle found. Please add a vehicle first."
-            case .missingVolume: return "Please provide the fuel volume."
-            case .missingPrice: return "Please provide the price per unit."
-            }
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        guard energy > 0 else { throw FuelLogIntentError.missingEnergy }
+        guard pricePerKWh >= 0 else { throw FuelLogIntentError.missingPrice }
+
+        let context = try openContext()
+        let resolvedVehicle = try resolveVehicle(vehicle, in: context, preferPlugIn: true)
+        guard resolvedVehicle.fuelType == .electric || resolvedVehicle.fuelType == .plugInHybrid else {
+            throw FuelLogIntentError.vehicleCannotCharge(resolvedVehicle.name)
         }
+        let resolvedLocation = try resolveLocation(named: location, in: context)
+
+        // Charges are stored as kWh fill-ups, always "full" - mirrors AddFillUpView.
+        let fee = (sessionFee ?? 0) > 0 ? sessionFee : nil
+        let charge = FillUp(date: date ?? Date(), odometer: odometer, volume: energy, pricePerUnit: pricePerKWh, isFullTank: true, notes: notes ?? "", unit: .kwh, vehicle: resolvedVehicle, location: resolvedLocation, chargerType: chargerType, startSoC: startSoC, endSoC: endSoC, durationMinutes: durationMinutes, sessionFee: fee)
+        context.insert(charge)
+        if resolvedVehicle.fillUps == nil { resolvedVehicle.fillUps = [] }
+        resolvedVehicle.fillUps?.append(charge)
+        try finishLogging(for: resolvedVehicle, in: context)
+
+        let summary = String(localized: "Logged \(energy.formatted()) kWh for \(resolvedVehicle.name). Total cost: \(charge.totalCost.formatted(.currency(code: resolvedVehicle.currencyRaw))).")
+        return .result(value: summary, dialog: "\(summary)")
     }
 }
 
 struct LogServiceIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Service"
+    static let description = IntentDescription("Log maintenance or a service visit for one of your vehicles.")
 
     @Parameter(title: "Vehicle")
     var vehicle: VehicleEntity?
@@ -196,72 +384,183 @@ struct LogServiceIntent: AppIntent {
     }
 
     @MainActor
-    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         // App Shortcuts are declared statically, so this one can't be hidden
         // when service logging is off (see ServiceLogging); it declines instead.
-        guard ServiceLogging.isEnabled else { throw IntentError.serviceLoggingOff }
-        let container = try FuelLogContainer.makeContainer().get()
-        let context = container.mainContext
-
-        let vehicles = try context.fetch(FetchDescriptor<Vehicle>())
-        let unarchived = vehicles.filter { !$0.isArchived }
-
-        let resolvedVehicle: Vehicle
-        if let vehicleID = vehicle?.id, let match = unarchived.first(where: { $0.id == vehicleID }) {
-            resolvedVehicle = match
-        } else if let first = unarchived.first {
-            resolvedVehicle = first
-        } else {
-            throw IntentError.noVehicle
-        }
-
+        guard ServiceLogging.isEnabled else { throw FuelLogIntentError.serviceLoggingOff }
+        let context = try openContext()
+        let resolvedVehicle = try resolveVehicle(vehicle, in: context)
         let resolvedLocation = try resolveLocation(named: location, in: context)
 
         let record = ServiceRecord(date: date ?? Date(), odometer: odometer, type: type, cost: cost, notes: notes ?? "", vehicle: resolvedVehicle, location: resolvedLocation)
         context.insert(record)
         if resolvedVehicle.services == nil { resolvedVehicle.services = [] }
         resolvedVehicle.services?.append(record)
+        try finishLogging(for: resolvedVehicle, in: context)
 
-        try context.save()
-
-        if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
-            SmartRemindersManager.shared.updateReminders(for: resolvedVehicle)
-        }
-
-        // Keep the widgets in sync after logging outside the app (Siri/Shortcuts).
-        WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
-
-        return .result(value: String(localized: "Logged \(type.displayName) for \(resolvedVehicle.name) at \(cost.formatted(.currency(code: resolvedVehicle.currencyRaw)))."))
-    }
-
-    enum IntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
-        case noVehicle
-        case serviceLoggingOff
-        var localizedStringResource: LocalizedStringResource {
-            switch self {
-            case .noVehicle: return "No active vehicle found."
-            case .serviceLoggingOff: return "Service logging is turned off in Fuel Log's settings."
-            }
-        }
+        let summary = String(localized: "Logged \(type.displayName) for \(resolvedVehicle.name) at \(cost.formatted(.currency(code: resolvedVehicle.currencyRaw))).")
+        return .result(value: summary, dialog: "\(summary)")
     }
 }
 
-// MARK: - Shared helpers
+// MARK: - Question intents
 
-private func resolveLocation(named name: String?, in context: ModelContext) throws -> GasLocation? {
-    guard let rawName = name, !rawName.isEmpty else { return nil }
-    let trimmed = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !trimmed.isEmpty else { return nil }
+struct GetFuelSpendIntent: AppIntent {
+    static let title: LocalizedStringResource = "Get Fuel Spend"
+    static let description = IntentDescription("Tells you how much you spent on fuel and charging over a period.")
 
-    let locations = try context.fetch(FetchDescriptor<GasLocation>())
-    if let existing = locations.first(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
-        return existing
+    @Parameter(title: "Vehicle")
+    var vehicle: VehicleEntity?
+
+    @Parameter(title: "Period", default: .thisMonth)
+    var period: ReportPeriod
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Get fuel spend \(\.$period)") {
+            \.$vehicle
+        }
     }
 
-    let newLocation = GasLocation(name: trimmed, latitude: 0, longitude: 0)
-    context.insert(newLocation)
-    return newLocation
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<Double> & ProvidesDialog & ShowsSnippetView {
+        let context = try openContext()
+        let resolvedVehicle = try resolveVehicle(vehicle, in: context)
+        let summary = FuelSpendSummary(vehicle: resolvedVehicle, interval: period.dateInterval())
+        let name = resolvedVehicle.name
+        let when = period.spokenPhrase()
+        let total = VehicleFacts.currency(summary.totalCost, for: resolvedVehicle)
+
+        let dialog: IntentDialog
+        if summary.entryCount == 0 {
+            dialog = "Nothing was logged for \(name) \(when)."
+        } else if summary.chargeCount == 0 {
+            let volume = "\(VehicleFacts.volume(summary.fuelVolume)) \(resolvedVehicle.fuelUnit.displayName.lowercased())"
+            dialog = "You spent \(total) on fuel for \(name) \(when), across \(summary.fillUpCount) fill-ups and \(volume)."
+        } else if summary.fillUpCount == 0 {
+            let energy = "\(VehicleFacts.volume(summary.energyKWh)) kWh"
+            dialog = "You spent \(total) charging \(name) \(when), across \(summary.chargeCount) sessions and \(energy)."
+        } else {
+            let fuel = VehicleFacts.currency(summary.fuelCost, for: resolvedVehicle)
+            let charging = VehicleFacts.currency(summary.chargeCost, for: resolvedVehicle)
+            dialog = "You spent \(total) on \(name) \(when): \(fuel) on fuel and \(charging) on charging."
+        }
+
+        let card = FuelSpendSnippetView(vehicleName: name, periodName: period.displayName, summary: summary, currencyCode: resolvedVehicle.currencyRaw, fuelUnitName: resolvedVehicle.fuelUnit.displayName.lowercased())
+        return .result(value: summary.totalCost, dialog: dialog, view: card)
+    }
 }
+
+struct GetFuelEconomyIntent: AppIntent {
+    static let title: LocalizedStringResource = "Get Fuel Economy"
+    static let description = IntentDescription("Tells you a vehicle's average fuel economy from its full-tank fill-ups.")
+
+    @Parameter(title: "Vehicle")
+    var vehicle: VehicleEntity?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Get fuel economy for \(\.$vehicle)")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        let context = try openContext()
+        let resolvedVehicle = try resolveVehicle(vehicle, in: context)
+        let name = resolvedVehicle.name
+        guard let efficiency = VehicleFacts.efficiencyText(for: resolvedVehicle) else {
+            let none = String(localized: "There aren't enough full-tank fill-ups to measure \(name)'s fuel economy yet.")
+            return .result(value: none, dialog: "\(none)")
+        }
+        return .result(value: efficiency, dialog: "\(name) averages \(efficiency) across its full-tank fill-ups.")
+    }
+}
+
+struct GetLastFillUpIntent: AppIntent {
+    static let title: LocalizedStringResource = "Get Last Fill-Up"
+    static let description = IntentDescription("Tells you when, where and how much you last filled up or charged.")
+
+    @Parameter(title: "Vehicle")
+    var vehicle: VehicleEntity?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Get the last fill-up for \(\.$vehicle)")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        let context = try openContext()
+        let resolvedVehicle = try resolveVehicle(vehicle, in: context)
+        let name = resolvedVehicle.name
+        guard let last = VehicleFacts.lastEntry(for: resolvedVehicle) else {
+            let none = String(localized: "No fill-ups have been logged for \(name) yet.")
+            return .result(value: none, dialog: "\(none)")
+        }
+        let when = last.date.formatted(.relative(presentation: .named))
+        let cost = VehicleFacts.currency(last.totalCost, for: resolvedVehicle)
+        let amount = last.unit == .kwh
+            ? "\(VehicleFacts.volume(last.volume)) kWh"
+            : "\(VehicleFacts.volume(last.volume)) \(resolvedVehicle.fuelUnit.displayName.lowercased())"
+        let place = last.location?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+
+        let sentence: String
+        switch (last.unit == .kwh, place.isEmpty) {
+        case (false, false): sentence = String(localized: "\(name) was last filled up \(when) at \(place): \(amount) for \(cost).")
+        case (false, true): sentence = String(localized: "\(name) was last filled up \(when): \(amount) for \(cost).")
+        case (true, false): sentence = String(localized: "\(name) was last charged \(when) at \(place): \(amount) for \(cost).")
+        case (true, true): sentence = String(localized: "\(name) was last charged \(when): \(amount) for \(cost).")
+        }
+        return .result(value: sentence, dialog: "\(sentence)")
+    }
+}
+
+struct GetVehicleStatusIntent: AppIntent {
+    static let title: LocalizedStringResource = "Get Vehicle Status"
+    static let description = IntentDescription("Reads out a vehicle's odometer, average economy and whether maintenance is due.")
+
+    @Parameter(title: "Vehicle")
+    var vehicle: VehicleEntity?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Get the status of \(\.$vehicle)")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
+        let context = try openContext()
+        let resolvedVehicle = try resolveVehicle(vehicle, in: context)
+        let name = resolvedVehicle.name
+        let odometer = VehicleFacts.odometerText(for: resolvedVehicle)
+        let efficiency = VehicleFacts.efficiencyText(for: resolvedVehicle)
+        let maintenance = VehicleFacts.maintenanceSentence(for: resolvedVehicle)
+
+        let sentence: String
+        if let odometer {
+            sentence = String(localized: "\(name) is at \(odometer). \(maintenance)")
+        } else {
+            sentence = String(localized: "No odometer reading has been logged for \(name) yet. \(maintenance)")
+        }
+        let card = VehicleStatusSnippetView(vehicleName: name, odometerText: odometer, efficiencyText: efficiency, maintenanceText: maintenance, maintenanceDue: resolvedVehicle.isMaintenanceDue)
+        return .result(value: sentence, dialog: "\(sentence)", view: card)
+    }
+}
+
+// MARK: - Open intent
+
+struct OpenVehicleIntent: OpenIntent {
+    static let title: LocalizedStringResource = "Open Vehicle"
+    static let description = IntentDescription("Opens Fuel Log to one of your vehicles.")
+
+    @Parameter(title: "Vehicle")
+    var target: VehicleEntity
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        // ContentView reads this via @AppStorage, so the dashboard switches live.
+        UserDefaults.standard.set(target.id.uuidString, forKey: "lastSelectedVehicleID")
+        return .result()
+    }
+}
+
+// MARK: - App Shortcuts
 
 struct FuelLogShortcuts: AppShortcutsProvider {
     @AppShortcutsBuilder
@@ -271,11 +570,20 @@ struct FuelLogShortcuts: AppShortcutsProvider {
             phrases: [
                 "Log fuel in \(.applicationName)",
                 "Add a fill up to \(.applicationName)",
-                "Log gas in \(.applicationName)",
-                "Add a charge to \(.applicationName)"
+                "Log gas in \(.applicationName)"
             ],
             shortTitle: "Log Fuel",
             systemImageName: "fuelpump.fill"
+        )
+        AppShortcut(
+            intent: LogChargeIntent(),
+            phrases: [
+                "Log a charge in \(.applicationName)",
+                "Add a charge to \(.applicationName)",
+                "Log charging in \(.applicationName)"
+            ],
+            shortTitle: "Log Charge",
+            systemImageName: "bolt.car.fill"
         )
         AppShortcut(
             intent: LogServiceIntent(),
@@ -286,6 +594,56 @@ struct FuelLogShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Log Service",
             systemImageName: "wrench.and.screwdriver.fill"
+        )
+        AppShortcut(
+            intent: GetFuelSpendIntent(),
+            phrases: [
+                "How much did I spend on fuel in \(.applicationName)",
+                "What did I spend on gas in \(.applicationName)",
+                "Show my fuel costs in \(.applicationName)",
+                "Fuel spend in \(.applicationName)"
+            ],
+            shortTitle: "Fuel Spend",
+            systemImageName: "dollarsign.circle.fill"
+        )
+        AppShortcut(
+            intent: GetFuelEconomyIntent(),
+            phrases: [
+                "What's my fuel economy in \(.applicationName)",
+                "What's my MPG in \(.applicationName)",
+                "Show fuel efficiency in \(.applicationName)"
+            ],
+            shortTitle: "Fuel Economy",
+            systemImageName: "leaf.fill"
+        )
+        AppShortcut(
+            intent: GetLastFillUpIntent(),
+            phrases: [
+                "When did I last fill up in \(.applicationName)",
+                "Show my last fill-up in \(.applicationName)",
+                "When did I last charge in \(.applicationName)"
+            ],
+            shortTitle: "Last Fill-Up",
+            systemImageName: "clock.arrow.circlepath"
+        )
+        AppShortcut(
+            intent: GetVehicleStatusIntent(),
+            phrases: [
+                "What's my odometer in \(.applicationName)",
+                "Is maintenance due in \(.applicationName)",
+                "Vehicle status in \(.applicationName)"
+            ],
+            shortTitle: "Vehicle Status",
+            systemImageName: "car.fill"
+        )
+        AppShortcut(
+            intent: OpenVehicleIntent(),
+            phrases: [
+                "Open \(\.$target) in \(.applicationName)",
+                "Show \(\.$target) in \(.applicationName)"
+            ],
+            shortTitle: "Open Vehicle",
+            systemImageName: "car.2.fill"
         )
     }
 }

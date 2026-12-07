@@ -300,6 +300,18 @@ public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable {
 }
 #endif
 
+#if canImport(AppIntents)
+/// Lets Siri and Shortcuts take a charger type as a parameter (LogChargeIntent).
+extension ChargerType: AppEnum {
+    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Charger Type"
+    public static let caseDisplayRepresentations: [ChargerType: DisplayRepresentation] = [
+        .home: "Home",
+        .publicLevel2: "Public Level 2",
+        .dcFast: "DC Fast"
+    ]
+}
+#endif
+
 // MARK: - AdBlue / DEF
 
 /// The same urea solution is sold as "AdBlue" in Europe, Australia and most of

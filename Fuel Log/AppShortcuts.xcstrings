@@ -1,12 +1,141 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "How much did I spend on fuel in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wie viel habe ich in ${applicationName} für Kraftstoff ausgegeben"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "How much did I spend on fuel in ${applicationName}",
+              "What did I spend on gas in ${applicationName}",
+              "Show my fuel costs in ${applicationName}",
+              "Fuel spend in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Cuánto he gastado en combustible en ${applicationName}",
+              "Cuánto gasté en gasolina en ${applicationName}",
+              "Muestra mis gastos de combustible en ${applicationName}",
+              "Gasto en combustible en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Combien ai-je dépensé en carburant dans ${applicationName}"
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Quanto gastei com combustível no ${applicationName}",
+              "Quanto gastei com gasolina no ${applicationName}",
+              "Mostrar meus gastos com combustível no ${applicationName}",
+              "Gasto com combustível no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сколько я потратил на топливо в ${applicationName}"
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Скільки я витратив на пальне в ${applicationName}",
+              "Скільки я витратила на пальне в ${applicationName}",
+              "Витрати на пальне в ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Log a charge in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ladevorgang in ${applicationName} erfassen"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Log a charge in ${applicationName}",
+              "Add a charge to ${applicationName}",
+              "Log charging in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Registra una carga en ${applicationName}",
+              "Añade una carga a ${applicationName}",
+              "Registra la carga en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrer une recharge dans ${applicationName}"
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Registrar uma recarga no ${applicationName}",
+              "Adicionar uma recarga ao ${applicationName}",
+              "Registrar carregamento no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записать зарядку в ${applicationName}"
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Запиши зарядку в ${applicationName}",
+              "Додай зарядку в ${applicationName}",
+              "Занотуй зарядку в ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
     "Log fuel in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringSet" : {
-            "state" : "machine_translated",
+            "state" : "needs_review",
             "values" : [
               "Tanken in ${applicationName} loggen",
               "Tankstopp zu ${applicationName} hinzufügen",
@@ -21,14 +150,13 @@
             "values" : [
               "Log fuel in ${applicationName}",
               "Add a fill up to ${applicationName}",
-              "Log gas in ${applicationName}",
-              "Add a charge to ${applicationName}"
+              "Log gas in ${applicationName}"
             ]
           }
         },
         "es" : {
           "stringSet" : {
-            "state" : "machine_translated",
+            "state" : "needs_review",
             "values" : [
               "Registrar combustible en ${applicationName}",
               "Añadir una recarga en ${applicationName}",
@@ -39,7 +167,7 @@
         },
         "fr" : {
           "stringSet" : {
-            "state" : "machine_translated",
+            "state" : "needs_review",
             "values" : [
               "Enregistrer un plein dans ${applicationName}",
               "Ajouter un plein dans ${applicationName}",
@@ -50,7 +178,7 @@
         },
         "pt-BR" : {
           "stringSet" : {
-            "state" : "machine_translated",
+            "state" : "needs_review",
             "values" : [
               "Registrar combustível no ${applicationName}",
               "Adicionar um abastecimento no ${applicationName}",
@@ -61,7 +189,7 @@
         },
         "ru" : {
           "stringSet" : {
-            "state" : "machine_translated",
+            "state" : "needs_review",
             "values" : [
               "Записать топливо в ${applicationName}",
               "Добавить заправку в ${applicationName}",
@@ -72,7 +200,7 @@
         },
         "uk" : {
           "stringSet" : {
-            "state" : "machine_translated",
+            "state" : "needs_review",
             "values" : [
               "Записати пальне в ${applicationName}",
               "Додати заправку в ${applicationName}",
@@ -153,6 +281,255 @@
               "Записати обслуговування в ${applicationName}",
               "Додати технічне обслуговування в ${applicationName}",
               "Записати заміну оливи в ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Open ${target} in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "${target} in ${applicationName} öffnen"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Open ${target} in ${applicationName}",
+              "Show ${target} in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Abre ${target} en ${applicationName}",
+              "Muestra ${target} en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ouvrir ${target} dans ${applicationName}"
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Abrir ${target} no ${applicationName}",
+              "Mostrar ${target} no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Открыть ${target} в ${applicationName}"
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Відкрий ${target} в ${applicationName}",
+              "Покажи ${target} в ${applicationName}",
+              "Відкрити ${target} в ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "What's my fuel economy in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wie ist mein Verbrauch in ${applicationName}"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "What's my fuel economy in ${applicationName}",
+              "What's my MPG in ${applicationName}",
+              "Show fuel efficiency in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Cuál es mi consumo en ${applicationName}",
+              "Cuál es mi MPG en ${applicationName}",
+              "Muestra la eficiencia de combustible en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quelle est ma consommation dans ${applicationName}"
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Qual é o meu consumo no ${applicationName}",
+              "Qual é a minha média de km/L no ${applicationName}",
+              "Mostrar a eficiência de combustível no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Какой у меня расход топлива в ${applicationName}"
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Яка в мене витрата пального в ${applicationName}",
+              "Яка моя витрата пального в ${applicationName}",
+              "Покажи витрату пального в ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "What's my odometer in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wie ist mein Kilometerstand in ${applicationName}"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "What's my odometer in ${applicationName}",
+              "Is maintenance due in ${applicationName}",
+              "Vehicle status in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Cuál es mi cuentakilómetros en ${applicationName}",
+              "Hay mantenimiento pendiente en ${applicationName}",
+              "Estado del vehículo en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quel est mon kilométrage dans ${applicationName}"
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Qual é o meu hodômetro no ${applicationName}",
+              "Há manutenção pendente no ${applicationName}",
+              "Status do veículo no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Какой у меня пробег в ${applicationName}"
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Який у мене пробіг в ${applicationName}",
+              "Який показ одометра в ${applicationName}",
+              "Покажи одометр в ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "When did I last fill up in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wann habe ich in ${applicationName} zuletzt getankt"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "When did I last fill up in ${applicationName}",
+              "Show my last fill-up in ${applicationName}",
+              "When did I last charge in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Cuándo repostué por última vez en ${applicationName}",
+              "Muestra mi último repostaje en ${applicationName}",
+              "Cuándo cargué por última vez en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quand ai-je fait mon dernier plein dans ${applicationName}"
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Quando abasteci pela última vez no ${applicationName}",
+              "Mostrar meu último abastecimento no ${applicationName}",
+              "Quando carreguei pela última vez no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Когда я в последний раз заправлялся в ${applicationName}"
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Коли я востаннє заправлявся в ${applicationName}",
+              "Коли була остання заправка в ${applicationName}",
+              "Коли я заправлявся востаннє в ${applicationName}"
             ]
           }
         }
