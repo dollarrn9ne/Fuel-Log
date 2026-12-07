@@ -20,7 +20,7 @@ struct ReleaseNoteItem: Identifiable {
 }
 
 struct ReleaseNote: Identifiable {
-    /// Matches MARKETING_VERSION exactly ("2027.1.1").
+    /// Matches MARKETING_VERSION exactly ("2026.12.24").
     let version: String
     let date: Date
     let items: [ReleaseNoteItem]
@@ -44,7 +44,7 @@ enum ReleaseNotes {
 
     /// Newest first.
     static let all: [ReleaseNote] = [
-        ReleaseNote(version: "2027.1.1", year: 2026, month: 12, day: 6, items: [
+        ReleaseNote(version: "2026.12.24", year: 2026, month: 12, day: 6, items: [
             ReleaseNoteItem(icon: "apple.intelligence", color: .indigo, title: String(localized: "Ask Fuel Log"), detail: String(localized: "Ask about your fuel, charging and service history in plain language, like \"How much did I spend on fuel in November?\" Answers come from your own log and stay on your device, with Apple Intelligence.")),
             ReleaseNoteItem(icon: "waveform", color: .pink, title: String(localized: "Siri Knows Your Garage"), detail: String(localized: "Ask Siri how much you spent, your fuel economy, your last fill-up or whether maintenance is due; log a charge by voice, and open a vehicle by name. Siri can find your vehicles even when you describe them loosely.")),
             ReleaseNoteItem(icon: "bolt.car.fill", color: .green, title: String(localized: "Charging Live Activity"), detail: String(localized: "Start a charging session and follow it on the Lock Screen and in the Dynamic Island: elapsed time, when the battery will be full, estimated kWh and cost. Finish it there and the charge is ready to log.")),
