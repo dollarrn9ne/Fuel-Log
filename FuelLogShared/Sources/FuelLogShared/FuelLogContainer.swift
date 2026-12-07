@@ -15,7 +15,25 @@ public enum FuelLogContainer {
 
     private static let wipeAttemptKey = "FuelLogContainer.didAttemptWipe"
 
+    /// One container per process. SwiftData traps (EXC_BREAKPOINT) when a
+    /// second CloudKit-backed container is opened on the same store inside a
+    /// running app, which is exactly what an App Intent, the assistant or a
+    /// widget-snapshot path did when it called `makeContainer()` while the
+    /// app's own container was alive. The widget and App Clip are separate
+    /// processes, so each still gets its own.
+    private static let cacheLock = NSLock()
+    nonisolated(unsafe) private static var cachedContainer: ModelContainer?
+
     public static func makeContainer() -> Result<ModelContainer, Error> {
+        cacheLock.lock()
+        defer { cacheLock.unlock() }
+        if let cachedContainer { return .success(cachedContainer) }
+        let result = openContainer()
+        if case .success(let container) = result { cachedContainer = container }
+        return result
+    }
+
+    private static func openContainer() -> Result<ModelContainer, Error> {
         let modelConfiguration = ModelConfiguration(
             schema: sharedSchema,
             isStoredInMemoryOnly: false,

@@ -84,6 +84,37 @@ enum ReportPeriod: String, AppEnum, CaseIterable {
     }
 }
 
+/// A resolved window plus a label for tool output and cards. A named month
+/// or year in the question beats the named period: "in November" means that
+/// month (this year, or last year if November is still ahead), "in 2025"
+/// means that whole year.
+struct ReportWindow: Equatable {
+    let interval: DateInterval?
+    let label: String
+
+    static func resolve(period: ReportPeriod, month: Int, year: Int, now: Date = .now, calendar: Calendar = .current) -> ReportWindow {
+        let currentYear = calendar.component(.year, from: now)
+        let currentMonth = calendar.component(.month, from: now)
+        if (1...12).contains(month) {
+            var resolvedYear = year > 0 ? year : currentYear
+            if year <= 0 && month > currentMonth { resolvedYear -= 1 }
+            var components = DateComponents()
+            components.year = resolvedYear; components.month = month; components.day = 1
+            if let start = calendar.date(from: components), let interval = calendar.dateInterval(of: .month, for: start) {
+                return ReportWindow(interval: interval, label: start.formatted(.dateTime.month(.wide).year()))
+            }
+        }
+        if year > 0 {
+            var components = DateComponents()
+            components.year = year; components.month = 1; components.day = 1
+            if let start = calendar.date(from: components), let interval = calendar.dateInterval(of: .year, for: start) {
+                return ReportWindow(interval: interval, label: String(year))
+            }
+        }
+        return ReportWindow(interval: period.dateInterval(now: now, calendar: calendar), label: period.displayName)
+    }
+}
+
 extension DateInterval {
     /// Half-open containment: `start <= date < end`. `DateInterval.contains`
     /// includes the end instant, which would count midnight on the 1st twice.

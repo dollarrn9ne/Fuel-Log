@@ -1,6 +1,80 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Ask ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${applicationName} fragen",
+              "Frag ${applicationName}",
+              "Frage ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Ask ${applicationName}",
+              "Ask ${applicationName} a question"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Pregunta a ${applicationName}",
+              "Pregúntale a ${applicationName}",
+              "Hacer una pregunta a ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Interroger ${applicationName}",
+              "Poser une question à ${applicationName}",
+              "Demander à ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Perguntar ao ${applicationName}",
+              "Pergunte ao ${applicationName}",
+              "Perguntar para o ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Спроси ${applicationName}",
+              "Спросить ${applicationName}",
+              "Задай вопрос в ${applicationName}"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Запитати ${applicationName}",
+              "Запитати в ${applicationName}",
+              "Запитати в ${applicationName} про пальне"
+            ]
+          }
+        }
+      }
+    },
     "How much did I spend on fuel in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {

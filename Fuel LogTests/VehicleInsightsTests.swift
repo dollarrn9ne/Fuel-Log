@@ -78,4 +78,22 @@ struct VehicleInsightsTests {
         let sentence = VehicleFacts.maintenanceSentence(for: vehicle, now: TestStore.date(2026, 6, 2))
         #expect(sentence.contains("2,000"))
     }
+    @Test("A named month beats the period, and a month still ahead means last year")
+    func monthWindow() throws {
+        let now = TestStore.date(2026, 12, 6)
+        let november = ReportWindow.resolve(period: .allTime, month: 11, year: 0, now: now, calendar: calendar)
+        #expect(november.interval?.start == TestStore.date(2026, 11, 1, hour: 0))
+        #expect(november.interval?.end == TestStore.date(2026, 12, 1, hour: 0))
+        // "In March" asked in December with no year: March 2026 has passed, so this year.
+        let march = ReportWindow.resolve(period: .allTime, month: 3, year: 0, now: TestStore.date(2026, 1, 15), calendar: calendar)
+        #expect(march.interval?.start == TestStore.date(2025, 3, 1, hour: 0))
+        let explicit = ReportWindow.resolve(period: .thisMonth, month: 7, year: 2024, now: now, calendar: calendar)
+        #expect(explicit.interval?.start == TestStore.date(2024, 7, 1, hour: 0))
+        #expect(explicit.interval?.end == TestStore.date(2024, 8, 1, hour: 0))
+        let year = ReportWindow.resolve(period: .thisMonth, month: 0, year: 2025, now: now, calendar: calendar)
+        #expect(year.interval?.start == TestStore.date(2025, 1, 1, hour: 0))
+        #expect(year.label == "2025")
+        let fallback = ReportWindow.resolve(period: .lastMonth, month: 0, year: 0, now: now, calendar: calendar)
+        #expect(fallback.interval == ReportPeriod.lastMonth.dateInterval(now: now, calendar: calendar))
+    }
 }

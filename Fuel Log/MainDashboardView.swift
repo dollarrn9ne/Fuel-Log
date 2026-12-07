@@ -1756,6 +1756,7 @@ struct DashboardSheetContent: View {
     @State private var vehicleShareItem: VehicleShareItem?
     /// Borrower fill-ups awaiting review (see BorrowerReviewBanner).
     @State private var showingPendingReview = false
+    @State private var showingAssistant = false
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
     @State private var searchText: String = ""
@@ -2000,6 +2001,11 @@ struct DashboardSheetContent: View {
         .sheet(item: $eventToEdit) { ev in NavigationStack { switch ev { case .fillUp(let f): AddFillUpView(vehicle: vehicle, editingFillUp: f); case .service(let s): AddServiceView(vehicle: vehicle, editingService: s) } }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(isPresented: $showingAddVehicle) { NavigationStack { AddVehicleView() }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(item: $vehicleToEdit) { v in NavigationStack { AddVehicleView(editingVehicle: v) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
+        .sheet(isPresented: $showingAssistant) {
+            if #available(iOS 26.0, *) {
+                NavigationStack { AssistantView(showsDoneButton: true) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth)
+            }
+        }
         .sheet(isPresented: $showingArchivedVehicles) { ArchivedVehiclesView().roomySheetOnPad() }
         .sheet(item: $vehicleShareItem) { item in ActivityView(activityItems: [item.url]) }
         .sheet(isPresented: $showingPendingReview) { NavigationStack { PendingSubmissionsView() }.roomySheetOnPad() }
@@ -2271,6 +2277,12 @@ struct DashboardSheetContent: View {
                     }
                 }
                 .labelsHidden()
+
+                if #available(iOS 26.0, *), FuelLogAssistant.isAvailable {
+                    Section {
+                        Button { showingAssistant = true } label: { Label("Ask Fuel Log...", systemImage: "apple.intelligence") }
+                    }
+                }
 
                 Section {
                     Button { vehicleToEdit = vehicle } label: { Label("Edit Vehicle...", systemImage: "pencil") }

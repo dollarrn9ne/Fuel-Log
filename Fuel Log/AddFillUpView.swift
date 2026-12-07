@@ -833,6 +833,7 @@ struct AddFillUpView: View {
             modelContext.insert(newFillUp)
             if vehicle.fillUps == nil { vehicle.fillUps = [] }
             vehicle.fillUps?.append(newFillUp)
+            IntentDonations.fillUpLogged(newFillUp, vehicle: vehicle)
         }
         
         // Force UI update

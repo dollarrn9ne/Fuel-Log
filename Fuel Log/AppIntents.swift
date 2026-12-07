@@ -18,6 +18,7 @@
 import SwiftUI
 import SwiftData
 import CoreSpotlight
+import CoreTransferable
 import AppIntents
 import FuelLogShared
 
@@ -71,6 +72,15 @@ struct VehicleEntity: AppEntity, IndexedEntity {
         attributes.keywords = [make, model, fuelType].filter { !$0.isEmpty }
         return attributes
     }
+}
+
+/// Lets Siri pass a vehicle to another app (a message, a note) as text.
+extension VehicleEntity: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        ProxyRepresentation(exporting: \.transferSummary)
+    }
+
+    var transferSummary: String { subtitle.isEmpty ? name : "\(name) (\(subtitle))" }
 }
 
 struct VehicleQuery: EntityStringQuery {
@@ -143,6 +153,7 @@ enum FuelLogIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
     case missingEnergy
     case serviceLoggingOff
     case vehicleCannotCharge(String)
+    case assistantUnavailable
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -152,6 +163,7 @@ enum FuelLogIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
         case .missingEnergy: return "Please provide the energy added, in kWh."
         case .serviceLoggingOff: return "Service logging is turned off in Fuel Log's settings."
         case .vehicleCannotCharge(let name): return "\(name) isn't a plug-in vehicle, so a charge can't be logged for it."
+        case .assistantUnavailable: return "Ask Fuel Log needs Apple Intelligence, which isn't available on this device."
         }
     }
 }
@@ -213,28 +225,28 @@ struct LogFuelIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Fuel"
     static let description = IntentDescription("Log a fuel fill-up for one of your vehicles.")
 
-    @Parameter(title: "Vehicle")
+    @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
 
-    @Parameter(title: "Volume")
+    @Parameter(title: "Volume", description: "Amount of fuel added, in the vehicle's unit (gallons or liters).")
     var volume: Double
 
-    @Parameter(title: "Price per Unit")
+    @Parameter(title: "Price per Unit", description: "Price paid per gallon or liter.")
     var pricePerUnit: Double
 
-    @Parameter(title: "Odometer")
+    @Parameter(title: "Odometer", description: "Odometer reading at the time, in the vehicle's distance unit.")
     var odometer: Double?
 
-    @Parameter(title: "Location")
+    @Parameter(title: "Location", description: "Station or place name.")
     var location: String?
 
-    @Parameter(title: "Date")
+    @Parameter(title: "Date", description: "When it happened. Leave empty for right now.")
     var date: Date?
 
-    @Parameter(title: "Notes")
+    @Parameter(title: "Notes", description: "Free-form notes to keep with the entry.")
     var notes: String?
 
-    @Parameter(title: "Full Tank", default: true)
+    @Parameter(title: "Full Tank", description: "Whether the tank was filled completely.", default: true)
     var isFullTank: Bool
 
     static var parameterSummary: some ParameterSummary {
@@ -272,40 +284,40 @@ struct LogChargeIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Charge"
     static let description = IntentDescription("Log an EV charging session for one of your plug-in vehicles.")
 
-    @Parameter(title: "Vehicle")
+    @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
 
-    @Parameter(title: "Energy (kWh)")
+    @Parameter(title: "Energy (kWh)", description: "Energy added during the charging session, in kilowatt-hours.")
     var energy: Double
 
-    @Parameter(title: "Price per kWh")
+    @Parameter(title: "Price per kWh", description: "Price paid per kilowatt-hour.")
     var pricePerKWh: Double
 
-    @Parameter(title: "Charger")
+    @Parameter(title: "Charger", description: "Where the car was charged: at home, a public Level 2 charger or a DC fast charger.")
     var chargerType: ChargerType?
 
-    @Parameter(title: "Odometer")
+    @Parameter(title: "Odometer", description: "Odometer reading at the time, in the vehicle's distance unit.")
     var odometer: Double?
 
-    @Parameter(title: "Starting Charge (%)")
+    @Parameter(title: "Starting Charge (%)", description: "Battery level when charging started, in percent.")
     var startSoC: Double?
 
-    @Parameter(title: "Ending Charge (%)")
+    @Parameter(title: "Ending Charge (%)", description: "Battery level when charging finished, in percent.")
     var endSoC: Double?
 
-    @Parameter(title: "Duration (minutes)")
+    @Parameter(title: "Duration (minutes)", description: "How long the charging session lasted, in minutes.")
     var durationMinutes: Int?
 
-    @Parameter(title: "Session Fee")
+    @Parameter(title: "Session Fee", description: "Flat fee charged for the session on top of the energy.")
     var sessionFee: Double?
 
-    @Parameter(title: "Location")
+    @Parameter(title: "Location", description: "Station or place name.")
     var location: String?
 
-    @Parameter(title: "Date")
+    @Parameter(title: "Date", description: "When it happened. Leave empty for right now.")
     var date: Date?
 
-    @Parameter(title: "Notes")
+    @Parameter(title: "Notes", description: "Free-form notes to keep with the entry.")
     var notes: String?
 
     static var parameterSummary: some ParameterSummary {
@@ -352,25 +364,25 @@ struct LogServiceIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Service"
     static let description = IntentDescription("Log maintenance or a service visit for one of your vehicles.")
 
-    @Parameter(title: "Vehicle")
+    @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
 
-    @Parameter(title: "Service Type")
+    @Parameter(title: "Service Type", description: "The kind of service or maintenance performed.")
     var type: ServiceType
 
-    @Parameter(title: "Cost")
+    @Parameter(title: "Cost", description: "What the service cost.")
     var cost: Double
 
-    @Parameter(title: "Odometer")
+    @Parameter(title: "Odometer", description: "Odometer reading at the time, in the vehicle's distance unit.")
     var odometer: Double
 
-    @Parameter(title: "Location")
+    @Parameter(title: "Location", description: "Station or place name.")
     var location: String?
 
-    @Parameter(title: "Date")
+    @Parameter(title: "Date", description: "When it happened. Leave empty for right now.")
     var date: Date?
 
-    @Parameter(title: "Notes")
+    @Parameter(title: "Notes", description: "Free-form notes to keep with the entry.")
     var notes: String?
 
     static var parameterSummary: some ParameterSummary {
@@ -409,10 +421,10 @@ struct GetFuelSpendIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Fuel Spend"
     static let description = IntentDescription("Tells you how much you spent on fuel and charging over a period.")
 
-    @Parameter(title: "Vehicle")
+    @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
 
-    @Parameter(title: "Period", default: .thisMonth)
+    @Parameter(title: "Period", description: "Which date range to total.", default: .thisMonth)
     var period: ReportPeriod
 
     static var parameterSummary: some ParameterSummary {
@@ -454,7 +466,7 @@ struct GetFuelEconomyIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Fuel Economy"
     static let description = IntentDescription("Tells you a vehicle's average fuel economy from its full-tank fill-ups.")
 
-    @Parameter(title: "Vehicle")
+    @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
 
     static var parameterSummary: some ParameterSummary {
@@ -478,7 +490,7 @@ struct GetLastFillUpIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Last Fill-Up"
     static let description = IntentDescription("Tells you when, where and how much you last filled up or charged.")
 
-    @Parameter(title: "Vehicle")
+    @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
 
     static var parameterSummary: some ParameterSummary {
@@ -516,7 +528,7 @@ struct GetVehicleStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Vehicle Status"
     static let description = IntentDescription("Reads out a vehicle's odometer, average economy and whether maintenance is due.")
 
-    @Parameter(title: "Vehicle")
+    @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
 
     static var parameterSummary: some ParameterSummary {
@@ -549,7 +561,7 @@ struct OpenVehicleIntent: OpenIntent {
     static let title: LocalizedStringResource = "Open Vehicle"
     static let description = IntentDescription("Opens Fuel Log to one of your vehicles.")
 
-    @Parameter(title: "Vehicle")
+    @Parameter(title: "Vehicle", description: "The vehicle to show.")
     var target: VehicleEntity
 
     @MainActor
@@ -557,6 +569,70 @@ struct OpenVehicleIntent: OpenIntent {
         // ContentView reads this via @AppStorage, so the dashboard switches live.
         UserDefaults.standard.set(target.id.uuidString, forKey: "lastSelectedVehicleID")
         return .result()
+    }
+}
+
+// MARK: - Ask Fuel Log (on-device assistant)
+
+struct AskFuelLogIntent: AppIntent {
+    static let title: LocalizedStringResource = "Ask Fuel Log"
+    static let description = IntentDescription("Ask a question about your fuel, charging, service history or vehicles. Answered on-device by Apple Intelligence from your own log.")
+
+    @Parameter(title: "Question", description: "The question, in plain language.", requestValueDialog: "What would you like to know?")
+    var question: String
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Ask Fuel Log \(\.$question)")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        guard #available(iOS 26.0, *), FuelLogAssistant.isAvailable else {
+            throw FuelLogIntentError.assistantUnavailable
+        }
+        let answer = try await FuelLogAssistant.answer(question)
+        return .result(value: answer, dialog: "\(answer)")
+    }
+}
+
+// MARK: - Donations
+
+/// Tells the system about actions taken inside the app, so Siri and Apple
+/// Intelligence learn habits ("log fuel" every Saturday morning) and can
+/// suggest or disambiguate them later.
+enum IntentDonations {
+    @MainActor
+    static func fillUpLogged(_ fillUp: FillUp, vehicle: Vehicle) {
+        let entity = VehicleEntity(vehicle: vehicle)
+        if fillUp.unit == .kwh {
+            var intent = LogChargeIntent()
+            intent.vehicle = entity
+            intent.energy = fillUp.volume
+            intent.pricePerKWh = fillUp.pricePerUnit
+            intent.chargerType = fillUp.chargerType
+            donate(intent)
+        } else {
+            var intent = LogFuelIntent()
+            intent.vehicle = entity
+            intent.volume = fillUp.volume
+            intent.pricePerUnit = fillUp.pricePerUnit
+            intent.isFullTank = fillUp.isFullTank
+            donate(intent)
+        }
+    }
+
+    @MainActor
+    static func serviceLogged(_ record: ServiceRecord, vehicle: Vehicle) {
+        var intent = LogServiceIntent()
+        intent.vehicle = VehicleEntity(vehicle: vehicle)
+        intent.type = record.type
+        intent.cost = record.cost
+        intent.odometer = record.odometer
+        donate(intent)
+    }
+
+    private static func donate(_ intent: some AppIntent) {
+        Task { _ = try? await IntentDonationManager.shared.donate(intent: intent) }
     }
 }
 
@@ -644,6 +720,15 @@ struct FuelLogShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Open Vehicle",
             systemImageName: "car.2.fill"
+        )
+        AppShortcut(
+            intent: AskFuelLogIntent(),
+            phrases: [
+                "Ask \(.applicationName)",
+                "Ask \(.applicationName) a question"
+            ],
+            shortTitle: "Ask Fuel Log",
+            systemImageName: "apple.intelligence"
         )
     }
 }

@@ -93,12 +93,13 @@ struct SettingsView: View {
     
     /// Settings categories, shown as the iPad sidebar.
     private enum SettingsSection: String, CaseIterable, Identifiable {
-        case appearance, backup, security, notifications, reports, charging, transfer, sharing, danger, whatsNew, about
+        case assistant, appearance, backup, security, notifications, reports, charging, transfer, sharing, danger, whatsNew, about
 
         var id: String { rawValue }
 
         var title: String {
             switch self {
+            case .assistant: return String(localized: "Ask Fuel Log")
             case .appearance: return String(localized: "Appearance")
             case .backup: return String(localized: "Backup & Restore")
             case .security: return String(localized: "Security")
@@ -115,6 +116,7 @@ struct SettingsView: View {
 
         var icon: String {
             switch self {
+            case .assistant: return "apple.intelligence"
             case .appearance: return "paintbrush.fill"
             case .backup: return "arrow.triangle.2.circlepath"
             case .security: return "lock.fill"
@@ -132,6 +134,7 @@ struct SettingsView: View {
         /// Colour of the iPhone list's row glyph.
         var tileColor: Color {
             switch self {
+            case .assistant: return .indigo
             case .appearance: return .purple
             case .backup: return .blue
             case .security: return .green
@@ -150,12 +153,22 @@ struct SettingsView: View {
         /// groups its own rows: how the app looks and behaves, day-to-day
         /// features, your data, then the one-way door and About.
         static let phoneGroups: [[SettingsSection]] = [
+            [.assistant],
             [.appearance, .notifications, .security],
             [.charging, .sharing],
             [.transfer, .reports],
             [.danger],
             [.whatsNew, .about]
         ]
+
+        /// Ask Fuel Log needs the on-device model (iOS 26 and Apple
+        /// Intelligence); everywhere else the row is simply absent.
+        static var assistantSupported: Bool {
+            if #available(iOS 26.0, *) { return FuelLogAssistant.isAvailable }
+            return false
+        }
+        static var visibleCases: [SettingsSection] { allCases.filter { $0 != .assistant || assistantSupported } }
+        static var visiblePhoneGroups: [[SettingsSection]] { phoneGroups.map { $0.filter { $0 != .assistant || assistantSupported } }.filter { !$0.isEmpty } }
 
         /// Which section a File-menu command's controls live in, so the
         /// phone layout can push it (and the iPad sidebar select it) before
@@ -305,7 +318,7 @@ struct SettingsView: View {
                 // Backup & Restore stays on the front page, up top - requested
                 // directly; it's the one group worth seeing without a tap.
                 backupSection
-                ForEach(Array(SettingsSection.phoneGroups.enumerated()), id: \.offset) { _, group in
+                ForEach(Array(SettingsSection.visiblePhoneGroups.enumerated()), id: \.offset) { _, group in
                     Section {
                         ForEach(group) { section in
                             NavigationLink(value: section) { sectionRow(section) }
@@ -378,7 +391,7 @@ struct SettingsView: View {
     /// form scaled up from the phone.
     private var padLayout: some View {
         NavigationSplitView {
-            List(SettingsSection.allCases, selection: $selectedSection) { section in
+            List(SettingsSection.visibleCases, selection: $selectedSection) { section in
                 Label(section.title, systemImage: section.icon)
                     // listItemTint rather than foregroundStyle on the image: the
                     // latter is absolute, so a selected row painted the icon in
@@ -473,6 +486,7 @@ struct SettingsView: View {
     @ViewBuilder
     private func sectionPage(for section: SettingsSection) -> some View {
         switch section {
+        case .assistant: assistantPage
         case .about: AboutView()
         case .whatsNew: WhatsNewHistoryView()
         case .charging: RatePlansView()
@@ -485,8 +499,18 @@ struct SettingsView: View {
     }
 
     @ViewBuilder
+    private var assistantPage: some View {
+        if #available(iOS 26.0, *) {
+            AssistantView()
+        } else {
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
     private func sectionContent(for section: SettingsSection) -> some View {
         switch section {
+        case .assistant: EmptyView()
         case .appearance: appearanceSection
         case .backup: backupSection
         case .security: securitySection

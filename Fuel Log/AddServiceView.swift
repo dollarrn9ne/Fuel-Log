@@ -242,6 +242,7 @@ struct AddServiceView: View {
             modelContext.insert(newService)
             if vehicle.services == nil { vehicle.services = [] }
             vehicle.services?.append(newService)
+            IntentDonations.serviceLogged(newService, vehicle: vehicle)
         }
         
         // Force UI update
