@@ -44,7 +44,13 @@ enum ReleaseNotes {
 
     /// Newest first.
     static let all: [ReleaseNote] = [
-        ReleaseNote(version: "2027.1.1", year: 2026, month: 12, day: 4, items: [
+        ReleaseNote(version: "2027.1.1", year: 2026, month: 12, day: 6, items: [
+            ReleaseNoteItem(icon: "apple.intelligence", color: .indigo, title: String(localized: "Ask Fuel Log"), detail: String(localized: "Ask about your fuel, charging and service history in plain language, like \"How much did I spend on fuel in November?\" Answers come from your own log and stay on your device, with Apple Intelligence.")),
+            ReleaseNoteItem(icon: "waveform", color: .pink, title: String(localized: "Siri Knows Your Garage"), detail: String(localized: "Ask Siri how much you spent, your fuel economy, your last fill-up or whether maintenance is due; log a charge by voice, and open a vehicle by name. Siri can find your vehicles even when you describe them loosely.")),
+            ReleaseNoteItem(icon: "bolt.car.fill", color: .green, title: String(localized: "Charging Live Activity"), detail: String(localized: "Start a charging session and follow it on the Lock Screen and in the Dynamic Island: elapsed time, when the battery will be full, estimated kWh and cost. Finish it there and the charge is ready to log.")),
+            ReleaseNoteItem(icon: "doc.text.viewfinder", color: .orange, title: String(localized: "Smarter Receipt Scanning"), detail: String(localized: "On devices with Apple Intelligence, a scanned receipt fills in the total, volume, price and station name more reliably.")),
+            ReleaseNoteItem(icon: "globe", color: .blue, title: String(localized: "Six New Languages"), detail: String(localized: "Fuel Log now speaks Spanish, German, French, Brazilian Portuguese, Ukrainian and Russian, including widgets, Siri and the App Clip.")),
+            ReleaseNoteItem(icon: "accessibility", color: .cyan, title: String(localized: "Accessibility"), detail: String(localized: "Every button has a VoiceOver label, rows read as one item, and the dashboard scales with your text size.")),
             ReleaseNoteItem(icon: "app.badge", color: .purple, title: String(localized: "App Icons"), detail: String(localized: "Pick from the Pin, Pump and Charger designs in six colors each, or the originals, in Settings › Appearance.")),
             ReleaseNoteItem(icon: "gearshape.2.fill", color: .gray, title: String(localized: "Settings, Reorganized"), detail: String(localized: "A short list of sections like the system Settings app, with Backup & Restore right up front.")),
             ReleaseNoteItem(icon: "fuelpump.fill", color: .blue, title: String(localized: "Fuel-Only Mode"), detail: String(localized: "Turn off Service Logging to hide everything about servicing and gain a second row of stats on the dashboard.")),
