@@ -163,6 +163,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         QuickActionManager.shared.action = QuickActionManager.QuickAction(rawValue: shortcutItem.type)
         completionHandler(true)
     }
+
+    // Family sharing: the user tapped a share link while the app was running.
+    func windowScene(_ windowScene: UIWindowScene, userDidAcceptCloudKitShareWith cloudKitShareMetadata: CKShare.Metadata) {
+        FamilySharing.shared.accept(cloudKitShareMetadata)
+    }
+
+    // ...or the link launched the app.
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        if let metadata = connectionOptions.cloudKitShareMetadata {
+            FamilySharing.shared.accept(metadata)
+        }
+    }
 }
 
 // MARK: - Shared Logging Importer
@@ -480,11 +492,12 @@ final class SharedLoggingImporter {
         let lat = payload.hasCoordinates ? (payload.latitude ?? 0) : 0
         let lon = payload.hasCoordinates ? (payload.longitude ?? 0) : 0
         if !station.isEmpty || payload.hasCoordinates {
-            if let existing = GasLocation.matching(name: station, latitude: lat, longitude: lon, in: stations) {
+            let candidates = FamilySharing.shared.compatibleLocations(for: vehicle, from: stations)
+            if let existing = GasLocation.matching(name: station, latitude: lat, longitude: lon, in: candidates) {
                 location = existing
             } else {
                 let loc = GasLocation(name: station, latitude: lat, longitude: lon)
-                context.insert(loc)
+                context.insert(loc, alongside: vehicle)
                 stations.append(loc)
                 location = loc
             }

@@ -195,18 +195,20 @@ private func resolveVehicle(_ entity: VehicleEntity?, in context: NSManagedObjec
     throw FuelLogIntentError.noVehicle
 }
 
-private func resolveLocation(named name: String?, in context: NSManagedObjectContext) throws -> GasLocation? {
+@MainActor
+private func resolveLocation(named name: String?, for vehicle: Vehicle, in context: NSManagedObjectContext) throws -> GasLocation? {
     guard let rawName = name, !rawName.isEmpty else { return nil }
     let trimmed = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return nil }
 
-    let locations = try context.fetch(GasLocation.self)
+    // Only stations in the vehicle's share zone; see FamilySharing.
+    let locations = FamilySharing.shared.compatibleLocations(for: vehicle, from: try context.fetch(GasLocation.self))
     if let existing = locations.first(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
         return existing
     }
 
     let newLocation = GasLocation(name: trimmed, latitude: 0, longitude: 0)
-    context.insert(newLocation)
+    context.insert(newLocation, alongside: vehicle)
     return newLocation
 }
 
@@ -269,7 +271,7 @@ struct LogFuelIntent: AppIntent {
 
         let context = try openContext()
         let resolvedVehicle = try resolveVehicle(vehicle, in: context)
-        let resolvedLocation = try resolveLocation(named: location, in: context)
+        let resolvedLocation = try resolveLocation(named: location, for: resolvedVehicle, in: context)
 
         let fillUp = FillUp(date: date ?? Date(), odometer: odometer, volume: volume, pricePerUnit: pricePerUnit, isFullTank: isFullTank, notes: notes ?? "", unit: resolvedVehicle.fuelUnit, vehicle: resolvedVehicle, location: resolvedLocation)
         context.insert(fillUp)
@@ -347,7 +349,7 @@ struct LogChargeIntent: AppIntent {
         guard resolvedVehicle.fuelType == .electric || resolvedVehicle.fuelType == .plugInHybrid else {
             throw FuelLogIntentError.vehicleCannotCharge(resolvedVehicle.name)
         }
-        let resolvedLocation = try resolveLocation(named: location, in: context)
+        let resolvedLocation = try resolveLocation(named: location, for: resolvedVehicle, in: context)
 
         // Charges are stored as kWh fill-ups, always "full" - mirrors AddFillUpView.
         let fee = (sessionFee ?? 0) > 0 ? sessionFee : nil
@@ -404,7 +406,7 @@ struct LogServiceIntent: AppIntent {
         guard ServiceLogging.isEnabled else { throw FuelLogIntentError.serviceLoggingOff }
         let context = try openContext()
         let resolvedVehicle = try resolveVehicle(vehicle, in: context)
-        let resolvedLocation = try resolveLocation(named: location, in: context)
+        let resolvedLocation = try resolveLocation(named: location, for: resolvedVehicle, in: context)
 
         let record = ServiceRecord(date: date ?? Date(), odometer: odometer, type: type, cost: cost, notes: notes ?? "", vehicle: resolvedVehicle, location: resolvedLocation)
         context.insert(record)

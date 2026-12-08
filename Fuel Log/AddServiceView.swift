@@ -297,10 +297,11 @@ struct AddServiceView: View {
     private func resolveLocation(named name: String, latitude: Double, longitude: Double) -> GasLocation? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty || latitude != 0 else { return nil }
-        let candidates = (try? modelContext.fetch(GasLocation.self)) ?? []
+        // Only stations in the vehicle's share zone; see FamilySharing.
+        let candidates = FamilySharing.shared.compatibleLocations(for: vehicle, from: (try? modelContext.fetch(GasLocation.self)) ?? [])
         if let existing = GasLocation.matching(name: trimmed, latitude: latitude, longitude: longitude, in: candidates) { return existing }
         let loc = GasLocation(name: trimmed, latitude: latitude, longitude: longitude)
-        modelContext.insert(loc)
+        modelContext.insert(loc, alongside: vehicle)
         return loc
     }
 }

@@ -1762,6 +1762,8 @@ struct DashboardSheetContent: View {
     @State private var showingPendingReview = false
     @State private var showingAssistant = false
     @State private var showingStartCharging = false
+    @State private var showingFamilySharing = false
+    private var sharing: FamilySharing { FamilySharing.shared }
     /// The ended charging session being logged; drives an item sheet so the
     /// form always opens in charge mode with this session's values.
     @State private var chargeToLog: ChargingSession?
@@ -2012,6 +2014,13 @@ struct DashboardSheetContent: View {
         .onChange(of: charging.pendingLog) { _, pending in surfacePendingCharge(pending) }
         .onAppear { surfacePendingCharge(charging.pendingLog) }
         .sheet(isPresented: $showingStartCharging) { NavigationStack { StartChargingView(vehicle: vehicle) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
+        .sheet(isPresented: $showingFamilySharing) { CloudSharingView(vehicle: vehicle).ignoresSafeArea() }
+        .alert("Sharing Failed", isPresented: Binding(get: { sharing.lastError != nil }, set: { if !$0 { sharing.lastError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(sharing.lastError ?? "")
+        }
+        .onAppear { sharing.scheduleRefresh() }
         .sheet(isPresented: $showingAddService) { NavigationStack { AddServiceView(vehicle: vehicle) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(item: $eventToEdit) { ev in NavigationStack { switch ev { case .fillUp(let f): AddFillUpView(vehicle: vehicle, editingFillUp: f); case .service(let s): AddServiceView(vehicle: vehicle, editingService: s) } }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(isPresented: $showingAddVehicle) { NavigationStack { AddVehicleView() }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
@@ -2299,6 +2308,16 @@ struct DashboardSheetContent: View {
                     }
                 }
 
+                Section {
+                    if let owner = sharing.ownerName(of: vehicle) {
+                        Button { showingFamilySharing = true } label: { Label(String(localized: "Shared by \(owner)"), systemImage: "person.2.fill") }
+                    } else if sharing.isShared(vehicle) {
+                        Button { showingFamilySharing = true } label: { Label("Family Sharing...", systemImage: "person.2.fill") }
+                    } else {
+                        ShareWithFamilyLink(vehicle: vehicle) { Label("Share with Family...", systemImage: "person.2.badge.plus") }
+                    }
+                }
+
                 if vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
                     Section {
                         if charging.isCharging(vehicle) {
@@ -2478,6 +2497,8 @@ struct DashboardSheetContent: View {
     private var quickActionButtons: some View {
         HStack(spacing: 12) {
             fuelQuickAction
+                // A read-only participant can look but not log.
+                .disabled(!sharing.canEdit(vehicle))
             // Hidden with service logging off; the fuel pill then takes the row.
             if serviceLoggingEnabled {
                 Button { showingAddService = true } label: {
@@ -2489,6 +2510,7 @@ struct DashboardSheetContent: View {
                         .foregroundColor(.white)
                         .hoverEffect(.highlight)
                 }.accessibilityIdentifier("QuickAddService")
+                .disabled(!sharing.canEdit(vehicle))
             }
         }
         .padding(.horizontal, 24)

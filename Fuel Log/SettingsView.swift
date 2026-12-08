@@ -806,7 +806,7 @@ struct SettingsView: View {
                 NavigationLink { SharedLinksView() } label: {
                     Label("Shared Vehicles", systemImage: "person.2.fill")
                 }
-                Text("Share a vehicle so someone borrowing it can log fuel from the App Clip, and their entries sync back to you. Manage or revoke your shared links here.")
+                Text("Share a vehicle with your family so you both keep its log, or share a link so someone borrowing it can log fuel from the App Clip. Manage both here.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
         }
@@ -1004,12 +1004,17 @@ struct SharedLinksView: View {
 
     var body: some View {
         List {
+            FamilySharingSection()
             if tokens.isEmpty {
-                ContentUnavailableView(
-                    "No Shared Vehicles",
-                    systemImage: "person.2.slash",
-                    description: Text("Share a vehicle from its dashboard to let someone log fuel for it.")
-                )
+                Section {
+                    ContentUnavailableView(
+                        "No Borrower Links",
+                        systemImage: "person.2.slash",
+                        description: Text("Share a vehicle for logging from its dashboard to let someone log fuel for it from the App Clip.")
+                    )
+                } header: {
+                    Text("Borrower Links")
+                }
             } else {
                 // Outcome of the last check for borrower fill-ups, so "nothing
                 // arrived" can be told apart from "the check is failing"

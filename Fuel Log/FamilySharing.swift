@@ -1,0 +1,417 @@
+//
+//  FamilySharing.swift
+//  Fuel Log
+//
+//  Sharing a vehicle with another iCloud user through CloudKit (CKShare), so
+//  both see and edit the same fill-ups, services and trips. See
+//  docs/family-sharing.md. This is separate from the App Clip relay
+//  (ShareToken), which stays as it is.
+//
+
+import SwiftUI
+import CoreData
+import CloudKit
+@preconcurrency import FuelLogShared
+
+/// Share state for the garage, kept in step with the Core Data stack.
+@MainActor
+@Observable
+final class FamilySharing {
+    static let shared = FamilySharing()
+
+    /// Zone each vehicle, station and category currently lives in: nil for
+    /// the private zone, a share's zone otherwise. Refreshed from Core Data.
+    private(set) var zoneByObjectID: [NSManagedObjectID: CKRecordZone.ID] = [:]
+    private(set) var shareByVehicleID: [NSManagedObjectID: CKShare] = [:]
+    /// Last sharing failure, shown by whoever triggered it.
+    var lastError: String?
+
+    private var remoteChangeObserver: NSObjectProtocol?
+    private var refreshTask: Task<Void, Never>?
+
+    private init() {
+        remoteChangeObserver = NotificationCenter.default.addObserver(forName: .NSPersistentStoreRemoteChange, object: nil, queue: nil) { _ in
+            Task { @MainActor in FamilySharing.shared.scheduleRefresh() }
+        }
+        scheduleRefresh()
+    }
+
+    private var persistence: FuelLogPersistence? { try? FuelLogContainer.makePersistence().get() }
+    var container: NSPersistentCloudKitContainer? { persistence?.container }
+
+    // MARK: Lookups
+
+    func share(for vehicle: Vehicle) -> CKShare? { shareByVehicleID[vehicle.objectID] }
+    func isShared(_ vehicle: Vehicle) -> Bool { share(for: vehicle) != nil }
+
+    /// True when this device's user created the share.
+    func isOwner(of share: CKShare) -> Bool {
+        share.currentUserParticipant?.role == .owner
+    }
+
+    /// The owner's display name for a vehicle shared with this user.
+    func ownerName(of vehicle: Vehicle) -> String? {
+        guard let share = share(for: vehicle), !isOwner(of: share) else { return nil }
+        return share.owner.userIdentity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) }
+    }
+
+    /// Everyone on the share except the current user.
+    func otherParticipantNames(of share: CKShare) -> [String] {
+        share.participants
+            .filter { $0.userIdentity.userRecordID != share.currentUserParticipant?.userIdentity.userRecordID }
+            .map { participant in
+                participant.userIdentity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) }
+                    ?? participant.userIdentity.lookupInfo?.emailAddress
+                    ?? participant.userIdentity.lookupInfo?.phoneNumber
+                    ?? String(localized: "Participant")
+            }
+    }
+
+    /// Whether the current user may change this object (false for a
+    /// read-only participant). Always true for the user's own data.
+    func canEdit(_ object: NSManagedObject) -> Bool {
+        guard let container, !object.objectID.isTemporaryID else { return true }
+        return container.canUpdateRecord(forManagedObjectWith: object.objectID)
+    }
+
+    /// The share new vehicles join by default: the one this user owns. A
+    /// family's cars, stations and categories then live in one zone.
+    var ownedShare: CKShare? {
+        shareByVehicleID.values.first { isOwner(of: $0) }
+    }
+
+    /// Vehicles that live in `share`.
+    func vehicles(in share: CKShare, from all: [Vehicle]) -> [Vehicle] {
+        all.filter { shareByVehicleID[$0.objectID]?.recordID.zoneID == share.recordID.zoneID }
+    }
+
+    /// Stations usable for a fill-up or service of `vehicle`: the ones in
+    /// the same zone. A station from another zone would create a relationship
+    /// across shares, which CloudKit mirroring rejects.
+    func compatibleLocations(for vehicle: Vehicle, from all: [GasLocation]) -> [GasLocation] {
+        let zone = zoneByObjectID[vehicle.objectID]
+        return all.filter { zoneByObjectID[$0.objectID] == zone }
+    }
+
+    func compatibleCategories(for vehicle: Vehicle?, from all: [TripCategory]) -> [TripCategory] {
+        let zone = vehicle.flatMap { zoneByObjectID[$0.objectID] }
+        return all.filter { zoneByObjectID[$0.objectID] == zone }
+    }
+
+    // MARK: Refresh
+
+    func scheduleRefresh() {
+        refreshTask?.cancel()
+        refreshTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            self?.refresh()
+        }
+    }
+
+    func refresh() {
+        guard let persistence else { return }
+        let context = persistence.viewContext
+        var ids: [NSManagedObjectID] = []
+        var vehicleIDs: Set<NSManagedObjectID> = []
+        for vehicle in (try? context.fetch(Vehicle.self)) ?? [] { ids.append(vehicle.objectID); vehicleIDs.insert(vehicle.objectID) }
+        for location in (try? context.fetch(GasLocation.self)) ?? [] { ids.append(location.objectID) }
+        for category in (try? context.fetch(TripCategory.self)) ?? [] { ids.append(category.objectID) }
+        guard let shares = try? persistence.container.fetchShares(matching: ids) else {
+            zoneByObjectID = [:]; shareByVehicleID = [:]
+            return
+        }
+        zoneByObjectID = shares.mapValues { $0.recordID.zoneID }
+        shareByVehicleID = shares.filter { vehicleIDs.contains($0.key) }
+    }
+
+    // MARK: Sharing
+
+    /// Prepares a share for `vehicle`, for `UICloudSharingController`'s
+    /// preparation handler: joins the share this user already owns, or
+    /// creates a new one. Stations and categories the vehicle has in common
+    /// with vehicles outside the share are cloned first (see
+    /// `detachForeignReferences`).
+    func prepareShare(for vehicle: Vehicle, completion: @escaping @MainActor (CKShare?, CKContainer?, Error?) -> Void) {
+        guard let persistence else {
+            completion(nil, nil, FamilySharingError.storeUnavailable)
+            return
+        }
+        let context = persistence.viewContext
+        let target = ownedShare
+        let allVehicles = (try? context.fetch(Vehicle.self)) ?? []
+        let companions = target.map { Set(vehicles(in: $0, from: allVehicles)) } ?? []
+        Self.detachForeignReferences(of: vehicle, keeping: companions, in: context)
+        do { try context.saveIfNeeded() } catch {
+            completion(nil, nil, error)
+            return
+        }
+
+        let vehicleName = vehicle.name
+        persistence.container.share([vehicle], to: target) { _, share, ckContainer, error in
+            Task { @MainActor in
+                if let share, target == nil {
+                    share[CKShare.SystemFieldKey.title] = String(localized: "Fuel Log: \(vehicleName)") as CKRecordValue
+                    share[CKShare.SystemFieldKey.shareType] = "com.motosung.fuellog.vehicle" as CKRecordValue
+                }
+                if let error { self.lastError = error.localizedDescription }
+                self.scheduleRefresh()
+                completion(share, ckContainer, error)
+            }
+        }
+    }
+
+    /// Saves a share after the system sheet changed it, then re-reads state.
+    func persist(_ share: CKShare) {
+        guard let persistence, let store = persistence.privateStore else { return }
+        persistence.container.persistUpdatedShare(share, in: store) { _, error in
+            Task { @MainActor in
+                if let error { self.lastError = error.localizedDescription }
+                self.scheduleRefresh()
+            }
+        }
+    }
+
+    /// Accepts an invitation (from the scene delegate). The vehicle then
+    /// arrives in the shared store and shows up through the normal fetches.
+    func accept(_ metadata: CKShare.Metadata) {
+        guard let persistence, let sharedStore = persistence.sharedStore else {
+            lastError = FamilySharingError.storeUnavailable.localizedDescription
+            return
+        }
+        persistence.container.acceptShareInvitations(from: [metadata], into: sharedStore) { _, error in
+            Task { @MainActor in
+                if let error { self.lastError = error.localizedDescription }
+                self.scheduleRefresh()
+            }
+        }
+    }
+
+    /// Before `vehicle` moves into a share: any station or trip category it
+    /// has in common with a vehicle that is NOT going to be in that share is
+    /// cloned for `vehicle`, and its records repointed at the clone. Core Data
+    /// moves the whole object graph into the share's zone and refuses
+    /// relationships across zones, so a station shared by two cars in
+    /// different zones is impossible. Returns the number of clones made.
+    @discardableResult
+    static func detachForeignReferences(of vehicle: Vehicle, keeping companions: Set<Vehicle>, in context: NSManagedObjectContext) -> Int {
+        let allowed = companions.union([vehicle])
+        var clones = 0
+
+        func isForeign(_ owner: Vehicle?) -> Bool { owner.map { !allowed.contains($0) } ?? false }
+
+        var locationClones: [GasLocation: GasLocation] = [:]
+        func replacement(for location: GasLocation) -> GasLocation? {
+            let usedElsewhere = (location.fillUps ?? []).contains { isForeign($0.vehicle) }
+                || (location.services ?? []).contains { isForeign($0.vehicle) }
+            guard usedElsewhere else { return nil }
+            if let clone = locationClones[location] { return clone }
+            let clone = GasLocation(name: location.name, latitude: location.latitude, longitude: location.longitude)
+            context.insert(clone, alongside: vehicle)
+            locationClones[location] = clone
+            clones += 1
+            return clone
+        }
+        for fillUp in vehicle.fillUps ?? [] {
+            if let location = fillUp.location, let clone = replacement(for: location) { fillUp.location = clone }
+        }
+        for service in vehicle.services ?? [] {
+            if let location = service.location, let clone = replacement(for: location) { service.location = clone }
+        }
+
+        var categoryClones: [TripCategory: TripCategory] = [:]
+        for trip in vehicle.trips ?? [] {
+            guard let category = trip.category else { continue }
+            let usedElsewhere = (category.trips ?? []).contains { isForeign($0.vehicle) }
+            guard usedElsewhere else { continue }
+            if let clone = categoryClones[category] {
+                trip.category = clone
+            } else {
+                let clone = TripCategory(name: category.name)
+                context.insert(clone, alongside: vehicle)
+                categoryClones[category] = clone
+                clones += 1
+                trip.category = clone
+            }
+        }
+        return clones
+    }
+}
+
+enum FamilySharingError: LocalizedError {
+    case storeUnavailable
+
+    var errorDescription: String? {
+        switch self {
+        case .storeUnavailable: return String(localized: "Fuel Log's iCloud store isn't available right now.")
+        }
+    }
+}
+
+// MARK: - Starting a share (ShareLink)
+
+/// What `ShareLink` hands the share sheet to start sharing a vehicle. Holds
+/// only Sendable identity; the vehicle is looked up again on the main actor
+/// when the system asks for the share.
+struct VehicleShareTransfer: Transferable {
+    let vehicleURI: URL
+    let name: String
+
+    @MainActor
+    init(vehicle: Vehicle) {
+        vehicleURI = vehicle.objectID.uriRepresentation()
+        name = vehicle.name
+    }
+
+    static var transferRepresentation: some TransferRepresentation {
+        CKShareTransferRepresentation { item in
+            .prepareShare(container: CKContainer(identifier: SharedLogging.cloudKitContainerIdentifier), allowedSharingOptions: .standard) {
+                try await FamilySharing.shared.makeShare(forVehicleAt: item.vehicleURI)
+            }
+        }
+    }
+}
+
+extension FamilySharing {
+    /// Async form of `prepareShare` for `CKShareTransferRepresentation`.
+    func makeShare(forVehicleAt uri: URL) async throws -> CKShare {
+        guard let persistence,
+              let objectID = persistence.container.persistentStoreCoordinator.managedObjectID(forURIRepresentation: uri),
+              let vehicle = try persistence.viewContext.existingObject(with: objectID) as? Vehicle else {
+            throw FamilySharingError.storeUnavailable
+        }
+        return try await withCheckedThrowingContinuation { continuation in
+            prepareShare(for: vehicle) { share, _, error in
+                if let share {
+                    continuation.resume(returning: share)
+                } else {
+                    continuation.resume(throwing: error ?? FamilySharingError.storeUnavailable)
+                }
+            }
+        }
+    }
+}
+
+/// "Share with Family..." for a vehicle that isn't shared yet: the system
+/// share sheet with the collaboration header, which creates the share when
+/// the user picks a recipient.
+struct ShareWithFamilyLink<Label: View>: View {
+    let vehicle: Vehicle
+    @ViewBuilder let label: () -> Label
+
+    var body: some View {
+        // No preview image: an SF Symbol renders as a blank square in the collaboration header.
+        ShareLink(item: VehicleShareTransfer(vehicle: vehicle), preview: SharePreview(Text("Fuel Log: \(vehicle.name)"))) {
+            label()
+        }
+    }
+}
+
+// MARK: - Managing an existing share
+
+/// The system share-management sheet for a vehicle that is already shared:
+/// participants, permissions, stop sharing (owner) or leave (participant).
+struct CloudSharingView: UIViewControllerRepresentable {
+    let vehicle: Vehicle
+
+    func makeCoordinator() -> Coordinator { Coordinator(vehicle: vehicle) }
+
+    func makeUIViewController(context: Context) -> UIViewController {
+        let sharing = FamilySharing.shared
+        guard let share = sharing.share(for: vehicle) else {
+            // Nothing to manage (the share went away underneath us): an empty
+            // controller the sheet can dismiss.
+            return UIHostingController(rootView: ContentUnavailableView("Not Shared", systemImage: "person.2.slash"))
+        }
+        let controller = UICloudSharingController(share: share, container: CKContainer(identifier: SharedLogging.cloudKitContainerIdentifier))
+        controller.availablePermissions = [.allowPrivate, .allowReadOnly, .allowReadWrite]
+        controller.delegate = context.coordinator
+        return controller
+    }
+
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+
+    final class Coordinator: NSObject, UICloudSharingControllerDelegate {
+        let vehicle: Vehicle
+        init(vehicle: Vehicle) { self.vehicle = vehicle }
+
+        func itemTitle(for csc: UICloudSharingController) -> String? {
+            String(localized: "Fuel Log: \(vehicle.name)")
+        }
+
+        func cloudSharingController(_ csc: UICloudSharingController, failedToSaveShareWithError error: any Error) {
+            Task { @MainActor in FamilySharing.shared.lastError = error.localizedDescription }
+        }
+
+        func cloudSharingControllerDidSaveShare(_ csc: UICloudSharingController) {
+            Task { @MainActor in
+                if let share = csc.share { FamilySharing.shared.persist(share) } else { FamilySharing.shared.scheduleRefresh() }
+            }
+        }
+
+        func cloudSharingControllerDidStopSharing(_ csc: UICloudSharingController) {
+            Task { @MainActor in FamilySharing.shared.scheduleRefresh() }
+        }
+    }
+}
+
+// MARK: - Settings section
+
+/// Lists every vehicle with its family-sharing state; tapping a row opens the
+/// system sheet to share, manage participants, stop sharing or leave.
+struct FamilySharingSection: View {
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)], predicate: NSPredicate(format: "isArchived == NO"))
+    private var vehicleResults: FetchedResults<Vehicle>
+    private var vehicles: [Vehicle] { Array(vehicleResults) }
+    @State private var vehicleToManage: Vehicle?
+
+    var body: some View {
+        let sharing = FamilySharing.shared
+        Section {
+            if vehicles.isEmpty {
+                Text("Add a vehicle to share it with your family.")
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(vehicles) { vehicle in
+                if sharing.isShared(vehicle) {
+                    Button { vehicleToManage = vehicle } label: { row(for: vehicle, sharing: sharing) }
+                } else {
+                    ShareWithFamilyLink(vehicle: vehicle) { row(for: vehicle, sharing: sharing) }
+                }
+            }
+        } header: {
+            Text("Family Sharing")
+        } footer: {
+            Text("Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live. Everything stays in iCloud; nothing goes through a third party.")
+        }
+        .sheet(item: $vehicleToManage) { vehicle in
+            CloudSharingView(vehicle: vehicle)
+                .ignoresSafeArea()
+        }
+        .onAppear { sharing.scheduleRefresh() }
+    }
+
+    private func row(for vehicle: Vehicle, sharing: FamilySharing) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(vehicle.name).font(.headline).foregroundStyle(.primary)
+                Text(statusText(for: vehicle, sharing: sharing))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Image(systemName: sharing.isShared(vehicle) ? "person.2.fill" : "person.2.badge.plus")
+                .foregroundStyle(sharing.isShared(vehicle) ? Color.accentColor : .secondary)
+        }
+    }
+
+    private func statusText(for vehicle: Vehicle, sharing: FamilySharing) -> String {
+        guard let share = sharing.share(for: vehicle) else { return String(localized: "Not shared") }
+        if let owner = sharing.ownerName(of: vehicle) {
+            return String(localized: "Shared by \(owner)")
+        }
+        let others = sharing.otherParticipantNames(of: share)
+        if others.isEmpty { return String(localized: "Shared, waiting for someone to join") }
+        return String(localized: "Shared with \(others.formatted(.list(type: .and)))")
+    }
+}

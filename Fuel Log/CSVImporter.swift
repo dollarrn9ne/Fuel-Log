@@ -266,7 +266,7 @@ class CSVImporter: ObservableObject {
             let latitude = row.count > 18 ? Double(row[18]) : nil
             let longitude = row.count > 19 ? Double(row[19]) : nil
             let hasValidCoordinates = latitude.map { abs($0) <= 90 } == true && longitude.map { abs($0) <= 180 } == true
-            let loc: GasLocation? = locStr.isEmpty ? nil : resolveLocation(name: locStr, latitude: hasValidCoordinates ? latitude ?? 0 : 0, longitude: hasValidCoordinates ? longitude ?? 0 : 0, cache: &existingLocations, modelContext: modelContext)
+            let loc: GasLocation? = locStr.isEmpty ? nil : resolveLocation(name: locStr, latitude: hasValidCoordinates ? latitude ?? 0 : 0, longitude: hasValidCoordinates ? longitude ?? 0 : 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle)
 
             if recordType == "Fuel" {
                 let components = detailsStr.components(separatedBy: " ")
@@ -320,8 +320,10 @@ class CSVImporter: ObservableObject {
     /// to insert unconditionally, which left duplicate "Test Station"-style
     /// rows that then showed up as literal duplicate entries in the app's
     /// location-suggestion lists.
-    private func resolveLocation(name: String, latitude: Double, longitude: Double, cache: inout [GasLocation], modelContext: NSManagedObjectContext) -> GasLocation {
-        if let existing = GasLocation.matching(name: name, latitude: latitude, longitude: longitude, in: cache) {
+    private func resolveLocation(name: String, latitude: Double, longitude: Double, cache: inout [GasLocation], modelContext: NSManagedObjectContext, vehicle: Vehicle) -> GasLocation {
+        // Only stations in the vehicle's share zone; see FamilySharing.
+        let candidates = FamilySharing.shared.compatibleLocations(for: vehicle, from: cache)
+        if let existing = GasLocation.matching(name: name, latitude: latitude, longitude: longitude, in: candidates) {
             // A name-only record from an earlier import gains its position once a
             // file that has one comes along.
             if !existing.hasCoordinates, latitude != 0 || longitude != 0 {
@@ -331,7 +333,7 @@ class CSVImporter: ObservableObject {
             return existing
         }
         let loc = GasLocation(name: name, latitude: latitude, longitude: longitude)
-        modelContext.insert(loc)
+        modelContext.insert(loc, alongside: vehicle)
         cache.append(loc)
         return loc
     }
@@ -429,7 +431,7 @@ class CSVImporter: ObservableObject {
             let brandName = field(row, brandCol).trimmingCharacters(in: .whitespacesAndNewlines)
             var loc: GasLocation? = nil
             if !brandName.isEmpty {
-                loc = resolveLocation(name: brandName, latitude: Double(field(row, latCol)) ?? 0, longitude: Double(field(row, lonCol)) ?? 0, cache: &existingLocations, modelContext: modelContext)
+                loc = resolveLocation(name: brandName, latitude: Double(field(row, latCol)) ?? 0, longitude: Double(field(row, lonCol)) ?? 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle)
             }
 
             if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
@@ -526,7 +528,7 @@ class CSVImporter: ObservableObject {
             let cityName = field(row, cityCol).trimmingCharacters(in: .whitespacesAndNewlines)
             var loc: GasLocation? = nil
             if !cityName.isEmpty {
-                loc = resolveLocation(name: cityName, latitude: Double(field(row, latCol)) ?? 0, longitude: Double(field(row, lonCol)) ?? 0, cache: &existingLocations, modelContext: modelContext)
+                loc = resolveLocation(name: cityName, latitude: Double(field(row, latCol)) ?? 0, longitude: Double(field(row, lonCol)) ?? 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle)
             }
             let notes = field(row, notesCol)
             if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
@@ -576,7 +578,7 @@ class CSVImporter: ObservableObject {
             let stationName = field(row, stationCol).trimmingCharacters(in: .whitespacesAndNewlines)
             var loc: GasLocation? = nil
             if !stationName.isEmpty {
-                loc = resolveLocation(name: stationName, latitude: 0, longitude: 0, cache: &existingLocations, modelContext: modelContext)
+                loc = resolveLocation(name: stationName, latitude: 0, longitude: 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle)
             }
             let notes = field(row, notesCol)
             if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
@@ -708,7 +710,7 @@ class CSVImporter: ObservableObject {
                 let vol = Double(row[3]) ?? 0
                 let date = parseFlexibleDate(row[2]) ?? Date()
                 let locStr = row.count > 9 ? row[9] : ""
-                let loc: GasLocation? = locStr.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : resolveLocation(name: locStr, latitude: Double(row.count > 10 ? row[10] : "") ?? 0, longitude: Double(row.count > 11 ? row[11] : "") ?? 0, cache: &existingLocations, modelContext: modelContext)
+                let loc: GasLocation? = locStr.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : resolveLocation(name: locStr, latitude: Double(row.count > 10 ? row[10] : "") ?? 0, longitude: Double(row.count > 11 ? row[11] : "") ?? 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle)
 
                 if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
                     modelContext.insert(FillUp(date: date, odometer: Double(row[0]), volume: vol, pricePerUnit: Double(row[5]) ?? 0, isFullTank: (row.count > 7 ? row[7] : "") != "1", notes: row.count > 8 ? row[8] : "", unit: vehicle.fuelUnit, vehicle: vehicle, location: loc), alongside: vehicle)
@@ -717,7 +719,7 @@ class CSVImporter: ObservableObject {
                 let cost = Double(row[3]) ?? 0
                 let date = parseFlexibleDate(row[1]) ?? Date()
                 let locStr = row[5]
-                let loc: GasLocation? = locStr.isEmpty ? nil : resolveLocation(name: locStr, latitude: Double(row.count > 15 ? row[15] : "") ?? 0, longitude: Double(row.count > 16 ? row[16] : "") ?? 0, cache: &existingLocations, modelContext: modelContext)
+                let loc: GasLocation? = locStr.isEmpty ? nil : resolveLocation(name: locStr, latitude: Double(row.count > 15 ? row[15] : "") ?? 0, longitude: Double(row.count > 16 ? row[16] : "") ?? 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle)
                 
                 let lowerDesc = row[0].lowercased()
                 let type: ServiceType

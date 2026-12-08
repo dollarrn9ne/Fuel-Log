@@ -880,10 +880,11 @@ struct AddFillUpView: View {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty || latitude != 0 else { return nil }
         let (lat, lon) = coordinatesForSaving(latitude: latitude, longitude: longitude)
-        let candidates = (try? modelContext.fetch(GasLocation.self)) ?? []
+        // Only stations in the vehicle's share zone; see FamilySharing.
+        let candidates = FamilySharing.shared.compatibleLocations(for: vehicle, from: (try? modelContext.fetch(GasLocation.self)) ?? [])
         if let existing = GasLocation.matching(name: trimmed, latitude: lat, longitude: lon, in: candidates) { return existing }
         let loc = GasLocation(name: trimmed, latitude: lat, longitude: lon)
-        modelContext.insert(loc)
+        modelContext.insert(loc, alongside: vehicle)
         return loc
     }
 

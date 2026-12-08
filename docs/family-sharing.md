@@ -113,16 +113,25 @@ widget target is untouched.
 
 ### UI
 
-- Vehicle menu → "Share with Family…" → `UICloudSharingController` with the
-  `share(_:to:)` preparation handler (owner); same controller later to manage
-  participants or stop sharing. A `fetchShares(matching:)` lookup drives the
-  menu item's title and a small "shared" badge on the vehicle.
+- Vehicle menu → "Share with Family…" is a `ShareLink` whose item is a
+  `CKShareTransferRepresentation` (`VehicleShareTransfer`); the system share
+  sheet creates the share through `FamilySharing.makeShare` when a recipient
+  is picked. (`UICloudSharingController(preparationHandler:)` is deprecated
+  since iOS 17.) Once shared, the menu item becomes "Family Sharing…" (owner)
+  or "Shared by <name>" (participant) and opens
+  `UICloudSharingController(share:container:)` to manage participants, change
+  permissions, stop sharing or leave. `fetchShares(matching:)` over all
+  vehicles, stations and categories (refreshed on remote-change
+  notifications) drives the labels and the zone filters.
 - Accepting: `SceneDelegate.windowScene(_:userDidAcceptCloudKitShareWith:)` →
   `acceptShareInvitations(from:into: sharedStore)`; the vehicle then appears
   through the normal fetch requests.
 - `Info.plist` gains `CKSharingSupported = true`.
-- Settings → Sharing gets a "Shared with Family" section listing shared
-  vehicles, owner/participant role, and a Leave action for participants.
+- Settings → Shared Vehicles starts with a "Family Sharing" section listing
+  every vehicle with its state (not shared / shared with … / shared by …);
+  rows share or manage exactly like the menu.
+- Read-only participants: the Fuel and Service buttons are disabled when
+  `canUpdateRecord(forManagedObjectWith:)` says no.
 
 ## Phases
 
@@ -130,7 +139,7 @@ widget target is untouched.
 |---|---|---|
 | 1 | Programmatic model, persistence stack, parity tests, this doc | done 2026-12-07 (not wired into the app) |
 | 2 | Port models to `NSManagedObject`; swap the app, App Clip, tests, intents, assistant, backup/CSV, widget-snapshot updater to the Core Data stack; app behaves identically; verify Prius data on the simulator | done 2026-12-07 (simulator: dashboard, 177 logs, trips, share link all load; Duo not yet run) |
-| 3 | Sharing: shared store, share/accept/manage/stop, cloning of locations & categories, store assignment, permission gating, Settings section, What's New entry | |
+| 3 | Sharing: shared store, share/accept/manage/stop, cloning of locations & categories, store assignment, permission gating, Settings section, What's New entry | code complete 2026-12-07 (`FamilySharing.swift`); untested against CloudKit, no What's New entry or translations yet |
 | 4 | Real-device test: owner on the Duo, participant on a simulator or device signed into a **different** Apple ID; TestFlight for a family member | |
 
 Phase 2 is the big one; it is mechanical but touches ~30 files and should be

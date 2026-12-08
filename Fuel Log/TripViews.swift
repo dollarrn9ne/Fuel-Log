@@ -365,7 +365,7 @@ struct AddTripView: View {
             Section("Trip Identity") {
                 FormTextField(title: "Trip Name", placeholder: "e.g., Roadtrip", text: $name)
                 Picker("Vehicle", selection: $selectedVehicle) { Text("Select a Vehicle").tag(Vehicle?.none); ForEach(allVehicles) { v in Text(v.name).tag(v as Vehicle?) } }
-                Picker("Category", selection: $selectedCategory) { Text("None").tag(TripCategory?.none); ForEach(categories) { c in Text(c.name).tag(c as TripCategory?) } }
+                Picker("Category", selection: $selectedCategory) { Text("None").tag(TripCategory?.none); ForEach(FamilySharing.shared.compatibleCategories(for: selectedVehicle, from: categories)) { c in Text(c.name).tag(c as TripCategory?) } }
             }
             Section("Date & Time") { DatePicker("Start Date", selection: $startDate); DatePicker("End Date", selection: $endDate) }
             Section("Distance Tracking (Optional)") {
