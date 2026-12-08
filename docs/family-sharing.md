@@ -31,7 +31,11 @@ database. No third-party server is involved.
   in the on-disk `default.store` metadata, and
   `isConfiguration(withName:compatibleWithStoreMetadata:)` is `true`.
 - The hand-written `FuelLogManagedObjectModel` reproduces those hashes, so the
-  store opens with Core Data with migration disabled.
+  store opens with Core Data with migration disabled. A copy of the live store
+  read back through Core Data: 1 vehicle (Prius Prime 2.0), 167 fill-ups,
+  12 services, 1 trip, 79 locations, 3 trip categories, 1 share token. The
+  counts are saved as a `store-counts.txt` attachment on
+  `liveStoreOpensWithoutMigration()` in the test result bundle.
 - SwiftData's store is a plain Core Data SQLite store (history tracking on, no
   SwiftData-specific metadata), and CloudKit record types are already the
   `CD_<Entity>` types Core Data mirroring uses. No CloudKit schema change is

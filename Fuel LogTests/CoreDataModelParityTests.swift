@@ -78,7 +78,7 @@ struct CoreDataModelParityTests {
         for name in FuelLogManagedObjectModel.shared.entitiesByName.keys.sorted() {
             counts[name] = try context.count(for: NSFetchRequest<NSManagedObject>(entityName: name))
         }
-        print("Store object counts: \(counts)")
+        var report = counts.sorted(by: { $0.key < $1.key }).map { "\($0.key): \($0.value)" }
 
         // Read a vehicle back through Core Data to be sure attributes decode.
         let vehicles = try context.fetch(NSFetchRequest<NSManagedObject>(entityName: FuelLogManagedObjectModel.vehicleEntityName))
@@ -86,8 +86,12 @@ struct CoreDataModelParityTests {
             #expect(vehicle.value(forKey: "id") is UUID)
             #expect(vehicle.value(forKey: "name") is String)
             let fillUps = vehicle.value(forKey: "fillUps") as? Set<NSManagedObject> ?? []
-            print("Vehicle \(vehicle.value(forKey: "name") ?? "?"): \(fillUps.count) fill-ups")
+            let services = vehicle.value(forKey: "services") as? Set<NSManagedObject> ?? []
+            let trips = vehicle.value(forKey: "trips") as? Set<NSManagedObject> ?? []
+            report.append("Vehicle \(vehicle.value(forKey: "name") ?? "?"): \(fillUps.count) fill-ups, \(services.count) services, \(trips.count) trips")
         }
+        // Swift Testing does not forward print() to xcodebuild; the result bundle keeps attachments.
+        Attachment.record(report.joined(separator: "\n"), named: "store-counts.txt")
     }
 
     @Test("An in-memory stack loads and round-trips an insert")
