@@ -1000,6 +1000,8 @@ struct SharedLinksView: View {
     private var vehicles: [Vehicle] { Array(vehiclesResults) }
 
     @State private var shareItem: VehicleShareItem?
+    /// The share-link list under Check Now, collapsed by default.
+    @State private var showingLinks = false
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
     var body: some View {
@@ -1042,32 +1044,43 @@ struct SharedLinksView: View {
                         }
                     }
                     .disabled(importer.isChecking)
+                    // The links themselves fold away under Check Now (requested
+                    // 2026-12-07): with several links the list of identical
+                    // vehicle names read as clutter in its own card.
+                    DisclosureGroup(isExpanded: $showingLinks) {
+                        ForEach(tokens) { token in
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(token.vehicleName.isEmpty ? String(localized: "Vehicle") : token.vehicleName)
+                                    .font(.headline)
+                                Text("Shared \(token.createdAt.formatted(date: .abbreviated, time: .shortened))")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button(role: .destructive) { revoke(token) } label: {
+                                    Label("Revoke", systemImage: "xmark.circle")
+                                }
+                                Button { reshare(token) } label: {
+                                    Label("Link", systemImage: "square.and.arrow.up")
+                                }
+                                .tint(.blue)
+                            }
+                        }
+                        Text("Revoking stops importing fill-ups from that link and turns off its notifications. Swipe left on a link to revoke or re-share it.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    } label: {
+                        HStack {
+                            Text("Shared Links")
+                            Spacer()
+                            Text(tokens.count, format: .number)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 } header: {
                     Text("Borrower Fill-Ups")
                 } footer: {
                     Text("Fuel Log checks for new fill-ups when it opens, every 20 seconds while open, and when a borrower submits one. With Review Before Adding on, each one waits for you to accept it; off, it goes straight into the log.")
-                }
-                Section {
-                    ForEach(tokens) { token in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(token.vehicleName.isEmpty ? String(localized: "Vehicle") : token.vehicleName)
-                                .font(.headline)
-                            Text("Shared \(token.createdAt.formatted(date: .abbreviated, time: .shortened))")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button(role: .destructive) { revoke(token) } label: {
-                                Label("Revoke", systemImage: "xmark.circle")
-                            }
-                            Button { reshare(token) } label: {
-                                Label("Link", systemImage: "square.and.arrow.up")
-                            }
-                            .tint(.blue)
-                        }
-                    }
-                } footer: {
-                    Text("Revoking stops importing fill-ups from that link and turns off its notifications. Swipe left on a link to revoke or re-share it.")
                 }
             }
         }
