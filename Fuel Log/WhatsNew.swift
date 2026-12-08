@@ -44,6 +44,10 @@ enum ReleaseNotes {
 
     /// Newest first.
     static let all: [ReleaseNote] = [
+        ReleaseNote(version: "2027.1.1", year: 2027, month: 1, day: 1, items: [
+            ReleaseNoteItem(icon: "person.2.fill", color: .blue, title: String(localized: "Family Sharing"), detail: String(localized: "Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live, and nothing leaves iCloud. Start from the vehicle menu or Settings › Shared Vehicles; the owner can make it read-only, stop sharing, or add more cars to the same share.")),
+            ReleaseNoteItem(icon: "link", color: .green, title: String(localized: "Shared Links, Tidied"), detail: String(localized: "Borrower share links now sit under Check Now in Shared Vehicles, out of the way until you need them.")),
+        ]),
         ReleaseNote(version: "2026.12.24", year: 2026, month: 12, day: 6, items: [
             ReleaseNoteItem(icon: "apple.intelligence", color: .indigo, title: String(localized: "Ask Fuel Log"), detail: String(localized: "Ask about your fuel, charging and service history in plain language, like \"How much did I spend on fuel in November?\" Answers come from your own log and stay on your device, with Apple Intelligence.")),
             ReleaseNoteItem(icon: "waveform", color: .pink, title: String(localized: "Siri Knows Your Garage"), detail: String(localized: "Ask Siri how much you spent, your fuel economy, your last fill-up or whether maintenance is due; log a charge by voice, and open a vehicle by name. Siri can find your vehicles even when you describe them loosely.")),
