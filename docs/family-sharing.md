@@ -1,0 +1,146 @@
+# Family Sharing (CKShare) — Design & Migration Plan
+
+Lets the owner share a whole vehicle with another iCloud user who has the full
+app. Both see and edit the same fill-ups, services and trips, live, through
+CloudKit. This is different from [Shared Logging](shared-logging.md), the
+one-way App Clip relay for borrowers, which stays as it is.
+
+Branch: `feature/family-sharing`. Target: feature-complete before 2027-01-01.
+
+## Why Core Data
+
+SwiftData's `ModelConfiguration.CloudKitDatabase` only offers `.private`,
+`.automatic` and `.none` (still true in the iOS 27.2 SDK). CKShare support lives
+in `NSPersistentCloudKitContainer` (`share(_:to:)`, `fetchShares(in:)`,
+`acceptShareInvitations(from:into:)`, a `.shared` database scope). So the
+persistence layer moves from SwiftData to Core Data. The SwiftUI views, the
+model classes' names and computed helpers, the widget snapshot, the Cloudflare
+Worker and the App Clip relay are unchanged.
+
+Nothing leaves the device/iCloud: the stores are the same local SQLite files,
+mirrored to the same private CloudKit container; shared vehicles live in the
+owner's private database and are exposed to participants through the shared
+database. No third-party server is involved.
+
+### Evidence that the store carries over (2026-12-07)
+
+`CoreDataModelParityTests` showed, on a simulator holding the Prius data:
+
+- `NSManagedObjectModel.makeManagedObjectModel(for: FuelLogContainer.sharedSchema)`
+  produces 7 entities whose version hashes equal the `NSStoreModelVersionHashes`
+  in the on-disk `default.store` metadata, and
+  `isConfiguration(withName:compatibleWithStoreMetadata:)` is `true`.
+- The hand-written `FuelLogManagedObjectModel` reproduces those hashes, so the
+  store opens with Core Data with migration disabled.
+- SwiftData's store is a plain Core Data SQLite store (history tracking on, no
+  SwiftData-specific metadata), and CloudKit record types are already the
+  `CD_<Entity>` types Core Data mirroring uses. No CloudKit schema change is
+  needed for the migration itself; sharing uses the built-in `cloudkit.share`
+  type.
+
+The store path is the App Group's `Library/Application Support/default.store`.
+
+## Architecture
+
+```
+FuelLogShared
+  FuelLogManagedObjectModel   programmatic NSManagedObjectModel (one per process)
+  FuelLogPersistence          NSPersistentCloudKitContainer: default.store (.private)
+                              + shared.store (.shared); .localOnly for the App Clip;
+                              .inMemory for tests/previews
+  FuelLogModels               Vehicle, FillUp, … become NSManagedObject subclasses
+                              with the SAME property names, inits and computed helpers
+App
+  @Environment(\.managedObjectContext) var modelContext   (variable name kept)
+  @FetchRequest replaces @Query; NSPredicate replaces #Predicate
+  FuelLogSharing              share / accept / participants / stop (phase 3)
+```
+
+Programmatic model rather than an `.xcdatamodeld`: it is checked against the
+SwiftData-derived model by a unit test, needs no SwiftPM resource handling, and
+future schema changes are a code edit plus a lightweight migration.
+
+### Keeping the call sites
+
+| SwiftData today | Core Data | Notes |
+|---|---|---|
+| `@Environment(\.modelContext) var modelContext` (14) | `@Environment(\.managedObjectContext) var modelContext` | `insert`, `delete`, `save` have the same names on `NSManagedObjectContext`. |
+| `Vehicle(name:…)` then `modelContext.insert(v)` (46) | unchanged | Convenience inits create the object with `insertInto: nil`; `insert` adds it. New children must also be assigned to the parent's store (`context.assign(child, to: parent.objectID.persistentStore)`); a helper `insert(_:alongside:)` does both. |
+| `modelContext.fetch(FetchDescriptor<T>(…))` (21) + `fetchCount` (4) | `modelContext.fetch(T.self, predicate:, sort:)` helper | 12 files. |
+| `@Query(sort: \.name) var vehicles: [Vehicle]` (22) | `@FetchRequest(sortDescriptors:) var vehicles: FetchedResults<Vehicle>` | Wrap in `Array()` where an array is required. |
+| `#Predicate` (3) | `NSPredicate` | |
+| `vehicle.fillUps ?? []`, `fillUps?.append` | unchanged | Relationships are exposed as `[FillUp]?` computed properties over the NSSet storage (`fillUpsSet`). |
+| `@Transient` computed properties | plain computed properties | |
+| views holding `let vehicle: Vehicle` (42) | `@ObservedObject var vehicle: Vehicle` where the view shows live data | SwiftData tracked property reads automatically; Core Data needs `ObservableObject` observation or the row will not refresh. Sweep file by file. |
+| `ModelContainer(for:… isStoredInMemoryOnly:)` (tests, previews, clip preview) | `FuelLogPersistence(mode: .inMemory)` | |
+
+The widget never opens the store (it reads the App Group snapshot), so the
+widget target is untouched.
+
+### Sharing rules
+
+1. **Unit of sharing is a Vehicle.** `share(_:to:)` moves the whole object graph
+   into the share's zone: the vehicle, its fill-ups, services, trips and the
+   `GasLocation`s / `TripCategory`s they point at.
+2. **No cross-share relationships.** A `GasLocation` or `TripCategory` used by
+   a shared vehicle and an unshared one would be a relationship across zones,
+   which `NSPersistentCloudKitContainer` rejects. Before sharing, locations and
+   categories referenced from other vehicles are cloned, and the shared
+   vehicle's records are repointed at the clones. Afterwards, pickers for a
+   vehicle only offer locations/categories already in that vehicle's share
+   (same zone) plus "new".
+3. **New objects go to the vehicle's store.** On a participant's device the
+   shared vehicle lives in `shared.store`; a fill-up inserted without
+   `assign(_:to:)` would land in `default.store` and fail to relate. Every
+   insert of a child object goes through the `insert(_:alongside:)` helper.
+4. **Permissions.** The owner picks read-only or read/write in the system
+   sheet. Editing UI checks `canUpdateRecord(forManagedObjectWith:)` /
+   `canDeleteRecord` and disables itself for read-only participants.
+5. **Lifecycle.** Owner deletes vehicle → gone for everyone. Owner stops
+   sharing → participants lose it. Participant leaves → their shared store
+   copy is deleted by Core Data. Owner's own data never leaves the private
+   database.
+6. **Relay sharing coexists.** `ShareToken` and the App Clip flow are
+   independent; a vehicle can have both.
+
+### UI
+
+- Vehicle menu → "Share with Family…" → `UICloudSharingController` with the
+  `share(_:to:)` preparation handler (owner); same controller later to manage
+  participants or stop sharing. A `fetchShares(matching:)` lookup drives the
+  menu item's title and a small "shared" badge on the vehicle.
+- Accepting: `SceneDelegate.windowScene(_:userDidAcceptCloudKitShareWith:)` →
+  `acceptShareInvitations(from:into: sharedStore)`; the vehicle then appears
+  through the normal fetch requests.
+- `Info.plist` gains `CKSharingSupported = true`.
+- Settings → Sharing gets a "Shared with Family" section listing shared
+  vehicles, owner/participant role, and a Leave action for participants.
+
+## Phases
+
+| # | Work | Status |
+|---|---|---|
+| 1 | Programmatic model, persistence stack, parity tests, this doc | done 2026-12-07 (not wired into the app) |
+| 2 | Port models to `NSManagedObject`; swap the app, App Clip, tests, intents, assistant, backup/CSV, widget-snapshot updater to the Core Data stack; app behaves identically; verify Prius data on the simulator | |
+| 3 | Sharing: shared store, share/accept/manage/stop, cloning of locations & categories, store assignment, permission gating, Settings section, What's New entry | |
+| 4 | Real-device test: owner on the Duo, participant on a simulator or device signed into a **different** Apple ID; TestFlight for a family member | |
+
+Phase 2 is the big one; it is mechanical but touches ~30 files and should be
+its own session with a clean build and a simulator run before committing.
+
+## Risks & open questions
+
+- **Second Apple ID for testing.** CKShare cannot be exercised with one
+  account. Plan: Duo as owner, a simulator signed into a second iCloud account
+  as participant (`xcrun simctl openurl` with the share URL triggers
+  acceptance). Needs a second Apple ID.
+- **Self-heal.** `FuelLogContainer` wipes a corrupt local store once per
+  install when iCloud is reachable. The same guard rails move to
+  `FuelLogPersistence`.
+- **Observation sweep.** Missing `@ObservedObject` shows up as stale rows, not
+  compile errors; test the dashboard, timeline and charts after edits.
+- **Zone limits.** Each share is a CloudKit zone; fine for a family's handful
+  of cars.
+- **Production schema.** Sharing adds no record fields. If phase 3 ends up
+  adding any attribute, deploy Development → Production before release as for
+  `CD_vin` and `CD_maintenanceSchedulesJSON`.

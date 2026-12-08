@@ -11,6 +11,7 @@
 		7737FFBA301FD8560063C009 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77CC000A3015000000649401 /* FuelLogShared */; };
 		77909FF73058C81E0095D51C /* FuelLogAppClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 77CC00013015000000649401 /* FuelLogAppClip.app */; };
 		77A1D00000000000000000AB /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77A1D00000000000000000AA /* FuelLogShared */; };
+		77F30CA030C4F3E800ED72F1 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77F30CA130C4F3E800ED72F1 /* FuelLogShared */; };
 		77A1D00000000000000000AC /* Fuel Log Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77A1D00000000000000000A4 /* Fuel Log Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -152,6 +153,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				77F30CA030C4F3E800ED72F1 /* FuelLogShared in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -308,6 +310,7 @@
 			);
 			name = "Fuel LogTests";
 			packageProductDependencies = (
+				77F30CA130C4F3E800ED72F1 /* FuelLogShared */,
 			);
 			productName = "Fuel LogTests";
 			productReference = 77F30C9030C4F3E800ED72F0 /* Fuel LogTests.xctest */;
@@ -574,9 +577,9 @@
 		773D39A32F630BD30016115D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -640,9 +643,9 @@
 		773D39A42F630BD30016115D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -891,10 +894,10 @@
 		77F30C9530C4F3E800ED72F0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				DEAD_CODE_STRIPPING = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
@@ -917,10 +920,10 @@
 		77F30C9630C4F3E800ED72F0 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				DEAD_CODE_STRIPPING = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
@@ -1018,6 +1021,11 @@
 			productName = FuelLogShared;
 		};
 		77CC000A3015000000649401 /* FuelLogShared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 770A3EC4301434EB009C9ABC /* XCLocalSwiftPackageReference "FuelLogShared" */;
+			productName = FuelLogShared;
+		};
+		77F30CA130C4F3E800ED72F1 /* FuelLogShared */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 770A3EC4301434EB009C9ABC /* XCLocalSwiftPackageReference "FuelLogShared" */;
 			productName = FuelLogShared;

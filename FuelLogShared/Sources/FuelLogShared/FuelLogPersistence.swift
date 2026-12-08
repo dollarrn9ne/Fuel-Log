@@ -1,0 +1,113 @@
+import CoreData
+import CloudKit
+import Foundation
+
+/// The Core Data stack that replaces `FuelLogContainer` (SwiftData) so the app
+/// can use `NSPersistentCloudKitContainer` sharing. Not wired into the app yet;
+/// see docs/family-sharing.md for the phased plan.
+///
+/// Two stores live in the App Group container, both mirrored to the same
+/// CloudKit container:
+/// - `default.store` – the private database. This is the exact file SwiftData
+///   has been writing since 1.0, opened in place with no migration.
+/// - `shared.store` – the shared database, holding vehicles other people have
+///   shared with this user. Created on first launch of the sharing build.
+public final class FuelLogPersistence {
+    public enum Mode {
+        /// Private + shared stores mirrored to CloudKit (the app).
+        case cloud
+        /// Private store on disk, no CloudKit (the App Clip, which only has the
+        /// anonymous CloudKit entitlement and relays through the Worker).
+        case localOnly
+        /// Throwaway in-memory store (tests and previews).
+        case inMemory
+    }
+
+    public static let appGroupIdentifier = "group.com.motosung.fuellog"
+
+    /// Where SwiftData put the store: with one app group in the entitlements it
+    /// chose that group's `Library/Application Support/default.store`.
+    public static var privateStoreURL: URL {
+        applicationSupportURL.appendingPathComponent("default.store")
+    }
+
+    public static var sharedStoreURL: URL {
+        applicationSupportURL.appendingPathComponent("shared.store")
+    }
+
+    private static var applicationSupportURL: URL {
+        let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier)
+            ?? FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
+        let url = base.appendingPathComponent("Library/Application Support", isDirectory: true)
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }
+
+    public let container: NSPersistentCloudKitContainer
+    public let mode: Mode
+    public private(set) var privateStore: NSPersistentStore?
+    public private(set) var sharedStore: NSPersistentStore?
+
+    public var viewContext: NSManagedObjectContext { container.viewContext }
+
+    /// Builds and loads the stack. Throws if any store fails to load; the
+    /// caller decides whether to self-heal (see `FuelLogContainer` for the
+    /// rules that have protected users' data so far).
+    public init(mode: Mode, containerIdentifier: String = SharedLogging.cloudKitContainerIdentifier) throws {
+        self.mode = mode
+        container = NSPersistentCloudKitContainer(name: "FuelLog", managedObjectModel: FuelLogManagedObjectModel.shared)
+
+        let privateDescription: NSPersistentStoreDescription
+        switch mode {
+        case .inMemory:
+            privateDescription = NSPersistentStoreDescription(url: URL(fileURLWithPath: "/dev/null"))
+        case .localOnly, .cloud:
+            privateDescription = NSPersistentStoreDescription(url: Self.privateStoreURL)
+        }
+        privateDescription.configuration = FuelLogManagedObjectModel.defaultConfigurationName
+        privateDescription.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+        privateDescription.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
+        privateDescription.shouldMigrateStoreAutomatically = true
+        privateDescription.shouldInferMappingModelAutomatically = true
+
+        var descriptions = [privateDescription]
+
+        if mode == .cloud {
+            let privateOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: containerIdentifier)
+            privateOptions.databaseScope = .private
+            privateDescription.cloudKitContainerOptions = privateOptions
+
+            let sharedDescription = NSPersistentStoreDescription(url: Self.sharedStoreURL)
+            sharedDescription.configuration = FuelLogManagedObjectModel.defaultConfigurationName
+            sharedDescription.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+            sharedDescription.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
+            let sharedOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: containerIdentifier)
+            sharedOptions.databaseScope = .shared
+            sharedDescription.cloudKitContainerOptions = sharedOptions
+            descriptions.append(sharedDescription)
+        }
+
+        container.persistentStoreDescriptions = descriptions
+
+        var loadError: Error?
+        container.loadPersistentStores { description, error in
+            if let error { loadError = error }
+        }
+        if let loadError { throw loadError }
+
+        for store in container.persistentStoreCoordinator.persistentStores {
+            if store.url == Self.sharedStoreURL { sharedStore = store } else { privateStore = store }
+        }
+
+        viewContext.automaticallyMergesChangesFromParent = true
+        viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        viewContext.name = "FuelLog.viewContext"
+    }
+
+    /// Owner- or participant-side: the store an object lives in, so new related
+    /// objects can be put in the same one (Core Data cannot relate objects in
+    /// different stores).
+    public func store(for object: NSManagedObject) -> NSPersistentStore? {
+        object.objectID.persistentStore
+    }
+}
