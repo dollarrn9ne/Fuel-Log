@@ -4,6 +4,15 @@
     "${action} charging in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${action} الشحن في ${applicationName}",
+              "${action} جلسة شحن في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -76,6 +85,16 @@
     "Ask ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "اسأل ${applicationName}",
+              "اسأل ${applicationName} سؤالًا",
+              "اسأل في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -150,6 +169,12 @@
     "How much did I spend on fuel in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "كم أنفقت على الوقود في ${applicationName}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -216,6 +241,12 @@
     "Log a charge in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "سجّل شحنة في ${applicationName}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -279,6 +310,16 @@
     "Log fuel in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "سجّل وقودًا في ${applicationName}",
+              "سجّل تعبئة وقود في ${applicationName}",
+              "أضف تعبئة وقود إلى ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "needs_review",
@@ -360,6 +401,16 @@
     "Log service in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "سجّل صيانة في ${applicationName}",
+              "أضف صيانة إلى ${applicationName}",
+              "سجّل تغيير الزيت في ${applicationName}"
+            ]
+          }
+        },
         "de" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -435,6 +486,12 @@
     "Open ${target} in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "افتح ${target} في ${applicationName}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -495,6 +552,12 @@
     "What's my fuel economy in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ما معدل استهلاك الوقود لدي في ${applicationName}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -558,6 +621,12 @@
     "What's my odometer in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ما قراءة عداد المسافة لدي في ${applicationName}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -621,6 +690,12 @@
     "When did I last fill up in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "متى كانت آخر مرة عبّأت فيها الوقود في ${applicationName}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
