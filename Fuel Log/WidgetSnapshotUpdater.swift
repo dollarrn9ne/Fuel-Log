@@ -1,5 +1,5 @@
 import Foundation
-import SwiftData
+import CoreData
 import WidgetKit
 import FuelLogShared
 
@@ -8,8 +8,8 @@ import FuelLogShared
 /// Computes a lightweight snapshot of vehicle data and writes it to the shared
 /// App Group UserDefaults so widgets can render without touching SwiftData/CloudKit.
 enum WidgetSnapshotUpdater {
-    static func update(from context: ModelContext, lastSelectedVehicleID: String) {
-        let vehicles = (try? context.fetch(FetchDescriptor<Vehicle>())) ?? []
+    static func update(from context: NSManagedObjectContext, lastSelectedVehicleID: String) {
+        let vehicles = (try? context.fetch(Vehicle.self)) ?? []
         let mapped = vehicles.filter { !$0.isArchived }.map { makeVehicle($0) }
         let selectedID = UUID(uuidString: lastSelectedVehicleID) ?? mapped.first?.id
         let snapshot = FuelLogWidgetSnapshot(lastSelectedVehicleID: selectedID, vehicles: mapped)

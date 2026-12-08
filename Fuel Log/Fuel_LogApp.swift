@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Combine
 import CloudKit
 @preconcurrency import UserNotifications
@@ -302,7 +302,7 @@ final class SharedLoggingImporter {
         return ck.localizedDescription
     }
 
-    private var container: ModelContainer?
+    private var persistence: FuelLogPersistence?
     private let database = CKContainer(identifier: SharedLogging.cloudKitContainerIdentifier).publicCloudDatabase
     private let importedIDsKey = "importedSubmissionIDs"
 
@@ -310,8 +310,8 @@ final class SharedLoggingImporter {
         UserDefaults(suiteName: FuelLogWidgetSnapshot.appGroupIdentifier)
     }
 
-    func configure(container: ModelContainer) {
-        self.container = container
+    func configure(persistence: FuelLogPersistence) {
+        self.persistence = persistence
     }
 
     // MARK: Push subscriptions (Phase 3)
@@ -342,16 +342,16 @@ final class SharedLoggingImporter {
 
     /// Fetches and imports any pending submissions for the owner's active tokens.
     func importNow() async {
-        guard let container else {
-            sharedImportLog.error("importNow: container not configured")
+        guard let persistence else {
+            sharedImportLog.error("importNow: persistence not configured")
             return
         }
         guard !isChecking else { return }
         isChecking = true
         defer { isChecking = false }
-        let context = ModelContext(container)
+        let context = persistence.viewContext
 
-        let activeTokens = ((try? context.fetch(FetchDescriptor<ShareToken>())) ?? []).filter { $0.isActive }
+        let activeTokens = ((try? context.fetch(ShareToken.self)) ?? []).filter { $0.isActive }
         sharedImportLog.log("importNow: \(activeTokens.count) active token(s)")
         guard !activeTokens.isEmpty else { return }
 
@@ -391,13 +391,13 @@ final class SharedLoggingImporter {
             return
         }
 
-        let vehicles = (try? context.fetch(FetchDescriptor<Vehicle>())) ?? []
+        let vehicles = (try? context.fetch(Vehicle.self)) ?? []
         var vehiclesByID: [UUID: Vehicle] = [:]
         for vehicle in vehicles { vehiclesByID[vehicle.id] = vehicle }
         // Existing stations, so a borrower's stop reuses the owner's pin for
         // the same forecourt instead of adding a duplicate (same rule as the
         // Log Fuel form).
-        var stations = (try? context.fetch(FetchDescriptor<GasLocation>())) ?? []
+        var stations = (try? context.fetch(GasLocation.self)) ?? []
 
         var imported = Set(sharedDefaults?.stringArray(forKey: importedIDsKey) ?? [])
         var recordsToDelete: [CKRecord.ID] = []
@@ -474,7 +474,7 @@ final class SharedLoggingImporter {
     /// Turns a borrower's submission into a fill-up on the owner's vehicle:
     /// grade, station (reusing an existing pin for the same forecourt, the
     /// Log Fuel form's rule) and a "Logged by" line at the top of the notes.
-    private func apply(_ payload: FuelSubmissionPayload, to vehicle: Vehicle, in context: ModelContext, stations: inout [GasLocation]) {
+    private func apply(_ payload: FuelSubmissionPayload, to vehicle: Vehicle, in context: NSManagedObjectContext, stations: inout [GasLocation]) {
         var location: GasLocation? = nil
         let station = payload.locationName.trimmingCharacters(in: .whitespacesAndNewlines)
         let lat = payload.hasCoordinates ? (payload.latitude ?? 0) : 0
@@ -507,7 +507,7 @@ final class SharedLoggingImporter {
             vehicle: vehicle,
             location: location
         )
-        context.insert(fill)
+        context.insert(fill, alongside: vehicle)
         if vehicle.fillUps == nil { vehicle.fillUps = [] }
         vehicle.fillUps?.append(fill)
     }
@@ -518,11 +518,11 @@ final class SharedLoggingImporter {
     /// vehicle has since been deleted (the submission is dropped either way).
     @discardableResult
     func accept(_ item: PendingSubmission) -> Bool {
-        guard let container else { return false }
-        let context = ModelContext(container)
+        guard let persistence else { return false }
+        let context = persistence.viewContext
         var applied = false
-        if let vehicle = ((try? context.fetch(FetchDescriptor<Vehicle>())) ?? []).first(where: { $0.id == item.payload.vehicleID }) {
-            var stations = (try? context.fetch(FetchDescriptor<GasLocation>())) ?? []
+        if let vehicle = ((try? context.fetch(Vehicle.self)) ?? []).first(where: { $0.id == item.payload.vehicleID }) {
+            var stations = (try? context.fetch(GasLocation.self)) ?? []
             apply(item.payload, to: vehicle, in: context, stations: &stations)
             try? context.save()
             WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
@@ -606,16 +606,16 @@ struct Fuel_LogApp: App {
     /// See ServiceLogging - drops the service menu commands when off.
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
 
-    var modelContainerResult: Result<ModelContainer, Error> = FuelLogContainer.makeContainer()
+    var persistenceResult: Result<FuelLogPersistence, Error> = FuelLogContainer.makePersistence()
 
     var body: some Scene {
         WindowGroup {
-            switch modelContainerResult {
-            case .success(let container):
+            switch persistenceResult {
+            case .success(let persistence):
                 ContentView()
-                    .modelContainer(container)
+                    .environment(\.managedObjectContext, persistence.viewContext)
                     .task {
-                        SharedLoggingImporter.shared.configure(container: container)
+                        SharedLoggingImporter.shared.configure(persistence: persistence)
                         // Background/foreground transitions and push both trigger an
                         // import, but neither fires while the app is continuously in
                         // the foreground (e.g. the owner has Settings open the whole

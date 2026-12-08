@@ -8,7 +8,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Charts
 import CoreLocation
 import MapKit
@@ -28,9 +28,10 @@ import FuelLogShared
 
 // MARK: - Archived Vehicles View
 struct ArchivedVehiclesView: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @Query(sort: \Vehicle.name) private var vehicles: [Vehicle]
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)]) private var vehiclesResults: FetchedResults<Vehicle>
+    private var vehicles: [Vehicle] { Array(vehiclesResults) }
 
     var body: some View {
         NavigationStack {
@@ -45,9 +46,9 @@ struct ArchivedVehiclesView: View {
 }
 
 struct ArchivedVehicleDetailView: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     @State private var eventToView: VehicleEvent?
 
     var timelineEvents: [VehicleEvent] { ((vehicle.fillUps ?? []).map(VehicleEvent.fillUp) + (vehicle.services ?? []).map(VehicleEvent.service)).sorted { $0.date > $1.date } }

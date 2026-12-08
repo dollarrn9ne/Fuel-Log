@@ -8,7 +8,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Charts
 import CoreLocation
 import MapKit
@@ -29,11 +29,14 @@ import FuelLogShared
 // MARK: - Root View
 struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     
-    @Query(sort: \Vehicle.name) private var vehicles: [Vehicle]
-    @Query private var fillUps: [FillUp]
-    @Query private var services: [ServiceRecord]
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)]) private var vehicleResults: FetchedResults<Vehicle>
+    private var vehicles: [Vehicle] { Array(vehicleResults) }
+    @FetchRequest(sortDescriptors: []) private var fillUpResults: FetchedResults<FillUp>
+    private var fillUps: [FillUp] { Array(fillUpResults) }
+    @FetchRequest(sortDescriptors: []) private var serviceResults: FetchedResults<ServiceRecord>
+    private var services: [ServiceRecord] { Array(serviceResults) }
     @AppStorage("lastSelectedVehicleID") private var lastSelectedVehicleID: String = ""
     @AppStorage("appTheme") private var appTheme: AppTheme = .system
     @AppStorage("hasSeenSplash") private var hasSeenSplash: Bool = false
@@ -323,8 +326,7 @@ struct ContentView: View {
         // Skip splash screen
         UserDefaults.standard.set(true, forKey: "hasSeenSplash")
         
-        let descriptor = FetchDescriptor<Vehicle>()
-        let existingCount = (try? modelContext.fetchCount(descriptor)) ?? 0
+        let existingCount = (try? modelContext.count(of: Vehicle.self)) ?? 0
         guard existingCount == 0 else { return }
         
         let vehicle = Vehicle(name: "2024 Toyota RAV4", make: "Toyota", model: "RAV4", year: 2024)
@@ -342,19 +344,19 @@ struct ContentView: View {
         let f2 = FillUp(date: cal.date(byAdding: .day, value: -14, to: now)!, odometer: 15550, volume: 10.8, pricePerUnit: 4.49, isFullTank: true, notes: "Road trip start", unit: .gallons, vehicle: vehicle, location: shell)
         let f3 = FillUp(date: cal.date(byAdding: .day, value: -2, to: now)!, odometer: 15910, volume: 12.1, pricePerUnit: 4.29, isFullTank: true, notes: "", unit: .gallons, vehicle: vehicle, location: costco)
         
-        modelContext.insert(f1)
-        modelContext.insert(f2)
-        modelContext.insert(f3)
+        modelContext.insert(f1, alongside: vehicle)
+        modelContext.insert(f2, alongside: vehicle)
+        modelContext.insert(f3, alongside: vehicle)
         vehicle.fillUps = [f1, f2, f3]
         
         let s1 = ServiceRecord(date: cal.date(byAdding: .day, value: -40, to: now)!, odometer: 14800, type: .oilChange, cost: 89.99, notes: "Synthetic oil change and tire rotation", vehicle: vehicle, location: GasLocation(name: "Toyota Dealership", latitude: 37.3, longitude: -122.0))
-        modelContext.insert(s1)
+        modelContext.insert(s1, alongside: vehicle)
         vehicle.services = [s1]
         
         let cat = TripCategory(name: "Vacation")
         modelContext.insert(cat)
         let t1 = Trip(name: "Weekend Getaway", startDate: cal.date(byAdding: .day, value: -14, to: now)!, endDate: cal.date(byAdding: .day, value: -12, to: now)!, startOdometer: 15550, endOdometer: 15800, category: cat, vehicle: vehicle)
-        modelContext.insert(t1)
+        modelContext.insert(t1, alongside: vehicle)
         vehicle.trips = [t1]
         
         try? modelContext.save()

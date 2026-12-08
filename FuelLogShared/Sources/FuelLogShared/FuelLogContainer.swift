@@ -1,56 +1,48 @@
-import SwiftData
+import CoreData
 import Foundation
 import CloudKit
 
+/// Opens the app's persistence stack once per process, with the same
+/// self-healing rules the SwiftData container had.
 public enum FuelLogContainer {
-    public static let sharedSchema = Schema([
-        Vehicle.self,
-        FillUp.self,
-        ServiceRecord.self,
-        GasLocation.self,
-        Trip.self,
-        TripCategory.self,
-        ShareToken.self
-    ])
-
     private static let wipeAttemptKey = "FuelLogContainer.didAttemptWipe"
 
-    /// One container per process. SwiftData traps (EXC_BREAKPOINT) when a
-    /// second CloudKit-backed container is opened on the same store inside a
-    /// running app, which is exactly what an App Intent, the assistant or a
-    /// widget-snapshot path did when it called `makeContainer()` while the
-    /// app's own container was alive. The widget and App Clip are separate
-    /// processes, so each still gets its own.
+    /// One stack per process. Two CloudKit-mirroring stacks on the same store
+    /// file in one process is never right (and SwiftData trapped on it), so the
+    /// app, its intents, the assistant and the Spotlight indexer all share this
+    /// one. The widget and App Clip are separate processes and get their own.
     private static let cacheLock = NSLock()
-    nonisolated(unsafe) private static var cachedContainer: ModelContainer?
+    nonisolated(unsafe) private static var cached: FuelLogPersistence?
 
-    public static func makeContainer() -> Result<ModelContainer, Error> {
+    /// `.cloud` for the app, `.localOnly` for the App Clip. The first caller's
+    /// mode wins for the process.
+    public static func makePersistence(mode: FuelLogPersistence.Mode = .cloud) -> Result<FuelLogPersistence, Error> {
         cacheLock.lock()
         defer { cacheLock.unlock() }
-        if let cachedContainer { return .success(cachedContainer) }
-        let result = openContainer()
-        if case .success(let container) = result { cachedContainer = container }
+        if let cached { return .success(cached) }
+        let result = open(mode: mode)
+        if case .success(let persistence) = result { cached = persistence }
         return result
     }
 
-    private static func openContainer() -> Result<ModelContainer, Error> {
-        let modelConfiguration = ModelConfiguration(
-            schema: sharedSchema,
-            isStoredInMemoryOnly: false,
-            cloudKitDatabase: .private(SharedLogging.cloudKitContainerIdentifier)
-        )
+    /// The main-queue context of the process-wide stack.
+    public static func viewContext() throws -> NSManagedObjectContext {
+        try makePersistence().get().viewContext
+    }
 
+    private static func open(mode: FuelLogPersistence.Mode) -> Result<FuelLogPersistence, Error> {
         do {
-            let container = try ModelContainer(for: sharedSchema, configurations: [modelConfiguration])
-            return .success(container)
+            return .success(try FuelLogPersistence(mode: mode))
         } catch {
-            print("🚨 SwiftData failed to load. Error: \(error)")
+            print("🚨 Core Data failed to load. Error: \(error)")
 
             // Self-heal ONLY when it is safe to do so:
             // 1. Never wipe more than once per install, so a transient failure
             //    cannot trigger a destructive wipe on every launch.
             // 2. Only wipe if the user is signed into iCloud, so the data can be
             //    restored from the cloud. Otherwise keep the local store intact.
+            guard mode == .cloud else { return .failure(error) }
+
             guard !hasAttemptedWipe() else {
                 print("⚠️ Self-heal skipped: a wipe was already attempted on this install.")
                 return .failure(error)
@@ -66,9 +58,8 @@ public enum FuelLogContainer {
             wipeLocalDatabases()
 
             do {
-                print("🔄 Re-attempting container creation after wipe...")
-                let container = try ModelContainer(for: sharedSchema, configurations: [modelConfiguration])
-                return .success(container)
+                print("🔄 Re-attempting store load after wipe...")
+                return .success(try FuelLogPersistence(mode: mode))
             } catch {
                 print("❌ FAILED AGAIN. Error details: \(error)")
                 return .failure(error)
@@ -99,20 +90,13 @@ public enum FuelLogContainer {
     }
 
     private static func wipeLocalDatabases() {
-        // 1. Wipe the default directory database
-        let url = ModelConfiguration(schema: sharedSchema, isStoredInMemoryOnly: false).url
-        removeStoreFiles(at: url)
-
-        // 2. Wipe the App Group database (just in case Xcode cached it here)
-        let appGroupID = "group.com.motosung.fuellog"
-        if let sharedURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID) {
-            removeStoreFiles(at: sharedURL.appendingPathComponent("FuelLog.sqlite"))
-        }
+        removeStoreFiles(at: FuelLogPersistence.privateStoreURL)
+        removeStoreFiles(at: FuelLogPersistence.sharedStoreURL)
     }
 
     private static func removeStoreFiles(at url: URL) {
         try? FileManager.default.removeItem(at: url)
-        try? FileManager.default.removeItem(at: url.deletingPathExtension().appendingPathExtension("sqlite-wal"))
-        try? FileManager.default.removeItem(at: url.deletingPathExtension().appendingPathExtension("sqlite-shm"))
+        try? FileManager.default.removeItem(at: URL(fileURLWithPath: url.path + "-wal"))
+        try? FileManager.default.removeItem(at: URL(fileURLWithPath: url.path + "-shm"))
     }
 }

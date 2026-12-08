@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import CoreLocation
 import FuelLogShared
 
@@ -42,7 +42,7 @@ final class ClipLocationProvider: NSObject, CLLocationManagerDelegate {
 }
 
 struct AppClipFuelEntryView: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
     /// How this entry is being logged.

@@ -8,7 +8,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Charts
 import CoreLocation
 import MapKit
@@ -84,8 +84,8 @@ struct HingeTracker: ViewModifier {
 struct MainDashboardView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @Environment(\.modelContext) private var modelContext
-    let vehicle: Vehicle
+    @Environment(\.managedObjectContext) private var modelContext
+    @ObservedObject var vehicle: Vehicle
     let allVehicles: [Vehicle]
     let onSelectVehicle: (UUID) -> Void
     let newReportMonth: Date?
@@ -1604,10 +1604,10 @@ struct ActivityView: UIViewControllerRepresentable {
 
 // MARK: - Dashboard Bottom Sheet
 struct DashboardSheetContent: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     let allVehicles: [Vehicle]
     let events: [VehicleEvent]
     let onSelectVehicle: (UUID) -> Void
@@ -2702,7 +2702,7 @@ struct DashboardSheetContent: View {
 }
 
 struct MaintenanceAlertView: View {
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     
     var body: some View {
         HStack {

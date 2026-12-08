@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Charts
 import CoreLocation
 import MapKit
@@ -51,12 +51,14 @@ struct MonthlyReport: Identifiable {
 
 struct MonthlyReportView: View {
     let month: Date
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     var isModal: Bool = false
 
     @Environment(\.dismiss) private var dismiss
-    @Query(sort: \FillUp.date) private var allFillUps: [FillUp]
-    @Query(sort: \ServiceRecord.date) private var allServices: [ServiceRecord]
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "date", ascending: true)]) private var allFillUpsResults: FetchedResults<FillUp>
+    private var allFillUps: [FillUp] { Array(allFillUpsResults) }
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "date", ascending: true)]) private var allServicesResults: FetchedResults<ServiceRecord>
+    private var allServices: [ServiceRecord] { Array(allServicesResults) }
     /// See `ServiceLogging`: off drops the service cost stat and service stops
     /// from this report.
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
@@ -213,9 +215,11 @@ struct MonthlyReportView: View {
 // MARK: - All Monthly Reports
 
 struct MonthlyReportsView: View {
-    let vehicle: Vehicle
-    @Query(sort: \FillUp.date, order: .reverse) private var allFillUps: [FillUp]
-    @Query(sort: \ServiceRecord.date, order: .reverse) private var allServices: [ServiceRecord]
+    @ObservedObject var vehicle: Vehicle
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "date", ascending: false)]) private var allFillUpsResults: FetchedResults<FillUp>
+    private var allFillUps: [FillUp] { Array(allFillUpsResults) }
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "date", ascending: false)]) private var allServicesResults: FetchedResults<ServiceRecord>
+    private var allServices: [ServiceRecord] { Array(allServicesResults) }
 
     private var monthsWithData: [MonthlyReport] {
         var seen = Set<String>()

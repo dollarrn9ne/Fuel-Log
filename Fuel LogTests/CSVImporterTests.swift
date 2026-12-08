@@ -8,7 +8,7 @@
 
 import Testing
 import Foundation
-import SwiftData
+import CoreData
 import FuelLogShared
 @testable import Fuel_Log
 
@@ -32,7 +32,7 @@ struct CSVImporterTests {
         let importer = CSVImporter()
         let added = await importer.performImport(data: Self.fuellySample, source: .fuelly, modelContext: context)
 
-        let vehicles = try context.fetch(FetchDescriptor<Vehicle>())
+        let vehicles = try context.fetch(Vehicle.self)
         #expect(vehicles.count == 1)
         let car = try #require(vehicles.first)
         #expect(car.name == "Prius Prime")
@@ -65,7 +65,7 @@ struct CSVImporterTests {
         Car,2026-06-01,6:30 PM,400,6,4,Full
         """
         _ = await CSVImporter().performImport(data: data, source: .fuelly, modelContext: context)
-        let fills = try context.fetch(FetchDescriptor<FillUp>()).sorted { $0.date < $1.date }
+        let fills = try context.fetch(FillUp.self).sorted { $0.date < $1.date }
         #expect(fills.count == 2)
         let gap = fills[1].date.timeIntervalSince(fills[0].date)
         #expect(abs(gap - 10.5 * 3600) < 60)
@@ -83,6 +83,6 @@ struct CSVImporterTests {
         let context = try TestStore.makeContext()
         let added = await CSVImporter().performImport(data: "foo,bar\n1,2\n", source: .fuelly, modelContext: context)
         #expect(added == 0)
-        #expect(try context.fetchCount(FetchDescriptor<Vehicle>()) == 0)
+        #expect(try context.count(of: Vehicle.self) == 0)
     }
 }

@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import CoreLocation
 import MapKit
 import PhotosUI
@@ -14,11 +14,12 @@ enum FillUpEntryMode: String, CaseIterable, Identifiable {
 }
 
 struct AddFillUpView: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @Query private var previousLocations: [GasLocation]
+    @FetchRequest(sortDescriptors: []) private var previousLocationsResults: FetchedResults<GasLocation>
+    private var previousLocations: [GasLocation] { Array(previousLocationsResults) }
     
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     var editingFillUp: FillUp?
     var entryMode: FillUpEntryMode? = nil
     /// Values from a charging session that just ended (see ChargingSessionCoordinator).
@@ -146,7 +147,7 @@ struct AddFillUpView: View {
         let baseline = plan.tierBaselineKWh ?? 0
         guard let month = Calendar.current.dateInterval(of: .month, for: date) else { return baseline }
         let start = month.start, end = month.end
-        let inMonth = (try? modelContext.fetch(FetchDescriptor<FillUp>(predicate: #Predicate { $0.date >= start && $0.date < end }))) ?? []
+        let inMonth = (try? modelContext.fetch(FillUp.self, predicate: NSPredicate(format: "date >= %@ AND date < %@", start as NSDate, end as NSDate))) ?? []
         let editingID = editingFillUp?.id
         let earlier = inMonth.filter { $0.unit == .kwh && $0.chargerType == .home && $0.date < date && $0.id != editingID }
         return baseline + earlier.map(\.volume).reduce(0, +)
@@ -879,7 +880,7 @@ struct AddFillUpView: View {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty || latitude != 0 else { return nil }
         let (lat, lon) = coordinatesForSaving(latitude: latitude, longitude: longitude)
-        let candidates = (try? modelContext.fetch(FetchDescriptor<GasLocation>())) ?? []
+        let candidates = (try? modelContext.fetch(GasLocation.self)) ?? []
         if let existing = GasLocation.matching(name: trimmed, latitude: lat, longitude: lon, in: candidates) { return existing }
         let loc = GasLocation(name: trimmed, latitude: lat, longitude: lon)
         modelContext.insert(loc)

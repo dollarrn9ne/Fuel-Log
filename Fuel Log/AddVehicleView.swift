@@ -8,7 +8,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Charts
 import CoreLocation
 import MapKit
@@ -104,7 +104,7 @@ extension LocationSuggestion {
 
 @MainActor
 struct AddVehicleView: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     var editingVehicle: Vehicle?
     
@@ -313,7 +313,7 @@ struct AddVehicleView: View {
         let trimmedGradeLabel = customGradeLabel.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalGradeLabel: String? = (defaultGrade == .other && !trimmedGradeLabel.isEmpty) ? trimmedGradeLabel : nil
         
-        let targetVehicle: Vehicle
+        @ObservedObject var targetVehicle: Vehicle
         
         if let v = editingVehicle {
             v.name = finalName; v.make = make; v.model = model; v.year = Int(yearStr); v.fuelType = fuelType; v.odometerUnit = odometerUnit; v.fuelUnit = fuelUnit; v.efficiencyUnit = efficiencyUnit; v.currency = currency; v.maintenanceInterval = Double(maintenanceIntervalStr) ?? 5000.0

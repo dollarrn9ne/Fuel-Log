@@ -1,12 +1,12 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import UniformTypeIdentifiers
 import LocalAuthentication
 import FuelLogShared
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     /// Forces the iPad sidebar layout even though `horizontalSizeClass` reads
     /// `.compact` here. A `.sheet()` presented from a `.phone`-idiom device
@@ -42,7 +42,8 @@ struct SettingsView: View {
     @AppStorage("smartRemindersEnabled") private var smartRemindersEnabled: Bool = false
     @AppStorage("appLockEnabled") private var appLockEnabled: Bool = false
     @AppStorage("liveActivityEnabled") private var liveActivityEnabled: Bool = true
-    @Query private var vehicles: [Vehicle]
+    @FetchRequest(sortDescriptors: []) private var vehiclesResults: FetchedResults<Vehicle>
+    private var vehicles: [Vehicle] { Array(vehiclesResults) }
     @ObservedObject private var syncManager = SyncManager.shared
     
     @State private var selectedEncoding: ExportEncoding = .utf8
@@ -849,15 +850,15 @@ struct SettingsView: View {
             // wiped, the same way SharedLinksView.revoke does, so a borrower's
             // link stops working rather than quietly outliving the vehicle it
             // pointed to.
-            let activeTokens = try modelContext.fetch(FetchDescriptor<ShareToken>())
+            let activeTokens = try modelContext.fetch(ShareToken.self)
             for token in activeTokens {
                 SharedLoggingImporter.shared.removeSubscription(for: token.token)
             }
-            try modelContext.delete(model: Vehicle.self)
-            try modelContext.delete(model: Trip.self)
-            try modelContext.delete(model: TripCategory.self)
-            try modelContext.delete(model: GasLocation.self)
-            try modelContext.delete(model: ShareToken.self)
+            try modelContext.deleteAll(Vehicle.self)
+            try modelContext.deleteAll(Trip.self)
+            try modelContext.deleteAll(TripCategory.self)
+            try modelContext.deleteAll(GasLocation.self)
+            try modelContext.deleteAll(ShareToken.self)
             try modelContext.save()
             lastSelectedVehicleID = ""
             dismiss()
@@ -991,10 +992,12 @@ struct SettingsView: View {
 /// Lists the vehicles the user has shared for logging, and lets them re-share
 /// the link or revoke it (which stops imports and removes its push subscription).
 struct SharedLinksView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(filter: #Predicate<ShareToken> { $0.isActive }, sort: \ShareToken.createdAt, order: .reverse)
-    private var tokens: [ShareToken]
-    @Query private var vehicles: [Vehicle]
+    @Environment(\.managedObjectContext) private var modelContext
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "createdAt", ascending: false)], predicate: NSPredicate(format: "isActive == YES"))
+    private var tokenResults: FetchedResults<ShareToken>
+    private var tokens: [ShareToken] { Array(tokenResults) }
+    @FetchRequest(sortDescriptors: []) private var vehiclesResults: FetchedResults<Vehicle>
+    private var vehicles: [Vehicle] { Array(vehiclesResults) }
 
     @State private var shareItem: VehicleShareItem?
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }

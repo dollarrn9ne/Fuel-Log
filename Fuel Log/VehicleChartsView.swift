@@ -5,7 +5,7 @@ import FuelLogShared
 struct VehicleChartsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     /// Duo's left pane of Split View: the close button there is the same X icon
     /// the right pane gets (in the reserved trailing column), instead of the text
     /// "Close", kept at the leading edge where this pane's other controls are.

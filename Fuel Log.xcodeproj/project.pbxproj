@@ -11,8 +11,8 @@
 		7737FFBA301FD8560063C009 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77CC000A3015000000649401 /* FuelLogShared */; };
 		77909FF73058C81E0095D51C /* FuelLogAppClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 77CC00013015000000649401 /* FuelLogAppClip.app */; };
 		77A1D00000000000000000AB /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77A1D00000000000000000AA /* FuelLogShared */; };
-		77F30CA030C4F3E800ED72F1 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77F30CA130C4F3E800ED72F1 /* FuelLogShared */; };
 		77A1D00000000000000000AC /* Fuel Log Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77A1D00000000000000000A4 /* Fuel Log Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		77F30CA030C4F3E800ED72F1 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77F30CA130C4F3E800ED72F1 /* FuelLogShared */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */

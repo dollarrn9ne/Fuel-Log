@@ -10,7 +10,7 @@
 //
 
 import Foundation
-import SwiftData
+import CoreData
 import FoundationModels
 import FuelLogShared
 
@@ -240,8 +240,8 @@ struct AssistantGarage {
     let selected: Vehicle?
 
     static func load() throws -> AssistantGarage {
-        let context = try FuelLogContainer.makeContainer().get().mainContext
-        let vehicles = try context.fetch(FetchDescriptor<Vehicle>())
+        let context = try FuelLogContainer.viewContext()
+        let vehicles = try context.fetch(Vehicle.self)
             .filter { !$0.isArchived }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         let selectedID = UUID(uuidString: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
@@ -304,7 +304,7 @@ struct VehiclesTool: Tool {
             guard !garage.vehicles.isEmpty else { return AssistantGarage.emptyGarage }
             let needle = arguments.vehicle.trimmingCharacters(in: .whitespacesAndNewlines)
             let targets = needle.isEmpty ? garage.vehicles : [garage.vehicle(named: needle)].compactMap { $0 }
-            let archived = (try? FuelLogContainer.makeContainer().get().mainContext.fetch(FetchDescriptor<Vehicle>()).filter(\.isArchived).count) ?? 0
+            let archived = (try? FuelLogContainer.viewContext().fetch(Vehicle.self).filter(\.isArchived).count) ?? 0
             var blocks = targets.map { describe($0, isShown: $0.id == garage.selected?.id) }
             if archived > 0 { blocks.append("Plus \(archived) archived vehicle(s) not shown.") }
             return blocks.joined(separator: "\n\n")
@@ -545,8 +545,8 @@ struct TripsTool: Tool {
     func call(arguments: Arguments) async throws -> String {
         try await MainActor.run {
             let garage = try AssistantGarage.load()
-            let context = try FuelLogContainer.makeContainer().get().mainContext
-            let allTrips = try context.fetch(FetchDescriptor<Trip>())
+            let context = try FuelLogContainer.viewContext()
+            let allTrips = try context.fetch(Trip.self)
             var trips = allTrips
             let needle = arguments.vehicle.trimmingCharacters(in: .whitespacesAndNewlines)
             if !needle.isEmpty, let vehicle = garage.vehicle(named: needle) {
@@ -561,8 +561,8 @@ struct TripsTool: Tool {
 
             // Same relevance rule as the trip screen: the vehicle's fill-ups and
             // services between the trip's dates (and odometer range when set).
-            let fillUps = try context.fetch(FetchDescriptor<FillUp>())
-            let services = try context.fetch(FetchDescriptor<ServiceRecord>())
+            let fillUps = try context.fetch(FillUp.self)
+            let services = try context.fetch(ServiceRecord.self)
             struct TripFacts { var cost = 0.0; var fuelVolume = 0.0; var odometers: [Double] = []; var dates: [Date] = []; var entries = 0 }
             func facts(of trip: Trip) -> TripFacts {
                 var f = TripFacts()
@@ -802,8 +802,8 @@ struct AppInfoTool: Tool {
                 }
             }
             if arguments.topic == .all || arguments.topic == .sharing {
-                let context = try FuelLogContainer.makeContainer().get().mainContext
-                let shares = try context.fetch(FetchDescriptor<ShareToken>()).filter(\.isActive)
+                let context = try FuelLogContainer.viewContext()
+                let shares = try context.fetch(ShareToken.self).filter(\.isActive)
                 let pending = SharedLoggingImporter.shared.pending
                 var text = shares.isEmpty ? "No active share links." : "Active share links: " + shares.map { "\($0.vehicleName.isEmpty ? "vehicle" : $0.vehicleName) (shared \(ToolText.day($0.createdAt)))" }.joined(separator: "; ") + "."
                 if !pending.isEmpty {

@@ -1,17 +1,19 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import FuelLogShared
 
 @main
 struct FuelLogAppClipApp: App {
-    var modelContainerResult: Result<ModelContainer, Error> = FuelLogContainer.makeContainer()
+    /// Local store only: the clip has no iCloud account access and relays
+    /// fill-ups through the Worker instead.
+    var persistenceResult: Result<FuelLogPersistence, Error> = FuelLogContainer.makePersistence(mode: .localOnly)
 
     var body: some Scene {
         WindowGroup {
-            switch modelContainerResult {
-            case .success(let container):
+            switch persistenceResult {
+            case .success(let persistence):
                 AppClipRootView()
-                    .modelContainer(container)
+                    .environment(\.managedObjectContext, persistence.viewContext)
             case .failure(let error):
                 VStack(spacing: 16) {
                     Image(systemName: "exclamationmark.triangle.fill")

@@ -34,11 +34,26 @@ public enum FuelLogManagedObjectModel {
     public static let tripCategoryEntityName = "TripCategory"
     public static let shareTokenEntityName = "ShareToken"
 
-    /// Swift classes the entities map to. Empty until the `NSManagedObject`
-    /// subclasses exist (see docs/family-sharing.md, phase 2); until then the
-    /// entities are plain `NSManagedObject`, which is enough for the parity
-    /// tests and for inspecting a store.
-    nonisolated(unsafe) static var managedObjectClassNames: [String: String] = [:]
+    /// Swift classes the entities map to.
+    static let managedObjectClassNames: [String: String] = [
+        vehicleEntityName: NSStringFromClass(Vehicle.self),
+        fillUpEntityName: NSStringFromClass(FillUp.self),
+        serviceRecordEntityName: NSStringFromClass(ServiceRecord.self),
+        gasLocationEntityName: NSStringFromClass(GasLocation.self),
+        tripEntityName: NSStringFromClass(Trip.self),
+        tripCategoryEntityName: NSStringFromClass(TripCategory.self),
+        shareTokenEntityName: NSStringFromClass(ShareToken.self),
+    ]
+
+    /// Entity description from the shared model, for the convenience
+    /// initializers (`Vehicle(name:)` and friends) that create objects before
+    /// a context inserts them.
+    public static func entity(named name: String) -> NSEntityDescription {
+        guard let entity = shared.entitiesByName[name] else {
+            preconditionFailure("No entity named \(name) in FuelLogManagedObjectModel")
+        }
+        return entity
+    }
 
     // MARK: Builder
 
@@ -219,8 +234,12 @@ private extension NSPropertyDescription {
         return attribute
     }
 
+    /// NSPersistentCloudKitContainer insists every non-optional attribute has
+    /// a default. SwiftData gave UUID and Date attributes a placeholder default
+    /// captured when the model was built; the initializers always set the real
+    /// value, so these placeholders never reach a record.
     static func uuid(_ name: String) -> NSAttributeDescription {
-        attribute(name, .UUIDAttributeType, optional: false, default: nil)
+        attribute(name, .UUIDAttributeType, optional: false, default: UUID())
     }
 
     static func string(_ name: String, optional: Bool = false, default defaultValue: String? = nil) -> NSAttributeDescription {
@@ -240,7 +259,7 @@ private extension NSPropertyDescription {
     }
 
     static func date(_ name: String, optional: Bool = false) -> NSAttributeDescription {
-        attribute(name, .dateAttributeType, optional: optional, default: nil)
+        attribute(name, .dateAttributeType, optional: optional, default: optional ? nil : Date())
     }
 
     static func binary(_ name: String, optional: Bool, external: Bool) -> NSAttributeDescription {

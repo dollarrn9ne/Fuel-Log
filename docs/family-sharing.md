@@ -83,9 +83,13 @@ widget target is untouched.
 
 ### Sharing rules
 
-1. **Unit of sharing is a Vehicle.** `share(_:to:)` moves the whole object graph
-   into the share's zone: the vehicle, its fill-ups, services, trips and the
-   `GasLocation`s / `TripCategory`s they point at.
+1. **Unit of sharing is a Vehicle, default container is one family share.**
+   `share(_:to:)` moves the whole object graph into the share's zone: the
+   vehicle, its fill-ups, services, trips and the `GasLocation`s /
+   `TripCategory`s they point at. Sharing a second vehicle adds it to the
+   existing share by default (`share(_:to: existingShare)`), so a family's
+   cars, stations and categories all live in one zone and no cloning is
+   needed. A separate share is an explicit choice ("share with someone else").
 2. **No cross-share relationships.** A `GasLocation` or `TripCategory` used by
    a shared vehicle and an unshared one would be a relationship across zones,
    which `NSPersistentCloudKitContainer` rejects. Before sharing, locations and
@@ -125,7 +129,7 @@ widget target is untouched.
 | # | Work | Status |
 |---|---|---|
 | 1 | Programmatic model, persistence stack, parity tests, this doc | done 2026-12-07 (not wired into the app) |
-| 2 | Port models to `NSManagedObject`; swap the app, App Clip, tests, intents, assistant, backup/CSV, widget-snapshot updater to the Core Data stack; app behaves identically; verify Prius data on the simulator | |
+| 2 | Port models to `NSManagedObject`; swap the app, App Clip, tests, intents, assistant, backup/CSV, widget-snapshot updater to the Core Data stack; app behaves identically; verify Prius data on the simulator | done 2026-12-07 (simulator: dashboard, 177 logs, trips, share link all load; Duo not yet run) |
 | 3 | Sharing: shared store, share/accept/manage/stop, cloning of locations & categories, store assignment, permission gating, Settings section, What's New entry | |
 | 4 | Real-device test: owner on the Duo, participant on a simulator or device signed into a **different** Apple ID; TestFlight for a family member | |
 
@@ -143,6 +147,17 @@ its own session with a clean build and a simulator run before committing.
   `FuelLogPersistence`.
 - **Observation sweep.** Missing `@ObservedObject` shows up as stale rows, not
   compile errors; test the dashboard, timeline and charts after edits.
+- **Deleted objects read nil.** After a delete is saved, Core Data returns nil
+  for every attribute, and SwiftUI still compares the old rows while a list
+  animates. Non-optional String / Date / UUID properties therefore read
+  through `stringValue/dateValue/uuidValue(forKey:)` with defaults instead of
+  `@NSManaged` (crash seen 2026-12-07 in `VehicleEvent.id`). Those properties
+  are not `@objc`, so fetch sorting uses `NSSortDescriptor(key:)`, never key
+  paths.
+- **Related objects must share a context.** `FillUp(vehicle:location:)` joins
+  the vehicle's context and pulls in a context-less location
+  (`adoptRelated`), mirroring SwiftData's auto-insert. Phase 3 adds
+  `assign(_:to:)` for the shared store.
 - **Zone limits.** Each share is a CloudKit zone; fine for a family's handful
   of cars.
 - **Production schema.** Sharing adds no record fields. If phase 3 ends up

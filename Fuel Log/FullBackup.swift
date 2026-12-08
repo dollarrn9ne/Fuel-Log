@@ -1,5 +1,5 @@
 import Foundation
-import SwiftData
+import CoreData
 import SwiftUI
 import UniformTypeIdentifiers
 import FuelLogShared
@@ -169,10 +169,10 @@ enum FullBackup {
         return decoder
     }
 
-    static func exportData(context: ModelContext) throws -> Data {
-        let vehicles = try context.fetch(FetchDescriptor<Vehicle>(sortBy: [SortDescriptor(\Vehicle.name)]))
-        let gasLocations = try context.fetch(FetchDescriptor<GasLocation>(sortBy: [SortDescriptor(\GasLocation.name)]))
-        let categories = try context.fetch(FetchDescriptor<TripCategory>(sortBy: [SortDescriptor(\TripCategory.name)]))
+    static func exportData(context: NSManagedObjectContext) throws -> Data {
+        let vehicles = try context.fetch(Vehicle.self, sortBy: [NSSortDescriptor(key: "name", ascending: true)])
+        let gasLocations = try context.fetch(GasLocation.self, sortBy: [NSSortDescriptor(key: "name", ascending: true)])
+        let categories = try context.fetch(TripCategory.self, sortBy: [NSSortDescriptor(key: "name", ascending: true)])
 
         let envelope = BackupEnvelope(
             formatVersion: currentFormatVersion,
@@ -250,7 +250,7 @@ enum FullBackup {
     /// Decoding happens before any of that, so a corrupt or future-format file
     /// throws without touching the store at all.
     @discardableResult
-    static func restore(from data: Data, context: ModelContext) throws -> Int {
+    static func restore(from data: Data, context: NSManagedObjectContext) throws -> Int {
         let envelope = try decodeEnvelope(from: data)
         let safetyCopy = try? exportData(context: context)
         // Never overwrite an existing snapshot. If one is already on disk then an
@@ -291,11 +291,11 @@ enum FullBackup {
 
     /// Replaces the store's contents with the envelope's. Assumes the caller has
     /// already decoded and snapshotted.
-    private static func apply(_ envelope: BackupEnvelope, context: ModelContext) throws {
-        try context.delete(model: Vehicle.self)
-        try context.delete(model: Trip.self)
-        try context.delete(model: TripCategory.self)
-        try context.delete(model: GasLocation.self)
+    private static func apply(_ envelope: BackupEnvelope, context: NSManagedObjectContext) throws {
+        try context.deleteAll(Vehicle.self)
+        try context.deleteAll(Trip.self)
+        try context.deleteAll(TripCategory.self)
+        try context.deleteAll(GasLocation.self)
 
         var gasLocations: [UUID: GasLocation] = [:]
         for gl in envelope.gasLocations {

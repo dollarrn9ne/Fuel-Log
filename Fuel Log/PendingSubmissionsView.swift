@@ -7,12 +7,13 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import FuelLogShared
 
 struct PendingSubmissionsView: View {
     @Environment(\.dismiss) private var dismiss
-    @Query private var vehicles: [Vehicle]
+    @FetchRequest(sortDescriptors: []) private var vehiclesResults: FetchedResults<Vehicle>
+    private var vehicles: [Vehicle] { Array(vehiclesResults) }
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
     var body: some View {

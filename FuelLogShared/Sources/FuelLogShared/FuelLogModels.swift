@@ -1,5 +1,5 @@
 import Foundation
-import SwiftData
+import CoreData
 import CoreLocation
 
 // MARK: - Efficiency Conversion
@@ -31,91 +31,149 @@ public enum EfficiencyConverter {
 
 // MARK: - Vehicle
 
-@Model public final class Vehicle {
-    public var id: UUID = UUID()
-    public var name: String = ""
-    public var make: String = ""
-    public var model: String = ""
-    public var year: Int?
+public class Vehicle: NSManagedObject {
+    public var id: UUID {
+        get { uuidValue(forKey: "id") }
+        set { setValue(newValue, forKey: "id") }
+    }
+    public var name: String {
+        get { stringValue(forKey: "name") }
+        set { setValue(newValue, forKey: "name") }
+    }
+    public var make: String {
+        get { stringValue(forKey: "make") }
+        set { setValue(newValue, forKey: "make") }
+    }
+    public var model: String {
+        get { stringValue(forKey: "model") }
+        set { setValue(newValue, forKey: "model") }
+    }
+    public var year: Int? {
+        get { optionalValue(forKey: "year") }
+        set { setOptionalValue(newValue, forKey: "year") }
+    }
 
-    @Attribute(.externalStorage) public var photoData: Data?
+    @NSManaged public var photoData: Data?
 
-    public var fuelTypeRaw: String = FuelType.gas.rawValue
-    public var odometerUnitRaw: String = OdometerUnit.miles.rawValue
-    public var fuelUnitRaw: String = FuelUnit.gallons.rawValue
-    public var efficiencyUnitRaw: String = EfficiencyUnit.mpgUS.rawValue
-    public var currencyRaw: String = Currency.usd.rawValue
+    public var fuelTypeRaw: String {
+
+        get { stringValue(forKey: "fuelTypeRaw") }
+
+        set { setValue(newValue, forKey: "fuelTypeRaw") }
+
+    }
+    public var odometerUnitRaw: String {
+        get { stringValue(forKey: "odometerUnitRaw") }
+        set { setValue(newValue, forKey: "odometerUnitRaw") }
+    }
+    public var fuelUnitRaw: String {
+        get { stringValue(forKey: "fuelUnitRaw") }
+        set { setValue(newValue, forKey: "fuelUnitRaw") }
+    }
+    public var efficiencyUnitRaw: String {
+        get { stringValue(forKey: "efficiencyUnitRaw") }
+        set { setValue(newValue, forKey: "efficiencyUnitRaw") }
+    }
+    public var currencyRaw: String {
+        get { stringValue(forKey: "currencyRaw") }
+        set { setValue(newValue, forKey: "currencyRaw") }
+    }
     /// The grade this vehicle normally takes. Used to preselect new fill-ups and
     /// to interpret older fill-ups that predate per-fill grade tracking, so users
     /// don't have to restate it every time or backfill their history.
-    public var defaultGradeRaw: String?
+    @NSManaged public var defaultGradeRaw: String?
     /// Free-text name when the default grade is `.other` (e.g. "Race Fuel").
-    public var customGradeLabel: String?
-    public var tankCapacity: Double?
-    public var batteryCapacity: Double?
+    @NSManaged public var customGradeLabel: String?
+    public var tankCapacity: Double? {
+        get { optionalValue(forKey: "tankCapacity") }
+        set { setOptionalValue(newValue, forKey: "tankCapacity") }
+    }
+    public var batteryCapacity: Double? {
+        get { optionalValue(forKey: "batteryCapacity") }
+        set { setOptionalValue(newValue, forKey: "batteryCapacity") }
+    }
     /// Whether this vehicle has an SCR system that takes AdBlue / DEF. Off by
     /// default: older diesels don't have one, so it's a per-vehicle choice.
-    public var usesAdBlue: Bool = false
+    @NSManaged public var usesAdBlue: Bool
     /// Size of the AdBlue / DEF tank, in the vehicle's fuel unit (litres or gallons).
-    public var adBlueCapacity: Double?
+    public var adBlueCapacity: Double? {
+        get { optionalValue(forKey: "adBlueCapacity") }
+        set { setOptionalValue(newValue, forKey: "adBlueCapacity") }
+    }
     /// Vehicle Identification Number, entered by hand. Optional so existing
     /// vehicles (and older synced records) simply have none.
-    public var vin: String?
+    @NSManaged public var vin: String?
 
     /// The vehicle's main service schedule (oil changes; any service for an
     /// EV): distance and months between services. Kept as two plain fields
     /// for compatibility; see `primaryMaintenanceSchedule`.
-    public var maintenanceInterval: Double = 5000.0
-    public var maintenanceIntervalMonths: Double = 6.0
+    @NSManaged public var maintenanceInterval: Double
+    @NSManaged public var maintenanceIntervalMonths: Double
     /// Extra schedules (tyres, brakes, inspections...) as a JSON array of
     /// `MaintenanceSchedule`. One optional string rather than a new model so
     /// the CloudKit schema change is a single additive field and older
     /// builds simply ignore it. Nil means none.
-    public var maintenanceSchedulesJSON: String?
+    @NSManaged public var maintenanceSchedulesJSON: String?
 
-    public var purchaseDate: Date?
-    public var purchasePrice: Double?
-    public var currentValue: Double?
-    public var isArchived: Bool = false
+    @NSManaged public var purchaseDate: Date?
+    public var purchasePrice: Double? {
+        get { optionalValue(forKey: "purchasePrice") }
+        set { setOptionalValue(newValue, forKey: "purchasePrice") }
+    }
+    public var currentValue: Double? {
+        get { optionalValue(forKey: "currentValue") }
+        set { setOptionalValue(newValue, forKey: "currentValue") }
+    }
+    @NSManaged public var isArchived: Bool
 
     // CloudKit strict rule: Arrays MUST be Optional.
-    @Relationship(deleteRule: .cascade, inverse: \FillUp.vehicle) public var fillUps: [FillUp]?
-    @Relationship(deleteRule: .cascade, inverse: \ServiceRecord.vehicle) public var services: [ServiceRecord]?
-    @Relationship(deleteRule: .cascade, inverse: \Trip.vehicle) public var trips: [Trip]?
+    public var fillUps: [FillUp]? {
+        get { toManyArray(forKey: "fillUps") }
+        set { setToManyArray(newValue, forKey: "fillUps") }
+    }
+    public var services: [ServiceRecord]? {
+        get { toManyArray(forKey: "services") }
+        set { setToManyArray(newValue, forKey: "services") }
+    }
+    public var trips: [Trip]? {
+        get { toManyArray(forKey: "trips") }
+        set { setToManyArray(newValue, forKey: "trips") }
+    }
 
-    @Transient public var fuelType: FuelType {
+    public var fuelType: FuelType {
         get { FuelType(rawValue: fuelTypeRaw) ?? .gas }
         set { fuelTypeRaw = newValue.rawValue }
     }
 
-    @Transient public var odometerUnit: OdometerUnit {
+    public var odometerUnit: OdometerUnit {
         get { OdometerUnit(rawValue: odometerUnitRaw) ?? .miles }
         set { odometerUnitRaw = newValue.rawValue }
     }
 
-    @Transient public var fuelUnit: FuelUnit {
+    public var fuelUnit: FuelUnit {
         get { FuelUnit(rawValue: fuelUnitRaw) ?? .gallons }
         set { fuelUnitRaw = newValue.rawValue }
     }
 
-    @Transient public var efficiencyUnit: EfficiencyUnit {
+    public var efficiencyUnit: EfficiencyUnit {
         get { EfficiencyUnit(rawValue: efficiencyUnitRaw) ?? .mpgUS }
         set { efficiencyUnitRaw = newValue.rawValue }
     }
 
-    @Transient public var currency: Currency {
+    public var currency: Currency {
         get { Currency(rawValue: currencyRaw) ?? .usd }
         set { currencyRaw = newValue.rawValue }
     }
 
     /// The vehicle's usual grade. Falls back to the one implied by its fuel type
     /// (diesel cars take diesel), so single-fuel vehicles need no configuration.
-    @Transient public var defaultFuelGrade: FuelGrade? {
+    public var defaultFuelGrade: FuelGrade? {
         get { defaultGradeRaw.flatMap { FuelGrade(rawValue: $0) } ?? fuelType.defaultGrade }
         set { defaultGradeRaw = newValue?.rawValue }
     }
 
-    public init(id: UUID = UUID(), name: String, make: String = "", model: String = "", year: Int? = nil, fuelType: FuelType = .gas, odometerUnit: OdometerUnit = .miles, fuelUnit: FuelUnit = .gallons, efficiencyUnit: EfficiencyUnit = .mpgUS, currency: Currency = .usd, tankCapacity: Double? = nil, batteryCapacity: Double? = nil) {
+    public convenience init(id: UUID = UUID(), name: String, make: String = "", model: String = "", year: Int? = nil, fuelType: FuelType = .gas, odometerUnit: OdometerUnit = .miles, fuelUnit: FuelUnit = .gallons, efficiencyUnit: EfficiencyUnit = .mpgUS, currency: Currency = .usd, tankCapacity: Double? = nil, batteryCapacity: Double? = nil) {
+        self.init(entity: FuelLogManagedObjectModel.entity(named: "Vehicle"), insertInto: nil)
         self.id = id; self.name = name; self.make = make; self.model = model; self.year = year
         self.fuelTypeRaw = fuelType.rawValue
         self.odometerUnitRaw = odometerUnit.rawValue
@@ -126,7 +184,7 @@ public enum EfficiencyConverter {
         self.batteryCapacity = batteryCapacity
     }
 
-    @Transient public var averageEfficiency: Double? { averageEfficiency(forGradeNamed: nil) }
+    public var averageEfficiency: Double? { averageEfficiency(forGradeNamed: nil) }
 
     /// Average efficiency in the vehicle's chosen unit. Pass a `grade` to measure
     /// only the tanks filled with that fuel, so (for example) a flex-fuel driver
@@ -261,7 +319,7 @@ public enum EfficiencyConverter {
     /// named themselves are both stored as `.other`, so keying on the case
     /// collapsed them into a single "Other" row whose figure averaged both and
     /// whose label discarded both names.
-    @Transient public var efficiencyByGrade: [(name: String, efficiency: Double)] {
+    public var efficiencyByGrade: [(name: String, efficiency: Double)] {
         let usedNames = Set((fillUps ?? []).compactMap(\.effectiveGradeName))
         guard usedNames.count > 1 else { return [] }
         // Standard grades keep their canonical order; custom names have no case
@@ -288,21 +346,21 @@ public enum EfficiencyConverter {
         return matching.map(\.totalCost).reduce(0, +) / volume
     }
 
-    @Transient public var totalCost: Double { totalFuelCost + totalServiceCost }
-    @Transient public var totalFuelCost: Double { (fillUps ?? []).map(\.totalCost).reduce(0, +) }
-    @Transient public var totalServiceCost: Double { (services ?? []).map(\.cost).reduce(0, +) }
+    public var totalCost: Double { totalFuelCost + totalServiceCost }
+    public var totalFuelCost: Double { (fillUps ?? []).map(\.totalCost).reduce(0, +) }
+    public var totalServiceCost: Double { (services ?? []).map(\.cost).reduce(0, +) }
 
-    @Transient public var totalDistanceLogged: Double {
+    public var totalDistanceLogged: Double {
         let odos = ((fillUps ?? []).compactMap(\.odometer) + (services ?? []).compactMap(\.odometer))
         guard let minOdo = odos.min(), let maxOdo = odos.max(), maxOdo > minOdo else { return 0 }
         return maxOdo - minOdo
     }
 
-    @Transient public var lastOdometer: Double? { (fillUps ?? []).compactMap(\.odometer).max() ?? (services ?? []).compactMap(\.odometer).max() }
+    public var lastOdometer: Double? { (fillUps ?? []).compactMap(\.odometer).max() ?? (services ?? []).compactMap(\.odometer).max() }
 
     /// The services that reset the maintenance clock: oil changes, or any
     /// service at all for an EV (no oil to change).
-    @Transient public var maintenanceResettingServices: [ServiceRecord] {
+    public var maintenanceResettingServices: [ServiceRecord] {
         fuelType == .electric ? (services ?? []) : (services ?? []).filter { $0.type == .oilChange }
     }
 
@@ -318,7 +376,7 @@ public enum EfficiencyConverter {
     /// or counted from odometer zero (reminder, widget), which flagged a
     /// one-month-old truck at 1,500 km on a 5,000 km interval (user report).
     /// Nil until something with an odometer has been logged.
-    @Transient public var maintenanceBaseline: MaintenanceBaseline? {
+    public var maintenanceBaseline: MaintenanceBaseline? {
         let resetting = maintenanceResettingServices
         if let lastServiceDate = resetting.map(\.date).max(), let lastServiceOdo = resetting.map(\.odometer).max() {
             return MaintenanceBaseline(odometer: lastServiceOdo, date: lastServiceDate)
@@ -335,7 +393,7 @@ public enum EfficiencyConverter {
     /// The main schedule, built from `maintenanceInterval` /
     /// `maintenanceIntervalMonths`. Oil changes reset it; for an EV, any
     /// service does. An interval of zero means that rule is off.
-    @Transient public var primaryMaintenanceSchedule: MaintenanceSchedule {
+    public var primaryMaintenanceSchedule: MaintenanceSchedule {
         MaintenanceSchedule(
             id: MaintenanceSchedule.primaryID,
             name: fuelType == .electric ? String(localized: "Inspection", bundle: sharedLocalizationBundle) : String(localized: "Oil Change", bundle: sharedLocalizationBundle),
@@ -346,7 +404,7 @@ public enum EfficiencyConverter {
     }
 
     /// The additional schedules stored in `maintenanceSchedulesJSON`.
-    @Transient public var extraMaintenanceSchedules: [MaintenanceSchedule] {
+    public var extraMaintenanceSchedules: [MaintenanceSchedule] {
         get {
             guard let json = maintenanceSchedulesJSON, let data = json.data(using: .utf8),
                   let decoded = try? JSONDecoder().decode([MaintenanceSchedule].self, from: data) else { return [] }
@@ -363,7 +421,7 @@ public enum EfficiencyConverter {
     }
 
     /// Every schedule, main one first.
-    @Transient public var maintenanceSchedules: [MaintenanceSchedule] { [primaryMaintenanceSchedule] + extraMaintenanceSchedules }
+    public var maintenanceSchedules: [MaintenanceSchedule] { [primaryMaintenanceSchedule] + extraMaintenanceSchedules }
 
     /// The services that reset a given schedule's clock.
     public func maintenanceResettingServices(for schedule: MaintenanceSchedule) -> [ServiceRecord] {
@@ -408,21 +466,21 @@ public enum EfficiencyConverter {
     }
 
     /// Status of every enabled schedule, main one first.
-    @Transient public var maintenanceStatuses: [MaintenanceStatus] {
+    public var maintenanceStatuses: [MaintenanceStatus] {
         maintenanceSchedules.filter(\.isEnabled).map { maintenanceStatus(for: $0) }
     }
 
     /// The schedules whose distance or time limit has been reached.
-    @Transient public var dueMaintenance: [MaintenanceStatus] { maintenanceStatuses.filter(\.isDue) }
+    public var dueMaintenance: [MaintenanceStatus] { maintenanceStatuses.filter(\.isDue) }
 
     /// Any schedule due - what the dashboard banner and widgets key off.
-    @Transient public var isMaintenanceDue: Bool { !dueMaintenance.isEmpty }
+    public var isMaintenanceDue: Bool { !dueMaintenance.isEmpty }
 
     /// The schedule that will come due first (or is already due): a due one
     /// if any, otherwise the one with the smallest share of its interval
     /// left, by distance or by time. Drives the single reminder and the
     /// widget's countdown.
-    @Transient public var soonestMaintenance: MaintenanceStatus? {
+    public var soonestMaintenance: MaintenanceStatus? {
         let statuses = maintenanceStatuses.filter { $0.baseline != nil }
         if let due = statuses.first(where: \.isDue) { return due }
         func fractionLeft(_ status: MaintenanceStatus) -> Double {
@@ -506,61 +564,91 @@ public struct MaintenanceBaseline: Sendable, Equatable {
 
 // MARK: - FillUp
 
-@Model public final class FillUp {
-    public var id: UUID = UUID()
-    public var date: Date = Date()
-    public var odometer: Double?
-    public var volume: Double = 0.0
-    public var pricePerUnit: Double = 0.0
-    public var isFullTank: Bool = true
-    public var notes: String = ""
-    public var unitRaw: String = FuelUnit.gallons.rawValue
+public class FillUp: NSManagedObject {
+    public var id: UUID {
+        get { uuidValue(forKey: "id") }
+        set { setValue(newValue, forKey: "id") }
+    }
+    public var date: Date {
+        get { dateValue(forKey: "date") }
+        set { setValue(newValue, forKey: "date") }
+    }
+    public var odometer: Double? {
+        get { optionalValue(forKey: "odometer") }
+        set { setOptionalValue(newValue, forKey: "odometer") }
+    }
+    @NSManaged public var volume: Double
+    @NSManaged public var pricePerUnit: Double
+    @NSManaged public var isFullTank: Bool
+    public var notes: String {
+        get { stringValue(forKey: "notes") }
+        set { setValue(newValue, forKey: "notes") }
+    }
+    public var unitRaw: String {
+        get { stringValue(forKey: "unitRaw") }
+        set { setValue(newValue, forKey: "unitRaw") }
+    }
     /// What went in the tank (E85, Regular, ...). Optional so existing records
     /// migrate without a version bump; nil means "not recorded".
-    public var gradeRaw: String?
+    @NSManaged public var gradeRaw: String?
     /// Free-text name when the grade is `.other` (e.g. "Race Fuel").
-    public var customGradeLabel: String?
-    public var vehicle: Vehicle?
-    public var location: GasLocation?
+    @NSManaged public var customGradeLabel: String?
+    @NSManaged public var vehicle: Vehicle?
+    @NSManaged public var location: GasLocation?
 
     // EV charging session details. All optional so existing records (and every
     // gas fill-up) migrate untouched; nil means "not recorded".
     /// `ChargerType` raw value: home, public Level 2, or DC fast.
-    public var chargerTypeRaw: String?
+    @NSManaged public var chargerTypeRaw: String?
     /// Battery state of charge, in percent (0-100), when the session started/ended.
-    public var startSoC: Double?
-    public var endSoC: Double?
+    public var startSoC: Double? {
+        get { optionalValue(forKey: "startSoC") }
+        set { setOptionalValue(newValue, forKey: "startSoC") }
+    }
+    public var endSoC: Double? {
+        get { optionalValue(forKey: "endSoC") }
+        set { setOptionalValue(newValue, forKey: "endSoC") }
+    }
     /// How long the session lasted, in minutes.
-    public var durationMinutes: Int?
+    public var durationMinutes: Int? {
+        get { optionalValue(forKey: "durationMinutes") }
+        set { setOptionalValue(newValue, forKey: "durationMinutes") }
+    }
     /// Flat per-session fee charged on top of the energy (public networks).
-    public var sessionFee: Double?
+    public var sessionFee: Double? {
+        get { optionalValue(forKey: "sessionFee") }
+        set { setOptionalValue(newValue, forKey: "sessionFee") }
+    }
     /// Name of the home rate plan this charge was priced with, and how many of
     /// its kWh fell in the off-peak window. `pricePerUnit` already holds the
     /// blended result, so totals never depend on the plan still existing.
-    public var ratePlanName: String?
-    public var offPeakKWh: Double?
+    @NSManaged public var ratePlanName: String?
+    public var offPeakKWh: Double? {
+        get { optionalValue(forKey: "offPeakKWh") }
+        set { setOptionalValue(newValue, forKey: "offPeakKWh") }
+    }
 
-    @Attribute(.externalStorage) public var receiptData: Data?
+    @NSManaged public var receiptData: Data?
 
-    @Transient public var unit: FuelUnit {
+    public var unit: FuelUnit {
         get { FuelUnit(rawValue: unitRaw) ?? .gallons }
         set { unitRaw = newValue.rawValue }
     }
 
-    @Transient public var chargerType: ChargerType? {
+    public var chargerType: ChargerType? {
         get { chargerTypeRaw.flatMap { ChargerType(rawValue: $0) } }
         set { chargerTypeRaw = newValue?.rawValue }
     }
 
     /// Average power over the session, in kW: energy added divided by time.
     /// Nil unless this is a charge with a recorded duration.
-    @Transient public var averageChargingKW: Double? {
+    public var averageChargingKW: Double? {
         guard unit == .kwh, let minutes = durationMinutes else { return nil }
         return FillUp.averageChargingKW(kWh: volume, minutes: minutes)
     }
 
     /// Percentage points gained, when both ends of the session were recorded.
-    @Transient public var socGain: Double? {
+    public var socGain: Double? {
         guard let startSoC, let endSoC, endSoC > startSoC else { return nil }
         return endSoC - startSoC
     }
@@ -582,7 +670,7 @@ public struct MaintenanceBaseline: Sendable, Equatable {
         return kWh / (Double(minutes) / 60.0)
     }
 
-    @Transient public var fuelGrade: FuelGrade? {
+    public var fuelGrade: FuelGrade? {
         get { gradeRaw.flatMap { FuelGrade(rawValue: $0) } }
         set { gradeRaw = newValue?.rawValue }
     }
@@ -591,7 +679,7 @@ public struct MaintenanceBaseline: Sendable, Equatable {
     /// vehicle's usual grade. This lets fill-ups logged before grade tracking
     /// existed count toward the right grade without rewriting stored data, and
     /// keeps following the vehicle if its default is changed later.
-    @Transient public var effectiveGrade: FuelGrade? {
+    public var effectiveGrade: FuelGrade? {
         // Charging has no fuel grade.
         guard unit != .kwh else { return nil }
         return fuelGrade ?? vehicle?.defaultFuelGrade
@@ -600,7 +688,7 @@ public struct MaintenanceBaseline: Sendable, Equatable {
     /// What to show the user for this fill-up's grade: the custom name when the
     /// grade is "Other", otherwise the grade itself. Falls back to the vehicle's
     /// configured label for entries that predate per-fill grade tracking.
-    @Transient public var effectiveGradeName: String? {
+    public var effectiveGradeName: String? {
         guard let grade = effectiveGrade else { return nil }
         guard grade == .other else { return grade.displayName }
         let own = customGradeLabel?.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -612,7 +700,9 @@ public struct MaintenanceBaseline: Sendable, Equatable {
         return grade.displayName
     }
 
-    public init(id: UUID = UUID(), date: Date = .now, odometer: Double? = nil, volume: Double, pricePerUnit: Double, isFullTank: Bool = true, notes: String = "", unit: FuelUnit = .gallons, grade: FuelGrade? = nil, vehicle: Vehicle? = nil, location: GasLocation? = nil, receiptData: Data? = nil, chargerType: ChargerType? = nil, startSoC: Double? = nil, endSoC: Double? = nil, durationMinutes: Int? = nil, sessionFee: Double? = nil, ratePlanName: String? = nil, offPeakKWh: Double? = nil) {
+    public convenience init(id: UUID = UUID(), date: Date = .now, odometer: Double? = nil, volume: Double, pricePerUnit: Double, isFullTank: Bool = true, notes: String = "", unit: FuelUnit = .gallons, grade: FuelGrade? = nil, vehicle: Vehicle? = nil, location: GasLocation? = nil, receiptData: Data? = nil, chargerType: ChargerType? = nil, startSoC: Double? = nil, endSoC: Double? = nil, durationMinutes: Int? = nil, sessionFee: Double? = nil, ratePlanName: String? = nil, offPeakKWh: Double? = nil) {
+        self.init(entity: FuelLogManagedObjectModel.entity(named: "FillUp"), insertInto: vehicle?.managedObjectContext ?? location?.managedObjectContext)
+        adoptRelated(vehicle, location)
         self.id = id; self.date = date; self.odometer = odometer; self.volume = volume; self.pricePerUnit = pricePerUnit; self.isFullTank = isFullTank; self.notes = notes
         self.unitRaw = unit.rawValue
         self.gradeRaw = grade?.rawValue
@@ -624,7 +714,7 @@ public struct MaintenanceBaseline: Sendable, Equatable {
     /// Energy plus any flat session fee - what the session actually cost. Every
     /// total (dashboard, reports, charts) goes through this, so a fee is counted
     /// everywhere without each caller knowing about it.
-    @Transient public var totalCost: Double { volume * pricePerUnit + (sessionFee ?? 0) }
+    public var totalCost: Double { volume * pricePerUnit + (sessionFee ?? 0) }
 }
 
 // MARK: - AdBlue / DEF insights
@@ -789,31 +879,51 @@ public struct ChargingInsights {
 
 // MARK: - ServiceRecord
 
-@Model public final class ServiceRecord {
-    public var id: UUID = UUID()
-    public var date: Date = Date()
-    public var odometer: Double = 0.0
-    public var typeRaw: String = ServiceType.general.rawValue
-    public var cost: Double = 0.0
-    public var notes: String = ""
-    public var vehicle: Vehicle?
-    public var location: GasLocation?
+public class ServiceRecord: NSManagedObject {
+    public var id: UUID {
+        get { uuidValue(forKey: "id") }
+        set { setValue(newValue, forKey: "id") }
+    }
+    public var date: Date {
+        get { dateValue(forKey: "date") }
+        set { setValue(newValue, forKey: "date") }
+    }
+    @NSManaged public var odometer: Double
+    public var typeRaw: String {
+        get { stringValue(forKey: "typeRaw") }
+        set { setValue(newValue, forKey: "typeRaw") }
+    }
+    @NSManaged public var cost: Double
+    public var notes: String {
+        get { stringValue(forKey: "notes") }
+        set { setValue(newValue, forKey: "notes") }
+    }
+    @NSManaged public var vehicle: Vehicle?
+    @NSManaged public var location: GasLocation?
     /// Litres or gallons of fluid added, for an AdBlue / DEF top-up (the vehicle's
     /// fuel unit). nil for every other kind of service.
-    public var volume: Double?
+    public var volume: Double? {
+        get { optionalValue(forKey: "volume") }
+        set { setOptionalValue(newValue, forKey: "volume") }
+    }
     /// Whether an AdBlue / DEF top-up filled the tank. Consumption can only be
     /// measured between full top-ups (the same idea as MPG between full tanks).
     /// nil means not recorded, which is treated as full.
-    public var filledToFull: Bool?
+    public var filledToFull: Bool? {
+        get { optionalValue(forKey: "filledToFull") }
+        set { setOptionalValue(newValue, forKey: "filledToFull") }
+    }
 
-    @Attribute(.externalStorage) public var receiptData: Data?
+    @NSManaged public var receiptData: Data?
 
-    @Transient public var type: ServiceType {
+    public var type: ServiceType {
         get { ServiceType(rawValue: typeRaw) ?? .general }
         set { typeRaw = newValue.rawValue }
     }
 
-    public init(id: UUID = UUID(), date: Date = .now, odometer: Double, type: ServiceType, cost: Double, notes: String = "", vehicle: Vehicle? = nil, location: GasLocation? = nil, receiptData: Data? = nil, volume: Double? = nil, filledToFull: Bool? = nil) {
+    public convenience init(id: UUID = UUID(), date: Date = .now, odometer: Double, type: ServiceType, cost: Double, notes: String = "", vehicle: Vehicle? = nil, location: GasLocation? = nil, receiptData: Data? = nil, volume: Double? = nil, filledToFull: Bool? = nil) {
+        self.init(entity: FuelLogManagedObjectModel.entity(named: "ServiceRecord"), insertInto: vehicle?.managedObjectContext ?? location?.managedObjectContext)
+        adoptRelated(vehicle, location)
         self.id = id; self.date = date; self.odometer = odometer
         self.typeRaw = type.rawValue
         self.cost = cost; self.notes = notes; self.vehicle = vehicle; self.location = location; self.receiptData = receiptData
@@ -823,16 +933,29 @@ public struct ChargingInsights {
 
 // MARK: - GasLocation
 
-@Model public final class GasLocation {
-    public var id: UUID = UUID()
-    public var name: String = ""
-    public var latitude: Double = 0.0
-    public var longitude: Double = 0.0
+public class GasLocation: NSManagedObject {
+    public var id: UUID {
+        get { uuidValue(forKey: "id") }
+        set { setValue(newValue, forKey: "id") }
+    }
+    public var name: String {
+        get { stringValue(forKey: "name") }
+        set { setValue(newValue, forKey: "name") }
+    }
+    @NSManaged public var latitude: Double
+    @NSManaged public var longitude: Double
 
-    @Relationship(deleteRule: .nullify, inverse: \FillUp.location) public var fillUps: [FillUp]?
-    @Relationship(deleteRule: .nullify, inverse: \ServiceRecord.location) public var services: [ServiceRecord]?
+    public var fillUps: [FillUp]? {
+        get { toManyArray(forKey: "fillUps") }
+        set { setToManyArray(newValue, forKey: "fillUps") }
+    }
+    public var services: [ServiceRecord]? {
+        get { toManyArray(forKey: "services") }
+        set { setToManyArray(newValue, forKey: "services") }
+    }
 
-    public init(id: UUID = UUID(), name: String, latitude: Double, longitude: Double) {
+    public convenience init(id: UUID = UUID(), name: String, latitude: Double, longitude: Double) {
+        self.init(entity: FuelLogManagedObjectModel.entity(named: "GasLocation"), insertInto: nil)
         self.id = id; self.name = name; self.latitude = latitude; self.longitude = longitude
     }
 }
@@ -865,32 +988,61 @@ public extension GasLocation {
 
 // MARK: - TripCategory
 
-@Model public final class TripCategory {
-    public var id: UUID = UUID()
-    public var name: String = ""
-    @Relationship(deleteRule: .nullify, inverse: \Trip.category) public var trips: [Trip]?
+public class TripCategory: NSManagedObject {
+    public var id: UUID {
+        get { uuidValue(forKey: "id") }
+        set { setValue(newValue, forKey: "id") }
+    }
+    public var name: String {
+        get { stringValue(forKey: "name") }
+        set { setValue(newValue, forKey: "name") }
+    }
+    public var trips: [Trip]? {
+        get { toManyArray(forKey: "trips") }
+        set { setToManyArray(newValue, forKey: "trips") }
+    }
 
-    public init(id: UUID = UUID(), name: String) { self.id = id; self.name = name }
+    public convenience init(id: UUID = UUID(), name: String) { self.init(entity: FuelLogManagedObjectModel.entity(named: "TripCategory"), insertInto: nil); self.id = id; self.name = name }
 }
 
 // MARK: - Trip
 
-@Model public final class Trip {
-    public var id: UUID = UUID()
-    public var name: String = ""
-    public var startDate: Date = Date()
-    public var endDate: Date = Date()
-    public var startOdometer: Double?
-    public var endOdometer: Double?
-    public var category: TripCategory?
-    public var vehicle: Vehicle?
+public class Trip: NSManagedObject {
+    public var id: UUID {
+        get { uuidValue(forKey: "id") }
+        set { setValue(newValue, forKey: "id") }
+    }
+    public var name: String {
+        get { stringValue(forKey: "name") }
+        set { setValue(newValue, forKey: "name") }
+    }
+    public var startDate: Date {
+        get { dateValue(forKey: "startDate") }
+        set { setValue(newValue, forKey: "startDate") }
+    }
+    public var endDate: Date {
+        get { dateValue(forKey: "endDate") }
+        set { setValue(newValue, forKey: "endDate") }
+    }
+    public var startOdometer: Double? {
+        get { optionalValue(forKey: "startOdometer") }
+        set { setOptionalValue(newValue, forKey: "startOdometer") }
+    }
+    public var endOdometer: Double? {
+        get { optionalValue(forKey: "endOdometer") }
+        set { setOptionalValue(newValue, forKey: "endOdometer") }
+    }
+    @NSManaged public var category: TripCategory?
+    @NSManaged public var vehicle: Vehicle?
 
-    @Transient public var distance: Double? {
+    public var distance: Double? {
         guard let s = startOdometer, let e = endOdometer, e >= s else { return nil }
         return e - s
     }
 
-    public init(id: UUID = UUID(), name: String, startDate: Date = .now, endDate: Date = .now, startOdometer: Double? = nil, endOdometer: Double? = nil, category: TripCategory? = nil, vehicle: Vehicle? = nil) {
+    public convenience init(id: UUID = UUID(), name: String, startDate: Date = .now, endDate: Date = .now, startOdometer: Double? = nil, endOdometer: Double? = nil, category: TripCategory? = nil, vehicle: Vehicle? = nil) {
+        self.init(entity: FuelLogManagedObjectModel.entity(named: "Trip"), insertInto: vehicle?.managedObjectContext ?? category?.managedObjectContext)
+        adoptRelated(vehicle, category)
         self.id = id; self.name = name; self.startDate = startDate; self.endDate = endDate; self.startOdometer = startOdometer; self.endOdometer = endOdometer; self.category = category; self.vehicle = vehicle
     }
 }
@@ -900,15 +1052,31 @@ public extension GasLocation {
 /// Records a "share for logging" link the owner created for a vehicle. The
 /// owner's app imports public FuelSubmission records tagged with an active
 /// token; revoking flips `isActive` so submissions are ignored.
-@Model public final class ShareToken {
-    public var id: UUID = UUID()
-    public var token: UUID = UUID()
-    public var vehicleID: UUID = UUID()
-    public var vehicleName: String = ""
-    public var createdAt: Date = Date()
-    public var isActive: Bool = true
+public class ShareToken: NSManagedObject {
+    public var id: UUID {
+        get { uuidValue(forKey: "id") }
+        set { setValue(newValue, forKey: "id") }
+    }
+    public var token: UUID {
+        get { uuidValue(forKey: "token") }
+        set { setValue(newValue, forKey: "token") }
+    }
+    public var vehicleID: UUID {
+        get { uuidValue(forKey: "vehicleID") }
+        set { setValue(newValue, forKey: "vehicleID") }
+    }
+    public var vehicleName: String {
+        get { stringValue(forKey: "vehicleName") }
+        set { setValue(newValue, forKey: "vehicleName") }
+    }
+    public var createdAt: Date {
+        get { dateValue(forKey: "createdAt") }
+        set { setValue(newValue, forKey: "createdAt") }
+    }
+    @NSManaged public var isActive: Bool
 
-    public init(id: UUID = UUID(), token: UUID = UUID(), vehicleID: UUID, vehicleName: String = "", createdAt: Date = Date(), isActive: Bool = true) {
+    public convenience init(id: UUID = UUID(), token: UUID = UUID(), vehicleID: UUID, vehicleName: String = "", createdAt: Date = Date(), isActive: Bool = true) {
+        self.init(entity: FuelLogManagedObjectModel.entity(named: "ShareToken"), insertInto: nil)
         self.id = id
         self.token = token
         self.vehicleID = vehicleID
@@ -917,3 +1085,15 @@ public extension GasLocation {
         self.isActive = isActive
     }
 }
+
+// MARK: - Identity
+
+// SwiftData models were Identifiable by their `id` attribute; keep that so
+// `ForEach`, `.sheet(item:)` and selection code continue to key on the UUID.
+extension Vehicle: Identifiable {}
+extension FillUp: Identifiable {}
+extension ServiceRecord: Identifiable {}
+extension GasLocation: Identifiable {}
+extension Trip: Identifiable {}
+extension TripCategory: Identifiable {}
+extension ShareToken: Identifiable {}

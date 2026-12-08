@@ -16,7 +16,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import CoreSpotlight
 import CoreTransferable
 import AppIntents
@@ -85,13 +85,13 @@ extension VehicleEntity: Transferable {
 
 struct VehicleQuery: EntityStringQuery {
     @MainActor
-    private func openContext() throws -> ModelContext {
-        try FuelLogContainer.makeContainer().get().mainContext
+    private func openContext() throws -> NSManagedObjectContext {
+        try FuelLogContainer.viewContext()
     }
 
     @MainActor
     private func activeVehicles() throws -> [Vehicle] {
-        try openContext().fetch(FetchDescriptor<Vehicle>())
+        try openContext().fetch(Vehicle.self)
             .filter { !$0.isArchived }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
@@ -173,16 +173,16 @@ enum FuelLogIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
 // MARK: - Shared helpers
 
 @MainActor
-private func openContext() throws -> ModelContext {
-    try FuelLogContainer.makeContainer().get().mainContext
+private func openContext() throws -> NSManagedObjectContext {
+    try FuelLogContainer.viewContext()
 }
 
 /// The vehicle an intent should act on: the one named, else the one shown on
 /// the dashboard, else the first in the garage. `preferPlugIn` steers a
 /// charge logged with no vehicle named to something that can actually charge.
 @MainActor
-private func resolveVehicle(_ entity: VehicleEntity?, in context: ModelContext, preferPlugIn: Bool = false) throws -> Vehicle {
-    let unarchived = try context.fetch(FetchDescriptor<Vehicle>()).filter { !$0.isArchived }
+private func resolveVehicle(_ entity: VehicleEntity?, in context: NSManagedObjectContext, preferPlugIn: Bool = false) throws -> Vehicle {
+    let unarchived = try context.fetch(Vehicle.self).filter { !$0.isArchived }
     if let id = entity?.id, let match = unarchived.first(where: { $0.id == id }) { return match }
     let selectedID = UUID(uuidString: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
     if preferPlugIn {
@@ -195,12 +195,12 @@ private func resolveVehicle(_ entity: VehicleEntity?, in context: ModelContext, 
     throw FuelLogIntentError.noVehicle
 }
 
-private func resolveLocation(named name: String?, in context: ModelContext) throws -> GasLocation? {
+private func resolveLocation(named name: String?, in context: NSManagedObjectContext) throws -> GasLocation? {
     guard let rawName = name, !rawName.isEmpty else { return nil }
     let trimmed = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return nil }
 
-    let locations = try context.fetch(FetchDescriptor<GasLocation>())
+    let locations = try context.fetch(GasLocation.self)
     if let existing = locations.first(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
         return existing
     }
@@ -213,7 +213,7 @@ private func resolveLocation(named name: String?, in context: ModelContext) thro
 /// Save, then the same follow-ups the in-app forms run: smart reminders and
 /// the widget snapshot (logging from Siri must not leave widgets stale).
 @MainActor
-private func finishLogging(for vehicle: Vehicle, in context: ModelContext) throws {
+private func finishLogging(for vehicle: Vehicle, in context: NSManagedObjectContext) throws {
     try context.save()
     if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
         SmartRemindersManager.shared.updateReminders(for: vehicle)

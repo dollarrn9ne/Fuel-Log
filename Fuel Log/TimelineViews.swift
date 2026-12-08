@@ -8,7 +8,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Charts
 import CoreLocation
 import MapKit
@@ -111,7 +111,7 @@ struct FlightyStatsGrid: View {
     /// the extra row isn't cut off at the pill's bottom edge.
     static let fuelOnlyRowHeight: CGFloat = 66
 
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     let selectedTab: LogTabChoice
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     /// See `ServiceLogging`: with the service row gone there's room for a
@@ -361,7 +361,7 @@ struct TimelineRow: View {
 struct VehicleMapView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     @Binding var useSatellite: Bool
     let selectedTab: LogTabChoice
     let initialSelection: VehicleEvent?
@@ -410,7 +410,7 @@ struct VehicleMapView: View {
 struct TripMapView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
-    let trip: Trip
+    @ObservedObject var trip: Trip
     let events: [VehicleEvent]
     
     @State private var useSatellite = false

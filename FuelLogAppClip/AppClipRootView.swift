@@ -1,10 +1,11 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import FuelLogShared
 
 struct AppClipRootView: View {
-    @Query(filter: #Predicate<Vehicle> { !$0.isArchived }, sort: \Vehicle.name)
-    private var vehicles: [Vehicle]
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)], predicate: NSPredicate(format: "isArchived == NO"))
+    private var vehicleResults: FetchedResults<Vehicle>
+    private var vehicles: [Vehicle] { Array(vehicleResults) }
 
     /// Drives the fuel-entry sheet via `.sheet(item:)` so the tapped vehicle is
     /// always passed through reliably.
@@ -121,7 +122,7 @@ struct AppClipRootView: View {
 /// `.sheet(isPresented:)` combined with a separate selected-id state could
 /// present before that id propagated, producing a blank sheet.
 struct EntryTarget: Identifiable {
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     var id: UUID { vehicle.id }
 }
 
@@ -172,10 +173,7 @@ struct AppClipPrefill {
 }
 
 #Preview("App Clip - with vehicles") {
-    let container = try! ModelContainer(
-        for: FuelLogContainer.sharedSchema,
-        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-    )
+    let persistence = try! FuelLogPersistence(mode: .inMemory)
     let vehicle = Vehicle(
         name: "My Civic",
         make: "Honda",
@@ -183,7 +181,7 @@ struct AppClipPrefill {
         year: 2022,
         fuelType: .gas
     )
-    container.mainContext.insert(vehicle)
+    persistence.viewContext.insert(vehicle)
     return AppClipRootView()
-        .modelContainer(container)
+        .environment(\.managedObjectContext, persistence.viewContext)
 }

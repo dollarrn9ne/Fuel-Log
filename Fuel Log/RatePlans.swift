@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import FuelLogShared
 
 // MARK: - Rate plan
@@ -472,7 +472,8 @@ private struct RatePlanEditor: View {
     @State private var style: Style
     @State private var tierRows: [TierRow]
     @State private var baselineText: String
-    @Query(sort: \Vehicle.name) private var vehicles: [Vehicle]
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)]) private var vehiclesResults: FetchedResults<Vehicle>
+    private var vehicles: [Vehicle] { Array(vehiclesResults) }
     let onSave: (RatePlan) -> Void
 
     /// How the plan charges. Tiered is a fixed plan with tiers underneath (see

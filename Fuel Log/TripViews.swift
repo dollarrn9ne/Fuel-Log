@@ -8,7 +8,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Charts
 import CoreLocation
 import MapKit
@@ -28,10 +28,12 @@ import FuelLogShared
 
 // MARK: - Trips View
 struct TripsListView: View {
-    let vehicle: Vehicle
-    @Query(sort: \Trip.startDate, order: .reverse) private var allTrips: [Trip]
-    @Query private var categories: [TripCategory]
-    @Environment(\.modelContext) private var modelContext
+    @ObservedObject var vehicle: Vehicle
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "startDate", ascending: false)]) private var allTripsResults: FetchedResults<Trip>
+    private var allTrips: [Trip] { Array(allTripsResults) }
+    @FetchRequest(sortDescriptors: []) private var categoriesResults: FetchedResults<TripCategory>
+    private var categories: [TripCategory] { Array(categoriesResults) }
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
@@ -246,7 +248,7 @@ struct TripsListView: View {
 }
 
 struct TripRow: View {
-    let trip: Trip
+    @ObservedObject var trip: Trip
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack { Text(trip.name).font(.headline.weight(.bold)); Spacer(); if let v = trip.vehicle { Text(v.name).font(.caption.weight(.heavy)).padding(.horizontal, 8).padding(.vertical, 4).background(Color.blue.opacity(0.2), in: Capsule()) }; if let cat = trip.category { Text(cat.name).font(.caption.weight(.heavy)).padding(.horizontal, 8).padding(.vertical, 4).background(Color.secondary.opacity(0.2), in: Capsule()) } }
@@ -257,9 +259,11 @@ struct TripRow: View {
 }
 
 struct TripDetailView: View {
-    let trip: Trip
-    @Query private var allFillUps: [FillUp]
-    @Query private var allServices: [ServiceRecord]
+    @ObservedObject var trip: Trip
+    @FetchRequest(sortDescriptors: []) private var allFillUpsResults: FetchedResults<FillUp>
+    private var allFillUps: [FillUp] { Array(allFillUpsResults) }
+    @FetchRequest(sortDescriptors: []) private var allServicesResults: FetchedResults<ServiceRecord>
+    private var allServices: [ServiceRecord] { Array(allServicesResults) }
     
     @State private var showingEdit = false
     @State private var selectedEventID: UUID?
@@ -340,11 +344,13 @@ struct TripDetailView: View {
 }
 
 struct AddTripView: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     var defaultVehicle: Vehicle?, editingTrip: Trip?
-    @Query(sort: \Vehicle.name) private var allVehicles: [Vehicle]
-    @Query private var categories: [TripCategory]
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)]) private var allVehiclesResults: FetchedResults<Vehicle>
+    private var allVehicles: [Vehicle] { Array(allVehiclesResults) }
+    @FetchRequest(sortDescriptors: []) private var categoriesResults: FetchedResults<TripCategory>
+    private var categories: [TripCategory] { Array(categoriesResults) }
     
     @State private var name: String = ""
     @State private var startDate: Date = .now

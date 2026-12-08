@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import Combine
 import FuelLogShared
 
@@ -120,11 +120,11 @@ class CSVImporter: ObservableObject {
 
     /// Fill-ups, services and (non-placeholder) trips currently stored.
     /// Compared before and after an import to count what it actually added.
-    private func recordCount(_ modelContext: ModelContext) -> Int {
-        let fillUps = (try? modelContext.fetchCount(FetchDescriptor<FillUp>())) ?? 0
-        let services = (try? modelContext.fetchCount(FetchDescriptor<ServiceRecord>())) ?? 0
-        let trips = ((try? modelContext.fetch(FetchDescriptor<Trip>())) ?? []).filter { !$0.name.hasPrefix("Since Day One") }.count
-        let vehicles = (try? modelContext.fetchCount(FetchDescriptor<Vehicle>())) ?? 0
+    private func recordCount(_ modelContext: NSManagedObjectContext) -> Int {
+        let fillUps = (try? modelContext.count(of: FillUp.self)) ?? 0
+        let services = (try? modelContext.count(of: ServiceRecord.self)) ?? 0
+        let trips = ((try? modelContext.fetch(Trip.self)) ?? []).filter { !$0.name.hasPrefix("Since Day One") }.count
+        let vehicles = (try? modelContext.count(of: Vehicle.self)) ?? 0
         return fillUps + services + trips + vehicles
     }
 
@@ -133,7 +133,7 @@ class CSVImporter: ObservableObject {
     /// success message, which is what used to happen (an import that matched
     /// nothing still ended in "Import Complete").
     @discardableResult
-    func performImport(data: String, source: ImportSource, modelContext: ModelContext) async -> Int {
+    func performImport(data: String, source: ImportSource, modelContext: NSManagedObjectContext) async -> Int {
         isImporting = true
         importProgress = 0.0
         let before = recordCount(modelContext)
@@ -195,13 +195,13 @@ class CSVImporter: ObservableObject {
         return nil
     }
 
-    private func importNativeCSV(_ rows: [[String]], modelContext: ModelContext) async {
+    private func importNativeCSV(_ rows: [[String]], modelContext: NSManagedObjectContext) async {
         guard rows.count > 1 else { return }
         let dateFormatter = DateFormatter()
         dateFormatter.dateStyle = .short; dateFormatter.timeStyle = .short
         
-        var existingVehicles = (try? modelContext.fetch(FetchDescriptor<Vehicle>())) ?? []
-        var existingLocations = (try? modelContext.fetch(FetchDescriptor<GasLocation>())) ?? []
+        var existingVehicles = (try? modelContext.fetch(Vehicle.self)) ?? []
+        var existingLocations = (try? modelContext.fetch(GasLocation.self)) ?? []
         let totalRows = Double(rows.count - 1)
 
         // What kind of energy each vehicle's fuel rows record, so a *new* vehicle is
@@ -255,7 +255,7 @@ class CSVImporter: ObservableObject {
                 if let details = vehicleDetails.removeValue(forKey: vehicleName) { details.apply(to: vehicle) }
                 modelContext.insert(vehicle)
                 existingVehicles.append(vehicle)
-                modelContext.insert(Trip(name: "Since Day One - \(vehicleName)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle))
+                modelContext.insert(Trip(name: "Since Day One - \(vehicleName)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle), alongside: vehicle)
             }
 
             let date = dateFormatter.date(from: dateStr) ?? parseFlexibleDate(dateStr) ?? Date()
@@ -287,14 +287,14 @@ class CSVImporter: ObservableObject {
                 let energyPrice = vol > 0 ? max(0, cost - (fee ?? 0)) / vol : 0
 
                 if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
-                    modelContext.insert(FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: fee == nil ? pricePerUnit : energyPrice, isFullTank: true, notes: notesStr, unit: unit, grade: grade, vehicle: vehicle, location: loc, chargerType: charger, startSoC: startSoC, endSoC: endSoC, durationMinutes: minutes, sessionFee: fee, ratePlanName: planName, offPeakKWh: offPeak))
+                    modelContext.insert(FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: fee == nil ? pricePerUnit : energyPrice, isFullTank: true, notes: notesStr, unit: unit, grade: grade, vehicle: vehicle, location: loc, chargerType: charger, startSoC: startSoC, endSoC: endSoC, durationMinutes: minutes, sessionFee: fee, ratePlanName: planName, offPeakKWh: offPeak), alongside: vehicle)
                 }
             } else if recordType == "Service" {
                 let type = ServiceType(rawValue: detailsStr) ?? .general
                 if !(vehicle.services ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.type == type }) {
                     let fluidVolume = row.count > 16 ? Double(row[16]) : nil
                     let fullFlag: Bool? = row.count > 17 && !row[17].isEmpty ? row[17] == "1" : nil
-                    modelContext.insert(ServiceRecord(date: date, odometer: odo ?? 0, type: type, cost: cost, notes: notesStr, vehicle: vehicle, location: loc, volume: fluidVolume, filledToFull: fullFlag))
+                    modelContext.insert(ServiceRecord(date: date, odometer: odo ?? 0, type: type, cost: cost, notes: notesStr, vehicle: vehicle, location: loc, volume: fluidVolume, filledToFull: fullFlag), alongside: vehicle)
                 }
             }
         }
@@ -308,7 +308,7 @@ class CSVImporter: ObservableObject {
                 details.apply(to: vehicle)
                 modelContext.insert(vehicle)
                 existingVehicles.append(vehicle)
-                modelContext.insert(Trip(name: "Since Day One - \(name)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle))
+                modelContext.insert(Trip(name: "Since Day One - \(name)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle), alongside: vehicle)
             }
         }
         try? modelContext.save()
@@ -320,7 +320,7 @@ class CSVImporter: ObservableObject {
     /// to insert unconditionally, which left duplicate "Test Station"-style
     /// rows that then showed up as literal duplicate entries in the app's
     /// location-suggestion lists.
-    private func resolveLocation(name: String, latitude: Double, longitude: Double, cache: inout [GasLocation], modelContext: ModelContext) -> GasLocation {
+    private func resolveLocation(name: String, latitude: Double, longitude: Double, cache: inout [GasLocation], modelContext: NSManagedObjectContext) -> GasLocation {
         if let existing = GasLocation.matching(name: name, latitude: latitude, longitude: longitude, in: cache) {
             // A name-only record from an earlier import gains its position once a
             // file that has one comes along.
@@ -361,7 +361,7 @@ class CSVImporter: ObservableObject {
     /// Cost/Gallon, Gallons, Total Cost, ...`). The current one used to fall
     /// straight through the first guard below - no vehicle/date column
     /// matched - so nothing was imported, silently.
-    private func importFuellyCSV(_ rows: [[String]], modelContext: ModelContext) async {
+    private func importFuellyCSV(_ rows: [[String]], modelContext: NSManagedObjectContext) async {
         guard rows.count > 1 else { return }
         let header = rows[0].map { $0.lowercased().trimmingCharacters(in: .whitespacesAndNewlines) }
         guard let vehicleCol = columnIndex(in: header, matching: ["car_name", "car name", "vehicle name"]) ?? header.firstIndex(of: "vehicle"),
@@ -384,9 +384,9 @@ class CSVImporter: ObservableObject {
         let unit: FuelUnit = header.contains(where: { $0.contains("gallon") }) ? .gallons : .liters
         guard let volCol else { return }
 
-        let existingVehicles = (try? modelContext.fetch(FetchDescriptor<Vehicle>())) ?? []
+        let existingVehicles = (try? modelContext.fetch(Vehicle.self)) ?? []
         var vehiclesByName = Dictionary(existingVehicles.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
-        var existingLocations = (try? modelContext.fetch(FetchDescriptor<GasLocation>())) ?? []
+        var existingLocations = (try? modelContext.fetch(GasLocation.self)) ?? []
         let total = Double(max(1, rows.count - 1))
 
         for (index, row) in rows.dropFirst().enumerated() {
@@ -411,7 +411,7 @@ class CSVImporter: ObservableObject {
                 vehicle = Vehicle(name: name)
                 modelContext.insert(vehicle)
                 vehiclesByName[name] = vehicle
-                modelContext.insert(Trip(name: "Since Day One - \(name)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle))
+                modelContext.insert(Trip(name: "Since Day One - \(name)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle), alongside: vehicle)
             }
 
             var price = parseNumber(field(row, priceCol)) ?? 0
@@ -433,13 +433,13 @@ class CSVImporter: ObservableObject {
             }
 
             if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
-                modelContext.insert(FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: price, isFullTank: isFull, notes: notes, unit: unit, vehicle: vehicle, location: loc))
+                modelContext.insert(FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: price, isFullTank: isFull, notes: notes, unit: unit, vehicle: vehicle, location: loc), alongside: vehicle)
             }
         }
         try? modelContext.save()
     }
 
-    private func importFuelioCSV(_ rows: [[String]], modelContext: ModelContext) async {
+    private func importFuelioCSV(_ rows: [[String]], modelContext: NSManagedObjectContext) async {
         let marker = { (row: [String]) -> String in (row.first ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
         if rows.contains(where: { marker($0).hasPrefix("##") }) {
             await importFuelioSectionedCSV(rows, modelContext: modelContext)
@@ -448,7 +448,7 @@ class CSVImporter: ObservableObject {
         }
     }
 
-    private func importFuelioSectionedCSV(_ rows: [[String]], modelContext: ModelContext) async {
+    private func importFuelioSectionedCSV(_ rows: [[String]], modelContext: NSManagedObjectContext) async {
         var vehicleName = "Imported Vehicle"
         var odometerUnit: OdometerUnit = .miles
         var fuelUnit: FuelUnit = .gallons
@@ -500,7 +500,7 @@ class CSVImporter: ObservableObject {
         let notesCol = columnIndex(in: logHeader, matching: ["note"])
         guard let dateCol, let volCol else { return }
 
-        let existingVehicles = (try? modelContext.fetch(FetchDescriptor<Vehicle>())) ?? []
+        let existingVehicles = (try? modelContext.fetch(Vehicle.self)) ?? []
         let vehicle: Vehicle
         if let existing = existingVehicles.first(where: { $0.name == vehicleName }) {
             vehicle = existing
@@ -509,10 +509,10 @@ class CSVImporter: ObservableObject {
             vehicle.odometerUnit = odometerUnit
             vehicle.fuelUnit = fuelUnit
             modelContext.insert(vehicle)
-            modelContext.insert(Trip(name: "Since Day One - \(vehicleName)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle))
+            modelContext.insert(Trip(name: "Since Day One - \(vehicleName)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle), alongside: vehicle)
         }
 
-        var existingLocations = (try? modelContext.fetch(FetchDescriptor<GasLocation>())) ?? []
+        var existingLocations = (try? modelContext.fetch(GasLocation.self)) ?? []
         let total = Double(max(1, logRows.count))
         for (index, row) in logRows.enumerated() {
             if index % 20 == 0 { importProgress = Double(index) / total; try? await Task.sleep(nanoseconds: 10_000_000) }
@@ -530,13 +530,13 @@ class CSVImporter: ObservableObject {
             }
             let notes = field(row, notesCol)
             if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
-                modelContext.insert(FillUp(date: date, odometer: Double(field(row, odoCol)), volume: vol, pricePerUnit: pricePerUnit, isFullTank: isFull, notes: notes, unit: fuelUnit, vehicle: vehicle, location: loc))
+                modelContext.insert(FillUp(date: date, odometer: Double(field(row, odoCol)), volume: vol, pricePerUnit: pricePerUnit, isFullTank: isFull, notes: notes, unit: fuelUnit, vehicle: vehicle, location: loc), alongside: vehicle)
             }
         }
         try? modelContext.save()
     }
 
-    private func importFuelioFlatCSV(_ rows: [[String]], modelContext: ModelContext) async {
+    private func importFuelioFlatCSV(_ rows: [[String]], modelContext: NSManagedObjectContext) async {
         guard rows.count > 1 else { return }
         let header = rows[0].map { $0.lowercased() }
         let dateCol = columnIndex(in: header, matching: ["date"])
@@ -549,7 +549,7 @@ class CSVImporter: ObservableObject {
         guard let dateCol, let volCol else { return }
         let fuelUnit: FuelUnit = header.contains(where: { $0.contains("liter") || $0.contains("litre") }) ? .liters : .gallons
 
-        let existingVehicles = (try? modelContext.fetch(FetchDescriptor<Vehicle>())) ?? []
+        let existingVehicles = (try? modelContext.fetch(Vehicle.self)) ?? []
         let vehicle: Vehicle
         if let existing = existingVehicles.first {
             vehicle = existing
@@ -557,10 +557,10 @@ class CSVImporter: ObservableObject {
             vehicle = Vehicle(name: "Imported Vehicle")
             vehicle.fuelUnit = fuelUnit
             modelContext.insert(vehicle)
-            modelContext.insert(Trip(name: "Since Day One - Imported Vehicle", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle))
+            modelContext.insert(Trip(name: "Since Day One - Imported Vehicle", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle), alongside: vehicle)
         }
 
-        var existingLocations = (try? modelContext.fetch(FetchDescriptor<GasLocation>())) ?? []
+        var existingLocations = (try? modelContext.fetch(GasLocation.self)) ?? []
         let total = Double(max(1, rows.count - 1))
         for (index, row) in rows.dropFirst().enumerated() {
             if index % 20 == 0 { importProgress = Double(index) / total; try? await Task.sleep(nanoseconds: 10_000_000) }
@@ -580,13 +580,13 @@ class CSVImporter: ObservableObject {
             }
             let notes = field(row, notesCol)
             if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
-                modelContext.insert(FillUp(date: date, odometer: Double(field(row, odoCol)), volume: vol, pricePerUnit: pricePerUnit, isFullTank: true, notes: notes, unit: fuelUnit, vehicle: vehicle, location: loc))
+                modelContext.insert(FillUp(date: date, odometer: Double(field(row, odoCol)), volume: vol, pricePerUnit: pricePerUnit, isFullTank: true, notes: notes, unit: fuelUnit, vehicle: vehicle, location: loc), alongside: vehicle)
             }
         }
         try? modelContext.save()
     }
 
-    private func importMileIQCSV(_ rows: [[String]], modelContext: ModelContext) async {
+    private func importMileIQCSV(_ rows: [[String]], modelContext: NSManagedObjectContext) async {
         guard rows.count > 1 else { return }
         let header = rows[0].map { $0.lowercased() }
         guard let startDateCol = columnIndex(in: header, matching: ["start date", "date"]),
@@ -599,19 +599,19 @@ class CSVImporter: ObservableObject {
         let purposeCol = columnIndex(in: header, matching: ["purpose", "category"])
         let noteCol = columnIndex(in: header, matching: ["note", "description"])
 
-        let existingVehicles = (try? modelContext.fetch(FetchDescriptor<Vehicle>())) ?? []
+        let existingVehicles = (try? modelContext.fetch(Vehicle.self)) ?? []
         let vehicle: Vehicle
         if let existing = existingVehicles.first {
             vehicle = existing
         } else {
             vehicle = Vehicle(name: "Imported Vehicle")
             modelContext.insert(vehicle)
-            modelContext.insert(Trip(name: "Since Day One - Imported Vehicle", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle))
+            modelContext.insert(Trip(name: "Since Day One - Imported Vehicle", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle), alongside: vehicle)
         }
 
-        let existingCategories = (try? modelContext.fetch(FetchDescriptor<TripCategory>())) ?? []
+        let existingCategories = (try? modelContext.fetch(TripCategory.self)) ?? []
         var categoryMap = Dictionary(uniqueKeysWithValues: existingCategories.map { ($0.name, $0) })
-        var allTrips = (try? modelContext.fetch(FetchDescriptor<Trip>())) ?? []
+        var allTrips = (try? modelContext.fetch(Trip.self)) ?? []
 
         let total = Double(max(1, rows.count - 1))
         for (index, row) in rows.dropFirst().enumerated() {
@@ -663,13 +663,13 @@ class CSVImporter: ObservableObject {
         try? modelContext.save()
     }
 
-    private func importRoadTripCSV(_ rows: [[String]], modelContext: ModelContext) async {
+    private func importRoadTripCSV(_ rows: [[String]], modelContext: NSManagedObjectContext) async {
         var vehicleName = "Imported Vehicle"
         for (i, row) in rows.enumerated() {
             if row.first == "VEHICLE" && i + 2 < rows.count { vehicleName = rows[i+2].first ?? "Imported Vehicle"; break }
         }
         
-        var existingVehicles = (try? modelContext.fetch(FetchDescriptor<Vehicle>())) ?? []
+        var existingVehicles = (try? modelContext.fetch(Vehicle.self)) ?? []
         let vehicle: Vehicle
         if let existing = existingVehicles.first(where: { $0.name == vehicleName }) {
             vehicle = existing
@@ -677,13 +677,13 @@ class CSVImporter: ObservableObject {
             vehicle = Vehicle(name: vehicleName)
             modelContext.insert(vehicle)
             existingVehicles.append(vehicle)
-            modelContext.insert(Trip(name: "Since Day One - \(vehicleName)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle))
+            modelContext.insert(Trip(name: "Since Day One - \(vehicleName)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle), alongside: vehicle)
         }
         
         var currentSection = ""
-        let existingCategories = (try? modelContext.fetch(FetchDescriptor<TripCategory>())) ?? []
+        let existingCategories = (try? modelContext.fetch(TripCategory.self)) ?? []
         var categoryMap = Dictionary(uniqueKeysWithValues: existingCategories.map { ($0.name, $0) })
-        var existingLocations = (try? modelContext.fetch(FetchDescriptor<GasLocation>())) ?? []
+        var existingLocations = (try? modelContext.fetch(GasLocation.self)) ?? []
 
         let totalRows = Double(rows.count)
         
@@ -711,7 +711,7 @@ class CSVImporter: ObservableObject {
                 let loc: GasLocation? = locStr.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : resolveLocation(name: locStr, latitude: Double(row.count > 10 ? row[10] : "") ?? 0, longitude: Double(row.count > 11 ? row[11] : "") ?? 0, cache: &existingLocations, modelContext: modelContext)
 
                 if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
-                    modelContext.insert(FillUp(date: date, odometer: Double(row[0]), volume: vol, pricePerUnit: Double(row[5]) ?? 0, isFullTank: (row.count > 7 ? row[7] : "") != "1", notes: row.count > 8 ? row[8] : "", unit: vehicle.fuelUnit, vehicle: vehicle, location: loc))
+                    modelContext.insert(FillUp(date: date, odometer: Double(row[0]), volume: vol, pricePerUnit: Double(row[5]) ?? 0, isFullTank: (row.count > 7 ? row[7] : "") != "1", notes: row.count > 8 ? row[8] : "", unit: vehicle.fuelUnit, vehicle: vehicle, location: loc), alongside: vehicle)
                 }
             } else if currentSection == "MAINT", row.count >= 6 {
                 let cost = Double(row[3]) ?? 0
@@ -736,7 +736,7 @@ class CSVImporter: ObservableObject {
                 let finalNote = row[4].isEmpty ? row[0] : "\(row[0]) - \(row[4])"
                 
                 if !(vehicle.services ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.type == type && $0.cost == cost }) {
-                    modelContext.insert(ServiceRecord(date: date, odometer: Double(row[2]) ?? 0, type: type, cost: cost, notes: finalNote, vehicle: vehicle, location: loc))
+                    modelContext.insert(ServiceRecord(date: date, odometer: Double(row[2]) ?? 0, type: type, cost: cost, notes: finalNote, vehicle: vehicle, location: loc), alongside: vehicle)
                 }
             } else if currentSection == "TRIPS", row.count >= 5 {
                 let startDate = parseFlexibleDate(row[1]) ?? Date()
@@ -750,9 +750,9 @@ class CSVImporter: ObservableObject {
                     }
                 }
                 
-                let allTrips = (try? modelContext.fetch(FetchDescriptor<Trip>())) ?? []
+                let allTrips = (try? modelContext.fetch(Trip.self)) ?? []
                 if !allTrips.contains(where: { $0.name == row[0] && abs($0.startDate.timeIntervalSince(startDate)) < 86400 }) {
-                    modelContext.insert(Trip(name: row[0], startDate: startDate, endDate: parseFlexibleDate(row[3]) ?? startDate, startOdometer: Double(row[2]), endOdometer: Double(row[4]), category: category, vehicle: vehicle))
+                    modelContext.insert(Trip(name: row[0], startDate: startDate, endDate: parseFlexibleDate(row[3]) ?? startDate, startOdometer: Double(row[2]), endOdometer: Double(row[4]), category: category, vehicle: vehicle), alongside: vehicle)
                 }
             }
         }

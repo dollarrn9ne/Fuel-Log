@@ -8,7 +8,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import ActivityKit
 import UserNotifications
 import FuelLogShared

@@ -8,7 +8,7 @@
 
 import Testing
 import Foundation
-import SwiftData
+import CoreData
 import FuelLogShared
 @testable import Fuel_Log
 

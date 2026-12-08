@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import MapKit
 import FuelLogShared
 
@@ -98,14 +98,14 @@ final class LocationGeocoder {
 
     // MARK: - Running
 
-    func fillMissingInBackground(modelContext: ModelContext, retryMisses: Bool = false) {
+    func fillMissingInBackground(modelContext: NSManagedObjectContext, retryMisses: Bool = false) {
         guard !isRunning else { return }
         Task { await fillMissing(modelContext: modelContext, retryMisses: retryMisses) }
     }
 
-    func fillMissing(modelContext: ModelContext, retryMisses: Bool = false) async {
+    func fillMissing(modelContext: NSManagedObjectContext, retryMisses: Bool = false) async {
         guard !isRunning else { return }
-        let locations = (try? modelContext.fetch(FetchDescriptor<GasLocation>())) ?? []
+        let locations = (try? modelContext.fetch(GasLocation.self)) ?? []
         var misses = retryMisses ? Set<String>() : Set(UserDefaults.standard.stringArray(forKey: Self.missesKey) ?? [])
         let byName = Dictionary(grouping: locations.filter { !$0.hasCoordinates }) {
             $0.name.trimmingCharacters(in: .whitespacesAndNewlines)

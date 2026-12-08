@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftData
+import CoreData
 import CoreLocation
 import MapKit
 import PhotosUI
@@ -7,11 +7,12 @@ import UniformTypeIdentifiers
 import FuelLogShared
 
 struct AddServiceView: View {
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @Query private var previousLocations: [GasLocation]
+    @FetchRequest(sortDescriptors: []) private var previousLocationsResults: FetchedResults<GasLocation>
+    private var previousLocations: [GasLocation] { Array(previousLocationsResults) }
     
-    let vehicle: Vehicle
+    @ObservedObject var vehicle: Vehicle
     var editingService: ServiceRecord?
     
     @StateObject private var locationManager = CurrentLocationManager()
@@ -296,7 +297,7 @@ struct AddServiceView: View {
     private func resolveLocation(named name: String, latitude: Double, longitude: Double) -> GasLocation? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty || latitude != 0 else { return nil }
-        let candidates = (try? modelContext.fetch(FetchDescriptor<GasLocation>())) ?? []
+        let candidates = (try? modelContext.fetch(GasLocation.self)) ?? []
         if let existing = GasLocation.matching(name: trimmed, latitude: latitude, longitude: longitude, in: candidates) { return existing }
         let loc = GasLocation(name: trimmed, latitude: latitude, longitude: longitude)
         modelContext.insert(loc)

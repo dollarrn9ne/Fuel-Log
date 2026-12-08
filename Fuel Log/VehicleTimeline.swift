@@ -8,7 +8,7 @@
 //
 
 import SwiftUI
-import SwiftData
+import CoreData
 import Charts
 import CoreLocation
 import MapKit
@@ -29,7 +29,7 @@ import FuelLogShared
 // MARK: - Empty State
 struct EmptyGarageView: View {
     @Binding var showingAdd: Bool
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.managedObjectContext) private var modelContext
     @StateObject private var csvImporter = CSVImporter()
 
     @State private var showingImportSourcePicker = false
