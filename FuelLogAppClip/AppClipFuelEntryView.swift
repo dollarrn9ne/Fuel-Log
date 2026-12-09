@@ -236,7 +236,8 @@ struct AppClipFuelEntryView: View {
                 }
             }
 
-            Section("\(isElectric ? "Charge" : "Fuel") Details") {
+            // Two whole keys so every language gets a translated header (no English word interpolated).
+            Section {
                 HStack {
                     Text("Volume (\(fuelUnitLabel))")
                     TextField("0.0", text: $volumeStr)
@@ -274,6 +275,8 @@ struct AppClipFuelEntryView: View {
                         }
                     }
                 }
+            } header: {
+                isElectric ? Text("Charge Details") : Text("Fuel Details")
             }
 
             if showsChargingSession {
