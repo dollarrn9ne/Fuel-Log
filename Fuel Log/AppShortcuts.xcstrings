@@ -70,6 +70,15 @@
             ]
           }
         },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${action} kuchaji katika ${applicationName}",
+              "${action} kipindi cha kuchaji katika ${applicationName}"
+            ]
+          }
+        },
         "uk" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -154,6 +163,15 @@
             ]
           }
         },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Uliza ${applicationName}",
+              "Uliza ${applicationName} swali"
+            ]
+          }
+        },
         "uk" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -226,6 +244,17 @@
             "value" : "Сколько я потратил на топливо в ${applicationName}"
           }
         },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Nimetumia kiasi gani kwenye mafuta katika ${applicationName}",
+              "Nimetumia pesa ngapi kwa mafuta katika ${applicationName}",
+              "Onyesha gharama zangu za mafuta katika ${applicationName}",
+              "Matumizi ya mafuta katika ${applicationName}"
+            ]
+          }
+        },
         "uk" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -293,6 +322,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Записать зарядку в ${applicationName}"
+          }
+        },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Rekodi kuchaji katika ${applicationName}",
+              "Ongeza kuchaji kwenye ${applicationName}",
+              "Rekodi kipindi cha kuchaji katika ${applicationName}"
+            ]
           }
         },
         "uk" : {
@@ -385,6 +424,16 @@
             ]
           }
         },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Rekodi mafuta katika ${applicationName}",
+              "Ongeza kujaza mafuta kwenye ${applicationName}",
+              "Rekodi petroli katika ${applicationName}"
+            ]
+          }
+        },
         "uk" : {
           "stringSet" : {
             "state" : "needs_review",
@@ -471,6 +520,16 @@
             ]
           }
         },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Rekodi huduma katika ${applicationName}",
+              "Ongeza matengenezo kwenye ${applicationName}",
+              "Rekodi kubadilisha mafuta ya injini katika ${applicationName}"
+            ]
+          }
+        },
         "uk" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -535,6 +594,15 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Открыть ${target} в ${applicationName}"
+          }
+        },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Fungua ${target} katika ${applicationName}",
+              "Onyesha ${target} katika ${applicationName}"
+            ]
           }
         },
         "uk" : {
@@ -606,6 +674,16 @@
             "value" : "Какой у меня расход топлива в ${applicationName}"
           }
         },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Ufanisi wangu wa mafuta ni upi katika ${applicationName}",
+              "MPG yangu ni ngapi katika ${applicationName}",
+              "Onyesha ufanisi wa mafuta katika ${applicationName}"
+            ]
+          }
+        },
         "uk" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -675,6 +753,16 @@
             "value" : "Какой у меня пробег в ${applicationName}"
           }
         },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Odomita yangu inasomaje katika ${applicationName}",
+              "Je, huduma inahitajika katika ${applicationName}",
+              "Hali ya gari katika ${applicationName}"
+            ]
+          }
+        },
         "uk" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -742,6 +830,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Когда я в последний раз заправлялся в ${applicationName}"
+          }
+        },
+        "sw" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Nilijaza mafuta mara ya mwisho lini katika ${applicationName}",
+              "Onyesha kujaza mafuta kwangu kwa mwisho katika ${applicationName}",
+              "Nilichaji mara ya mwisho lini katika ${applicationName}"
+            ]
           }
         },
         "uk" : {

@@ -47,6 +47,12 @@
             "value" : "Fuel Log"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -96,6 +102,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Log"
@@ -155,6 +167,12 @@
             "value" : "Используется для сканирования чеков и извлечения данных о топливе локально, без передачи за пределы вашего устройства."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hutumika kuchanua risiti na kutoa data ya mafuta kwenye kifaa chako bila data kuondoka kwenye kifaa."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -207,6 +225,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Log использует биометрию для защиты ваших записей."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log hutumia utambulisho wa kibayometriki kulinda rekodi zako."
           }
         },
         "uk" : {
@@ -263,6 +287,12 @@
             "value" : "© 2026 Motosung. Все права защищены."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "© 2026 Motosung. Haki zote zimehifadhiwa."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -315,6 +345,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Log использует ваше местоположение, чтобы находить ближайшие АЗС и сервисные центры и автоматически подставлять данные из прежних отметок на карте."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log hutumia eneo lako kupata vituo vya mafuta na vituo vya huduma vilivyo karibu, na kujaza kiotomatiki data ya alama za awali."
           }
         },
         "uk" : {

@@ -41,6 +41,12 @@
             "value" : " или "
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : " au "
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -87,6 +93,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%lld ч"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "saa %lld"
           }
         },
         "uk" : {
@@ -141,6 +153,12 @@
             "value" : "%lld ч %lld мин"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "saa %1$lld dak %2$lld"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -187,6 +205,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%lld мин"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "dak %lld"
           }
         },
         "uk" : {
@@ -399,6 +423,30 @@
             }
           }
         },
+        "sw" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "mwezi %lld"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "miezi %lld"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "miezi %lld"
+                }
+              }
+            }
+          }
+        },
         "uk" : {
           "variations" : {
             "plural" : {
@@ -477,6 +525,12 @@
             "value" : "1 месяц"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "mwezi 1"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -520,6 +574,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "AdBlue / DEF"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "AdBlue / DEF"
@@ -573,6 +633,12 @@
             "value" : "Всё время"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wakati Wote"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -619,6 +685,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Определять автоматически"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tambua Kiotomatiki"
           }
         },
         "uk" : {
@@ -669,6 +741,12 @@
             "value" : "Аккумулятор"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Betri"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -715,6 +793,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Тормоза"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Breki"
           }
         },
         "uk" : {
@@ -765,6 +849,12 @@
             "value" : "Тип зарядки"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aina ya Chaja"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -811,6 +901,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Проверка iCloud…"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inakagua iCloud…"
           }
         },
         "uk" : {
@@ -861,6 +957,12 @@
             "value" : "Не удалось проверить статус iCloud: %@"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Imeshindwa kuthibitisha hali ya iCloud: %@"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -907,6 +1009,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Другое"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maalum"
           }
         },
         "uk" : {
@@ -957,6 +1065,12 @@
             "value" : "Тёмная"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Meusi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1003,6 +1117,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Быстрая DC"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "DC ya Haraka"
           }
         },
         "uk" : {
@@ -1053,6 +1173,12 @@
             "value" : "Дизель"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dizeli"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1096,6 +1222,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "E85"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "E85"
@@ -1149,6 +1281,12 @@
             "value" : "Электро (EV)"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Umeme (EV)"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1195,6 +1333,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Интервал: %@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kila %@"
           }
         },
         "uk" : {
@@ -1245,6 +1389,12 @@
             "value" : "Flex-Fuel (E85)"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mafuta Mseto (E85)"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1293,6 +1443,12 @@
             "value" : "Жидкости"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vimiminika"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1336,6 +1492,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuelio"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuelio"
@@ -1389,6 +1551,12 @@
             "value" : "Fuelly"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuelly"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1435,6 +1603,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Галлоны"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Galoni"
           }
         },
         "uk" : {
@@ -1485,6 +1659,12 @@
             "value" : "Бензин"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Petroli"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1531,6 +1711,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Общее"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jumla"
           }
         },
         "uk" : {
@@ -1581,6 +1767,12 @@
             "value" : "Дома"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nyumbani"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1627,6 +1819,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Доступ к iCloud на этом устройстве ограничен (например, родительским контролем)."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ufikiaji wa iCloud umewekewa vikwazo kwenye kifaa hiki (kwa mfano, na vidhibiti vya wazazi)."
           }
         },
         "uk" : {
@@ -1677,6 +1875,12 @@
             "value" : "iCloud ограничен"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iCloud Imewekewa Vikwazo"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1723,6 +1927,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "iCloud временно недоступен. Ваши данные в безопасности на этом устройстве и синхронизируются, когда iCloud снова заработает."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iCloud haipatikani kwa muda. Data yako iko salama kwenye kifaa hiki na itasawazishwa iCloud itakaporudi."
           }
         },
         "uk" : {
@@ -1773,6 +1983,12 @@
             "value" : "Синхронизация iCloud включена"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usawazishaji wa iCloud Unafanya Kazi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1819,6 +2035,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "iCloud недоступен"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iCloud Haipatikani"
           }
         },
         "uk" : {
@@ -1869,6 +2091,12 @@
             "value" : "Техосмотр"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ukaguzi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1917,6 +2145,12 @@
             "value" : "Километры"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kilomita"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1963,6 +2197,12 @@
             "value" : "km/kWh"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "km/kWh"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2004,6 +2244,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "km/L"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "km/L"
@@ -2057,6 +2303,12 @@
             "value" : "kWh"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kWh"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2100,6 +2352,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "L/100 km"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "L/100 km"
@@ -2153,6 +2411,12 @@
             "value" : "Светлая"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Meupe"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2201,6 +2465,12 @@
             "value" : "Литры"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lita"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2242,6 +2512,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "mi/kWh"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "mi/kWh"
@@ -2295,6 +2571,12 @@
             "value" : "Средний"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Daraja la Kati"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2338,6 +2620,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MileIQ"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "MileIQ"
@@ -2391,6 +2679,12 @@
             "value" : "Мили"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maili"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2439,6 +2733,12 @@
             "value" : "Месяц"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mwezi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2482,6 +2782,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MPG (UK)"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "MPG (UK)"
@@ -2535,6 +2841,12 @@
             "value" : "MPG (US)"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MPG (US)"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2581,6 +2893,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Интервал не задан"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hakuna muda uliowekwa"
           }
         },
         "uk" : {
@@ -2631,6 +2949,12 @@
             "value" : "Не указано"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Haijarekodiwa"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2677,6 +3001,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Вход в iCloud не выполнен"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hujaingia katika iCloud"
           }
         },
         "uk" : {
@@ -2727,6 +3057,12 @@
             "value" : "Замена масла"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kubadilisha Mafuta ya Injini"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2773,6 +3109,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Другое"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nyingine"
           }
         },
         "uk" : {
@@ -2823,6 +3165,12 @@
             "value" : "Плагин-гибрид (PHEV)"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Haibridi ya Plagi (PHEV)"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2869,6 +3217,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Премиум"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Premium"
           }
         },
         "uk" : {
@@ -2919,6 +3273,12 @@
             "value" : "Премиальное дизельное топливо"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dizeli ya Premium"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2965,6 +3325,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Публичная, уровень 2"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kiwango cha 2 cha Umma"
           }
         },
         "uk" : {
@@ -3015,6 +3381,12 @@
             "value" : "Обычный"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kawaida"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3061,6 +3433,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Поездка"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Safari ya Barabarani"
           }
         },
         "uk" : {
@@ -3111,6 +3489,12 @@
             "value" : "Вид обслуживания"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aina ya Huduma"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3157,6 +3541,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Войдите в iCloud на этом устройстве, чтобы включить резервное копирование."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingia katika iCloud kwenye kifaa hiki ili kuwezesha uhifadhi nakala."
           }
         },
         "uk" : {
@@ -3207,6 +3597,12 @@
             "value" : "Запасное топливо"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mafuta ya Akiba"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3253,6 +3649,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Запчасти"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vipuri"
           }
         },
         "uk" : {
@@ -3303,6 +3705,12 @@
             "value" : "Ошибка синхронизации"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hitilafu ya Usawazishaji"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3349,6 +3757,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Сбой синхронизации: %@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usawazishaji umeshindwa: %@"
           }
         },
         "uk" : {
@@ -3399,6 +3813,12 @@
             "value" : "Синхронизация…"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inasawazisha…"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3445,6 +3865,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Системная"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mfumo"
           }
         },
         "uk" : {
@@ -3495,6 +3921,12 @@
             "value" : "Шины"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Matairi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3541,6 +3973,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Проверка подключения к iCloud…"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inathibitisha muunganisho wako wa iCloud…"
           }
         },
         "uk" : {
@@ -3591,6 +4029,12 @@
             "value" : "Год"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mwaka"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3639,6 +4083,12 @@
             "value" : "Ваши данные синхронизируются прямо сейчас."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Data yako inasawazishwa sasa hivi."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3685,6 +4135,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ваши записи надёжно и автоматически синхронизируются между вашими устройствами Apple в фоновом режиме."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rekodi zako husawazishwa kwa usalama na kiotomatiki kwenye vifaa vyako vya Apple chinichini."
           }
         },
         "uk" : {

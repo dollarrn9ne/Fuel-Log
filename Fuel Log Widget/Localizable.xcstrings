@@ -39,6 +39,12 @@
             "value" : "-"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "-"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -80,6 +86,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@"
@@ -137,6 +149,12 @@
             "value" : "%@ %@"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ %@"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -180,6 +198,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ kWh"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@ kWh"
@@ -231,6 +255,12 @@
             "value" : "Просрочено: %@"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Imechelewa %@"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -277,6 +307,12 @@
             "value" : "%@ за месяц"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ mwezi huu"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -321,6 +357,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Осталось %@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Baki %@"
           }
         },
         "uk" : {
@@ -375,6 +417,12 @@
             "value" : "%@%@"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@%@"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -416,6 +464,12 @@
           }
         },
         "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld"
+          }
+        },
+        "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%lld"
@@ -631,6 +685,30 @@
             }
           }
         },
+        "sw" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Siku %lld iliyopita"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Siku %lld zilizopita"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "Siku %lld zilizopita"
+                }
+              }
+            }
+          }
+        },
         "uk" : {
           "variations" : {
             "plural" : {
@@ -707,6 +785,12 @@
             "value" : "× %@"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "× %@"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -751,6 +835,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Мини-график расхода топлива за последнее время."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mchoro mdogo wa ufanisi wa mafuta yako wa hivi karibuni."
           }
         },
         "uk" : {
@@ -799,6 +889,12 @@
             "value" : "Добавьте автомобиль"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ongeza gari"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -843,6 +939,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Добавьте автомобиль, чтобы видеть обслуживание."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ongeza gari ili uone huduma."
           }
         },
         "uk" : {
@@ -891,6 +993,12 @@
             "value" : "Добавьте автомобиль, чтобы увидеть гараж."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ongeza gari ili uone gereji yako."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -937,6 +1045,12 @@
             "value" : "Добавьте автомобиль."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ongeza gari."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -981,6 +1095,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Всё в порядке"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yote sawa"
           }
         },
         "uk" : {
@@ -1031,6 +1151,12 @@
             "value" : "Зарядка"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kuchaji"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1079,6 +1205,12 @@
             "value" : "Зарядка · около %lld%%"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kuchaji · takriban %lld%%"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1123,6 +1255,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Зарядка завершена"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kuchaji kumekamilika"
           }
         },
         "uk" : {
@@ -1173,6 +1311,12 @@
             "value" : "Сеанс зарядки"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kipindi cha Kuchaji"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1217,6 +1361,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Выберите автомобиль для отображения."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chagua gari la kuonyesha."
           }
         },
         "uk" : {
@@ -1265,6 +1415,12 @@
             "value" : "дн."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "siku"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1309,6 +1465,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "дн."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "siku"
           }
         },
         "uk" : {
@@ -1357,6 +1519,12 @@
             "value" : "Срок"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inatakiwa"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1401,6 +1569,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Расход"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ufanisi"
           }
         },
         "uk" : {
@@ -1449,6 +1623,12 @@
             "value" : "Динамика расхода"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mwenendo wa Ufanisi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1493,6 +1673,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Расходы за месяц, расход топлива и статус обслуживания каждого автомобиля."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Matumizi ya kila mwezi, ufanisi na hali ya huduma ya kila gari kwa mtazamo mmoja."
           }
         },
         "uk" : {
@@ -1541,6 +1727,12 @@
             "value" : "Заправка"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jaza"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1585,6 +1777,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Заправка: %@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ulijaza %@"
           }
         },
         "uk" : {
@@ -1635,6 +1833,12 @@
             "value" : "Завершить"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maliza"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1683,6 +1887,12 @@
             "value" : "Топливо"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mafuta"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1727,6 +1937,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Топливо и присадки"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mafuta na viongezi vya mafuta"
           }
         },
         "uk" : {
@@ -1775,6 +1991,12 @@
             "value" : "Заправка топливом"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kujaza Mafuta"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1819,6 +2041,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Заправлено: %@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ulijaza mafuta %@"
           }
         },
         "uk" : {
@@ -1869,6 +2097,12 @@
             "value" : "Полный заряд к %@"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Imejaa ifikapo %@"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1913,6 +2147,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Гараж"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gereji"
           }
         },
         "uk" : {
@@ -1961,6 +2201,12 @@
             "value" : "Сводка по гаражу"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Muhtasari wa Gereji"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2005,6 +2251,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Сколько времени прошло с последней заправки."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Muda tangu ulipojaza mafuta mara ya mwisho."
           }
         },
         "uk" : {
@@ -2053,6 +2305,12 @@
             "value" : "Последняя заправка"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kujaza Mafuta kwa Mwisho"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2097,6 +2355,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Последняя цена"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bei ya Mwisho"
           }
         },
         "uk" : {
@@ -2145,6 +2409,12 @@
             "value" : "Последняя цена / расходы"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bei ya Mwisho / Matumizi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2189,6 +2459,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Запишите несколько заправок до полного бака, чтобы увидеть динамику."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rekodi ujazaji kadhaa wa tanki kamili ili uone mwenendo."
           }
         },
         "uk" : {
@@ -2237,6 +2513,12 @@
             "value" : "Запишите заправку, чтобы увидеть цену."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rekodi ujazaji wa mafuta ili uone bei."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2281,6 +2563,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Запишите заправку с показанием одометра."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rekodi ujazaji wa mafuta wenye usomaji wa odomita."
           }
         },
         "uk" : {
@@ -2329,6 +2617,12 @@
             "value" : "Записать заправку"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rekodi Mafuta"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2373,6 +2667,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Запишите два полных бака"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rekodi matangi mawili kamili"
           }
         },
         "uk" : {
@@ -2421,6 +2721,12 @@
             "value" : "Запишите две заправки до полного бака, чтобы увидеть расход топлива."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rekodi mara mbili za kujaza mafuta tanki kamili ili uone ufanisi."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2465,6 +2771,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Скоро обслуживание"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Matengenezo Yanayohitajika"
           }
         },
         "uk" : {
@@ -2513,6 +2825,12 @@
             "value" : "мес."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "mwezi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2557,6 +2875,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Расходы за месяц"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Matumizi ya Kila Mwezi"
           }
         },
         "uk" : {
@@ -2605,6 +2929,12 @@
             "value" : "Следующее обслуживание"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Matengenezo Yajayo"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2649,6 +2979,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Расхода пока нет"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bado hakuna ufanisi"
           }
         },
         "uk" : {
@@ -2699,6 +3035,12 @@
             "value" : "Нет заправок"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hakuna ujazaji mafuta"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2743,6 +3085,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "В этом месяце заправок нет"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hakuna ujazaji mafuta mwezi huu"
           }
         },
         "uk" : {
@@ -2791,6 +3139,12 @@
             "value" : "В этом месяце заправок нет."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hakuna ujazaji mafuta mwezi huu."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2835,6 +3189,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Заправок пока нет"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bado hakuna ujazaji mafuta"
           }
         },
         "uk" : {
@@ -2883,6 +3243,12 @@
             "value" : "Нет данных одометра"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hakuna odomita"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2927,6 +3293,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Нет цены"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hakuna bei"
           }
         },
         "uk" : {
@@ -2975,6 +3347,12 @@
             "value" : "Расходов пока нет"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bado hakuna matumizi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3019,6 +3397,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Одометр"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Odomita"
           }
         },
         "uk" : {
@@ -3067,6 +3451,12 @@
             "value" : "Открывает Fuel Log, чтобы добавить заправку."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hufungua Fuel Log ili kuongeza ujazaji mafuta."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3111,6 +3501,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Быстро добавляйте заправку в Fuel Log."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ongeza ujazaji mafuta haraka katika Fuel Log."
           }
         },
         "uk" : {
@@ -3161,6 +3557,12 @@
             "value" : "Запланировано"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Imepangwa"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3205,6 +3607,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Выберите автомобиль, чтобы увидеть обслуживание."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chagua gari ili uone matengenezo."
           }
         },
         "uk" : {
@@ -3255,6 +3663,12 @@
             "value" : "Обслуживание"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huduma"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3299,6 +3713,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Обслуживание %@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huduma %@"
           }
         },
         "uk" : {
@@ -3347,6 +3767,12 @@
             "value" : "Пора на обслуживание"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huduma inahitajika"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3391,6 +3817,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Обслуживание в норме"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huduma ni ya kisasa"
           }
         },
         "uk" : {
@@ -3441,6 +3873,12 @@
             "value" : "Показывает прошедшее время, оценку энергии и стоимости во время зарядки автомобиля."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huonyesha muda uliopita, makadirio ya nishati na gharama gari lako linapochaji."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3485,6 +3923,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Показывает, сколько вы потратили на топливо в этом месяце."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huonyesha kiasi ulichotumia kwa mafuta mwezi huu."
           }
         },
         "uk" : {
@@ -3533,6 +3977,12 @@
             "value" : "Показывает, когда подойдёт следующее обслуживание: по пробегу или по времени, смотря что наступит раньше."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huonyesha huduma yako ijayo inapohitajika, kipi kitatangulia: umbali au muda."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3577,6 +4027,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Показывает средний расход топлива или электроэнергии вашего автомобиля."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huonyesha wastani wa ufanisi wa mafuta au umeme wa gari lako."
           }
         },
         "uk" : {
@@ -3625,6 +4081,12 @@
             "value" : "Последняя уплаченная цена, а также расходы на топливо и обслуживание за этот год."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bei ya hivi karibuni uliyolipa, pamoja na matumizi ya mafuta na huduma mwaka huu."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3669,6 +4131,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "В этом месяце"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mwezi Huu"
           }
         },
         "uk" : {
@@ -3717,6 +4185,12 @@
             "value" : "В этом году"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mwaka Huu"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3761,6 +4235,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Пора заправиться?"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wakati wa kujaza mafuta?"
           }
         },
         "uk" : {
@@ -3811,6 +4291,12 @@
             "value" : "Сегодня"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Leo"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3859,6 +4345,12 @@
             "value" : "Всего"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jumla"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3903,6 +4395,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Отслеживает текущую стоимость топлива, пока вы записываете заправку."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hufuatilia gharama ya mafuta inayoendelea unaporekodi ujazaji mafuta."
           }
         },
         "uk" : {
@@ -3953,6 +4451,12 @@
             "value" : "ед."
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "vipimo"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3997,6 +4501,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Автомобиль"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gari"
           }
         },
         "uk" : {
@@ -4047,6 +4557,12 @@
             "value" : "Вчера"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jana"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4091,6 +4607,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Последние показания одометра вашего автомобиля."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usomaji wa hivi karibuni wa odomita ya gari lako."
           }
         },
         "uk" : {

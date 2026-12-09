@@ -47,6 +47,12 @@
             "value" : "Виджет Fuel Log"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log Widget"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -99,6 +105,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Виджет Fuel Log"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log Widget"
           }
         },
         "uk" : {

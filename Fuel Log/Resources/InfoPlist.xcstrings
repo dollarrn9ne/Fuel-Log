@@ -47,6 +47,12 @@
             "value" : "Fuel Log"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -101,6 +107,12 @@
             "value" : "Fuel Log"
           }
         },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "FuelLogAppClip"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -153,6 +165,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Log использует ваше местоположение, чтобы заправка, которую вы записываете, была отмечена на карте владельца на нужной АЗС."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log hutumia eneo lako ili kujaza mafuta unakorekodi kuwekwe alama kwenye kituo kwenye ramani ya mmiliki."
           }
         },
         "uk" : {
