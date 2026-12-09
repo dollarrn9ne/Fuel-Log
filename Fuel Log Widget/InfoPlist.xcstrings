@@ -5,6 +5,12 @@
       "comment" : "Bundle display name",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -65,6 +71,12 @@
       "comment" : "Bundle name",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",

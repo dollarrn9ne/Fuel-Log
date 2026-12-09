@@ -5,6 +5,12 @@
       "comment" : "Bundle display name",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -65,6 +71,12 @@
       "comment" : "Bundle name",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -125,6 +137,12 @@
       "comment" : "Privacy - Camera Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Word gebruik om kwitansies te skandeer en brandstofdata plaaslik te onttrek sonder dat dit jou toestel verlaat."
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -185,6 +203,12 @@
       "comment" : "Privacy - Face ID Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log gebruik biometrie om jou inskrywings veilig te hou."
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -245,6 +269,12 @@
       "comment" : "Copyright (human-readable)",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "© 2026 Motosung. Alle regte voorbehou."
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -305,6 +335,12 @@
       "comment" : "Privacy - Location When In Use Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log gebruik jou ligging om naburige vulstasies en diensentrums te vind en vorige data-speldes outomaties in te vul."
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",

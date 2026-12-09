@@ -4,6 +4,15 @@
     "${action} charging in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${action} laai in ${applicationName}",
+              "${action} 'n laaisessie in ${applicationName}"
+            ]
+          }
+        },
         "ar" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -94,6 +103,15 @@
     "Ask ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Vra ${applicationName}",
+              "Vra ${applicationName} 'n vraag"
+            ]
+          }
+        },
         "ar" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -187,6 +205,17 @@
     "How much did I spend on fuel in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Hoeveel het ek in ${applicationName} aan brandstof bestee",
+              "Wat het ek in ${applicationName} aan petrol bestee",
+              "Wys my brandstofkoste in ${applicationName}",
+              "Brandstofuitgawes in ${applicationName}"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -270,6 +299,16 @@
     "Log a charge in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Teken 'n laai aan in ${applicationName}",
+              "Voeg 'n laai by ${applicationName}",
+              "Teken laai aan in ${applicationName}"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -349,6 +388,16 @@
     "Log fuel in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Teken brandstof aan in ${applicationName}",
+              "Voeg 'n vulbeurt by ${applicationName}",
+              "Teken petrol aan in ${applicationName}"
+            ]
+          }
+        },
         "ar" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -450,6 +499,16 @@
     "Log service in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Teken diens aan in ${applicationName}",
+              "Voeg onderhoud by ${applicationName}",
+              "Teken 'n oliewisseling aan in ${applicationName}"
+            ]
+          }
+        },
         "ar" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -545,6 +604,15 @@
     "Open ${target} in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Maak ${target} oop in ${applicationName}",
+              "Wys ${target} in ${applicationName}"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -620,6 +688,16 @@
     "What's my fuel economy in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Wat is my brandstofverbruik in ${applicationName}",
+              "Wat is my MPG in ${applicationName}",
+              "Wys brandstofdoeltreffendheid in ${applicationName}"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -699,6 +777,16 @@
     "What's my odometer in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Wat is my odometer in ${applicationName}",
+              "Is onderhoud verskuldig in ${applicationName}",
+              "Voertuigstatus in ${applicationName}"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -778,6 +866,16 @@
     "When did I last fill up in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Wanneer het ek laas in ${applicationName} volgemaak",
+              "Wys my laaste vulbeurt in ${applicationName}",
+              "Wanneer het ek laas in ${applicationName} gelaai"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
