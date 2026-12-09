@@ -11,6 +11,12 @@
             "value" : "Fuel Log"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -77,6 +83,12 @@
             "value" : "Fuel Log"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "FuelLogAppClip"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -141,6 +153,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Log gebruik jou ligging sodat die vulbeurt wat jy aanteken by die stasie op die eienaar se kaart gespeld word."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የሚመዘግቡት ነዳጅ መሙላት በባለቤቱ ካርታ ላይ ካለው ማደያ ጋር እንዲሰካ Fuel Log አካባቢዎን ይጠቀማል።"
           }
         },
         "ar" : {

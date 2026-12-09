@@ -11,6 +11,12 @@
             "value" : "Fuel Log"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log Widget"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -75,6 +81,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Fuel Log"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log Widget"
           }
         },
         "ar" : {

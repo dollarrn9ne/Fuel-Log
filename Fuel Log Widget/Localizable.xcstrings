@@ -9,6 +9,12 @@
             "value" : "-"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "-"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -67,6 +73,12 @@
             "value" : "%@"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -120,6 +132,12 @@
     "%@ %@" : {
       "localizations" : {
         "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ %@"
+          }
+        },
+        "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@ %@"
@@ -191,6 +209,12 @@
             "value" : "%@ kWh"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ kWh"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -247,6 +271,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@ agterstallig"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ ዘግይቷል"
           }
         },
         "ar" : {
@@ -307,6 +337,12 @@
             "value" : "%@ hierdie maand"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በዚህ ወር %@"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -365,6 +401,12 @@
             "value" : "%@ oor"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ ቀርቷል"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -418,6 +460,12 @@
     "%@%@" : {
       "localizations" : {
         "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@%@"
+          }
+        },
+        "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@%@"
@@ -482,6 +530,12 @@
     "%lld" : {
       "localizations" : {
         "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld"
+          }
+        },
+        "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%lld"
@@ -560,6 +614,30 @@
                 "stringUnit" : {
                   "state" : "machine_translated",
                   "value" : "%lld dae gelede"
+                }
+              }
+            }
+          }
+        },
+        "am" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "ከ%lld ቀን በፊት"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "ከ%lld ቀናት በፊት"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "ከ%lld ቀናት በፊት"
                 }
               }
             }
@@ -833,6 +911,12 @@
             "value" : "× %@"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "× %@"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -889,6 +973,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "'n Sparklyn van jou onlangse brandstofdoeltreffendheid."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የቅርብ ጊዜ የነዳጅ ቆጣቢነትዎ አነስተኛ ግራፍ።"
           }
         },
         "ar" : {
@@ -949,6 +1039,12 @@
             "value" : "Voeg 'n voertuig by"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪ ያክሉ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1005,6 +1101,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Voeg 'n voertuig by om diens te sien."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጥገናን ለማየት ተሽከርካሪ ያክሉ።"
           }
         },
         "ar" : {
@@ -1065,6 +1167,12 @@
             "value" : "Voeg 'n voertuig by om jou garage te sien."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጋራዥዎን ለማየት ተሽከርካሪ ያክሉ።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1123,6 +1231,12 @@
             "value" : "Voeg 'n voertuig by."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪ ያክሉ።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1179,6 +1293,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Alles in orde"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ሁሉም ዝግጁ ነው"
           }
         },
         "ar" : {
@@ -1241,6 +1361,12 @@
             "value" : "Laai tans"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ቻርጅ እየሆነ ነው"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1301,6 +1427,12 @@
             "value" : "Laai · ongeveer %lld%%"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ቻርጅ እየሆነ ነው · ወደ %lld%%"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1357,6 +1489,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Laai voltooi"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ቻርጅ ተጠናቅቋል"
           }
         },
         "ar" : {
@@ -1419,6 +1557,12 @@
             "value" : "Laaisessie"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የቻርጅ ክፍለ ጊዜ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1475,6 +1619,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Kies watter voertuig om te wys."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የሚታየውን ተሽከርካሪ ይምረጡ።"
           }
         },
         "ar" : {
@@ -1535,6 +1685,12 @@
             "value" : "dag"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ቀን"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1591,6 +1747,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "dae"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ቀናት"
           }
         },
         "ar" : {
@@ -1651,6 +1813,12 @@
             "value" : "Verskuldig"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጊዜው ደርሷል"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1707,6 +1875,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Doeltreffendheid"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ቆጣቢነት"
           }
         },
         "ar" : {
@@ -1767,6 +1941,12 @@
             "value" : "Doeltreffendheidsneiging"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የቆጣቢነት አዝማሚያ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1823,6 +2003,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Elke voertuig se maandelikse uitgawes, doeltreffendheid en dienstatus in een oogopslag."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የእያንዳንዱ ተሽከርካሪ ወርሃዊ ወጪ፣ ቆጣቢነት እና የአገልግሎት ሁኔታ በጨረፍታ።"
           }
         },
         "ar" : {
@@ -1883,6 +2069,12 @@
             "value" : "Vul"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "መሙላት"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1939,6 +2131,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Gevul %@"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ ተሞልቷል"
           }
         },
         "ar" : {
@@ -2001,6 +2199,12 @@
             "value" : "Voltooi"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጨርስ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2061,6 +2265,12 @@
             "value" : "Brandstof"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2117,6 +2327,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Brandstof en brandstofbymiddels"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ እና የነዳጅ ተጨማሪዎች"
           }
         },
         "ar" : {
@@ -2177,6 +2393,12 @@
             "value" : "Brandstofvulbeurt"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ መሙላት"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2233,6 +2455,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Getank %@"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ ነዳጅ ተሞልቷል"
           }
         },
         "ar" : {
@@ -2295,6 +2523,12 @@
             "value" : "Vol teen %@"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ ላይ ይሞላል"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2351,6 +2585,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Garage"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጋራዥ"
           }
         },
         "ar" : {
@@ -2411,6 +2651,12 @@
             "value" : "Garage-opsomming"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የጋራዥ ማጠቃለያ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2467,6 +2713,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Hoe lank sedert jy laas brandstof bygekry het."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ለመጨረሻ ጊዜ ነዳጅ ከሞሉ ወዲህ ያለፈው ጊዜ።"
           }
         },
         "ar" : {
@@ -2527,6 +2779,12 @@
             "value" : "Laaste vulbeurt"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የመጨረሻ ነዳጅ መሙላት"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2583,6 +2841,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Laaste prys"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የመጨረሻ ዋጋ"
           }
         },
         "ar" : {
@@ -2643,6 +2907,12 @@
             "value" : "Laaste prys / uitgawe"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የመጨረሻ ዋጋ / ወጪ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2699,6 +2969,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Teken 'n paar volkebak-vulbeurte aan om 'n neiging te sien."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አዝማሚያ ለማየት ጥቂት ሙሉ ታንክ ነዳጅ መሙላቶችን ይመዝግቡ።"
           }
         },
         "ar" : {
@@ -2759,6 +3035,12 @@
             "value" : "Teken 'n vulbeurt aan om die prys te sien."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ዋጋ ለማየት ነዳጅ መሙላት ይመዝግቡ።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2815,6 +3097,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Teken 'n vulbeurt met 'n odometerlesing aan."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የኦዶሜትር ንባብ ያለው ነዳጅ መሙላት ይመዝግቡ።"
           }
         },
         "ar" : {
@@ -2875,6 +3163,12 @@
             "value" : "Teken brandstof aan"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ መዝግብ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2931,6 +3225,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Teken twee volle tenks aan"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ሁለት ሙሉ ታንኮችን ይመዝግቡ"
           }
         },
         "ar" : {
@@ -2991,6 +3291,12 @@
             "value" : "Teken twee vulbeurte met volle tenks aan om doeltreffendheid te sien."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ውጤታማነትን ለማየት ሁለት ሙሉ ታንክ ነዳጅ መሙላቶችን ይመዝግቡ።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3047,6 +3353,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Onderhoud verskuldig"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጥገና ሊደርስ ነው"
           }
         },
         "ar" : {
@@ -3107,6 +3419,12 @@
             "value" : "maand"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ወር"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3163,6 +3481,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Maandelikse uitgawes"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ወርሃዊ ወጪ"
           }
         },
         "ar" : {
@@ -3223,6 +3547,12 @@
             "value" : "Volgende onderhoud"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ቀጣይ ጥገና"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3279,6 +3609,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nog geen doeltreffendheid"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "እስካሁን ውጤታማነት የለም"
           }
         },
         "ar" : {
@@ -3341,6 +3677,12 @@
             "value" : "Geen vulbeurte"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ መሙላት የለም"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3397,6 +3739,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Geen vulbeurte hierdie maand"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በዚህ ወር ነዳጅ መሙላት የለም"
           }
         },
         "ar" : {
@@ -3457,6 +3805,12 @@
             "value" : "Geen vulbeurte hierdie maand nie."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በዚህ ወር ነዳጅ መሙላት የለም።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3513,6 +3867,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nog geen vulbeurte"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "እስካሁን ነዳጅ መሙላት የለም"
           }
         },
         "ar" : {
@@ -3573,6 +3933,12 @@
             "value" : "Geen odometer"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ኦዶሜትር የለም"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3629,6 +3995,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Geen prys"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ዋጋ የለም"
           }
         },
         "ar" : {
@@ -3689,6 +4061,12 @@
             "value" : "Nog geen uitgawes"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "እስካሁን ወጪ የለም"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3745,6 +4123,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Odometer"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ኦዶሜትር"
           }
         },
         "ar" : {
@@ -3805,6 +4189,12 @@
             "value" : "Maak Fuel Log oop om 'n vulbeurt by te voeg."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ መሙላት ለመጨመር Fuel Logን ይከፍታል።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3861,6 +4251,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Voeg vinnig 'n brandstofvulbeurt in Fuel Log by."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በFuel Log ውስጥ ነዳጅ መሙላትን በፍጥነት ያክሉ።"
           }
         },
         "ar" : {
@@ -3923,6 +4319,12 @@
             "value" : "Geskeduleer"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የታቀደ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3979,6 +4381,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Kies 'n voertuig om onderhoud te sien."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጥገናን ለማየት ተሽከርካሪ ይምረጡ።"
           }
         },
         "ar" : {
@@ -4041,6 +4449,12 @@
             "value" : "Diens"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አገልግሎት"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4097,6 +4511,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Diens %@"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አገልግሎት %@"
           }
         },
         "ar" : {
@@ -4157,6 +4577,12 @@
             "value" : "Diens verskuldig"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አገልግሎት ደርሷል"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4213,6 +4639,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Diens op datum"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አገልግሎት ወቅታዊ ነው"
           }
         },
         "ar" : {
@@ -4275,6 +4707,12 @@
             "value" : "Wys verstreke tyd, geskatte energie en koste terwyl jou voertuig laai."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪዎ ቻርጅ በሚደረግበት ጊዜ ያለፈውን ጊዜ፣ የተገመተውን ኃይል እና ወጪ ያሳያል።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4331,6 +4769,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Wys hoeveel jy hierdie maand op brandstof bestee het."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በዚህ ወር ለነዳጅ ምን ያህል እንዳወጡ ያሳያል።"
           }
         },
         "ar" : {
@@ -4391,6 +4835,12 @@
             "value" : "Wys wanneer jou volgende diens verskuldig is, na gelang van wat eerste kom: afstand of tyd."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ቀጣዩ አገልግሎትዎ መቼ እንደሚደርስ ያሳያል፤ ርቀት ወይም ጊዜ፣ የትኛው ቀድሞ ከመጣ።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4447,6 +4897,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Wys jou voertuig se gemiddelde brandstof- of elektriese doeltreffendheid."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የተሽከርካሪዎን አማካይ የነዳጅ ወይም የኤሌክትሪክ ውጤታማነት ያሳያል።"
           }
         },
         "ar" : {
@@ -4507,6 +4963,12 @@
             "value" : "Die jongste prys wat jy betaal het, plus hierdie jaar se brandstof- en diensuitgawes."
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በቅርቡ የከፈሉት ዋጋ፣ እንዲሁም የዚህ ዓመት የነዳጅ እና የአገልግሎት ወጪ።"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4563,6 +5025,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Hierdie maand"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በዚህ ወር"
           }
         },
         "ar" : {
@@ -4623,6 +5091,12 @@
             "value" : "Hierdie jaar"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በዚህ ዓመት"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4679,6 +5153,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tyd om brandstof in te sit?"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ የሚሞላበት ጊዜ ነው?"
           }
         },
         "ar" : {
@@ -4741,6 +5221,12 @@
             "value" : "Vandag"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ዛሬ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4801,6 +5287,12 @@
             "value" : "Totaal"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጠቅላላ"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4857,6 +5349,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Hou jou lopende brandstofkoste dop terwyl jy 'n vulbeurt aanteken."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ መሙላት በሚመዘግቡበት ጊዜ የሚጨምረውን የነዳጅ ወጪ ይከታተላል።"
           }
         },
         "ar" : {
@@ -4919,6 +5417,12 @@
             "value" : "eenhede"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ዩኒት"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -4975,6 +5479,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Voertuig"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪ"
           }
         },
         "ar" : {
@@ -5037,6 +5547,12 @@
             "value" : "Gister"
           }
         },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ትናንት"
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -5093,6 +5609,12 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Jou voertuig se jongste odometerlesing."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የተሽከርካሪዎ የቅርብ ጊዜ የኦዶሜትር ንባብ።"
           }
         },
         "ar" : {

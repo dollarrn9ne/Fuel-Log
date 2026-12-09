@@ -13,6 +13,15 @@
             ]
           }
         },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} ቻርጅ ${action}",
+              "በ${applicationName} የቻርጅ ክፍለ ጊዜ ${action}"
+            ]
+          }
+        },
         "ar" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -109,6 +118,15 @@
             "values" : [
               "Vra ${applicationName}",
               "Vra ${applicationName} 'n vraag"
+            ]
+          }
+        },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "${applicationName}ን ጠይቅ",
+              "${applicationName}ን ጥያቄ ጠይቅ"
             ]
           }
         },
@@ -216,6 +234,17 @@
             ]
           }
         },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} ለነዳጅ ምን ያህል አውጥቻለሁ",
+              "በ${applicationName} ለቤንዚን ምን ያህል አወጣሁ",
+              "በ${applicationName} የነዳጅ ወጪዬን አሳይ",
+              "በ${applicationName} የነዳጅ ወጪ"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -309,6 +338,16 @@
             ]
           }
         },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} ቻርጅ መዝግብ",
+              "ወደ ${applicationName} ቻርጅ ጨምር",
+              "በ${applicationName} ቻርጅ ማድረግን መዝግብ"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -395,6 +434,16 @@
               "Teken brandstof aan in ${applicationName}",
               "Voeg 'n vulbeurt by ${applicationName}",
               "Teken petrol aan in ${applicationName}"
+            ]
+          }
+        },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} ነዳጅ መዝግብ",
+              "ወደ ${applicationName} ነዳጅ መሙላት ጨምር",
+              "በ${applicationName} ቤንዚን መዝግብ"
             ]
           }
         },
@@ -509,6 +558,16 @@
             ]
           }
         },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} አገልግሎት መዝግብ",
+              "ወደ ${applicationName} ጥገና ጨምር",
+              "በ${applicationName} የዘይት ለውጥ መዝግብ"
+            ]
+          }
+        },
         "ar" : {
           "stringSet" : {
             "state" : "machine_translated",
@@ -613,6 +672,15 @@
             ]
           }
         },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} ${target} ክፈት",
+              "በ${applicationName} ${target} አሳይ"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -695,6 +763,16 @@
               "Wat is my brandstofverbruik in ${applicationName}",
               "Wat is my MPG in ${applicationName}",
               "Wys brandstofdoeltreffendheid in ${applicationName}"
+            ]
+          }
+        },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} የነዳጅ ቆጣቢነቴ ምንድን ነው",
+              "በ${applicationName} MPG ምንድን ነው",
+              "በ${applicationName} የነዳጅ ቅልጥፍናን አሳይ"
             ]
           }
         },
@@ -787,6 +865,16 @@
             ]
           }
         },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} ኦዶሜትሬ ስንት ነው",
+              "በ${applicationName} ጥገና ደርሷል",
+              "በ${applicationName} የተሽከርካሪ ሁኔታ"
+            ]
+          }
+        },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -873,6 +961,16 @@
               "Wanneer het ek laas in ${applicationName} volgemaak",
               "Wys my laaste vulbeurt in ${applicationName}",
               "Wanneer het ek laas in ${applicationName} gelaai"
+            ]
+          }
+        },
+        "am" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "በ${applicationName} ለመጨረሻ ጊዜ ነዳጅ የሞላሁት መቼ ነበር",
+              "በ${applicationName} የመጨረሻ ነዳጅ መሙላቴን አሳይ",
+              "በ${applicationName} ለመጨረሻ ጊዜ ቻርጅ ያደረግሁት መቼ ነበር"
             ]
           }
         },
