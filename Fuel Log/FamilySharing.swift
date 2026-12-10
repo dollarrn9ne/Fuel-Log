@@ -49,22 +49,30 @@ final class FamilySharing {
         share.currentUserParticipant?.role == .owner
     }
 
-    /// The owner's display name for a vehicle shared with this user.
+    /// The owner's display name for a vehicle shared with this user; nil when
+    /// we are the owner. Never empty: a link-based share often carries no
+    /// name components, so it falls back to the address, then to "Owner".
     func ownerName(of vehicle: Vehicle) -> String? {
         guard let share = share(for: vehicle), !isOwner(of: share) else { return nil }
-        return share.owner.userIdentity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) }
+        return displayName(for: share.owner) ?? String(localized: "Owner")
     }
 
     /// Everyone on the share except the current user.
     func otherParticipantNames(of share: CKShare) -> [String] {
         share.participants
             .filter { $0.userIdentity.userRecordID != share.currentUserParticipant?.userIdentity.userRecordID }
-            .map { participant in
-                participant.userIdentity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) }
-                    ?? participant.userIdentity.lookupInfo?.emailAddress
-                    ?? participant.userIdentity.lookupInfo?.phoneNumber
-                    ?? String(localized: "Participant")
-            }
+            .map { displayName(for: $0) ?? String(localized: "Participant") }
+    }
+
+    /// Formatted name if CloudKit supplied one, otherwise the email or phone
+    /// the participant was invited with; nil when nothing usable is present.
+    private func displayName(for participant: CKShare.Participant) -> String? {
+        let identity = participant.userIdentity
+        let formatted = identity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) } ?? ""
+        if !formatted.trimmingCharacters(in: .whitespaces).isEmpty { return formatted }
+        if let email = identity.lookupInfo?.emailAddress, !email.isEmpty { return email }
+        if let phone = identity.lookupInfo?.phoneNumber, !phone.isEmpty { return phone }
+        return nil
     }
 
     /// Whether the current user may change this object (false for a
@@ -172,19 +180,50 @@ final class FamilySharing {
         }
     }
 
+    /// True while a pasted link is being resolved and accepted.
+    var isJoining = false
+    /// Failure of the last pasted-link join, shown by the Settings section
+    /// (kept apart from `lastError` so the dashboard alert doesn't fire too).
+    var joinError: String?
+
+    /// Accepts a share from a pasted iCloud link. iOS normally hands links to
+    /// the scene delegate, but a user can also paste one here when that
+    /// hand-off doesn't happen (links forwarded by text, simulators, Macs).
+    func join(linkURL: URL) async {
+        guard linkURL.host?.hasSuffix("icloud.com") == true, linkURL.path.hasPrefix("/share/") else {
+            joinError = FamilySharingError.notASharingLink.localizedDescription
+            return
+        }
+        isJoining = true
+        defer { isJoining = false }
+        do {
+            let metadata = try await CKContainer(identifier: SharedLogging.cloudKitContainerIdentifier).shareMetadata(for: linkURL)
+            try await accept(metadata)
+        } catch {
+            joinError = error.localizedDescription
+        }
+    }
+
     /// Accepts an invitation (from the scene delegate). The vehicle then
     /// arrives in the shared store and shows up through the normal fetches.
     func accept(_ metadata: CKShare.Metadata) {
-        guard let persistence, let sharedStore = persistence.sharedStore else {
-            lastError = FamilySharingError.storeUnavailable.localizedDescription
-            return
+        Task { @MainActor in
+            do { try await accept(metadata) } catch { lastError = error.localizedDescription }
         }
-        persistence.container.acceptShareInvitations(from: [metadata], into: sharedStore) { _, error in
-            Task { @MainActor in
-                if let error { self.lastError = error.localizedDescription }
-                self.scheduleRefresh()
+    }
+
+    /// Core acceptance: throws instead of reporting, so callers choose where
+    /// the failure is shown.
+    private func accept(_ metadata: CKShare.Metadata) async throws {
+        guard let persistence, let sharedStore = persistence.sharedStore else {
+            throw FamilySharingError.storeUnavailable
+        }
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            persistence.container.acceptShareInvitations(from: [metadata], into: sharedStore) { _, error in
+                if let error { continuation.resume(throwing: error) } else { continuation.resume() }
             }
         }
+        scheduleRefresh()
     }
 
     /// Before `vehicle` moves into a share: any station or trip category it
@@ -240,10 +279,12 @@ final class FamilySharing {
 
 enum FamilySharingError: LocalizedError {
     case storeUnavailable
+    case notASharingLink
 
     var errorDescription: String? {
         switch self {
         case .storeUnavailable: return String(localized: "Fuel Log's iCloud store isn't available right now.")
+        case .notASharingLink: return String(localized: "That isn't an iCloud sharing link. It should start with https://www.icloud.com/share/.")
         }
     }
 }
@@ -364,6 +405,8 @@ struct FamilySharingSection: View {
     private var vehicleResults: FetchedResults<Vehicle>
     private var vehicles: [Vehicle] { Array(vehicleResults) }
     @State private var vehicleToManage: Vehicle?
+    @State private var showingJoinPrompt = false
+    @State private var joinLinkText = ""
 
     var body: some View {
         let sharing = FamilySharing.shared
@@ -379,6 +422,18 @@ struct FamilySharingSection: View {
                     ShareWithFamilyLink(vehicle: vehicle) { row(for: vehicle, sharing: sharing) }
                 }
             }
+            // Someone sent a link by text or mail and tapping it did nothing:
+            // paste it here and accept the share from inside the app.
+            Button {
+                joinLinkText = UIPasteboard.general.url?.absoluteString ?? ""
+                showingJoinPrompt = true
+            } label: {
+                HStack {
+                    Label("Join a Shared Vehicle...", systemImage: "link.badge.plus")
+                    if sharing.isJoining { Spacer(); ProgressView() }
+                }
+            }
+            .disabled(sharing.isJoining)
         } header: {
             Text("Family Sharing")
         } footer: {
@@ -387,6 +442,27 @@ struct FamilySharingSection: View {
         .sheet(item: $vehicleToManage) { vehicle in
             CloudSharingView(vehicle: vehicle)
                 .ignoresSafeArea()
+        }
+        .alert("Join a Shared Vehicle", isPresented: $showingJoinPrompt) {
+            TextField("https://www.icloud.com/share/...", text: $joinLinkText)
+                .textInputAutocapitalization(.never)
+                .keyboardType(.URL)
+            Button("Join") {
+                let trimmed = joinLinkText.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard let url = URL(string: trimmed) else {
+                    sharing.joinError = FamilySharingError.notASharingLink.localizedDescription
+                    return
+                }
+                Task { await sharing.join(linkURL: url) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Paste the iCloud link the owner sent you. The vehicle appears in your garage once the share is accepted.")
+        }
+        .alert("Couldn't Join", isPresented: Binding(get: { sharing.joinError != nil }, set: { if !$0 { sharing.joinError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(sharing.joinError ?? "")
         }
         .onAppear { sharing.scheduleRefresh() }
     }
