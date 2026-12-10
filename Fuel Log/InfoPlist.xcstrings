@@ -152,7 +152,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Word gebruik om kwitansies te skandeer en brandstofdata plaaslik te onttrek sonder dat dit jou toestel verlaat."
+            "value" : "Fuel Log gebruik die kamera om kwitansies te skandeer en brandstofdata op jou toestel te onttrek sonder dat dit jou toestel verlaat."
           }
         },
         "am" : {
@@ -206,7 +206,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Hutumika kuchanua risiti na kutoa data ya mafuta kwenye kifaa chako bila data kuondoka kwenye kifaa."
+            "value" : "Hutumika kuchanganua risiti na kutoa data ya mafuta kwenye kifaa chako bila data kuondoka kwenye kifaa."
           }
         },
         "uk" : {

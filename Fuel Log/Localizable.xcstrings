@@ -1426,7 +1426,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "يبلغ متوسط %@ لـ %@ عبر عمليات تعبئة الخزان الممتلئ."
+            "value" : "متوسط %1$@ هو %2$@ عبر عمليات تعبئة الخزان الممتلئ."
           }
         },
         "de" : {
@@ -3055,37 +3055,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld عمليات تعبئة من المقترضين بانتظارك في Fuel Log."
+                  "value" : "%lld عمليات تعبئة من المستعيرين بانتظارك في Fuel Log."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld عملية تعبئة من المقترضين بانتظارك في Fuel Log."
+                  "value" : "%lld عملية تعبئة من المستعيرين بانتظارك في Fuel Log."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "عملية تعبئة واحدة من مقترض بانتظارك في Fuel Log."
+                  "value" : "عملية تعبئة واحدة من مستعير بانتظارك في Fuel Log."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld عملية تعبئة من المقترضين بانتظارك في Fuel Log."
+                  "value" : "%lld عملية تعبئة من المستعيرين بانتظارك في Fuel Log."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "عمليتا تعبئة من المقترضين بانتظارك في Fuel Log."
+                  "value" : "عمليتا تعبئة من المستعيرين بانتظارك في Fuel Log."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "لا توجد عمليات تعبئة من المقترضين بانتظارك في Fuel Log."
+                  "value" : "لا توجد عمليات تعبئة من المستعيرين بانتظارك في Fuel Log."
                 }
               }
             }
@@ -3317,19 +3317,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "ለመገምገም %lld የተውሶ ነዳጅ መሙላት"
+                  "value" : "ለመገምገም %lld የተበዳሪ ነዳጅ መሙላት"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "ለመገምገም %lld የተውሶ ነዳጅ መሙላቶች"
+                  "value" : "ለመገምገም %lld የተበዳሪ ነዳጅ መሙላቶች"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "ለመገምገም %lld የተውሶ ነዳጅ መሙላቶች"
+                  "value" : "ለመገምገም %lld የተበዳሪ ነዳጅ መሙላቶች"
                 }
               }
             }
@@ -5415,19 +5415,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld DIENS VERVAL"
+                  "value" : "%lld DIENS VERSKULDIG"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld DIENSTE VERVAL"
-                }
-              },
-              "zero" : {
-                "stringUnit" : {
-                  "state" : "machine_translated",
-                  "value" : "%lld DIENSTE VERVAL"
+                  "value" : "%lld DIENSTE VERSKULDIG"
                 }
               }
             }
@@ -7828,7 +7822,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ተውሶ የተጠቀመ ሰው ለ%@ ነዳጅ መሙላት መዝግቧል። ለመጨመር Fuel Log ን ይክፈቱ።"
+            "value" : "ተበዳሪ ለ%@ ነዳጅ መሙላት መዝግቧል። ለመጨመር Fuel Log ይክፈቱ።"
           }
         },
         "ar" : {
@@ -7894,7 +7888,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ተውሶ የተጠቀመ ሰው ነዳጅ መሙላት መዝግቧል። ለመቀበል ወይም ለመጣል ይንኩ።"
+            "value" : "ተበዳሪ ነዳጅ መሙላት መዝግቧል። ለመቀበል ወይም ለመጣል ይንኩ።"
           }
         },
         "ar" : {
@@ -8080,7 +8074,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "'n Nuwe voertuig wys nie meer Onderhoud Verval voordat sy eerste interval verby is nie."
+            "value" : "’n Nuwe voertuig wys nie meer Onderhoud Verskuldig voordat sy eerste interval verby is nie."
           }
         },
         "am" : {
@@ -8466,7 +8460,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "'n Kort lys afdelings soos die stelsel-Instellings-program, met Rugsteun en Herstel heel voor."
+            "value" : "'n Kort lys afdelings soos die stelsel-Instellings-app, met Rugsteun en Herstel heel voor."
           }
         },
         "am" : {
@@ -9236,7 +9230,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Voeg 'n ligging by jou brandstof- en diensloglêers, dan verskyn hierdie maand se stopplekke hier op 'n kaart."
+            "value" : "Voeg ’n ligging by jou brandstof- en diensrekords, dan verskyn hierdie maand se stoppe hier op ’n kaart."
           }
         },
         "am" : {
@@ -9630,7 +9624,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የታሪፍ ዕቅድ ያክሉ"
+            "value" : "የዋጋ ዕቅድ ያክሉ"
           }
         },
         "ar" : {
@@ -9758,7 +9752,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ከዘይት ለውጥ ልዩነት ጋር ለጎማዎች፣ ለፍሬን ወይም ለፍተሻ መርሐ ግብሮችን ያክሉ። ያንን አገልግሎት ሲመዘግቡ እያንዳንዳቸው እንደገና ይጀምራሉ፣ ዳሽቦርዱም የትኛው እንደደረሰ ይነግርዎታል።"
+            "value" : "ከዘይት ለውጥ ክፍተት ጋር ለጎማዎች፣ ለፍሬን ወይም ለፍተሻ መርሐ ግብሮችን ያክሉ። ያንን አገልግሎት ሲመዘግቡ እያንዳንዳቸው እንደገና ይጀምራሉ፣ ዳሽቦርዱም የትኛው እንደደረሰ ይነግርዎታል።"
           }
         },
         "ar" : {
@@ -9800,7 +9794,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ongeza ratiba za matairi, breki au ukaguzi pamoja na muda wa kubadilisha mafuta ya injini. Kila moja huanza upya unaporekodi huduma hiyo, na dashibodi inaonyesha ipi inastahili."
+            "value" : "Ongeza ratiba za matairi, breki au ukaguzi pamoja na muda wa kubadilisha mafuta ya injini. Kila moja huanza upya unaporekodi huduma hiyo, na dashibodi inaonyesha ipi inahitajika."
           }
         },
         "uk" : {
@@ -10588,7 +10582,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Programikoon"
+            "value" : "App-ikoon"
           }
         },
         "am" : {
@@ -10652,7 +10646,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Programikone"
+            "value" : "App-ikone"
           }
         },
         "am" : {
@@ -10716,7 +10710,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Programslot"
+            "value" : "App-slot"
           }
         },
         "am" : {
@@ -10780,7 +10774,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Programslot reggemaak"
+            "value" : "App-slot reggemaak"
           }
         },
         "am" : {
@@ -10844,7 +10838,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Program gesluit"
+            "value" : "App gesluit"
           }
         },
         "am" : {
@@ -11954,13 +11948,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Vra Siri hoeveel jy bestee het, jou brandstofverbruik, jou laaste vulbeurt of of onderhoud verskuldig is; teken 'n laai met jou stem aan, en maak 'n voertuig op naam oop. Siri kan jou voertuie vind selfs al beskryf jy hulle los."
+            "value" : "Vra Siri hoeveel jy bestee het, wat jou brandstofverbruik is, wanneer jy laas volgemaak het of of daar onderhoud verskuldig is; teken ’n laai met jou stem aan, en maak ’n voertuig op naam oop. Siri kan jou voertuie vind selfs al beskryf jy hulle los."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Siriን ምን ያህል እንዳወጡ፣ የነዳጅ ፍጆታዎን፣ የመጨረሻ ነዳጅ መሙላትዎን ወይም ጥገና መቼ እንደሚደርስ ይጠይቁ፤ ቻርጅን በድምፅ ይመዝግቡ፣ ተሽከርካሪንም በስሙ ይክፈቱ። Siri ተሽከርካሪዎችዎን በግምት ቢገልጹም ማግኘት ይችላል።"
+            "value" : "Siriን ምን ያህል እንዳወጡ፣ የነዳጅ ቆጣቢነትዎን፣ የመጨረሻ ነዳጅ መሙላትዎን ወይም ጥገና መቼ እንደሚደርስ ይጠይቁ፤ ቻርጅን በድምፅ ይመዝግቡ፣ ተሽከርካሪንም በስሙ ይክፈቱ። Siri ተሽከርካሪዎችዎን በግምት ቢገልጹም ማግኘት ይችላል።"
           }
         },
         "ar" : {
@@ -12262,7 +12256,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "WASTANI WA NGUVU KWA KIKAO (kW)"
+            "value" : "WASTANI WA NGUVU KWA KIPINDI (kW)"
           }
         },
         "uk" : {
@@ -13762,7 +13756,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lener-deelskakels sit nou onder Check Now in Gedeelde Voertuie, uit die pad tot jy dit nodig het."
+            "value" : "Lener-deelskakels sit nou onder Kontroleer nou in Gedeelde Voertuie, uit die pad tot jy dit nodig het."
           }
         },
         "am" : {
@@ -13810,7 +13804,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Viungo vya kushiriki vya aliyeazima sasa viko chini ya Check Now katika Magari Yaliyoshirikiwa, nje ya njia hadi utakapovihitaji."
+            "value" : "Viungo vya kushiriki vya aliyeazima sasa viko chini ya Kagua Sasa katika Magari Yaliyoshirikiwa, mbali na macho hadi utakapovihitaji."
           }
         },
         "uk" : {
@@ -14402,7 +14396,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Laaiebesonderhede"
+            "value" : "Laaibesonderhede"
           }
         },
         "am" : {
@@ -15570,7 +15564,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የሚሰጡትን የ tip መጠን ይምረጡ"
+            "value" : "የሚሰጡትን የጉርሻ መጠን ይምረጡ"
           }
         },
         "ar" : {
@@ -15890,7 +15884,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ገንዘብዎን ይምረጡ"
+            "value" : "ምንዛሬዎን ይምረጡ"
           }
         },
         "ar" : {
@@ -21146,7 +21140,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Aktiveer programslot"
+            "value" : "Aktiveer App-slot"
           }
         },
         "am" : {
@@ -21794,7 +21788,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Vee alle programdata uit"
+            "value" : "Vee alle appdata uit"
           }
         },
         "am" : {
@@ -21858,7 +21852,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Vee alle programdata uit?"
+            "value" : "Vee alle appdata uit?"
           }
         },
         "am" : {
@@ -24366,7 +24360,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mipango isiyobadilika au ya Peak/Off-Peak hukokotoa bei ya chaji zako za nyumbani kiotomatiki na kusawazishwa kwenye vifaa vyako vyote."
+            "value" : "Mipango isiyobadilika au ya Kilele/Nje ya Kilele hukokotoa bei ya chaji zako za nyumbani kiotomatiki na kusawazishwa kwenye vifaa vyako vyote."
           }
         },
         "uk" : {
@@ -25098,7 +25092,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ነዳጅ እና ቅልጥፍና"
+            "value" : "ነዳጅ እና ቆጣቢነት"
           }
         },
         "ar" : {
@@ -25620,7 +25614,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "يتحقق Fuel Log من وجود عمليات تعبئة جديدة عند فتحه، وكل 20 ثانية أثناء فتحه، وعندما يرسل مقترض واحدة. عند تفعيل «المراجعة قبل الإضافة»، تنتظر كل عملية موافقتك؛ وعند إيقافها، تُضاف مباشرةً إلى السجل."
+            "value" : "يتحقق Fuel Log من وجود عمليات تعبئة جديدة عند فتحه، وكل 20 ثانية أثناء فتحه، وعندما يرسل مستعير واحدة. عند تفعيل «المراجعة قبل الإضافة»، تنتظر كل عملية موافقتك؛ وعند إيقافها، تُضاف مباشرةً إلى السجل."
           }
         },
         "de" : {
@@ -26172,7 +26166,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Passport Imestaafu"
+            "value" : "Fuel Passport Imeondolewa"
           }
         },
         "uk" : {
@@ -27418,7 +27412,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የነዳጅ ፍጆታ አሳይ"
+            "value" : "የነዳጅ ቆጣቢነት አሳይ"
           }
         },
         "ar" : {
@@ -27460,7 +27454,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pata Matumizi ya Mafuta"
+            "value" : "Pata Ufanisi wa Mafuta"
           }
         },
         "uk" : {
@@ -27482,7 +27476,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የ${vehicle} የነዳጅ ፍጆታ አሳይ"
+            "value" : "የ${vehicle} የነዳጅ ቆጣቢነት አሳይ"
           }
         },
         "ar" : {
@@ -27524,7 +27518,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pata matumizi ya mafuta ya ${vehicle}"
+            "value" : "Pata ufanisi wa mafuta wa ${vehicle}"
           }
         },
         "uk" : {
@@ -27942,7 +27936,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "اسم الفئة"
+            "value" : "اسم الدرجة"
           }
         },
         "de" : {
@@ -28384,7 +28378,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የቤት ቻርጅ ታሪፍ እቅዶች"
+            "value" : "የቤት ቻርጅ የዋጋ ዕቅዶች"
           }
         },
         "ar" : {
@@ -28682,7 +28676,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Umbali uliendesha kila mwezi, ukilinganishwa na mbio za marathoni, Grand Canyon na urefu wa Route 66."
+            "value" : "Umbali ulioendesha kila mwezi, ukilinganishwa na mbio za marathoni, Grand Canyon na urefu wa Route 66."
           }
         },
         "uk" : {
@@ -28880,7 +28874,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Sikuweza kupata jibu la hilo kwenye kumbukumbu zako."
+            "value" : "Sikuweza kupata jibu la hilo kwenye rekodi zako."
           }
         },
         "uk" : {
@@ -29138,7 +29132,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Leta na Safirisha Nje"
+            "value" : "Leta na Hamisha"
           }
         },
         "uk" : {
@@ -29284,7 +29278,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Voer data vanaf 'n ander toep in, of voer jou data uit om in 'n ander toep te gebruik."
+            "value" : "Voer data vanaf 'n ander app in, of voer jou data uit om in 'n ander app te gebruik."
           }
         },
         "am" : {
@@ -29868,7 +29862,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ልዩነት"
+            "value" : "ክፍተት"
           }
         },
         "ar" : {
@@ -30132,7 +30126,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "احتفظ بسجل تفصيلي للخدمات."
+            "value" : "احتفظ بسجل تفصيلي لعمليات الصيانة."
           }
         },
         "de" : {
@@ -30318,7 +30312,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "እያንዳንዱን የዘይት ለውጥ፣ የጎማ ሽክርክሪት እና ፍተሻ ይመዝግቡ፣ ልዩነቱ ሲደርስም አስታዋሾችን ያግኙ።"
+            "value" : "እያንዳንዱን የዘይት ለውጥ፣ የጎማ ሽክርክሪት እና ፍተሻ ይመዝግቡ፣ ክፍተቱ ሲደርስም አስታዋሾችን ያግኙ።"
           }
         },
         "ar" : {
@@ -32146,7 +32140,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "سجّل خدمة ${type} بتكلفة ${cost}"
+            "value" : "سجّل صيانة ${type} بتكلفة ${cost}"
           }
         },
         "de" : {
@@ -32204,7 +32198,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "${volume} ዩኒት ነዳጅ በአንድ ዩኒት ${pricePerUnit} መዝግብ"
+            "value" : "${volume} አሃዶች ነዳጅ በአንድ አሃድ ${pricePerUnit} ይመዝግቡ"
           }
         },
         "ar" : {
@@ -32504,7 +32498,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rekodi angalau kujaza mafuta mara mbili katika kipindi hiki ili uone chati zako."
+            "value" : "Rekodi angalau mara mbili za kujaza mafuta katika kipindi hiki ili uone chati zako."
           }
         },
         "uk" : {
@@ -34236,7 +34230,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Imetengenezwa California, na Mukraine"
+            "value" : "Imetengenezwa California, na Mwukrainia"
           }
         },
         "uk" : {
@@ -34316,7 +34310,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ONDERHOUD VERVAL"
+            "value" : "ONDERHOUD VERSKULDIG"
           }
         },
         "am" : {
@@ -34364,7 +34358,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "MATENGENEZO YANAYOSTAHILI"
+            "value" : "MATENGENEZO YANAYOHITAJIKA"
           }
         },
         "uk" : {
@@ -34380,7 +34374,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Onderhoud verval, vas"
+            "value" : "Onderhoud verskuldig, vas"
           }
         },
         "am" : {
@@ -34428,7 +34422,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Matengenezo Yanayostahili, Yasiyobadilika"
+            "value" : "Matengenezo Yanayohitajika, Yasiyobadilika"
           }
         },
         "uk" : {
@@ -34444,7 +34438,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Onderhoudinskrywings"
+            "value" : "Onderhoudsinskrywings"
           }
         },
         "am" : {
@@ -34684,7 +34678,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Dhibiti Mipango ya Viwango"
+            "value" : "Dhibiti Mipango ya Bei"
           }
         },
         "uk" : {
@@ -34764,7 +34758,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kaartkontroles en die paneelbordkaart bly weg van onder die buitenste skerm se statusgroep."
+            "value" : "Kaartbeheer en die paneelbordkaart bly weg van onder die buitenste skerm se statusgroep."
           }
         },
         "am" : {
@@ -35792,7 +35786,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meer kedules"
+            "value" : "Meer skedules"
           }
         },
         "am" : {
@@ -36182,7 +36176,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Nuwe geselsie"
+            "value" : "Nuwe gesprek"
           }
         },
         "am" : {
@@ -37594,7 +37588,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Hakuna matengenezo yanayostahili."
+            "value" : "Hakuna matengenezo yanayohitajika."
           }
         },
         "uk" : {
@@ -37814,7 +37808,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Nog geen vorige geselsies nie."
+            "value" : "Nog geen vorige gesprekke nie."
           }
         },
         "am" : {
@@ -37926,7 +37920,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Bado hakuna mipango ya viwango. Ongeza kiwango chako cha umeme wa nyumbani na chaji zinazorekodiwa nyumbani zitahesabiwa kiotomatiki kwa kiwango hicho."
+            "value" : "Bado hakuna mipango ya bei. Ongeza kiwango chako cha umeme wa nyumbani na chaji zinazorekodiwa nyumbani zitahesabiwa kiotomatiki kwa kiwango hicho."
           }
         },
         "uk" : {
@@ -37942,7 +37936,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Geen rekords in hierdie lêer het by die gekose toepassing gepas nie. Kontroleer die bronprogram, of probeer Outo-opsporing."
+            "value" : "Geen rekords in hierdie lêer het by die gekose app gepas nie. Kontroleer die bron-app, of probeer Outo-opsporing."
           }
         },
         "am" : {
@@ -38181,7 +38175,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "መቼም ምዝገባ የለም።"
+            "value" : "የደንበኝነት ምዝገባ የለም፣ መቼም።"
           }
         },
         "ar" : {
@@ -39285,7 +39279,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kennisgewings wanneer 'n voertuig sy volgende dienstussenpose nader."
+            "value" : "Kennisgewings wanneer 'n voertuig sy volgende diensinterval nader."
           }
         },
         "am" : {
@@ -39803,7 +39797,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Af versteek die Diens-knoppie, dienslogboeke, instandhoudingskennisgewings en herinnerings. Jou diensrekords word behou en kom terug wanneer jy dit weer aanskakel."
+            "value" : "Af versteek die Diensknoppie, dienslogboeke, onderhoudskennisgewings en herinneringe. Jou diensrekords word behou en kom terug wanneer jy dit weer aanskakel."
           }
         },
         "am" : {
@@ -39915,7 +39909,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Off-Peak"
+            "value" : "Nje ya Kilele"
           }
         },
         "uk" : {
@@ -39985,7 +39979,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Off-Peak %1$@ – %2$@%3$@"
+            "value" : "Nje ya Kilele %1$@ – %2$@%3$@"
           }
         },
         "uk" : {
@@ -40057,7 +40051,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Off-Peak %1$@ • Peak %2$@/kWh"
+            "value" : "Nje ya Kilele %1$@ • Kilele %2$@/kWh"
           }
         },
         "uk" : {
@@ -40121,7 +40115,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Off-Peak huisha"
+            "value" : "Nje ya Kilele huisha"
           }
         },
         "uk" : {
@@ -40185,7 +40179,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Nishati ya Off-Peak"
+            "value" : "Nishati ya Nje ya Kilele"
           }
         },
         "uk" : {
@@ -40249,7 +40243,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Saa za Off-Peak"
+            "value" : "Saa za Nje ya Kilele"
           }
         },
         "uk" : {
@@ -40313,7 +40307,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Off-Peak kwa kWh"
+            "value" : "Nje ya Kilele kwa kWh"
           }
         },
         "uk" : {
@@ -40377,7 +40371,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Off-Peak huanza"
+            "value" : "Nje ya Kilele huanza"
           }
         },
         "uk" : {
@@ -40633,7 +40627,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kwenye vifaa vyenye Apple Intelligence, risiti iliyochanuliwa hujaza jumla, ujazo, bei na jina la kituo kwa uhakika zaidi."
+            "value" : "Kwenye vifaa vyenye Apple Intelligence, risiti iliyochanganuliwa hujaza jumla, ujazo, bei na jina la kituo kwa uhakika zaidi."
           }
         },
         "uk" : {
@@ -40719,7 +40713,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%@ን በ Apple Maps ክፈት"
+            "value" : "%@ን በApple Maps ይክፈቱ"
           }
         },
         "ar" : {
@@ -40849,7 +40843,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "በካርታዎች ክፈት"
+            "value" : "በካርታዎች ይክፈቱ"
           }
         },
         "ar" : {
@@ -40915,7 +40909,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ተሽከርካሪ ክፈት"
+            "value" : "ተሽከርካሪ ይክፈቱ"
           }
         },
         "ar" : {
@@ -41813,13 +41807,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Doeltreffendheid per inskrywing word vanaf die laaste volle tenk gemeet, sodat 'n bysakkie dit nie meer skeeftrek nie."
+            "value" : "Doeltreffendheid per inskrywing word vanaf die laaste volle tenk gemeet, sodat 'n bylaai dit nie meer skeeftrek nie."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የእያንዳንዱ መዝገብ ቅልጥፍና ከመጨረሻው ሙሉ ታንክ ይለካል፤ ስለዚህ ተጨማሪ መሙላት ከእንግዲህ አያዛባውም።"
+            "value" : "የእያንዳንዱ መዝገብ ቆጣቢነት ከመጨረሻው ሙሉ ታንክ ይለካል፤ ስለዚህ ተጨማሪ መሙላት ከእንግዲህ አያዛባውም።"
           }
         },
         "ar" : {
@@ -41885,7 +41879,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ወቅት"
+            "value" : "ጊዜ"
           }
         },
         "ar" : {
@@ -42055,7 +42049,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Chagua kati ya miundo ya Pin, Pump na Charger kwa rangi sita kila moja, au ile ya asili, katika Mipangilio › Mwonekano."
+            "value" : "Chagua kati ya miundo ya Pin, Pampu na Chaja kwa rangi sita kila moja, au ile ya asili, katika Mipangilio › Mwonekano."
           }
         },
         "uk" : {
@@ -42985,7 +42979,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የተታወሱ ቦታዎች"
+            "value" : "የሚታወሱ ቦታዎች"
           }
         },
         "ar" : {
@@ -43567,7 +43561,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ፕሪሚየም ናፍጣ እና ተፈጻሚ ዕቃዎች"
+            "value" : "ፕሪሚየም ናፍጣ እና ፍጆታ ዕቃዎች"
           }
         },
         "ar" : {
@@ -43637,7 +43631,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "الحاضر"
+            "value" : "حتى الآن"
           }
         },
         "de" : {
@@ -44469,7 +44463,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Beskerm jou logboek met Face ID, Touch ID of jou wagkode."
+            "value" : "Beskerm jou logboek met Face ID, Touch ID of jou toegangskode."
           }
         },
         "am" : {
@@ -44583,7 +44577,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pump"
+            "value" : "Pampu"
           }
         },
         "uk" : {
@@ -44869,7 +44863,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "السعر (1 %@ = X %@)"
+            "value" : "سعر الصرف (1 %@ = X %@)"
           }
         },
         "de" : {
@@ -44997,7 +44991,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የታሪፍ ዕቅድ"
+            "value" : "የዋጋ ዕቅድ"
           }
         },
         "ar" : {
@@ -45125,7 +45119,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ከዕቅዱ እንደገና ዋጋ ስጥ"
+            "value" : "ከዕቅዱ እንደገና ዋጋ ይስጡ"
           }
         },
         "ar" : {
@@ -45233,7 +45227,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Husoma odomita ya gari, wastani wa matumizi ya mafuta na kama huduma inastahili."
+            "value" : "Husoma odomita ya gari, wastani wa matumizi ya mafuta na kama matengenezo yanahitajika."
           }
         },
         "uk" : {
@@ -45425,7 +45419,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kuchanua risiti kunahitaji kifaa halisi chenye kamera. Hakipatikani kwenye Simulator."
+            "value" : "Kuchanganua risiti kunahitaji kifaa halisi chenye kamera. Hakipatikani kwenye Simulator."
           }
         },
         "uk" : {
@@ -45833,7 +45827,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ደረሰኝ አስወግድ"
+            "value" : "ደረሰኝ ያስወግዱ"
           }
         },
         "ar" : {
@@ -45963,7 +45957,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%@ ጠይቅ"
+            "value" : "%@ ይጠይቁ"
           }
         },
         "ar" : {
@@ -46005,7 +45999,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Hitaji %@"
+            "value" : "Inahitaji %@"
           }
         },
         "uk" : {
@@ -46091,7 +46085,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የካርዱን መጠን ቀይር"
+            "value" : "የካርዱን መጠን ይቀይሩ"
           }
         },
         "ar" : {
@@ -46197,7 +46191,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kurejesha Nakala Rudufu?"
+            "value" : "Rejesha Nakala Rudufu?"
           }
         },
         "uk" : {
@@ -46727,13 +46721,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ryker logsoektog"
+            "value" : "Ryker soektog in inskrywings"
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የተሻሻለ የምዝግብ ፍለጋ"
+            "value" : "የተሻሻለ የመዝገብ ፍለጋ"
           }
         },
         "ar" : {
@@ -47181,7 +47175,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ደረሰኞችን ቃኝ"
+            "value" : "ደረሰኞችን ይቃኙ"
           }
         },
         "ar" : {
@@ -47303,13 +47297,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Soek logs volgens datum, kilometerstand en alles anders op die ry."
+            "value" : "Soek inskrywings volgens datum, kilometerstand en alles anders op die ry."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ምዝግቦችን በቀን፣ በርቀት እና በረድፉ ላይ ባለ ማንኛውም ነገር ይፈልጉ።"
+            "value" : "መዝገቦችን በቀን፣ በርቀት እና በረድፉ ላይ ባለ ማንኛውም ነገር ይፈልጉ።"
           }
         },
         "ar" : {
@@ -47817,7 +47811,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kies bronprogram"
+            "value" : "Kies bron-app"
           }
         },
         "am" : {
@@ -47881,7 +47875,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kies die program wat jou CSV gegenereer het sodat dit korrek geformateer kan word."
+            "value" : "Kies die app wat jou CSV gegenereer het sodat dit korrek geformateer kan word."
           }
         },
         "am" : {
@@ -47945,7 +47939,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kies die program wat jou CSV gegenereer het."
+            "value" : "Kies die app wat jou CSV gegenereer het."
           }
         },
         "am" : {
@@ -50681,7 +50675,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "اعرض قراءة عداد المسافة الحالية لسيارتك بدلًا من المسافة التي تتبعها التطبيق."
+            "value" : "اعرض قراءة عداد المسافة الحالية لسيارتك بدلًا من المسافة التي يتتبعها التطبيق."
           }
         },
         "de" : {
@@ -52163,7 +52157,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Begin of stop 'n laaisessie vir 'n inprop-voertuig. Terwyl dit laai, wys 'n Live Activity die verstreke tyd en geskatte energie; as jy stop, word die laai gereed om aan te teken oopgemaak."
+            "value" : "Begin of stop 'n laaisessie vir 'n inprop-voertuig. Terwyl dit laai, wys 'n Live Activity die verstreke tyd en geskatte energie; as jy stop, word die laai oopgemaak, gereed om aan te teken."
           }
         },
         "am" : {
@@ -53285,7 +53279,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "በአንድ ጊዜ ጊዜ ውስጥ ለነዳጅ እና ለቻርጅ ምን ያህል እንዳወጡ ይነግርዎታል።"
+            "value" : "በአንድ ወቅት ውስጥ ለነዳጅ እና ለቻርጅ ምን ያህል እንዳወጡ ይነግርዎታል።"
           }
         },
         "ar" : {
@@ -54511,7 +54505,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Die gestoorde kopie kon nie herstel word nie. Dit is behou, so Fuel Log sal dit weer aanbied die volgende keer wanneer jy die toepassing oopmaak."
+            "value" : "Die gestoorde kopie kon nie herstel word nie. Dit is behou, so Fuel Log sal dit weer aanbied die volgende keer wanneer jy die app oopmaak."
           }
         },
         "am" : {
@@ -54707,7 +54701,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Die voertuig om te gebruik. Los leeg vir die voertuig wat op die kontroleskerm gewys word."
+            "value" : "Die voertuig om te gebruik. Los leeg vir die voertuig wat op die paneelbord gewys word."
           }
         },
         "am" : {
@@ -55031,13 +55025,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Hierdie toestel laat nie toe dat toepassings hul ikoon verander nie."
+            "value" : "Hierdie toestel laat nie toe dat apps hul ikoon verander nie."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ይህ መሣሪያ መተግበሪያዎች አዶቸውን እንዲቀይሩ አይፈቅድም።"
+            "value" : "ይህ መሣሪያ መተግበሪያዎች አዶዎቻቸውን እንዲቀይሩ አይፈቅድም።"
           }
         },
         "ar" : {
@@ -55683,7 +55677,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gevlak"
+            "value" : "Met vlakke"
           }
         },
         "am" : {
@@ -55753,7 +55747,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ደረጃ ያላቸው እና ወቅታዊ የታሪፍ እቅዶች"
+            "value" : "ደረጃ ያላቸው እና ወቅታዊ የዋጋ ዕቅዶች"
           }
         },
         "ar" : {
@@ -55813,7 +55807,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gevlak %@ – %@/kWh"
+            "value" : "Met vlakke %@ – %@/kWh"
           }
         },
         "am" : {
@@ -56273,7 +56267,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Bande, remme, inspeksies en dies meer, naas die hoofinterval hierbo. Elke skedule stel terug wanneer jy 'n diens van daardie tipe aanteken, en die kontroleskerm merk watter een eerste verval."
+            "value" : "Bande, remme, inspeksies en dies meer, naas die hoofinterval hierbo. Elke skedule stel terug wanneer jy 'n diens van daardie tipe aanteken, en die paneelbord merk watter een eerste verskuldig is."
           }
         },
         "am" : {
@@ -56513,7 +56507,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "gharama jumla ya %@"
+            "value" : "jumla ya gharama ya %@"
           }
         },
         "uk" : {
@@ -56577,7 +56571,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gharama Jumla"
+            "value" : "Jumla ya Gharama"
           }
         },
         "uk" : {
@@ -56641,7 +56635,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gharama Jumla (%@)"
+            "value" : "Jumla ya Gharama (%@)"
           }
         },
         "uk" : {
@@ -56707,7 +56701,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Umbali Jumla"
+            "value" : "Jumla ya Umbali"
           }
         },
         "uk" : {
@@ -57053,7 +57047,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Umbali Jumla: %1$lld %2$@ • %#@records@"
+            "value" : "Jumla ya Umbali: %1$lld %2$@ • %#@records@"
           },
           "substitutions" : {
             "records" : {
@@ -57185,7 +57179,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "gharama jumla ya nishati"
+            "value" : "jumla ya gharama ya nishati"
           }
         },
         "uk" : {
@@ -57249,7 +57243,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gharama Jumla ya Nishati"
+            "value" : "Jumla ya Gharama ya Nishati"
           }
         },
         "uk" : {
@@ -58237,7 +58231,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የጉዞ ምዝግብ"
+            "value" : "የጉዞ መዝገብ"
           }
         },
         "ar" : {
@@ -58615,7 +58609,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Skakel dienslogboek af om alles oor diens te versteek en 'n tweede ry statistieke op die kontroleskerm te kry."
+            "value" : "Skakel Dienslogging af om alles oor diens te versteek en 'n tweede ry statistieke op die paneelbord te kry."
           }
         },
         "am" : {
@@ -58857,7 +58851,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Urefu mbili kwenye Duo, vitufe vya ramani vikihamia safu wima ya pembeni kadi inapopandishwa juu."
+            "value" : "Viwango viwili vya urefu kwenye Duo, vitufe vya ramani vikihamia safu wima ya pembeni kadi inapopandishwa juu."
           }
         },
         "uk" : {
@@ -59199,7 +59193,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ዩኒት"
+            "value" : "አሃዶች"
           }
         },
         "ar" : {
@@ -59715,7 +59709,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የዕቅዱን ታሪፍ ተጠቀም"
+            "value" : "የዕቅዱን ዋጋ ይጠቀሙ"
           }
         },
         "ar" : {
@@ -60491,7 +60485,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "نذكّرك عند حلول موعد الصيانة التالية، بحسب ما يحين أولًا: المسافة (مثال: 5,000 mi) أو المدة (مثال: 6 أشهر). وبالنسبة لمركبات الديزل التي تتتبع AdBlue / DEF، نذكّرك أيضًا عندما يقارب على النفاد. تتم جميع التوقعات بخصوصية تامة على الجهاز."
+            "value" : "نذكّرك عند حلول موعد الصيانة التالية، بحسب ما يحين أولًا: المسافة (مثال: 5,000 mi) أو المدة (مثال: 6 أشهر). وبالنسبة لمركبات الديزل التي تتتبع AdBlue / DEF، نذكّرك أيضًا عندما يقترب نفاده. تتم جميع التوقعات بخصوصية تامة على الجهاز."
           }
         },
         "de" : {
@@ -60543,13 +60537,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Naweke almal buite-spits"
+            "value" : "Naweke heeltemal buite-spits"
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ቅዳሜና እሁድ ሁሉም Off-Peak"
+            "value" : "ቅዳሜና እሁድ ሁሉም ከፍተኛ ያልሆነ ሰዓት"
           }
         },
         "ar" : {
@@ -60591,7 +60585,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wikendi yote ni Off-Peak"
+            "value" : "Wikendi yote ni Nje ya Kilele"
           }
         },
         "uk" : {
@@ -61045,7 +61039,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kipya"
+            "value" : "Mapya"
           }
         },
         "uk" : {
@@ -61111,7 +61105,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Huduma yangu ijayo inastahili lini?"
+            "value" : "Matengenezo yangu yajayo yanahitajika lini?"
           }
         },
         "uk" : {
@@ -62529,7 +62523,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Jou %@ raak na bewering min. Maak dit gou vol sodat jy nie 'n waarskuwing of 'n spoedbeperking kry nie."
+            "value" : "Jou %@ raak na raming min. Maak dit gou vol sodat jy nie 'n waarskuwing of 'n spoedbeperking kry nie."
           }
         },
         "am" : {
@@ -62915,7 +62909,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Zoom-kontroles, 'n kompas en skaalbalk, penne wat op die skerm bly, en met die hand ingetikte stasies kry 'n pen."
+            "value" : "Zoomkontroles, 'n kompas en skaalbalk, spelde wat op die skerm bly, en met die hand ingetikte stasies kry 'n speld."
           }
         },
         "am" : {

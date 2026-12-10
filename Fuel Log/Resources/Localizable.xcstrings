@@ -597,7 +597,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ሰርዝ"
+            "value" : "ይቅር"
           }
         },
         "ar" : {
@@ -655,7 +655,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Laaiebesonderhede"
+            "value" : "Laaibesonderhede"
           }
         },
         "am" : {
@@ -1045,7 +1045,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ለምሳሌ፣ 20"
+            "value" : "ለምሳሌ 20"
           }
         },
         "ar" : {
@@ -1627,7 +1627,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ساعات"
+            "value" : "الساعات"
           }
         },
         "de" : {
@@ -1685,7 +1685,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ቦታ"
+            "value" : "አካባቢ"
           }
         },
         "ar" : {
@@ -1751,7 +1751,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ቻርጅ መዝግብ"
+            "value" : "ቻርጅ ይመዝግቡ"
           }
         },
         "ar" : {
@@ -1817,13 +1817,13 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ነዳጅ መዝግብ"
+            "value" : "ነዳጅ ይመዝግቡ"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "تسجيل وقود"
+            "value" : "تسجيل الوقود"
           }
         },
         "de" : {
@@ -1945,13 +1945,13 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "እንደ ከፊል መሙላት ምልክት አድርግ"
+            "value" : "እንደ ከፊል መሙላት ምልክት ያድርጉ"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "تحديد كتعبئة جزئية"
+            "value" : "وضع علامة كتعبئة جزئية"
           }
         },
         "de" : {
@@ -2015,7 +2015,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "دقائق"
+            "value" : "الدقائق"
           }
         },
         "de" : {
@@ -2387,7 +2387,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Maak eers die volledige Fuel Log-toep oop om 'n voertuig by te voeg."
+            "value" : "Maak eers die volledige Fuel Log-app oop om 'n voertuig by te voeg."
           }
         },
         "am" : {
@@ -2883,7 +2883,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gharama Jumla (%@)"
+            "value" : "Jumla ya Gharama (%@)"
           }
         },
         "uk" : {

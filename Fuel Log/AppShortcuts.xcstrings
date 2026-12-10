@@ -772,7 +772,7 @@
             "values" : [
               "በ${applicationName} የነዳጅ ቆጣቢነቴ ምንድን ነው",
               "በ${applicationName} MPG ምንድን ነው",
-              "በ${applicationName} የነዳጅ ቅልጥፍናን አሳይ"
+              "በ${applicationName} የነዳጅ ቆጣቢነቴን አሳይ"
             ]
           }
         },
@@ -870,8 +870,8 @@
             "state" : "machine_translated",
             "values" : [
               "በ${applicationName} ኦዶሜትሬ ስንት ነው",
-              "በ${applicationName} ጥገና ደርሷል",
-              "በ${applicationName} የተሽከርካሪ ሁኔታ"
+              "በ${applicationName} የኦዶሜትር ንባቤን አሳይ",
+              "በ${applicationName} ተሽከርካሪዬ ስንት ኪሎሜትር ሄዷል"
             ]
           }
         },

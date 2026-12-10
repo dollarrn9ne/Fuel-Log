@@ -1100,7 +1100,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Voeg 'n voertuig by om diens te sien."
+            "value" : "Voeg 'n voertuig by om onderhoud te sien."
           }
         },
         "am" : {
@@ -2202,7 +2202,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ጨርስ"
+            "value" : "ይጨርሱ"
           }
         },
         "ar" : {
@@ -2712,7 +2712,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Hoe lank sedert jy laas brandstof bygekry het."
+            "value" : "Hoe lank sedert jy laas gevul het."
           }
         },
         "am" : {
@@ -2968,7 +2968,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Teken 'n paar volkebak-vulbeurte aan om 'n neiging te sien."
+            "value" : "Teken 'n paar vulbeurte met volle tenks aan om 'n neiging te sien."
           }
         },
         "am" : {
@@ -3166,13 +3166,13 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ነዳጅ መዝግብ"
+            "value" : "ነዳጅ ይመዝግቡ"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "تسجيل وقود"
+            "value" : "تسجيل الوقود"
           }
         },
         "de" : {
@@ -3294,7 +3294,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ውጤታማነትን ለማየት ሁለት ሙሉ ታንክ ነዳጅ መሙላቶችን ይመዝግቡ።"
+            "value" : "ቆጣቢነትን ለማየት ሁለት ሙሉ ታንክ ነዳጅ መሙላቶችን ይመዝግቡ።"
           }
         },
         "ar" : {
@@ -3336,7 +3336,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rekodi mara mbili za kujaza mafuta tanki kamili ili uone ufanisi."
+            "value" : "Rekodi ujazaji wa tanki kamili mara mbili ili uone ufanisi."
           }
         },
         "uk" : {
@@ -3614,7 +3614,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "እስካሁን ውጤታማነት የለም"
+            "value" : "እስካሁን ቆጣቢነት የለም"
           }
         },
         "ar" : {
@@ -4686,7 +4686,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Huduma ni ya kisasa"
+            "value" : "Matengenezo yako sawa"
           }
         },
         "uk" : {
@@ -4902,7 +4902,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የተሽከርካሪዎን አማካይ የነዳጅ ወይም የኤሌክትሪክ ውጤታማነት ያሳያል።"
+            "value" : "የተሽከርካሪዎን አማካይ የነዳጅ ወይም የኤሌክትሪክ ቆጣቢነት ያሳያል።"
           }
         },
         "ar" : {
@@ -5152,7 +5152,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tyd om brandstof in te sit?"
+            "value" : "Tyd om te vul?"
           }
         },
         "am" : {
@@ -5420,7 +5420,7 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ዩኒት"
+            "value" : "አሃዶች"
           }
         },
         "ar" : {
