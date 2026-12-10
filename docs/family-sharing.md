@@ -139,8 +139,17 @@ widget target is untouched.
 |---|---|---|
 | 1 | Programmatic model, persistence stack, parity tests, this doc | done 2026-12-07 (not wired into the app) |
 | 2 | Port models to `NSManagedObject`; swap the app, App Clip, tests, intents, assistant, backup/CSV, widget-snapshot updater to the Core Data stack; app behaves identically; verify Prius data on the simulator | done 2026-12-07 (simulator: dashboard, 177 logs, trips, share link all load; Duo not yet run) |
-| 3 | Sharing: shared store, share/accept/manage/stop, cloning of locations & categories, store assignment, permission gating, Settings section, What's New entry | code complete 2026-12-07 (`FamilySharing.swift`); untested against CloudKit, no What's New entry or translations yet |
-| 4 | Real-device test: owner on the Duo, participant on a simulator or device signed into a **different** Apple ID; TestFlight for a family member | |
+| 3 | Sharing: shared store, share/accept/manage/stop, cloning of locations & categories, store assignment, permission gating, Settings section, What's New entry | done 2026-12-07 (`FamilySharing.swift`); What's New + ten-language strings 2026-12-08 |
+| 4 | Real-device test: owner on the Duo, participant on a simulator or device signed into a **different** Apple ID; TestFlight for a family member | done 2026-12-09: Duo (7 vehicles, store opened unchanged) as owner, iPhone 18 Pro Max simulator signed into a second Apple ID as participant. Share created from the vehicle menu, accepted on the participant, full history arrived in ~5 s, fill-ups synced both ways in ~2 min, manage sheets work on both sides. TestFlight family-member run still open. |
+
+### Phase 4 findings (2026-12-09)
+
+- **Share links don't reach the app on a simulator.** `simctl openurl` on an icloud.com/share link launches the system ShareBear helper, which never hands off. Settings now has **Join a Shared Vehicle…**: paste the link, `CKContainer.shareMetadata(for:)`, then the normal accept path. Real devices hand links to the scene delegate, but the entry also covers links forwarded by text or Mac.
+- **Never attach `.sheet`/`.alert` to a `Section`.** SwiftUI applies them to every row, so the Duo's seven vehicle rows all tried to present `CloudSharingView` at once and the UI wedged (console: three "Attempt to present … which is already presenting"). Presentations now live on `SharedLinksView`'s `List` via `familySharingPresentations`.
+- **Debug builds use the Development iCloud environment.** The Duo's store carried a Production change token, so CloudKit reset its token and re-exported everything to Development on first launch (expected; local data untouched). The participant simulator's debug build also talks to Development, so the pair matched. A TestFlight/App Store build will use Production.
+- **Owner identity is nameless on link-based shares.** `share.owner.userIdentity.nameComponents` is empty locally and on the server copy; `shareParticipant(forUserRecordID:)` returns nothing either on this account. `ownerName(of:)` falls back to email, phone, then "Owner"; the lookup stays in place (cached, misses included) for accounts where CloudKit does supply a name. Apple's own sharing sheet resolves the name through contacts, which apps can't.
+- **Thumbnail.** New shares carry a `thumbnailImageData` tile (car symbol) and the manage sheet supplies the same through `itemThumbnailData(for:)`, so the sheet header no longer shows a blank document.
+- Follow-ups: owner name on the participant side; the borrower importer issues a public-database modify every 20 s while the app is open (pre-existing, investigate); App Store listing text for the four new languages.
 
 Phase 2 is the big one; it is mechanical but touches ~30 files and should be
 its own session with a clean build and a simulator run before committing.

@@ -54,7 +54,9 @@ final class FamilySharing {
     /// name components, so it falls back to the address, then to "Owner".
     func ownerName(of vehicle: Vehicle) -> String? {
         guard let share = share(for: vehicle), !isOwner(of: share) else { return nil }
-        return displayName(for: share.owner) ?? String(localized: "Owner")
+        if let name = displayName(for: share.owner) { return name }
+        if let cached = fetchedOwnerNames[share.recordID], !cached.isEmpty { return cached }
+        return String(localized: "Owner")
     }
 
     /// Everyone on the share except the current user.
@@ -131,6 +133,53 @@ final class FamilySharing {
         }
         zoneByObjectID = shares.mapValues { $0.recordID.zoneID }
         shareByVehicleID = shares.filter { vehicleIDs.contains($0.key) }
+        resolveMissingOwnerNames()
+    }
+
+    /// Fetches the server copy of each share we participate in whose local
+    /// owner identity is nameless, and caches the owner's display name.
+    private func resolveMissingOwnerNames() {
+        for share in Set(shareByVehicleID.values.map(\.recordID)).compactMap({ id in shareByVehicleID.values.first { $0.recordID == id } }) {
+            let id = share.recordID
+            guard !isOwner(of: share), displayName(for: share.owner) == nil,
+                  fetchedOwnerNames[id] == nil, !ownerLookupsInFlight.contains(id) else { continue }
+            ownerLookupsInFlight.insert(id)
+            let ownerRecordID = share.owner.userIdentity.userRecordID
+            Task { @MainActor [weak self] in
+                let container = CKContainer(identifier: SharedLogging.cloudKitContainerIdentifier)
+                var name: String?
+                // The server copy of the share sometimes has what the local one lacks…
+                if let fetched = try? await container.sharedCloudDatabase.record(for: id) as? CKShare {
+                    name = self?.displayName(for: fetched.owner)
+                }
+                // …otherwise ask CloudKit for the owner's identity directly, the
+                // way UICloudSharingController fills in its participant list.
+                if name == nil, let ownerRecordID,
+                   let participant = try? await container.shareParticipant(forUserRecordID: ownerRecordID) {
+                    name = self?.displayName(for: participant)
+                }
+                guard let self else { return }
+                self.ownerLookupsInFlight.remove(id)
+                // Cache misses too (as ""), so a nameless owner isn't re-fetched on every refresh.
+                self.fetchedOwnerNames[id] = name ?? ""
+            }
+        }
+    }
+
+    /// 256-pt tile for the share's thumbnail: iOS shows it in the sharing
+    /// sheet header and in Messages link previews instead of a blank document.
+    static func shareThumbnailData() -> Data? {
+        let size = CGSize(width: 256, height: 256)
+        let configuration = UIImage.SymbolConfiguration(pointSize: 128, weight: .semibold)
+        guard let symbol = UIImage(systemName: "car.fill", withConfiguration: configuration)?
+                .withTintColor(.white, renderingMode: .alwaysOriginal) else { return nil }
+        let image = UIGraphicsImageRenderer(size: size).image { _ in
+            UIColor.systemBlue.setFill()
+            UIBezierPath(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 56).fill()
+            let origin = CGPoint(x: (size.width - symbol.size.width) / 2, y: (size.height - symbol.size.height) / 2)
+            symbol.draw(in: CGRect(origin: origin, size: symbol.size))
+        }
+        return image.pngData()
     }
 
     // MARK: Sharing
@@ -161,6 +210,9 @@ final class FamilySharing {
                 if let share, target == nil {
                     share[CKShare.SystemFieldKey.title] = String(localized: "Fuel Log: \(vehicleName)") as CKRecordValue
                     share[CKShare.SystemFieldKey.shareType] = "com.motosung.fuellog.vehicle" as CKRecordValue
+                    if let thumbnail = Self.shareThumbnailData() {
+                        share[CKShare.SystemFieldKey.thumbnailImageData] = thumbnail as CKRecordValue
+                    }
                 }
                 if let error { self.lastError = error.localizedDescription }
                 self.scheduleRefresh()
@@ -185,6 +237,11 @@ final class FamilySharing {
     /// Failure of the last pasted-link join, shown by the Settings section
     /// (kept apart from `lastError` so the dashboard alert doesn't fire too).
     var joinError: String?
+    /// Owner names fetched from CloudKit for shares whose local copy carries
+    /// no identity (Core Data's CKShare often lacks name components; the
+    /// server copy has them, as UICloudSharingController shows).
+    private var fetchedOwnerNames: [CKRecord.ID: String] = [:]
+    private var ownerLookupsInFlight: Set<CKRecord.ID> = []
 
     /// Accepts a share from a pasted iCloud link. iOS normally hands links to
     /// the scene delegate, but a user can also paste one here when that
@@ -378,6 +435,10 @@ struct CloudSharingView: UIViewControllerRepresentable {
 
         func itemTitle(for csc: UICloudSharingController) -> String? {
             String(localized: "Fuel Log: \(vehicle.name)")
+        }
+
+        func itemThumbnailData(for csc: UICloudSharingController) -> Data? {
+            FamilySharing.shareThumbnailData()
         }
 
         func cloudSharingController(_ csc: UICloudSharingController, failedToSaveShareWithError error: any Error) {
