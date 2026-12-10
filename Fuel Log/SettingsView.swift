@@ -1002,11 +1002,16 @@ struct SharedLinksView: View {
     @State private var shareItem: VehicleShareItem?
     /// The share-link list under Check Now, collapsed by default.
     @State private var showingLinks = false
+    // Family Sharing presentation state, hosted here so its sheet and alerts
+    // attach to the List once rather than to every row of the section.
+    @State private var vehicleToManage: Vehicle?
+    @State private var showingJoinPrompt = false
+    @State private var joinLinkText = ""
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
     var body: some View {
         List {
-            FamilySharingSection()
+            FamilySharingSection(vehicleToManage: $vehicleToManage, showingJoinPrompt: $showingJoinPrompt, joinLinkText: $joinLinkText)
             if tokens.isEmpty {
                 Section {
                     ContentUnavailableView(
@@ -1087,6 +1092,7 @@ struct SharedLinksView: View {
         .navigationTitle("Shared Vehicles")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $shareItem) { item in ActivityView(activityItems: [item.url]) }
+        .familySharingPresentations(vehicleToManage: $vehicleToManage, showingJoinPrompt: $showingJoinPrompt, joinLinkText: $joinLinkText)
     }
 
     @ViewBuilder

@@ -404,9 +404,14 @@ struct FamilySharingSection: View {
     @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)], predicate: NSPredicate(format: "isArchived == NO"))
     private var vehicleResults: FetchedResults<Vehicle>
     private var vehicles: [Vehicle] { Array(vehicleResults) }
-    @State private var vehicleToManage: Vehicle?
-    @State private var showingJoinPrompt = false
-    @State private var joinLinkText = ""
+    // Presentation state is owned by the hosting list (see
+    // `familySharingPresentations`): a `.sheet`/`.alert` attached to a
+    // `Section` is applied to every row in it, so each vehicle row tried to
+    // present the same sheet at once and SwiftUI's presentation wedged
+    // ("Attempt to present … which is already presenting", Duo, 2026-12-09).
+    @Binding var vehicleToManage: Vehicle?
+    @Binding var showingJoinPrompt: Bool
+    @Binding var joinLinkText: String
 
     var body: some View {
         let sharing = FamilySharing.shared
@@ -439,31 +444,6 @@ struct FamilySharingSection: View {
         } footer: {
             Text("Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live. Everything stays in iCloud; nothing goes through a third party.")
         }
-        .sheet(item: $vehicleToManage) { vehicle in
-            CloudSharingView(vehicle: vehicle)
-                .ignoresSafeArea()
-        }
-        .alert("Join a Shared Vehicle", isPresented: $showingJoinPrompt) {
-            TextField("https://www.icloud.com/share/...", text: $joinLinkText)
-                .textInputAutocapitalization(.never)
-                .keyboardType(.URL)
-            Button("Join") {
-                let trimmed = joinLinkText.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard let url = URL(string: trimmed) else {
-                    sharing.joinError = FamilySharingError.notASharingLink.localizedDescription
-                    return
-                }
-                Task { await sharing.join(linkURL: url) }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("Paste the iCloud link the owner sent you. The vehicle appears in your garage once the share is accepted.")
-        }
-        .alert("Couldn't Join", isPresented: Binding(get: { sharing.joinError != nil }, set: { if !$0 { sharing.joinError = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(sharing.joinError ?? "")
-        }
         .onAppear { sharing.scheduleRefresh() }
     }
 
@@ -489,5 +469,51 @@ struct FamilySharingSection: View {
         let others = sharing.otherParticipantNames(of: share)
         if others.isEmpty { return String(localized: "Shared, waiting for someone to join") }
         return String(localized: "Shared with \(others.formatted(.list(type: .and)))")
+    }
+}
+
+// MARK: - Presentations for the Settings section
+
+/// The sheet and alerts behind `FamilySharingSection`, attached once to the
+/// list that hosts the section (never to the `Section` itself, see there).
+struct FamilySharingPresentations: ViewModifier {
+    @Binding var vehicleToManage: Vehicle?
+    @Binding var showingJoinPrompt: Bool
+    @Binding var joinLinkText: String
+
+    func body(content: Content) -> some View {
+        let sharing = FamilySharing.shared
+        content
+            .sheet(item: $vehicleToManage) { vehicle in
+                CloudSharingView(vehicle: vehicle)
+                    .ignoresSafeArea()
+            }
+            .alert("Join a Shared Vehicle", isPresented: $showingJoinPrompt) {
+                TextField("https://www.icloud.com/share/...", text: $joinLinkText)
+                    .textInputAutocapitalization(.never)
+                    .keyboardType(.URL)
+                Button("Join") {
+                    let trimmed = joinLinkText.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard let url = URL(string: trimmed) else {
+                        sharing.joinError = FamilySharingError.notASharingLink.localizedDescription
+                        return
+                    }
+                    Task { await sharing.join(linkURL: url) }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Paste the iCloud link the owner sent you. The vehicle appears in your garage once the share is accepted.")
+            }
+            .alert("Couldn't Join", isPresented: Binding(get: { sharing.joinError != nil }, set: { if !$0 { sharing.joinError = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(sharing.joinError ?? "")
+            }
+    }
+}
+
+extension View {
+    func familySharingPresentations(vehicleToManage: Binding<Vehicle?>, showingJoinPrompt: Binding<Bool>, joinLinkText: Binding<String>) -> some View {
+        modifier(FamilySharingPresentations(vehicleToManage: vehicleToManage, showingJoinPrompt: showingJoinPrompt, joinLinkText: joinLinkText))
     }
 }
