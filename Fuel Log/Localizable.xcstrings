@@ -25663,7 +25663,72 @@
         }
       }
     },
+    "Fuel Log checks for new fill-ups when it opens, every 20 seconds for the first few minutes, every couple of minutes after that, and the moment a borrower submits one. With Review Before Adding on, each one waits for you to accept it; off, it goes straight into the log." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log kyk vir nuwe vulbeurte wanneer dit oopmaak, elke 20 sekondes gedurende die eerste paar minute, daarna elke paar minute, en die oomblik wanneer ’n lener een instuur. Met Hersien Voor Byvoeg aan wag elkeen vir jou om dit te aanvaar; af gaan dit direk in die logboek in."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log አዲስ ነዳጅ መሙላቶችን ሲከፈት፣ በመጀመሪያዎቹ ጥቂት ደቂቃዎች በየ20 ሰከንዱ፣ ከዚያ በኋላ በየጥቂት ደቂቃው፣ እና ተበዳሪ በላከ ቅጽበት ይፈትሻል። \"ከመጨመር በፊት ገምግም\" ሲበራ እያንዳንዱ እርስዎ እስኪቀበሉት ይጠብቃል፤ ሲጠፋ በቀጥታ ወደ መዝገቡ ይገባል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يتحقق Fuel Log من وجود عمليات تعبئة جديدة عند فتحه، وكل 20 ثانية خلال الدقائق القليلة الأولى، ثم كل بضع دقائق بعد ذلك، وفور أن يرسل مستعير واحدة. عند تفعيل «المراجعة قبل الإضافة»، تنتظر كل عملية موافقتك؛ وعند إيقافها، تُضاف مباشرةً إلى السجل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log prüft beim Öffnen, in den ersten Minuten alle 20 Sekunden, danach alle paar Minuten und sobald ein Entleiher einen Tankstopp einreicht, ob neue Tankstopps vorliegen. Ist „Vor dem Hinzufügen prüfen“ aktiviert, wartet jeder Eintrag auf Ihre Bestätigung; andernfalls landet er direkt im Protokoll."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log busca nuevos repostajes al abrirse, cada 20 segundos durante los primeros minutos, cada un par de minutos después y en cuanto un prestatario envía uno. Con Revisar antes de añadir activado, cada uno espera a que lo aceptes; desactivado, pasa directamente al registro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log recherche les nouveaux pleins à son ouverture, toutes les 20 secondes pendant les premières minutes, puis toutes les deux minutes environ, et dès qu’un emprunteur en envoie un. Si « Vérifier avant d’ajouter » est activé, chaque plein attend votre acceptation ; sinon, il est ajouté directement au journal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O Fuel Log procura novos abastecimentos ao abrir, a cada 20 segundos nos primeiros minutos, a cada par de minutos depois disso e assim que um usuário emprestado envia um. Com \"Revisar antes de adicionar\" ativado, cada um aguarda a sua aceitação; desativado, ele vai direto para o registro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log проверяет новые заправки при открытии, каждые 20 секунд в течение первых минут, затем раз в несколько минут и сразу, как только заёмщик отправляет заправку. Если включён параметр «Проверять перед добавлением», каждая заправка ждёт вашего подтверждения; если выключен, она сразу попадает в журнал."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log hukagua kujaza mafuta kupya inapofunguliwa, kila sekunde 20 kwa dakika chache za kwanza, kila baada ya dakika kadhaa baadaye, na mara mkopaji anapowasilisha. Kukiwa na Kagua Kabla ya Kuongeza, kila kimoja husubiri ukikubali; kikizimwa, huingia moja kwa moja kwenye rekodi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log перевіряє нові заправки під час відкриття, кожні 20 секунд протягом перших хвилин, далі раз на кілька хвилин і щойно позичальник надсилає заправку. Якщо «Перевіряти перед додаванням» увімкнено, кожна заправка чекає на ваше підтвердження; якщо вимкнено, вона одразу потрапляє в журнал."
+          }
+        }
+      }
+    },
     "Fuel Log checks for new fill-ups when it opens, every 20 seconds while open, and when a borrower submits one. With Review Before Adding on, each one waits for you to accept it; off, it goes straight into the log." : {
+      "extractionState" : "stale",
       "localizations" : {
         "af" : {
           "stringUnit" : {

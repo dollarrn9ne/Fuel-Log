@@ -1040,6 +1040,7 @@ struct SharedLinksView: View {
                         set: { importer.reviewBeforeImport = $0 }
                     ))
                     Button {
+                        importer.noteUserAttention()
                         Task { await importer.importNow() }
                     } label: {
                         HStack {
@@ -1085,7 +1086,7 @@ struct SharedLinksView: View {
                 } header: {
                     Text("Borrower Fill-Ups")
                 } footer: {
-                    Text("Fuel Log checks for new fill-ups when it opens, every 20 seconds while open, and when a borrower submits one. With Review Before Adding on, each one waits for you to accept it; off, it goes straight into the log.")
+                    Text("Fuel Log checks for new fill-ups when it opens, every 20 seconds for the first few minutes, every couple of minutes after that, and the moment a borrower submits one. With Review Before Adding on, each one waits for you to accept it; off, it goes straight into the log.")
                 }
             }
         }

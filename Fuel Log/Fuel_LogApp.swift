@@ -260,7 +260,29 @@ final class SharedLoggingImporter {
     }
 
     private static let lastCheckKey = "sharedImportLastCheck"
+    private static let undeletableKey = "sharedImportUndeletableRecords"
     private static let lastErrorKey = "sharedImportLastError"
+
+    /// Public-database records we already imported but may not delete (the
+    /// public database only lets a record's creator delete it, and borrower
+    /// submissions are created by the borrower). Remembered so the cleanup
+    /// isn't retried on every poll: before this, each such record cost a
+    /// failing modify-records call every 20 seconds for as long as the app
+    /// was open (seen 2026-12-09 on the simulator).
+    private var undeletableRecordNames: Set<String> {
+        get { Set(sharedDefaults?.stringArray(forKey: Self.undeletableKey) ?? []) }
+        set { sharedDefaults?.set(Array(newValue), forKey: Self.undeletableKey) }
+    }
+
+    /// When the app last came to the foreground (or the user asked for a
+    /// check). The poll runs every 20 s for a few minutes after that, when
+    /// the owner is plausibly waiting for a borrower, then backs off; pushes
+    /// and foreground transitions still import immediately.
+    private var attentionStarted = Date()
+    func noteUserAttention() { attentionStarted = Date() }
+    var pollInterval: Duration {
+        Date().timeIntervalSince(attentionStarted) < 180 ? .seconds(20) : .seconds(120)
+    }
     private static let lastImportedKey = "sharedImportLastImported"
     private static let lastImportDateKey = "sharedImportLastImportDate"
     private static let lastImportCountKey = "sharedImportLastImportCount"
@@ -412,6 +434,7 @@ final class SharedLoggingImporter {
         var stations = (try? context.fetch(GasLocation.self)) ?? []
 
         var imported = Set(sharedDefaults?.stringArray(forKey: importedIDsKey) ?? [])
+        let undeletable = undeletableRecordNames
         var recordsToDelete: [CKRecord.ID] = []
         var importedVehicleNames: [String] = []
         var queued: [(vehicle: String, by: String?)] = []
@@ -424,8 +447,10 @@ final class SharedLoggingImporter {
             }
 
             if imported.contains(payload.clientSubmissionID) {
-                sharedImportLog.log("importNow: \(payload.clientSubmissionID, privacy: .public) already imported, cleaning up")
-                recordsToDelete.append(recordID) // already imported; just clean up
+                if !undeletable.contains(recordID.recordName) {
+                    sharedImportLog.log("importNow: \(payload.clientSubmissionID, privacy: .public) already imported, cleaning up")
+                    recordsToDelete.append(recordID) // already imported; just clean up
+                }
                 continue
             }
             if pending.contains(where: { $0.id == payload.clientSubmissionID }) {
@@ -479,7 +504,36 @@ final class SharedLoggingImporter {
         // borrower created (public DB creator-only), which is fine: the dedupe
         // set prevents any re-import.
         if !recordsToDelete.isEmpty {
-            _ = try? await database.modifyRecords(saving: [], deleting: recordsToDelete)
+            await cleanUp(recordsToDelete)
+        }
+    }
+
+    /// Deletes imported submissions from the public database and remembers
+    /// the ones CloudKit refuses, so they are never attempted again.
+    private func cleanUp(_ recordIDs: [CKRecord.ID]) async {
+        var refused: [String] = []
+        do {
+            let result = try await database.modifyRecords(saving: [], deleting: recordIDs)
+            for (recordID, outcome) in result.deleteResults {
+                if case .failure(let error) = outcome, Self.isPermanent(error) { refused.append(recordID.recordName) }
+            }
+        } catch {
+            // Whole-operation failure: a permission error applies to all of them;
+            // anything else (network) is retried next time.
+            if Self.isPermanent(error) { refused = recordIDs.map(\.recordName) }
+        }
+        if !refused.isEmpty {
+            sharedImportLog.log("importNow: \(refused.count) record(s) can't be deleted by this account; not retrying")
+            undeletableRecordNames.formUnion(refused)
+        }
+    }
+
+    /// Errors that won't change on retry: no permission, or the record is gone.
+    private static func isPermanent(_ error: Error) -> Bool {
+        guard let ck = error as? CKError else { return false }
+        switch ck.code {
+        case .permissionFailure, .unknownItem, .invalidArguments, .serverRejectedRequest: return true
+        default: return false
         }
     }
 
@@ -637,7 +691,7 @@ struct Fuel_LogApp: App {
                         // never come.
                         while !Task.isCancelled {
                             await SharedLoggingImporter.shared.importNow()
-                            try? await Task.sleep(for: .seconds(20))
+                            try? await Task.sleep(for: SharedLoggingImporter.shared.pollInterval)
                         }
                     }
                     .task {
@@ -647,6 +701,7 @@ struct Fuel_LogApp: App {
                     }
                     .onChange(of: scenePhase) { _, phase in
                         if phase == .active {
+                            SharedLoggingImporter.shared.noteUserAttention()
                             Task { await SharedLoggingImporter.shared.importNow() }
                             RatePlanStore.pullFromCloud()
                         }
