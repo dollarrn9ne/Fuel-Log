@@ -435,7 +435,10 @@ struct MainDashboardView: View {
         .hoverEffect(.highlight)
         .accessibilityLabel(Text("Recenter map"))
         .accessibilityHint(Text("Press and hold to choose how many stops the map shows"))
-        .onChange(of: mapPinScopeRaw) { _, _ in recenterMap(proxy) }
+        .onChange(of: mapPinScopeRaw) { _, _ in
+            Haptics.success()
+            recenterMap(proxy)
+        }
     }
 
     /// How much further left the reserved column's true centre sits than
@@ -2364,7 +2367,7 @@ struct DashboardSheetContent: View {
                     ForEach(allVehicles) { v in
                         // A vehicle someone shared with this user is marked;
                         // sharing itself is managed in Settings > Shared Vehicles.
-                        if sharing.ownerName(of: v) != nil {
+                        if sharing.isShared(v) {
                             Label(v.name, systemImage: "person.2.fill").tag(v.id)
                         } else {
                             Text(v.name).tag(v.id)
@@ -2404,11 +2407,13 @@ struct DashboardSheetContent: View {
                 // chevron's row, not beside the name: the name already fills the
                 // width the header grants it, so an icon next to it forced the
                 // name to shrink (156.8 -> 127.8 pt wide on an 18 Pro Max).
-                let sharedBadge: AnyView? = sharing.ownerName(of: vehicle) == nil ? nil : AnyView(
+                // Any shared vehicle gets the badge, whether this user owns
+                // the share or joined someone else's.
+                let sharedBadge: AnyView? = !sharing.isShared(vehicle) ? nil : AnyView(
                     Image(systemName: "person.2.fill")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
-                        .accessibilityLabel(Text("Shared with you"))
+                        .accessibilityLabel(sharing.ownerName(of: vehicle) == nil ? Text("Shared") : Text("Shared with you"))
                 )
                 // Single line, shrinking a long name to fit rather than
                 // wrapping it - wrapping pushed the header taller and
