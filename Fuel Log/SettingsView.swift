@@ -32,6 +32,8 @@ struct SettingsView: View {
     /// directly ("See the 'X' icon? Make it the same as in inner screen").
     @State private var hasReservedTrailingColumn = false
     @AppStorage("appTheme") private var appTheme: AppTheme = .system
+    @AppStorage(MapPinScope.storageKey) private var mapPinScopeRaw: String = MapPinScope.all.rawValue
+    @AppStorage(MapPinStyle.storageKey) private var mapPinStyleRaw: String = MapPinStyle.circles.rawValue
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
     @AppStorage(PriceEntry.centsKey) private var priceEntryInCents: Bool = false
@@ -578,6 +580,9 @@ struct SettingsView: View {
             }
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.displayName).tag(theme) } }
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.displayName).tag($0) } }
+            Picker("Map Shows", selection: $mapPinScopeRaw) { ForEach(MapPinScope.allCases) { Text($0.title).tag($0.rawValue) } }
+            Picker("Map Pins", selection: $mapPinStyleRaw) { ForEach(MapPinStyle.allCases) { Text($0.title).tag($0.rawValue) } }
+            Text("Pressing and holding the map's recenter control also changes how many stops it shows.").font(.caption).foregroundStyle(.secondary)
             Toggle("Enter Prices in Cents", isOn: $priceEntryInCents)
             Text("Type pump prices the way they're posted in Australia and New Zealand, e.g. 277.9 for $2.779 per liter. Logs and totals still show dollars.").font(.caption).foregroundStyle(.secondary)
             serviceLoggingToggle

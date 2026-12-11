@@ -27,7 +27,53 @@ import LocalAuthentication
 import FuelLogShared
 
 // MARK: - Flight Path Map
+/// How the map draws a stop. Chosen in Settings > Appearance, remembered per
+/// device, and read by every `FlightPathMap` in the app.
+enum MapPinStyle: String, CaseIterable, Identifiable {
+    /// A coloured circle with the stop's glyph (the app's original look).
+    case circles
+    /// MapKit's own balloon marker with the glyph.
+    case markers
+    /// A pushpin, as iOS drew them before balloon markers.
+    case classicPins
+
+    static let storageKey = "mapPinStyle"
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .circles: return String(localized: "Circles")
+        case .markers: return String(localized: "Markers")
+        case .classicPins: return String(localized: "Classic Pins")
+        }
+    }
+}
+
+/// The pre-balloon iOS pin: a coloured head on a short needle, its point on
+/// the coordinate. The stop's glyph sits on the head so the three kinds of
+/// stop stay apart at a glance, as they do with the other styles.
+private struct ClassicPinView: View {
+    let color: Color
+    let icon: String
+
+    var body: some View {
+        VStack(spacing: -1) {
+            ZStack {
+                Circle().fill(color)
+                Circle().fill(.white.opacity(0.35)).frame(width: 7, height: 7).offset(x: -4, y: -4)
+                Image(systemName: icon).font(.system(size: 10, weight: .bold)).foregroundColor(.white)
+            }
+            .frame(width: 22, height: 22)
+            Capsule().fill(Color(white: 0.35)).frame(width: 2.5, height: 14)
+        }
+        .shadow(color: .black.opacity(0.35), radius: 2, y: 1)
+    }
+}
+
 struct FlightPathMap: View {
+    @AppStorage(MapPinStyle.storageKey) private var pinStyleRaw: String = MapPinStyle.circles.rawValue
+    private var pinStyle: MapPinStyle { MapPinStyle(rawValue: pinStyleRaw) ?? .circles }
+
     let events: [VehicleEvent]
     let showLines: Bool
     let mapStyle: MapStyle
@@ -53,9 +99,19 @@ struct FlightPathMap: View {
         Map(position: $position, bounds: minDistance > 0 ? MapCameraBounds(minimumDistance: minDistance) : nil, selection: $selectedItemID) {
             if showLines { MapPolyline(coordinates: events.compactMap(\.coordinate)).stroke(.blue, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round)) }
             ForEach(events.filter { $0.coordinate != nil }.sorted { lhs, rhs in (lhs.icon == "fuelpump.fill" || lhs.icon == "bolt.car.fill") == (rhs.icon == "fuelpump.fill" || rhs.icon == "bolt.car.fill") ? lhs.date < rhs.date : (rhs.icon == "fuelpump.fill" || rhs.icon == "bolt.car.fill") }) { event in
-                Annotation(event.title, coordinate: event.coordinate!) {
-                    Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white).frame(width: 32, height: 32).background(event.color, in: Circle()).overlay(Circle().stroke(Color.white, lineWidth: 2)).shadow(radius: 3, y: 2)
-                }.tag(event.id)
+                if pinStyle == .markers {
+                    Marker(event.title, systemImage: event.icon, coordinate: event.coordinate!)
+                        .tint(event.color)
+                        .tag(event.id)
+                } else if pinStyle == .classicPins {
+                    Annotation(event.title, coordinate: event.coordinate!, anchor: .bottom) {
+                        ClassicPinView(color: event.color, icon: event.icon)
+                    }.tag(event.id)
+                } else {
+                    Annotation(event.title, coordinate: event.coordinate!) {
+                        Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white).frame(width: 32, height: 32).background(event.color, in: Circle()).overlay(Circle().stroke(Color.white, lineWidth: 2)).shadow(radius: 3, y: 2)
+                    }.tag(event.id)
+                }
             }
             if #available(iOS 17.0, *) { UserAnnotation() }
         }
