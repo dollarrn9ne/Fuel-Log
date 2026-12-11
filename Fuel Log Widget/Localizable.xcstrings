@@ -1524,7 +1524,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Carregamento concluído"
+            "value" : "Recarga concluída"
           }
         },
         "ru" : {
@@ -1590,7 +1590,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Sessão de carregamento"
+            "value" : "Sessão de recarga"
           }
         },
         "ru" : {
@@ -2038,7 +2038,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gasto mensal, eficiência e status de manutenção de cada veículo num relance."
+            "value" : "Gasto mensal, eficiência e status de serviço de cada veículo num relance."
           }
         },
         "ru" : {
@@ -4482,7 +4482,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Manutenção"
+            "value" : "Serviço"
           }
         },
         "ru" : {
@@ -4546,7 +4546,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Manutenção %@"
+            "value" : "Serviço %@"
           }
         },
         "ru" : {
@@ -4610,7 +4610,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Manutenção pendente"
+            "value" : "Serviço pendente"
           }
         },
         "ru" : {
@@ -4674,7 +4674,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Manutenção em dia"
+            "value" : "Serviço em dia"
           }
         },
         "ru" : {
@@ -4868,7 +4868,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mostra quando vence sua próxima manutenção, o que ocorrer primeiro: distância ou tempo."
+            "value" : "Mostra quando vence seu próximo serviço, o que ocorrer primeiro: distância ou tempo."
           }
         },
         "ru" : {
@@ -4996,7 +4996,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O preço mais recente que você pagou, mais o gasto com combustível e manutenção neste ano."
+            "value" : "O preço mais recente que você pagou, mais o gasto com combustível e serviços neste ano."
           }
         },
         "ru" : {

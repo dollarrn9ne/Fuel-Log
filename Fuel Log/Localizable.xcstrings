@@ -1489,16 +1489,10 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%2$lld нові записи від %1$@."
+                  "value" : "%2$lld новий запис від %1$@."
                 }
               },
               "other" : {
-                "stringUnit" : {
-                  "state" : "machine_translated",
-                  "value" : "%2$lld нових записів від %1$@."
-                }
-              },
-              "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
                   "value" : "%2$lld нових записів від %1$@."
@@ -3469,19 +3463,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld abastecimento de usuário emprestado aguarda no Fuel Log."
+                  "value" : "%lld abastecimento de quem pegou emprestado aguarda no Fuel Log."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld abastecimentos de usuários emprestados aguardam no Fuel Log."
-                }
-              },
-              "zero" : {
-                "stringUnit" : {
-                  "state" : "machine_translated",
-                  "value" : "%lld abastecimento de usuário emprestado aguarda no Fuel Log."
+                  "value" : "%lld abastecimentos de quem pegou emprestado aguardam no Fuel Log."
                 }
               }
             }
@@ -3755,19 +3743,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld abastecimento de usuário emprestado para revisar"
+                  "value" : "%lld abastecimento de quem pegou emprestado para revisar"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld abastecimentos de usuários emprestados para revisar"
-                }
-              },
-              "zero" : {
-                "stringUnit" : {
-                  "state" : "machine_translated",
-                  "value" : "%lld abastecimento de usuário emprestado para revisar"
+                  "value" : "%lld abastecimentos de quem pegou emprestado para revisar"
                 }
               }
             }
@@ -4061,19 +4043,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld sessão de carregamento"
+                  "value" : "%lld sessão de recarga"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld sessões de carregamento"
+                  "value" : "%lld sessões de recarga"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld sessão de carregamento"
+                  "value" : "%lld sessão de recarga"
                 }
               }
             }
@@ -5531,16 +5513,10 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "Додано %lld нові записи."
+                  "value" : "Додано %lld новий запис."
                 }
               },
               "other" : {
-                "stringUnit" : {
-                  "state" : "machine_translated",
-                  "value" : "Додано %lld нових записів."
-                }
-              },
-              "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
                   "value" : "Додано %lld нових записів."
@@ -5745,19 +5721,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld registro de manutenção"
+                  "value" : "%lld registro de serviço"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld registros de manutenção"
+                  "value" : "%lld registros de serviço"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld registro de manutenção"
+                  "value" : "%lld registro de serviço"
                 }
               }
             }
@@ -7790,7 +7766,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "${action} carregamento"
+            "value" : "${action} recarga"
           }
         },
         "ru" : {
@@ -7854,7 +7830,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "${action} carregamento de ${vehicle}"
+            "value" : "${action} recarga de ${vehicle}"
           }
         },
         "ru" : {
@@ -8306,7 +8282,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Um usuário emprestado registrou um abastecimento para %@. Abra o Fuel Log para adicioná-lo."
+            "value" : "Alguém que pegou emprestado registrou um abastecimento para %@. Abra o Fuel Log para adicioná-lo."
           }
         },
         "ru" : {
@@ -8372,7 +8348,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Um usuário emprestado registrou um abastecimento. Toque para aceitar ou descartar."
+            "value" : "Alguém que pegou emprestado registrou um abastecimento. Toque para aceitar ou descartar."
           }
         },
         "ru" : {
@@ -8558,7 +8534,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Une carte de vos arrêts, un tableau de bord de statistiques, et des journaux de carburant et d’entretien pour chaque véhicule. Aucun abonnement, jamais."
+            "value" : "Une carte de vos arrêts, un tableau de bord de statistiques, et des enregistrements de carburant et d’entretien pour chaque véhicule. Aucun abonnement, jamais."
           }
         },
         "pt-BR" : {
@@ -9011,7 +8987,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Une restauration ne s’est pas terminée la dernière fois ; certains journaux peuvent donc être manquants. Fuel Log a enregistré une copie de tout juste avant son lancement."
+            "value" : "Une restauration ne s’est pas terminée la dernière fois ; certains enregistrements peuvent donc être manquants. Fuel Log a enregistré une copie de tout juste avant son lancement."
           }
         },
         "pt-BR" : {
@@ -9975,7 +9951,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ajoutez un lieu à vos journaux de carburant et d’entretien, et les arrêts de ce mois apparaîtront ici sur une carte."
+            "value" : "Ajoutez un lieu à vos enregistrements de carburant et d’entretien, et les arrêts de ce mois apparaîtront ici sur une carte."
           }
         },
         "pt-BR" : {
@@ -10239,7 +10215,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Novo registro de manutenção"
+            "value" : "Novo registro de serviço"
           }
         },
         "ru" : {
@@ -10579,7 +10555,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Вкажіть об’єм бака для %@ у розділі «Редагувати авто», щоб отримати оцінку запасу ходу."
+            "value" : "Вкажіть обсяг бака для %@ у розділі «Редагувати авто», щоб отримати оцінку запасу ходу."
           }
         }
       }
@@ -12303,13 +12279,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Posez une question sur votre carburant, vos recharges, votre historique d’entretien ou vos véhicules. Foundation Intelligence répond directement sur l’appareil, à partir de votre propre journal."
+            "value" : "Posez une question sur votre carburant, vos recharges, votre historique d’entretien ou vos véhicules. Foundation Intelligence répond directement sur l’appareil, à partir de vos propres enregistrements."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Faça uma pergunta sobre seus abastecimentos, recargas, histórico de manutenção ou veículos. Respondida no dispositivo pelo Foundation Intelligence, com base no seu próprio registro."
+            "value" : "Faça uma pergunta sobre seus abastecimentos, recargas, histórico de serviços ou veículos. Respondida no dispositivo pelo Foundation Intelligence, com base no seu próprio registro."
           }
         },
         "ru" : {
@@ -12367,13 +12343,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Interrogez l’historique de vos pleins, recharges et entretiens en langage naturel, par exemple « Combien ai-je dépensé en carburant en novembre ? » Les réponses proviennent de votre propre journal et restent sur votre appareil, grâce à Apple Intelligence."
+            "value" : "Interrogez l’historique de vos pleins, recharges et entretiens en langage naturel, par exemple « Combien ai-je dépensé en carburant en novembre ? » Les réponses proviennent de vos propres enregistrements et restent sur votre appareil, grâce à Apple Intelligence."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pergunte sobre seu histórico de combustível, carregamento e manutenção em linguagem natural, como “Quanto gastei com combustível em novembro?”. As respostas vêm do seu próprio registro e ficam no seu dispositivo, com a Apple Intelligence."
+            "value" : "Pergunte sobre seu histórico de combustível, recarga e serviços em linguagem natural, como “Quanto gastei com combustível em novembro?”. As respostas vêm do seu próprio registro e ficam no seu dispositivo, com a Apple Intelligence."
           }
         },
         "ru" : {
@@ -12433,13 +12409,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Posez des questions sur votre carburant, vos recharges et votre historique d’entretien. Les réponses proviennent de votre propre journal et restent sur cet appareil."
+            "value" : "Posez des questions sur votre carburant, vos recharges et votre historique d’entretien. Les réponses proviennent de vos propres enregistrements et restent sur cet appareil."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pergunte sobre seus abastecimentos, recargas e histórico de manutenção. As respostas vêm do seu próprio registro e ficam neste dispositivo."
+            "value" : "Pergunte sobre seus abastecimentos, recargas e histórico de serviços. As respostas vêm do seu próprio registro e ficam neste dispositivo."
           }
         },
         "ru" : {
@@ -12766,7 +12742,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pergunte à Siri quanto você gastou, qual é seu consumo, qual foi seu último abastecimento ou se há manutenção pendente; registre um carregamento por voz e abra um veículo pelo nome. A Siri encontra seus veículos mesmo quando você os descreve de forma aproximada."
+            "value" : "Pergunte à Siri quanto você gastou, qual é seu consumo, qual foi seu último abastecimento ou se há manutenção pendente; registre uma recarga por voz e abra um veículo pelo nome. A Siri encontra seus veículos mesmo quando você os descreve de forma aproximada."
           }
         },
         "ru" : {
@@ -12830,7 +12806,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Anexe recibos da sua fototeca e solte arquivos CSV ou recibos direto no app."
+            "value" : "Anexe recibos da sua biblioteca de fotos e solte arquivos CSV ou recibos direto no app."
           }
         },
         "ru" : {
@@ -14374,7 +14350,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Journal partagé pour voiture empruntée"
+            "value" : "Enregistrement partagé pour voiture empruntée"
           }
         },
         "pt-BR" : {
@@ -14444,7 +14420,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Abastecimentos de usuários emprestados"
+            "value" : "Abastecimentos de quem pegou emprestado"
           }
         },
         "ru" : {
@@ -14510,7 +14486,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Links de usuários emprestados"
+            "value" : "Links para quem pega emprestado"
           }
         },
         "ru" : {
@@ -14574,7 +14550,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Os links de compartilhamento de usuários emprestados agora ficam abaixo de Verificar Agora em Veículos Compartilhados, fora do caminho até você precisar deles."
+            "value" : "Os links de compartilhamento para quem pega emprestado agora ficam abaixo de Verificar Agora em Veículos Compartilhados, fora do caminho até você precisar deles."
           }
         },
         "ru" : {
@@ -14632,7 +14608,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Importez vos journaux depuis d’autres apps de suivi de carburant et exportez les vôtres à tout moment, les véhicules archivés étant conservés à part."
+            "value" : "Importez vos enregistrements depuis d’autres apps de suivi de carburant et exportez-les à tout moment, les véhicules archivés étant conservés à part."
           }
         },
         "pt-BR" : {
@@ -15490,7 +15466,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Тип зарядного пристрою, відсоток заряду батареї, тривалість, плата за сеанс і середня потужність у кВт для кожного заряджання."
+            "value" : "Тип зарядного пристрою, відсоток заряду батареї, тривалість, плата за сеанс і середня потужність у kW для кожного заряджання."
           }
         }
       }
@@ -15666,7 +15642,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Carregando %@. Vou acompanhar o tempo; diga “parar carregamento” quando desconectar."
+            "value" : "Carregando %@. Vou acompanhar o tempo; diga “parar recarga” quando desconectar."
           }
         },
         "ru" : {
@@ -15732,7 +15708,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ação de carregamento"
+            "value" : "Ação de recarga"
           }
         },
         "ru" : {
@@ -15796,7 +15772,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O carregamento tem sua própria seção na tela de Gráficos."
+            "value" : "A recarga tem sua própria seção na tela de Gráficos."
           }
         },
         "ru" : {
@@ -15860,7 +15836,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Insights de carregamento"
+            "value" : "Insights de recarga"
           }
         },
         "ru" : {
@@ -15924,7 +15900,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Atividade ao Vivo de carregamento"
+            "value" : "Atividade ao Vivo de recarga"
           }
         },
         "ru" : {
@@ -15988,7 +15964,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Sessão de carregamento"
+            "value" : "Sessão de recarga"
           }
         },
         "ru" : {
@@ -17550,7 +17526,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Не вдалося змінити значок"
+            "value" : "Не вдалося змінити піктограму"
           }
         }
       }
@@ -23316,7 +23292,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Detalhes do carregamento de EV"
+            "value" : "Detalhes da recarga de EV"
           }
         },
         "ru" : {
@@ -24737,7 +24713,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Os abastecimentos que um usuário emprestado registra pelo seu link de compartilhamento agora chegam à sua conta com o tipo de combustível, quem registrou e um pino no mapa, e aguardam a sua aceitação. Veículos Compartilhados mostra quando o Fuel Log verificou pela última vez."
+            "value" : "Os abastecimentos que quem pegou emprestado registra pelo seu link de compartilhamento agora chegam à sua conta com o tipo de combustível, quem registrou e um pino no mapa, e aguardam a sua aceitação. Veículos Compartilhados mostra quando o Fuel Log verificou pela última vez."
           }
         },
         "ru" : {
@@ -25123,7 +25099,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Encontre postos de combustível e oficinas próximos para registrar abastecimentos e manutenções com facilidade."
+            "value" : "Encontre postos de combustível e oficinas próximos para registrar abastecimentos e serviços com facilidade."
           }
         },
         "ru" : {
@@ -25189,7 +25165,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Concluir carregamento"
+            "value" : "Concluir recarga"
           }
         },
         "ru" : {
@@ -25969,7 +25945,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Notes libres à conserver avec l’entrée."
+            "value" : "Notes libres à conserver avec l’enregistrement."
           }
         },
         "pt-BR" : {
@@ -26805,13 +26781,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log recherche les nouveaux pleins à son ouverture, toutes les 20 secondes pendant les premières minutes, puis toutes les deux minutes environ, et dès qu’un emprunteur en envoie un. Si « Vérifier avant d’ajouter » est activé, chaque plein attend votre acceptation ; sinon, il est ajouté directement au journal."
+            "value" : "Fuel Log recherche les nouveaux pleins à son ouverture, toutes les 20 secondes pendant les premières minutes, puis toutes les deux minutes environ, et dès qu’un emprunteur en envoie un. Si « Vérifier avant d’ajouter » est activé, chaque plein attend votre acceptation ; sinon, il est ajouté directement à vos enregistrements."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O Fuel Log procura novos abastecimentos ao abrir, a cada 20 segundos nos primeiros minutos, a cada par de minutos depois disso e assim que um usuário emprestado envia um. Com \"Revisar antes de adicionar\" ativado, cada um aguarda a sua aceitação; desativado, ele vai direto para o registro."
+            "value" : "O Fuel Log procura novos abastecimentos ao abrir, a cada 20 segundos nos primeiros minutos, a cada par de minutos depois disso e assim que alguém que pegou emprestado envia um. Com \"Revisar antes de adicionar\" ativado, cada um aguarda a sua aceitação; desativado, ele vai direto para o registro."
           }
         },
         "ru" : {
@@ -27134,7 +27110,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Relatório de manutenção do Fuel Log"
+            "value" : "Relatório de serviços do Fuel Log"
           }
         },
         "ru" : {
@@ -27198,7 +27174,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Relatório de impostos do Fuel Log"
+            "value" : "Relatório fiscal do Fuel Log"
           }
         },
         "ru" : {
@@ -30290,7 +30266,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Je n’ai pas trouvé de réponse à cette question dans votre journal."
+            "value" : "Je n’ai pas trouvé de réponse à cette question dans vos enregistrements."
           }
         },
         "pt-BR" : {
@@ -31846,7 +31822,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mantenha um histórico detalhado das manutenções."
+            "value" : "Mantenha um histórico detalhado de serviços."
           }
         },
         "ru" : {
@@ -34122,7 +34098,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Registrar manutenção de ${type} por ${cost}"
+            "value" : "Registrar serviço de ${type} por ${cost}"
           }
         },
         "ru" : {
@@ -34380,7 +34356,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Registre uma sessão de carregamento de EV para um dos seus veículos plug-in."
+            "value" : "Registre uma sessão de recarga de EV para um dos seus veículos plug-in."
           }
         },
         "ru" : {
@@ -34894,7 +34870,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Registrar manutenção"
+            "value" : "Registrar serviço"
           }
         },
         "ru" : {
@@ -34958,7 +34934,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Registrar manutenção…"
+            "value" : "Registrar serviço…"
           }
         },
         "ru" : {
@@ -39280,7 +39256,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Nenhum link de usuário emprestado"
+            "value" : "Nenhum link de empréstimo"
           }
         },
         "ru" : {
@@ -39346,7 +39322,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Nenhuma sessão de carregamento em andamento."
+            "value" : "Nenhuma sessão de recarga em andamento."
           }
         },
         "ru" : {
@@ -39540,7 +39516,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Nenhum registro de abastecimento ou manutenção para %@."
+            "value" : "Nenhum registro de abastecimento ou serviço para %@."
           }
         },
         "ru" : {
@@ -40450,7 +40426,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Nenhum registro de manutenção ainda."
+            "value" : "Nenhum registro de serviço ainda."
           }
         },
         "ru" : {
@@ -40881,7 +40857,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Não recomendado para esta garagem: os reabastecimentos de %1$@ são registrados como manutenções, então ocultar o registro de manutenção também oculta o registro de %2$@ e o lembrete de reabastecimento."
+            "value" : "Não recomendado para esta garagem: os reabastecimentos de %1$@ são registrados como serviços, então ocultar o registro de serviço também oculta o registro de %2$@ e o lembrete de reabastecimento."
           }
         },
         "ru" : {
@@ -41665,7 +41641,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Notificações quando um veículo se aproxima do próximo intervalo de manutenção."
+            "value" : "Notificações quando um veículo se aproxima do próximo intervalo de serviço."
           }
         },
         "ru" : {
@@ -42663,7 +42639,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Позапіковий тариф за kWh"
+            "value" : "Непіковий тариф за kWh"
           }
         }
       }
@@ -42983,7 +42959,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "На пристроях з Apple Intelligence відсканований чек надійніше заповнює суму, об’єм, ціну та назву станції."
+            "value" : "На пристроях з Apple Intelligence відсканований чек надійніше заповнює суму, обсяг, ціну та назву станції."
           }
         }
       }
@@ -43503,7 +43479,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Original"
+            "value" : "Оригінал"
           }
         }
       }
@@ -44537,7 +44513,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Обирайте дизайни «Мітка», «Колонка» та «Зарядка» в шести кольорах кожен або оригінальні в «Параметри» › Вигляд."
+            "value" : "Обирайте дизайни «Мітка», «Колонка» та «Зарядка» в шести кольорах кожен або оригінальні в «Налаштуваннях» › «Вигляд»."
           }
         }
       }
@@ -44601,7 +44577,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pin"
+            "value" : "Мітка"
           }
         }
       }
@@ -47197,7 +47173,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pump"
+            "value" : "Колонка"
           }
         }
       }
@@ -50915,7 +50891,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Manutenção"
+            "value" : "Serviço"
           }
         },
         "ru" : {
@@ -50979,7 +50955,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "custo de manutenção"
+            "value" : "custo de serviço"
           }
         },
         "ru" : {
@@ -51043,7 +51019,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Detalhes da manutenção"
+            "value" : "Detalhes do serviço"
           }
         },
         "ru" : {
@@ -51107,7 +51083,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Histórico de manutenção"
+            "value" : "Histórico de serviços"
           }
         },
         "ru" : {
@@ -51299,7 +51275,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Registros de manutenção"
+            "value" : "Registros de serviço"
           }
         },
         "ru" : {
@@ -51491,7 +51467,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Paradas de manutenção e uma linha de rota se juntam às paradas de abastecimento do mês."
+            "value" : "Paradas de serviço e uma linha de rota se juntam às paradas de abastecimento do mês."
           }
         },
         "ru" : {
@@ -52174,7 +52150,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Compartilhe um link de veículo para que um usuário emprestado registre abastecimentos por um App Clip, sem instalar o app."
+            "value" : "Compartilhe um link de veículo para que quem pega emprestado registre abastecimentos por um App Clip, sem instalar o app."
           }
         },
         "ru" : {
@@ -52297,7 +52273,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Поділіться авто з іншим користувачем iCloud, який має Fuel Log. Ви обоє бачите й редагуєте його заправки, обслуговування та поїздки в реальному часі, і нічого не виходить за межі iCloud. Почніть з «Параметри › Спільні авто»; власник може зробити доступ лише для читання, припинити спільний доступ або додати до нього інші авто."
+            "value" : "Поділіться авто з іншим користувачем iCloud, який має Fuel Log. Ви обоє бачите й редагуєте його заправки, обслуговування та поїздки в реальному часі, і нічого не виходить за межі iCloud. Почніть з «Налаштування › Спільні авто»; власник може зробити доступ лише для читання, припинити спільний доступ або додати до нього інші авто."
           }
         }
       }
@@ -52470,7 +52446,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Partagez un véhicule avec votre famille pour en tenir le journal ensemble, ou partagez un lien pour que la personne qui l’emprunte puisse enregistrer ses pleins depuis l’App Clip. Gérez les deux ici."
+            "value" : "Partagez un véhicule avec votre famille pour en tenir ensemble les enregistrements, ou partagez un lien pour que la personne qui l’emprunte puisse enregistrer ses pleins depuis l’App Clip. Gérez les deux ici."
           }
         },
         "pt-BR" : {
@@ -54215,7 +54191,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Scan de tickets plus intelligent"
+            "value" : "Numérisation de reçus plus intelligente"
           }
         },
         "pt-BR" : {
@@ -54417,7 +54393,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Desculpe, não posso ajudar com essa. Tente perguntar sobre seus abastecimentos, recargas ou histórico de manutenção."
+            "value" : "Desculpe, não posso ajudar com essa. Tente perguntar sobre seus abastecimentos, recargas ou histórico de serviços."
           }
         },
         "ru" : {
@@ -54611,7 +54587,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Inicie uma sessão de carregamento e acompanhe na Tela Bloqueada e na Dynamic Island: tempo decorrido, quando a bateria estará cheia, kWh estimados e custo. Conclua por lá e o carregamento fica pronto para ser registrado."
+            "value" : "Inicie uma sessão de recarga e acompanhe na Tela Bloqueada e na Dynamic Island: tempo decorrido, quando a bateria estará cheia, kWh estimados e custo. Conclua por lá e a recarga fica pronta para ser registrada."
           }
         },
         "ru" : {
@@ -54677,7 +54653,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Inicie uma nova sessão de carregamento ou pare a atual."
+            "value" : "Inicie uma nova sessão de recarga ou pare a atual."
           }
         },
         "ru" : {
@@ -54743,7 +54719,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Iniciar carregamento"
+            "value" : "Iniciar recarga"
           }
         },
         "ru" : {
@@ -54809,7 +54785,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Iniciar sessão de carregamento"
+            "value" : "Iniciar sessão de recarga"
           }
         },
         "ru" : {
@@ -55137,7 +55113,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Inicia ou para uma sessão de carregamento de um veículo plug-in. Durante o carregamento, uma Atividade ao Vivo mostra o tempo decorrido e a energia estimada; ao parar, a recarga é aberta pronta para registrar."
+            "value" : "Inicia ou para uma sessão de recarga de um veículo plug-in. Durante a recarga, uma Atividade ao Vivo mostra o tempo decorrido e a energia estimada; ao parar, a recarga é aberta pronta para registrar."
           }
         },
         "ru" : {
@@ -55341,7 +55317,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Carregamento de %@ parado após %@, cerca de %@. A recarga está pronta para registrar."
+            "value" : "Recarga de %@ parada após %@, cerca de %@. A recarga está pronta para registrar."
           }
         },
         "ru" : {
@@ -55413,7 +55389,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Carregamento de %@ parado após %@. A recarga está pronta para registrar."
+            "value" : "Recarga de %@ parada após %@. A recarga está pronta para registrar."
           }
         },
         "ru" : {
@@ -56253,7 +56229,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Informa quanto você gastou com combustível e carregamento em um período."
+            "value" : "Informa quanto você gastou com combustível e recarga em um período."
           }
         },
         "ru" : {
@@ -56573,7 +56549,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Cette question fait appel à une trop grande partie de votre journal pour que je puisse la lire en une fois. Essayez de la limiter à un seul véhicule ou à une seule période."
+            "value" : "Cette question fait appel à trop d’enregistrements pour que je puisse les lire en une fois. Essayez de la limiter à un seul véhicule ou à une seule période."
           }
         },
         "pt-BR" : {
@@ -57421,7 +57397,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "A potência define as estimativas de energia e de tempo até a carga completa exibidas durante o carregamento. Você pode corrigir os kWh ao registrar a recarga."
+            "value" : "A potência define as estimativas de energia e de tempo até a carga completa exibidas durante a recarga. Você pode corrigir os kWh ao registrar a recarga."
           }
         },
         "ru" : {
@@ -60629,7 +60605,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "custo total de manutenção"
+            "value" : "custo total de serviço"
           }
         },
         "ru" : {
@@ -60695,7 +60671,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Custo total de manutenção: %@"
+            "value" : "Custo total de serviço: %@"
           }
         },
         "ru" : {
@@ -61395,7 +61371,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Journal des trajets"
+            "value" : "Enregistrements de trajets"
           }
         },
         "pt-BR" : {
@@ -61785,7 +61761,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Desative o Registro de Manutenção para ocultar tudo sobre manutenção e ganhar uma segunda linha de estatísticas no painel."
+            "value" : "Desative o Registro de Serviços para ocultar tudo sobre serviços e ganhar uma segunda linha de estatísticas no painel."
           }
         },
         "ru" : {
@@ -63649,7 +63625,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Avisamos quando sua próxima manutenção estiver para vencer, o que ocorrer primeiro: distância (por ex., 5.000 mi) ou tempo (por ex., 6 meses). Para diesels que acompanham AdBlue / Arla, também avisamos quando ele deve estar acabando. Todas as previsões são feitas de forma privada, no dispositivo."
+            "value" : "Avisamos quando seu próximo serviço estiver para vencer, o que ocorrer primeiro: distância (por ex., 5.000 mi) ou tempo (por ex., 6 meses). Para diesels que acompanham AdBlue / Arla, também avisamos quando ele deve estar acabando. Todas as previsões são feitas de forma privada, no dispositivo."
           }
         },
         "ru" : {
@@ -63731,7 +63707,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Вихідні повністю в позапіковий період"
+            "value" : "Вихідні повністю в непіковий період"
           }
         }
       }
@@ -64299,7 +64275,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Quando é a minha próxima manutenção?"
+            "value" : "Quando é o meu próximo serviço?"
           }
         },
         "ru" : {
@@ -64423,7 +64399,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lieu de recharge de la voiture : à domicile, borne publique de niveau 2 ou borne rapide en courant continu."
+            "value" : "Lieu de recharge de la voiture : à domicile, chargeur public de niveau 2 ou chargeur rapide en courant continu."
           }
         },
         "pt-BR" : {
@@ -64489,13 +64465,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lieu de charge du véhicule : à domicile, borne publique de niveau 2 ou borne de charge rapide DC."
+            "value" : "Lieu de charge du véhicule : à domicile, chargeur public de niveau 2 ou chargeur rapide DC."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Onde o carro foi recarregado: em casa, em um carregador público Nível 2 ou em um carregador rápido DC."
+            "value" : "Onde o carro foi recarregado: em casa, em um carregador público Nível 2 ou em um carregador rápido CC."
           }
         },
         "ru" : {
@@ -65281,7 +65257,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Você gastou %@ com %@ %@: %@ em combustível e %@ em carregamento."
+            "value" : "Você gastou %@ com %@ %@: %@ em combustível e %@ em recarga."
           }
         },
         "ru" : {
@@ -65550,8 +65526,8 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Você gastou %1$@ com combustível para %2$@ %3$@, em %#@count@ abastecimentos e %5$@."
+            "state" : "machine_translated",
+            "value" : "Você gastou %1$@ com combustível para %2$@ %3$@, em %#@count@ e %5$@."
           },
           "substitutions" : {
             "count" : {
@@ -65561,20 +65537,14 @@
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg"
+                      "state" : "machine_translated",
+                      "value" : "%arg abastecimento"
                     }
                   },
                   "other" : {
                     "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg"
-                    }
-                  },
-                  "zero" : {
-                    "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg"
+                      "state" : "machine_translated",
+                      "value" : "%arg abastecimentos"
                     }
                   }
                 }
@@ -66093,7 +66063,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Вашу покупку очікує схвалення. Ви отримаєте сповіщення, коли її буде завершено."
+            "value" : "Ваша покупка очікує на схвалення. Ви отримаєте сповіщення, коли її буде завершено."
           }
         }
       }
@@ -66157,7 +66127,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Елементи керування масштабом, компас і шкала масштабу, піни, що залишаються на екрані, а станції, введені вручну, отримують пін."
+            "value" : "Елементи керування масштабом, компас і шкала масштабу, мітки, що залишаються на екрані, а станції, введені вручну, отримують мітку."
           }
         }
       }

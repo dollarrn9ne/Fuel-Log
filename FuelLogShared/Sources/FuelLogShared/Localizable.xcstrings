@@ -1350,7 +1350,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "DC rápido"
+            "value" : "CC rápido"
           }
         },
         "ru" : {
@@ -2424,7 +2424,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Синхронізацію iCloud активно"
+            "value" : "Синхронізація iCloud активна"
           }
         }
       }
