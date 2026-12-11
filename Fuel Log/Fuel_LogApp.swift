@@ -95,7 +95,7 @@ final class MenuCommandBus: ObservableObject {
     }
 }
 
-class AppDelegate: NSObject, UIApplicationDelegate {
+class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     /// Home Screen quick actions. Also re-run from Settings when the
     /// Service Logging switch changes, since the service item comes and goes
     /// with it (see ServiceLogging).
@@ -116,10 +116,17 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         Self.installShortcutItems()
         // Collect MetricKit crash diagnostics for Report a Problem.
         CrashReportStore.shared.start()
+        // Show our own notifications as banners while the app is open too
+        // (shared-vehicle activity, charging done, maintenance due).
+        UNUserNotificationCenter.current().delegate = self
         // Enable silent CloudKit pushes so shared fill-up submissions import in
         // the background (see SharedLoggingImporter).
         UIApplication.shared.registerForRemoteNotifications()
         return true
+    }
+
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        [.banner, .list, .sound]
     }
 
     nonisolated func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
@@ -686,6 +693,7 @@ struct Fuel_LogApp: App {
                     .environment(\.managedObjectContext, persistence.viewContext)
                     .task {
                         SharedLoggingImporter.shared.configure(persistence: persistence)
+                        SharedActivityNotifier.shared.start()
                         // Background/foreground transitions and push both trigger an
                         // import, but neither fires while the app is continuously in
                         // the foreground (e.g. the owner has Settings open the whole

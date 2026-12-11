@@ -11,6 +11,7 @@
 import SwiftUI
 import CoreData
 import CloudKit
+import UserNotifications
 @preconcurrency import FuelLogShared
 
 /// Share state for the garage, kept in step with the Core Data stack.
@@ -64,6 +65,17 @@ final class FamilySharing {
         share.participants
             .filter { $0.userIdentity.userRecordID != share.currentUserParticipant?.userIdentity.userRecordID }
             .map { displayName(for: $0) ?? String(localized: "Participant") }
+    }
+
+    /// The display name of whoever on the share has this user record ID,
+    /// owner included; nil when unknown or nameless.
+    func participantName(withUserRecordID id: CKRecord.ID?, in share: CKShare) -> String? {
+        guard let id else { return nil }
+        if share.owner.userIdentity.userRecordID == id {
+            return displayName(for: share.owner) ?? fetchedOwnerNames[share.recordID]
+        }
+        guard let participant = share.participants.first(where: { $0.userIdentity.userRecordID == id }) else { return nil }
+        return displayName(for: participant)
     }
 
     /// Formatted name if CloudKit supplied one, otherwise the email or phone
@@ -473,9 +485,19 @@ struct FamilySharingSection: View {
     @Binding var vehicleToManage: Vehicle?
     @Binding var showingJoinPrompt: Bool
     @Binding var joinLinkText: String
+    @AppStorage(SharedActivityNotifier.enabledKey) private var newLogAlerts = true
 
     var body: some View {
         let sharing = FamilySharing.shared
+        Section {
+            Toggle("New Log Alerts", isOn: $newLogAlerts)
+                .onChange(of: newLogAlerts) { _, isOn in
+                    guard isOn else { return }
+                    Task { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) }
+                }
+        } footer: {
+            Text("Get a notification when someone you share a vehicle with logs a fill-up or service.")
+        }
         Section {
             if vehicles.isEmpty {
                 Text("Add a vehicle to share it with your family.")
