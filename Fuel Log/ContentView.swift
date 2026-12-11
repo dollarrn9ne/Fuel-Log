@@ -141,7 +141,7 @@ struct ContentView: View {
 
             // What's New, once per version after an update (see onAppear).
             if hasSeenSplash, showingWhatsNew, let note = ReleaseNotes.current {
-                WhatsNewView(note: note) {
+                WhatsNewView(note: note, showsThanks: true) {
                     lastSeenWhatsNewVersion = ReleaseNotes.currentVersion
                     showingWhatsNew = false
                 }

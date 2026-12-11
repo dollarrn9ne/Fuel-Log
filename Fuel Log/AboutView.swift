@@ -33,6 +33,8 @@ struct AboutView: View {
     @StateObject private var storeKit = StoreKitManager()
     @State private var showingSimulatorReviewNote = false
 
+    static let developerEmail = "fuellog@icloud.com"
+
     private var appVersion: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         return String(localized: "Version \(version)")
@@ -71,7 +73,12 @@ struct AboutView: View {
 
             VStack(spacing: 0) {
                 aboutRow(systemImage: "envelope.fill", title: "Email Developer") {
-                    if let url = URL(string: "mailto:imotosung@icloud.com") { openURL(url) }
+                    if let url = URL(string: "mailto:\(Self.developerEmail)") { openURL(url) }
+                }
+                Divider().padding(.leading, 56)
+
+                aboutRow(systemImage: "exclamationmark.bubble.fill", title: "Report a Problem") {
+                    if let url = ProblemReport.mailURL(to: Self.developerEmail) { openURL(url) }
                 }
                 Divider().padding(.leading, 56)
 
@@ -195,3 +202,49 @@ struct AboutView: View {
 }
 
 
+
+// MARK: - Problem report
+
+/// A pre-addressed email for reporting a problem. Crash logs never reach
+/// the developer directly (Apple only forwards them from people who opted
+/// into sharing analytics), so the body carries what the device knows -
+/// app and OS version, model, language - and tells the person where iOS
+/// keeps the crash log so they can attach it.
+enum ProblemReport {
+    static func mailURL(to address: String) -> URL? {
+        var components = URLComponents()
+        components.scheme = "mailto"
+        components.path = address
+        components.queryItems = [
+            URLQueryItem(name: "subject", value: String(localized: "Fuel Log Problem Report")),
+            URLQueryItem(name: "body", value: body)
+        ]
+        return components.url
+    }
+
+    static var body: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
+        let device = UIDevice.current
+        let language = Locale.current.identifier
+        let intro = String(localized: "What happened?")
+        let crashHint = String(localized: "If Fuel Log crashed, please attach the crash log from Settings › Privacy & Security › Analytics & Improvements › Analytics Data (files beginning with Fuel Log).")
+        let diagnostics = [
+            "Fuel Log \(version) (\(build))",
+            "\(device.systemName) \(device.systemVersion)",
+            modelIdentifier,
+            language
+        ].joined(separator: "\n")
+        return "\(intro)\n\n\n\n\(crashHint)\n\n---\n\(diagnostics)"
+    }
+
+    /// "iPhone17,1"-style hardware identifier; more useful than the
+    /// marketing name UIDevice offers, which is just "iPhone".
+    private static var modelIdentifier: String {
+        var systemInfo = utsname()
+        uname(&systemInfo)
+        return withUnsafeBytes(of: &systemInfo.machine) { buffer in
+            String(decoding: buffer.prefix { $0 != 0 }, as: UTF8.self)
+        }
+    }
+}

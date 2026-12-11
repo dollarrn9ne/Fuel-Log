@@ -10,6 +10,7 @@
 //
 
 import SwiftUI
+import StoreKit
 
 struct ReleaseNoteItem: Identifiable {
     let icon: String
@@ -45,7 +46,7 @@ enum ReleaseNotes {
     /// Newest first.
     static let all: [ReleaseNote] = [
         ReleaseNote(version: "2027.1.1", year: 2027, month: 1, day: 1, items: [
-            ReleaseNoteItem(icon: "person.2.fill", color: .blue, title: String(localized: "Family Sharing"), detail: String(localized: "Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live, and nothing leaves iCloud. Start from the vehicle menu or Settings › Shared Vehicles; the owner can make it read-only, stop sharing, or add more cars to the same share.")),
+            ReleaseNoteItem(icon: "person.2.fill", color: .blue, title: String(localized: "Family Sharing"), detail: String(localized: "Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live, and nothing leaves iCloud. Start from Settings › Shared Vehicles; the owner can make it read-only, stop sharing, or add more cars to the same share.")),
             ReleaseNoteItem(icon: "link", color: .green, title: String(localized: "Shared Links, Tidied"), detail: String(localized: "Borrower share links now sit under Check Now in Shared Vehicles, out of the way until you need them.")),
         ]),
         ReleaseNote(version: "2026.12.24", year: 2026, month: 12, day: 6, items: [
@@ -161,6 +162,10 @@ enum ReleaseNotes {
 /// a regular iPhone's landscape Dynamic Island inset leaves it alone.
 struct WhatsNewView: View {
     let note: ReleaseNote
+    /// True only for the welcome that appears by itself after an update.
+    /// It adds the rate-and-tip card under the notes; the replay from
+    /// Settings leaves it out, so nobody is asked twice.
+    var showsThanks = false
     let onContinue: () -> Void
     /// 36pt at the default text size, growing with the user's setting.
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 36
@@ -256,9 +261,14 @@ struct WhatsNewView: View {
         }
     }
 
+    @ViewBuilder
     private var rows: some View {
         ForEach(note.items) { item in
             FeatureRow(icon: item.icon, color: item.color, verbatimTitle: item.title, verbatimDescription: item.detail)
+        }
+        if showsThanks {
+            ThanksCard()
+                .padding(.top, 8)
         }
     }
 
@@ -310,6 +320,81 @@ struct WhatsNewHistoryView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $replaying) { note in
             WhatsNewView(note: note) { replaying = nil }
+        }
+    }
+}
+
+/// "Enjoying Fuel Log?": a rating request and the tip menu, shown once per
+/// release at the foot of the first-run What's New.
+private struct ThanksCard: View {
+    @Environment(\.requestReview) private var requestReview
+    @StateObject private var storeKit = StoreKitManager()
+    @State private var showingSimulatorReviewNote = false
+
+    private var isErrorPresented: Binding<Bool> {
+        Binding(get: { storeKit.errorMessage != nil }, set: { if !$0 { storeKit.errorMessage = nil } })
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Enjoying Fuel Log?")
+                .font(.headline.weight(.bold))
+            Text("A rating on the App Store helps other drivers find it, and a tip keeps it free of subscriptions.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                Button {
+                    #if targetEnvironment(simulator)
+                    showingSimulatorReviewNote = true
+                    #else
+                    requestReview()
+                    #endif
+                } label: {
+                    Label("Rate Fuel Log", systemImage: "star.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+
+                Menu {
+                    ForEach(SupportTier.allCases) { tier in
+                        Button(storeKit.displayPrice(for: tier)) {
+                            Task { await storeKit.purchase(tier) }
+                        }
+                    }
+                } label: {
+                    // Two Labels, not a ternary: a ternary title bypasses the String Catalog.
+                    Group {
+                        if storeKit.hasPurchasedSupport {
+                            Label("Tip Again", systemImage: "heart.fill")
+                        } else {
+                            Label("Leave a Tip", systemImage: "heart.fill")
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .tint(.pink)
+                .disabled(storeKit.isPurchasing)
+            }
+            .font(.subheadline.weight(.semibold))
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .alert("Thank you for your support!", isPresented: $storeKit.purchaseCompleted) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text("Thank you for your support. Without you, this wouldn't be possible.")
+        }
+        .alert("Support Developer", isPresented: isErrorPresented) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(storeKit.errorMessage ?? "")
+        }
+        .alert("Rating Is Only on Real Devices", isPresented: $showingSimulatorReviewNote) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text("The App Store rating prompt doesn't appear in the Simulator. Run Fuel Log on a real iPhone to rate and review.")
         }
     }
 }
