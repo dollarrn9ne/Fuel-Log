@@ -1760,9 +1760,7 @@ struct DashboardSheetContent: View {
     @State private var vehicleShareItem: VehicleShareItem?
     /// Borrower fill-ups awaiting review (see BorrowerReviewBanner).
     @State private var showingPendingReview = false
-    @State private var showingAssistant = false
     @State private var showingStartCharging = false
-    @State private var showingFamilySharing = false
     private var sharing: FamilySharing { FamilySharing.shared }
     /// The ended charging session being logged; drives an item sheet so the
     /// form always opens in charge mode with this session's values.
@@ -2014,7 +2012,6 @@ struct DashboardSheetContent: View {
         .onChange(of: charging.pendingLog) { _, pending in surfacePendingCharge(pending) }
         .onAppear { surfacePendingCharge(charging.pendingLog) }
         .sheet(isPresented: $showingStartCharging) { NavigationStack { StartChargingView(vehicle: vehicle) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
-        .sheet(isPresented: $showingFamilySharing) { CloudSharingView(vehicle: vehicle).ignoresSafeArea() }
         .alert("Sharing Failed", isPresented: Binding(get: { sharing.lastError != nil }, set: { if !$0 { sharing.lastError = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -2025,11 +2022,6 @@ struct DashboardSheetContent: View {
         .sheet(item: $eventToEdit) { ev in NavigationStack { switch ev { case .fillUp(let f): AddFillUpView(vehicle: vehicle, editingFillUp: f); case .service(let s): AddServiceView(vehicle: vehicle, editingService: s) } }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(isPresented: $showingAddVehicle) { NavigationStack { AddVehicleView() }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(item: $vehicleToEdit) { v in NavigationStack { AddVehicleView(editingVehicle: v) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
-        .sheet(isPresented: $showingAssistant) {
-            if #available(iOS 26.0, *) {
-                NavigationStack { AssistantView(showsDoneButton: true) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth)
-            }
-        }
         .sheet(isPresented: $showingArchivedVehicles) { ArchivedVehiclesView().roomySheetOnPad() }
         .sheet(item: $vehicleShareItem) { item in ActivityView(activityItems: [item.url]) }
         .sheet(isPresented: $showingPendingReview) { NavigationStack { PendingSubmissionsView() }.roomySheetOnPad() }
@@ -2297,26 +2289,16 @@ struct DashboardSheetContent: View {
                     set: { onSelectVehicle($0) }
                 )) {
                     ForEach(allVehicles) { v in
-                        Text(v.name).tag(v.id)
+                        // A vehicle someone shared with this user is marked;
+                        // sharing itself is managed in Settings > Shared Vehicles.
+                        if sharing.ownerName(of: v) != nil {
+                            Label(v.name, systemImage: "person.2.fill").tag(v.id)
+                        } else {
+                            Text(v.name).tag(v.id)
+                        }
                     }
                 }
                 .labelsHidden()
-
-                if #available(iOS 26.0, *), FuelLogAssistant.isAvailable {
-                    Section {
-                        Button { showingAssistant = true } label: { Label("Ask Fuel Log...", systemImage: "apple.intelligence") }
-                    }
-                }
-
-                Section {
-                    if let owner = sharing.ownerName(of: vehicle) {
-                        Button { showingFamilySharing = true } label: { Label(String(localized: "Shared by \(owner)"), systemImage: "person.2.fill") }
-                    } else if sharing.isShared(vehicle) {
-                        Button { showingFamilySharing = true } label: { Label("Family Sharing...", systemImage: "person.2.fill") }
-                    } else {
-                        ShareWithFamilyLink(vehicle: vehicle) { Label("Share with Family...", systemImage: "person.2.badge.plus") }
-                    }
-                }
 
                 if vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
                     Section {
@@ -2342,9 +2324,18 @@ struct DashboardSheetContent: View {
                 // short ("Post-Erase T..."). Where the icons are relocated or
                 // hidden (Duo) the name has the room, so the layout is unchanged.
                 let chevronBelow = !iconRowIsRelocated && !hidesInlineIcons
-                let nameText = Text(vehicle.name)
-                    .font(.title2.weight(.heavy))
-                    .foregroundColor(.primary)
+                let sharedWithMe = sharing.ownerName(of: vehicle) != nil
+                let nameText = HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(vehicle.name)
+                        .font(.title2.weight(.heavy))
+                        .foregroundColor(.primary)
+                    if sharedWithMe {
+                        Image(systemName: "person.2.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .accessibilityLabel(Text("Shared with you"))
+                    }
+                }
                 // Single line, shrinking a long name to fit rather than
                 // wrapping it - wrapping pushed the header taller and
                 // crowded the row below it.
