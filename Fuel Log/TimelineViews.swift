@@ -77,6 +77,31 @@ private enum ClassicPinClass {
         view.setValue(color, forKey: "pinTintColor")
     }
 
+    /// A mask that keeps the pin and drops the shadow MapKit bakes into the
+    /// pin artwork. Measured on iOS 27: the pin body is fully opaque while the
+    /// shadow never passes about half alpha, so a soft alpha threshold
+    /// separates the two cleanly. Dozens of those shadows stacked into a
+    /// dark smear wherever stops cluster, which is why it goes.
+    static let shadowFreeMask: UIImage? = {
+        guard let image = makeView().image, let cg = image.cgImage else { return nil }
+        let width = cg.width, height = cg.height
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let space = CGColorSpaceCreateDeviceRGB()
+        let info = CGImageAlphaInfo.premultipliedLast.rawValue
+        guard let context = CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8,
+                                      bytesPerRow: width * 4, space: space, bitmapInfo: info) else { return nil }
+        context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
+        for i in stride(from: 0, to: pixels.count, by: 4) {
+            // Alpha below 100/255 is shadow and vanishes; 160/255 and above
+            // is pin and stays; the band between keeps the edges smooth.
+            let alpha = Int(pixels[i + 3])
+            let kept = UInt8(max(0, min(255, (alpha - 100) * 255 / 60)))
+            pixels[i] = kept; pixels[i + 1] = kept; pixels[i + 2] = kept; pixels[i + 3] = kept
+        }
+        guard let maskCG = context.makeImage() else { return nil }
+        return UIImage(cgImage: maskCG, scale: image.scale, orientation: .up)
+    }()
+
     /// One of the class's stock head colours (`redPinColor`, `greenPinColor`,
     /// `purplePinColor`), or the fallback when the class is unavailable.
     static func stockColor(_ selectorName: String, fallback: UIColor) -> UIColor {
@@ -154,9 +179,14 @@ struct StopPin: MapContent {
             Annotation(event.title, coordinate: coordinate, anchor: ClassicPinView.anchor) {
                 ClassicPinView(color: event.classicPinColor)
                     .frame(width: ClassicPinView.metrics.size.width, height: ClassicPinView.metrics.size.height)
-                    // MapKit casts this shadow itself when the pin lives in
-                    // an MKMapView; hosted in SwiftUI's Map it has to be added.
-                    .shadow(color: .black.opacity(0.3), radius: 2.5, x: 5, y: 5)
+                    // No drop shadow, see `ClassicPinClass.shadowFreeMask`.
+                    .mask {
+                        if let mask = ClassicPinClass.shadowFreeMask {
+                            Image(uiImage: mask).resizable()
+                        } else {
+                            Rectangle()
+                        }
+                    }
             }.tag(event.id)
         } else {
             Annotation(event.title, coordinate: coordinate) {
