@@ -339,7 +339,7 @@ private struct ThanksCard: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Enjoying Fuel Log?")
                 .font(.headline.weight(.bold))
-            Text("A rating on the App Store helps other drivers find it, and a tip keeps it free of subscriptions.")
+            Text("A rating on the App Store helps other drivers find it, and a tip helps keep the lights on.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             HStack(spacing: 12) {
