@@ -1457,15 +1457,8 @@ struct MainDashboardView: View {
         }
     }
 
-    /// How many of the newest stops the map frames. Fitting every stop ever
-    /// logged showed a whole continent once one road trip was in the log; the
-    /// recent ones are what the user is looking for, and pinching out still
-    /// reaches the rest.
-    private static let mapFitRecentStops = 30
-
     private func refitMap(containerHeight: CGFloat, refreshZoom: Bool = false) {
-        // displayedEvents is newest first.
-        let coords = displayedEvents.prefix(Self.mapFitRecentStops).compactMap(\.coordinate)
+        let coords = displayedEvents.compactMap(\.coordinate)
         guard !coords.isEmpty, containerHeight > 0 else { return }
 
         if refreshZoom { fittedSpan = nil }
@@ -1557,11 +1550,15 @@ struct MainDashboardView: View {
         // default height fitted more tightly but hid pins once the sheet grew.
         let narrowestStrip = max(containerHeight - Self.mapTopMargin - tallestOccludedHeight(containerHeight), 1)
         // The camera spans the usable area, so zoom out by however much taller
-        // that is than the strip, leaving a margin so pins avoid the edges.
-        let scale = (usableHeight(containerHeight) / narrowestStrip) / 0.8
+        // that is than the strip, leaving a small margin so pins avoid the
+        // edges. Every pin stays in frame; the margins were trimmed (0.8 ->
+        // 0.9 vertically, 1.4 -> 1.25 horizontally) because the old fit read
+        // as "too far out" with a cross-country trip in the log. 1.12 clipped
+        // the coastal pins against the screen edges on an 18 Pro Max.
+        let scale = (usableHeight(containerHeight) / narrowestStrip) / 0.9
         return MKCoordinateSpan(
             latitudeDelta: max((maxLat - minLat) * scale, 0.05),
-            longitudeDelta: max((maxLon - minLon) * 1.4, 0.05)
+            longitudeDelta: max((maxLon - minLon) * 1.25, 0.05)
         )
     }
 
