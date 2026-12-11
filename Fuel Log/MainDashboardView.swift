@@ -1457,8 +1457,15 @@ struct MainDashboardView: View {
         }
     }
 
+    /// How many of the newest stops the map frames. Fitting every stop ever
+    /// logged showed a whole continent once one road trip was in the log; the
+    /// recent ones are what the user is looking for, and pinching out still
+    /// reaches the rest.
+    private static let mapFitRecentStops = 30
+
     private func refitMap(containerHeight: CGFloat, refreshZoom: Bool = false) {
-        let coords = displayedEvents.compactMap(\.coordinate)
+        // displayedEvents is newest first.
+        let coords = displayedEvents.prefix(Self.mapFitRecentStops).compactMap(\.coordinate)
         guard !coords.isEmpty, containerHeight > 0 else { return }
 
         if refreshZoom { fittedSpan = nil }
@@ -2346,13 +2353,18 @@ struct DashboardSheetContent: View {
                 // there; the pill's height is measured, not fixed.
                 let nameLines = dynamicTypeSize.isAccessibilitySize ? 2 : 1
                 if chevronBelow {
-                    VStack(alignment: .leading, spacing: 0) {
-                        nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
-                        HStack(spacing: 6) {
-                            chevron
-                            if let sharedBadge { sharedBadge }
+                    // The name alone is what the header centres against the icon
+                    // circles; the chevron row hangs beneath it as an overlay so it
+                    // adds no height and can't push the name off that centre line.
+                    nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
+                        .overlay(alignment: .bottomLeading) {
+                            HStack(spacing: 6) {
+                                chevron
+                                if let sharedBadge { sharedBadge }
+                            }
+                            .padding(.top, 2)
+                            .alignmentGuide(.bottom) { d in d[.top] }
                         }
-                    }
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
