@@ -4230,7 +4230,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wartungsart"
+            "value" : "Serviceart"
           }
         },
         "es" : {
@@ -5022,7 +5022,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ihre Logs werden im Hintergrund sicher und automatisch auf Ihren Apple-Geräten synchronisiert."
+            "value" : "Ihre Einträge werden im Hintergrund sicher und automatisch auf Ihren Apple-Geräten synchronisiert."
           }
         },
         "es" : {

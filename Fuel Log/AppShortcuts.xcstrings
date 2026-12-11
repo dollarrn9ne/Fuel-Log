@@ -1000,7 +1000,7 @@
           "stringSet" : {
             "state" : "machine_translated",
             "values" : [
-              "Cuándo repostué por última vez en ${applicationName}",
+              "Cuándo reposté por última vez en ${applicationName}",
               "Muestra mi último repostaje en ${applicationName}",
               "Cuándo cargué por última vez en ${applicationName}"
             ]

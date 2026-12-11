@@ -2020,7 +2020,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Monatliche Ausgaben, Effizienz und Wartungsstatus aller Fahrzeuge auf einen Blick."
+            "value" : "Monatliche Ausgaben, Effizienz und Servicestatus aller Fahrzeuge auf einen Blick."
           }
         },
         "es" : {
@@ -2090,7 +2090,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Recarga"
+            "value" : "Repostaje"
           }
         },
         "fr" : {
@@ -3178,7 +3178,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tanken erfassen"
+            "value" : "Tankstopp erfassen"
           }
         },
         "es" : {
@@ -4268,7 +4268,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fügen Sie schnell einen Tankvorgang in Fuel Log hinzu."
+            "value" : "Fügen Sie schnell einen Tankstopp in Fuel Log hinzu."
           }
         },
         "es" : {
@@ -4528,7 +4528,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wartung %@"
+            "value" : "Service %@"
           }
         },
         "es" : {
@@ -4592,7 +4592,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wartung fällig"
+            "value" : "Service fällig"
           }
         },
         "es" : {
@@ -4656,7 +4656,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wartung aktuell"
+            "value" : "Service aktuell"
           }
         },
         "es" : {
@@ -4850,7 +4850,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Zeigt, wann Ihre nächste Wartung fällig ist – je nachdem, was zuerst eintritt: Strecke oder Zeit."
+            "value" : "Zeigt, wann Ihr nächster Service fällig ist – je nachdem, was zuerst eintritt: Strecke oder Zeit."
           }
         },
         "es" : {
@@ -4978,7 +4978,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Der zuletzt gezahlte Preis sowie die Kraftstoff- und Wartungsausgaben dieses Jahres."
+            "value" : "Der zuletzt gezahlte Preis sowie die Kraftstoff- und Serviceausgaben dieses Jahres."
           }
         },
         "es" : {
@@ -5366,7 +5366,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Verfolgt Ihre laufenden Kraftstoffkosten, während Sie einen Tankvorgang erfassen."
+            "value" : "Verfolgt Ihre laufenden Kraftstoffkosten, während Sie einen Tankstopp erfassen."
           }
         },
         "es" : {
@@ -5632,7 +5632,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "La última lectura del odómetro de tu vehículo."
+            "value" : "La última lectura del cuentakilómetros de tu vehículo."
           }
         },
         "fr" : {

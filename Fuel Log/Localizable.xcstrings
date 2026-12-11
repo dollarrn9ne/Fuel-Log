@@ -8546,7 +8546,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Eine Karte Ihrer Stopps, ein Dashboard mit Statistiken und Kraftstoff- und Service-Logs für jedes Fahrzeug. Niemals ein Abo."
+            "value" : "Eine Karte Ihrer Stopps, ein Dashboard mit Statistiken und Kraftstoff- und Service-Einträgen für jedes Fahrzeug. Niemals ein Abo."
           }
         },
         "es" : {
@@ -8999,7 +8999,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Eine Wiederherstellung wurde zuletzt nicht abgeschlossen, daher fehlen möglicherweise einige Logs. Fuel Log hat unmittelbar vor dem Start eine Kopie aller Daten gesichert."
+            "value" : "Eine Wiederherstellung wurde zuletzt nicht abgeschlossen, daher fehlen möglicherweise einige Einträge. Fuel Log hat unmittelbar vor dem Start eine Kopie aller Daten gesichert."
           }
         },
         "es" : {
@@ -12297,7 +12297,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Haz una pregunta sobre tu combustible, tus recargas, tu historial de servicio o tus vehículos. Foundation Intelligence responde en el dispositivo a partir de tu propio registro."
+            "value" : "Haz una pregunta sobre tu combustible, tus cargas, tu historial de servicio o tus vehículos. Foundation Intelligence responde en el dispositivo a partir de tu propio registro."
           }
         },
         "fr" : {
@@ -12355,13 +12355,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Stellen Sie Fragen zu Ihrem Tank-, Lade- und Wartungsverlauf in ganz normaler Sprache, zum Beispiel „Wie viel habe ich im November für Kraftstoff ausgegeben?“ Die Antworten stammen aus Ihrem eigenen Log und bleiben dank Apple Intelligence auf Ihrem Gerät."
+            "value" : "Stellen Sie Fragen zu Ihrem Tank-, Lade- und Serviceverlauf in ganz normaler Sprache, zum Beispiel „Wie viel habe ich im November für Kraftstoff ausgegeben?“ Die Antworten stammen aus Ihrem eigenen Log und bleiben dank Apple Intelligence auf Ihrem Gerät."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Consulta tu historial de combustible, cargas y mantenimiento con lenguaje natural, por ejemplo: «¿Cuánto gasté en combustible en noviembre?». Las respuestas salen de tu propio registro y se quedan en tu dispositivo, con Apple Intelligence."
+            "value" : "Consulta tu historial de combustible, cargas y servicio con lenguaje natural, por ejemplo: «¿Cuánto gasté en combustible en noviembre?». Las respuestas salen de tu propio registro y se quedan en tu dispositivo, con Apple Intelligence."
           }
         },
         "fr" : {
@@ -12427,7 +12427,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pregunta sobre tu combustible, tus recargas y tu historial de servicio. Las respuestas salen de tu propio registro y se quedan en este dispositivo."
+            "value" : "Pregunta sobre tu combustible, tus cargas y tu historial de servicio. Las respuestas salen de tu propio registro y se quedan en este dispositivo."
           }
         },
         "fr" : {
@@ -12748,7 +12748,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fragen Sie Siri, wie viel Sie ausgegeben haben, wie hoch Ihr Verbrauch ist, wann Ihr letzter Tankstopp war oder ob eine Wartung ansteht. Sie können einen Ladevorgang per Sprache loggen und ein Fahrzeug beim Namen öffnen. Siri findet Ihre Fahrzeuge sogar, wenn Sie sie nur ungefähr beschreiben."
+            "value" : "Fragen Sie Siri, wie viel Sie ausgegeben haben, wie hoch Ihr Verbrauch ist, wann Ihr letzter Tankstopp war oder ob eine Wartung ansteht. Sie können einen Ladevorgang per Sprache erfassen und ein Fahrzeug beim Namen öffnen. Siri findet Ihre Fahrzeuge sogar, wenn Sie sie nur ungefähr beschreiben."
           }
         },
         "es" : {
@@ -14760,7 +14760,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "PAR TYPE DE BORNE"
+            "value" : "PAR TYPE DE CHARGEUR"
           }
         },
         "pt-BR" : {
@@ -22920,7 +22920,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Introducir precios en centavos"
+            "value" : "Introducir precios en céntimos"
           }
         },
         "fr" : {
@@ -31570,7 +31570,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Jeremiah 29:11"
+            "value" : "Jeremías 29:11"
           }
         },
         "fr" : {
@@ -32020,7 +32020,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Halten Sie jeden Ölwechsel, jeden Reifenwechsel und jede Inspektion fest, mit Erinnerungen, sobald ein Intervall fällig ist."
+            "value" : "Halten Sie jeden Ölwechsel, jede Reifenrotation und jede Inspektion fest, mit Erinnerungen, sobald ein Intervall fällig ist."
           }
         },
         "es" : {
@@ -34374,7 +34374,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Enregistre une séance de recharge EV pour l’un de vos véhicules rechargeables."
+            "value" : "Enregistrez une session de recharge EV pour l’un de vos véhicules rechargeables."
           }
         },
         "pt-BR" : {
@@ -34824,7 +34824,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Enregistre un entretien ou un passage à l’atelier pour l’un de vos véhicules."
+            "value" : "Enregistrez un entretien ou un passage à l’atelier pour l’un de vos véhicules."
           }
         },
         "pt-BR" : {
@@ -35546,7 +35546,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wenn Sie eine Wartung dieser Art erfassen, beginnt das Intervall von vorn."
+            "value" : "Wenn Sie einen Service dieser Art erfassen, beginnt das Intervall von vorn."
           }
         },
         "es" : {
@@ -36490,7 +36490,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Journaux d’entretien"
+            "value" : "Enregistrements d’entretien"
           }
         },
         "pt-BR" : {
@@ -38810,7 +38810,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Nuevo calendario"
+            "value" : "Nuevo programa"
           }
         },
         "fr" : {
@@ -40252,7 +40252,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Aucun plan tarifaire pour le moment. Ajoutez votre tarif d’électricité à domicile et les recharges enregistrées à domicile seront facturées automatiquement selon ce tarif."
+            "value" : "Aucun forfait pour le moment. Ajoutez votre tarif d’électricité à domicile et les recharges enregistrées à domicile seront facturées automatiquement selon ce forfait."
           }
         },
         "pt-BR" : {
@@ -40857,7 +40857,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Für diese Garage nicht empfohlen: %1$@-Nachfüllungen werden als Wartungen erfasst. Wenn Sie die Wartungserfassung ausblenden, werden daher auch die %2$@-Erfassung und die zugehörige Nachfüllerinnerung ausgeblendet."
+            "value" : "Für diese Garage nicht empfohlen: %1$@-Nachfüllungen werden als Services erfasst. Wenn Sie die Service-Erfassung ausblenden, werden daher auch die %2$@-Erfassung und die zugehörige Nachfüllerinnerung ausgeblendet."
           }
         },
         "en" : {
@@ -41647,7 +41647,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mitteilungen, wenn bei einem Fahrzeug das nächste Wartungsintervall näher rückt."
+            "value" : "Mitteilungen, wenn bei einem Fahrzeug das nächste Serviceintervall näher rückt."
           }
         },
         "es" : {
@@ -42165,7 +42165,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wenn deaktiviert, werden die Schaltfläche „Wartung“, die Wartungseinträge sowie Wartungshinweise und Erinnerungen ausgeblendet. Ihre Wartungsdaten bleiben erhalten und sind wieder da, sobald Sie die Option erneut aktivieren."
+            "value" : "Wenn deaktiviert, werden die Schaltfläche „Service“, die Service-Einträge sowie Wartungshinweise und Erinnerungen ausgeblendet. Ihre Servicedaten bleiben erhalten und sind wieder da, sobald Sie die Option erneut aktivieren."
           }
         },
         "es" : {
@@ -42383,7 +42383,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Heures creuses %1$@ • Pointe %2$@/kWh"
+            "value" : "Heures creuses %1$@ • Heures pleines %2$@/kWh"
           }
         },
         "pt-BR" : {
@@ -42953,13 +42953,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "En dispositivos con Apple Intelligence, un ticket escaneado rellena con más fiabilidad el total, el volumen, el precio y el nombre de la gasolinera."
+            "value" : "En dispositivos con Apple Intelligence, un recibo escaneado rellena con más fiabilidad el total, el volumen, el precio y el nombre de la gasolinera."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Sur les appareils compatibles avec Apple Intelligence, un ticket scanné renseigne plus fidèlement le total, le volume, le prix et le nom de la station."
+            "value" : "Sur les appareils compatibles avec Apple Intelligence, un reçu numérisé renseigne plus fidèlement le total, le volume, le prix et le nom de la station."
           }
         },
         "pt-BR" : {
@@ -43987,7 +43987,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Füge den iCloud-Link ein, den dir der Besitzer geschickt hat. Das Fahrzeug erscheint in deiner Garage, sobald die Freigabe angenommen wurde."
+            "value" : "Fügen Sie den iCloud-Link ein, den der Besitzer Ihnen geschickt hat. Das Fahrzeug erscheint in Ihrer Garage, sobald die Freigabe angenommen wurde."
           }
         },
         "es" : {
@@ -44063,7 +44063,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pointe"
+            "value" : "Heures pleines"
           }
         },
         "pt-BR" : {
@@ -44319,7 +44319,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "La consommation de chaque entrée se mesure depuis le dernier plein complet, un petit appoint ne la fausse donc plus."
+            "value" : "La consommation de chaque enregistrement se mesure depuis le dernier plein complet, un petit appoint ne la fausse donc plus."
           }
         },
         "pt-BR" : {
@@ -44577,7 +44577,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pin"
+            "value" : "Épingle"
           }
         },
         "pt-BR" : {
@@ -46251,7 +46251,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wenn du die Zentrieren-Taste der Karte gedrückt hältst, änderst du auch, wie viele Stopps sie zeigt."
+            "value" : "Wenn Sie die Zentrieren-Taste der Karte gedrückt halten, ändern Sie auch, wie viele Stopps sie zeigt."
           }
         },
         "es" : {
@@ -47037,7 +47037,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Precios en centavos"
+            "value" : "Precios en céntimos"
           }
         },
         "fr" : {
@@ -47107,7 +47107,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Protégez vos entrées avec Face ID, Touch ID ou votre code."
+            "value" : "Protégez vos enregistrements avec Face ID, Touch ID ou votre code."
           }
         },
         "pt-BR" : {
@@ -47161,7 +47161,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pump"
+            "value" : "Zapfsäule"
           }
         },
         "es" : {
@@ -47173,7 +47173,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pump"
+            "value" : "Pompe"
           }
         },
         "pt-BR" : {
@@ -47753,7 +47753,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Las valoraciones solo en dispositivos reales"
+            "value" : "Las valoraciones solo funcionan en dispositivos reales"
           }
         },
         "fr" : {
@@ -49165,7 +49165,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Beim Wiederherstellen werden alle aktuellen Fahrzeuge, Fahrten, Kategorien und Logs durch den Inhalt des ausgewählten Backups ersetzt. Dies kann nicht rückgängig gemacht werden."
+            "value" : "Beim Wiederherstellen werden alle aktuellen Fahrzeuge, Fahrten, Kategorien und Einträge durch den Inhalt des ausgewählten Backups ersetzt. Dies kann nicht rückgängig gemacht werden."
           }
         },
         "es" : {
@@ -49177,7 +49177,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "La restauration remplacera tous les véhicules, trajets, catégories et journaux actuels par le contenu de la sauvegarde que vous sélectionnez. Cette action est irréversible."
+            "value" : "La restauration remplacera tous les véhicules, trajets, catégories et enregistrements actuels par le contenu de la sauvegarde que vous sélectionnez. Cette action est irréversible."
           }
         },
         "pt-BR" : {
@@ -49485,7 +49485,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Umfassendere Log-Suche"
+            "value" : "Umfassendere Eintragssuche"
           }
         },
         "es" : {
@@ -49497,7 +49497,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Recherche de journaux enrichie"
+            "value" : "Recherche d’enregistrements enrichie"
           }
         },
         "pt-BR" : {
@@ -52273,7 +52273,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Partagez un véhicule avec un autre utilisateur iCloud qui a Fuel Log. Vous voyez et modifiez tous les deux ses pleins, ses services et ses trajets en direct, et rien ne quitte iCloud. Commencez depuis Réglages › Véhicules partagés ; le propriétaire peut le passer en lecture seule, arrêter le partage ou ajouter d’autres voitures au même partage."
+            "value" : "Partagez un véhicule avec un autre utilisateur iCloud qui a Fuel Log. Vous voyez et modifiez tous les deux ses pleins, ses entretiens et ses trajets en direct, et rien ne quitte iCloud. Commencez depuis Réglages › Véhicules partagés ; le propriétaire peut le passer en lecture seule, arrêter le partage ou ajouter d’autres voitures au même partage."
           }
         },
         "pt-BR" : {
@@ -52404,7 +52404,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Partagez un véhicule avec un autre utilisateur iCloud qui a Fuel Log. Vous voyez et modifiez tous les deux ses pleins, ses services et ses trajets en direct. Tout reste dans iCloud ; rien ne passe par un tiers."
+            "value" : "Partagez un véhicule avec un autre utilisateur iCloud qui a Fuel Log. Vous voyez et modifiez tous les deux ses pleins, ses entretiens et ses trajets en direct. Tout reste dans iCloud ; rien ne passe par un tiers."
           }
         },
         "pt-BR" : {
@@ -53111,7 +53111,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mit dir geteilt"
+            "value" : "Mit Ihnen geteilt"
           }
         },
         "es" : {
@@ -54405,7 +54405,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lo siento, no puedo ayudarte con eso. Prueba a preguntar sobre tu combustible, tus recargas o tu historial de servicio."
+            "value" : "Lo siento, no puedo ayudarte con eso. Prueba a preguntar sobre tu combustible, tus cargas o tu historial de servicio."
           }
         },
         "fr" : {
@@ -54593,7 +54593,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Starten Sie einen Ladevorgang und verfolgen Sie ihn auf dem Sperrbildschirm und in der Dynamic Island: vergangene Zeit, wann der Akku voll ist, geschätzte kWh und Kosten. Beenden Sie ihn direkt dort, und der Ladevorgang ist bereit zum Loggen."
+            "value" : "Starten Sie einen Ladevorgang und verfolgen Sie ihn auf dem Sperrbildschirm und in der Dynamic Island: vergangene Zeit, wann der Akku voll ist, geschätzte kWh und Kosten. Beenden Sie ihn direkt dort, und der Ladevorgang ist bereit zum Erfassen."
           }
         },
         "es" : {
@@ -56949,7 +56949,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "In breiten Fenstern erscheint das Dashboard neben der Karte, die Einstellungen erhalten eine Seitenleiste, und Trends & Diagramme füllen den Bildschirm."
+            "value" : "In breiten Fenstern erscheint das Dashboard neben der Karte, die Einstellungen erhalten eine Seitenleiste, und Trends und Diagramme füllen den Bildschirm."
           }
         },
         "es" : {
@@ -58379,7 +58379,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Dadurch werden alle Fahrzeuge, Fahrten, Kategorien und Logs unwiderruflich gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."
+            "value" : "Dadurch werden alle Fahrzeuge, Fahrten, Kategorien und Einträge unwiderruflich gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."
           }
         },
         "es" : {
@@ -58443,7 +58443,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Dadurch werden dieses Fahrzeug und alle Logs unwiderruflich gelöscht."
+            "value" : "Dadurch werden dieses Fahrzeug und alle Einträge unwiderruflich gelöscht."
           }
         },
         "es" : {
@@ -61767,7 +61767,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Schalten Sie die Service-Erfassung aus, um alles rund um Wartung auszublenden und im Dashboard eine zweite Statistikzeile zu erhalten."
+            "value" : "Schalten Sie die Service-Erfassung aus, um alles rund um den Service auszublenden und im Dashboard eine zweite Statistikzeile zu erhalten."
           }
         },
         "es" : {
@@ -62089,7 +62089,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Geben Sie Zapfsäulenpreise so ein, wie sie in Australien und Neuseeland angeschrieben sind, z. B. 277.9 für 2.779 $ pro Liter. Logs und Summen zeigen weiterhin Dollar an."
+            "value" : "Geben Sie Zapfsäulenpreise so ein, wie sie in Australien und Neuseeland angeschrieben sind, z. B. 277.9 für 2.779 $ pro Liter. Einträge und Summen zeigen weiterhin Dollar an."
           }
         },
         "es" : {
@@ -63375,7 +63375,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Trends & Diagramme ansehen"
+            "value" : "Trends und Diagramme ansehen"
           }
         },
         "es" : {
@@ -64743,7 +64743,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mientras introduces un repostaje, el total acumulado aparece en la pantalla de bloqueo y en la Dynamic Island. Desactívalo para dejar de iniciar nuevas Actividades en vivo."
+            "value" : "Mientras introduces un repostaje, el total acumulado aparece en la pantalla de bloqueo y en la Dynamic Island. Desactívalo para dejar de iniciar nuevas Actividades en directo."
           }
         },
         "fr" : {
@@ -65074,7 +65074,7 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "machine_translated",
             "value" : "Vous avez dépensé %1$@ pour recharger %2$@ %3$@, répartis sur %#@sessions@ et %5$@."
           },
           "substitutions" : {
@@ -65085,20 +65085,14 @@
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg séance"
+                      "state" : "machine_translated",
+                      "value" : "%arg session"
                     }
                   },
                   "other" : {
                     "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg séances"
-                    }
-                  },
-                  "zero" : {
-                    "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg séance"
+                      "state" : "machine_translated",
+                      "value" : "%arg sessions"
                     }
                   }
                 }
@@ -65494,8 +65488,8 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Has gastado %1$@ en combustible para %2$@ %3$@, en %#@count@ repostajes y %5$@."
+            "state" : "machine_translated",
+            "value" : "Has gastado %1$@ en combustible para %2$@ %3$@, en %#@count@ y %5$@."
           },
           "substitutions" : {
             "count" : {
@@ -65505,20 +65499,14 @@
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg"
+                      "state" : "machine_translated",
+                      "value" : "%arg repostaje"
                     }
                   },
                   "other" : {
                     "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg"
-                    }
-                  },
-                  "zero" : {
-                    "stringUnit" : {
-                      "state" : "needs_review",
-                      "value" : "%arg"
+                      "state" : "machine_translated",
+                      "value" : "%arg repostajes"
                     }
                   }
                 }
@@ -65941,7 +65929,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ihre Monatsberichte erscheinen hier, sobald Sie Tankstopps oder Wartungen erfasst haben."
+            "value" : "Ihre Monatsberichte erscheinen hier, sobald Sie Tankstopps oder Services erfasst haben."
           }
         },
         "es" : {
