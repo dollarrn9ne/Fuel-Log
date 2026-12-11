@@ -761,7 +761,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Тип зарядного устройства"
+            "value" : "Тип зарядной станции"
           }
         },
         "sw" : {
@@ -2173,7 +2173,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Не записано"
+            "value" : "Не указано"
           }
         },
         "sw" : {
