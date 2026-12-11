@@ -680,6 +680,7 @@ struct Fuel_LogApp: App {
             switch persistenceResult {
             case .success(let persistence):
                 ContentView()
+                    .respectingReduceMotion()
                     .environment(\.managedObjectContext, persistence.viewContext)
                     .task {
                         SharedLoggingImporter.shared.configure(persistence: persistence)

@@ -332,7 +332,7 @@ struct TripDetailView: View {
                         if relevantEvents.isEmpty { Text("No logs found for this trip.").font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 24).padding(.top, 16) } else {
                             ForEach(Array(relevantEvents.enumerated()), id: \.element.id) { index, event in
                                 TimelineRow(event: event, isFirst: index == 0, isLast: index == relevantEvents.count - 1, previousOdometer: relevantEvents[(index + 1)...].first(where: { $0.odometer != nil })?.odometer, distanceUnit: vehicleDistanceUnit, useGlassBackground: false)
-                                .contentShape(Rectangle()).onTapGesture { eventToEdit = event }
+                                .contentShape(Rectangle()).onTapGesture { eventToEdit = event }.accessibilityAddTraits(.isButton)
                                 .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton).accessibilityHint("Edits this log")
                             }
                         }

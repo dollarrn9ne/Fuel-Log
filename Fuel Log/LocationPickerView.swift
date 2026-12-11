@@ -85,7 +85,7 @@ struct LocationPickerView: View {
                     }
                 }
                 .padding(12)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .padding()
                 
                 if !searchResults.isEmpty {
@@ -102,7 +102,7 @@ struct LocationPickerView: View {
                     }
                     .listStyle(.plain)
                     .frame(maxHeight: 250)
-                    .cornerRadius(12)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .padding(.horizontal)
                     .shadow(radius: 5)
                 }

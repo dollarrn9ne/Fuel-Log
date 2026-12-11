@@ -149,3 +149,32 @@ extension Double {
     }
 }
 
+// MARK: - Reduce Motion
+
+/// Honours the Reduce Motion setting for the app's own animations: with it on,
+/// state changes under this modifier apply without motion. System-driven
+/// presentations (sheets, menus, navigation) already respect the setting.
+struct ReduceMotionRespecting: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content.transaction { transaction in
+            if reduceMotion { transaction.animation = nil }
+        }
+    }
+}
+
+extension View {
+    /// Apply once at the root of a scene.
+    func respectingReduceMotion() -> some View { modifier(ReduceMotionRespecting()) }
+}
+
+// MARK: - Haptics
+
+/// The few haptics the app adds itself, tied to the user's own actions.
+/// Native controls supply their own; these mark the moments a form commits.
+enum Haptics {
+    static func success() {
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+    }
+}

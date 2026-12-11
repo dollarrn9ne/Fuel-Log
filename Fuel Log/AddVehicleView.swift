@@ -151,7 +151,7 @@ struct AddVehicleView: View {
                             .resizable()
                             .scaledToFill()
                             .frame(width: 90, height: 120)
-                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     } else {
                         VStack(spacing: 8) {
                             Image(systemName: "person.crop.rectangle.badge.plus")
@@ -161,7 +161,7 @@ struct AddVehicleView: View {
                         }
                         .foregroundColor(.secondary)
                         .frame(width: 90, height: 120)
-                        .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                        .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
                 }
                 .onChange(of: selectedPhotoItem) { _, newItem in

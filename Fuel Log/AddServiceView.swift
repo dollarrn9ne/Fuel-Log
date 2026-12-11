@@ -68,7 +68,7 @@ struct AddServiceView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(maxHeight: 200)
-                            .cornerRadius(8)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                             .frame(maxWidth: .infinity)
 
                         Button(action: { self.scannedImage = nil }) {
@@ -255,6 +255,7 @@ struct AddServiceView: View {
         if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
             SmartRemindersManager.shared.updateReminders(for: vehicle)
         }
+        Haptics.success()
         dismiss()
     }
     

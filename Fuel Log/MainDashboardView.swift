@@ -909,7 +909,7 @@ struct MainDashboardView: View {
         .onAppear {
             locationManager.requestLocation()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                withAnimation(.easeIn(duration: 0.3)) { isMapReady = true }
+                withAnimation(.easeOut(duration: 0.3)) { isMapReady = true }
             }
         }
         .onChange(of: isMapReady) { _, ready in
@@ -2674,6 +2674,7 @@ struct DashboardSheetContent: View {
         return TimelineRow(event: event, isFirst: index == 0, isLast: index == filteredEvents.count - 1, previousOdometer: prevOdo, distanceUnit: vehicle.odometerUnit.displayName.lowercased())
             .contentShape(Rectangle())
             .onTapGesture { eventToEdit = event }
+            .accessibilityAddTraits(.isButton)
             .contextMenu { Button("Edit") { eventToEdit = event }; Button("Delete", role: .destructive) { deleteEvent(event) } }
             // One VoiceOver element per log, announced as a button, with the
             // context-menu actions reachable from the rotor.

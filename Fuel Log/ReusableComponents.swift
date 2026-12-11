@@ -76,7 +76,7 @@ struct ProgressOverlay: View {
             }
             .padding(24)
             .background(Color(uiColor: .systemBackground))
-            .cornerRadius(16)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .padding(40)
         }
     }
@@ -96,7 +96,7 @@ struct SuccessOverlay: View {
             }
             .padding(32)
             .background(Color(uiColor: .systemBackground))
-            .cornerRadius(16)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .shadow(radius: 10)
         }
     }
@@ -122,11 +122,12 @@ struct SelectedEventCard: View {
             .font(.body).foregroundStyle(.secondary)
         }
         .padding()
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .padding()
         .transition(.move(edge: .bottom).combined(with: .opacity))
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
+        .accessibilityAddTraits(.isButton)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
         .accessibilityHint("Opens this log")
