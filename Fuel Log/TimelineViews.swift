@@ -49,18 +49,54 @@ enum MapPinStyle: String, CaseIterable, Identifiable {
     }
 }
 
-/// The real classic iOS pin: MapKit's own `MKPinAnnotationView` (deprecated
+/// The real classic iOS pin: MapKit's own pin annotation view (deprecated
 /// since iOS 16 but still shipped), hosted inside a SwiftUI annotation so
 /// the artwork, tint and shadow are Apple's, not a redrawing. The view is
 /// wider than the pin because the shadow falls to the right; `anchor` maps
 /// the needle's point onto the coordinate using MapKit's own centerOffset.
+/// MapKit's classic pin class, reached through the Objective-C runtime.
+/// `MKPinAnnotationView` is deprecated but still ships; naming it in Swift
+/// raises a warning at every reference, while the runtime lookup keeps the
+/// exact artwork and gracefully falls back to a plain annotation view if a
+/// future SDK drops the class.
+private enum ClassicPinClass {
+    static let type: MKAnnotationView.Type? =
+        NSClassFromString("MKPinAnnotationView") as? MKAnnotationView.Type
+
+    static func makeView() -> MKAnnotationView {
+        guard let type else { return MKAnnotationView(annotation: nil, reuseIdentifier: nil) }
+        let view = type.init(annotation: nil, reuseIdentifier: nil)
+        if view.responds(to: NSSelectorFromString("setAnimatesDrop:")) {
+            view.setValue(false, forKey: "animatesDrop")
+        }
+        return view
+    }
+
+    static func setTint(_ color: UIColor, on view: MKAnnotationView) {
+        guard view.responds(to: NSSelectorFromString("setPinTintColor:")) else { return }
+        view.setValue(color, forKey: "pinTintColor")
+    }
+
+    /// One of the class's stock head colours (`redPinColor`, `greenPinColor`,
+    /// `purplePinColor`), or the fallback when the class is unavailable.
+    static func stockColor(_ selectorName: String, fallback: UIColor) -> UIColor {
+        guard let type else { return fallback }
+        let selector = NSSelectorFromString(selectorName)
+        let classObject = type as AnyObject
+        guard classObject.responds(to: selector),
+              let color = classObject.perform(selector)?.takeUnretainedValue() as? UIColor
+        else { return fallback }
+        return color
+    }
+}
+
 private struct ClassicPinView: UIViewRepresentable {
     let color: Color
 
     /// Size and centre offset MapKit uses for the pin, read once from a
     /// throwaway instance so the anchor below matches the shipped artwork.
     static let metrics: (size: CGSize, centerOffset: CGPoint) = {
-        let view = MKPinAnnotationView(annotation: nil, reuseIdentifier: nil)
+        let view = ClassicPinClass.makeView()
         return (view.bounds.size, view.centerOffset)
     }()
 
@@ -72,20 +108,19 @@ private struct ClassicPinView: UIViewRepresentable {
                          y: (size.height / 2 - offset.y) / size.height)
     }
 
-    func makeUIView(context: Context) -> MKPinAnnotationView {
-        let view = MKPinAnnotationView(annotation: nil, reuseIdentifier: nil)
-        view.animatesDrop = false
+    func makeUIView(context: Context) -> MKAnnotationView {
+        let view = ClassicPinClass.makeView()
         view.canShowCallout = false
         view.isUserInteractionEnabled = false
-        view.pinTintColor = UIColor(color)
+        ClassicPinClass.setTint(UIColor(color), on: view)
         return view
     }
 
-    func updateUIView(_ view: MKPinAnnotationView, context: Context) {
-        view.pinTintColor = UIColor(color)
+    func updateUIView(_ view: MKAnnotationView, context: Context) {
+        ClassicPinClass.setTint(UIColor(color), on: view)
     }
 
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: MKPinAnnotationView, context: Context) -> CGSize? {
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: MKAnnotationView, context: Context) -> CGSize? {
         Self.metrics.size
     }
 }
@@ -95,8 +130,8 @@ extension VehicleEvent {
     /// red for fuel, green for charging, orange for service.
     var classicPinColor: Color {
         switch icon {
-        case "bolt.car.fill": return Color(uiColor: MKPinAnnotationView.greenPinColor())
-        case "fuelpump.fill": return Color(uiColor: MKPinAnnotationView.redPinColor())
+        case "bolt.car.fill": return Color(uiColor: ClassicPinClass.stockColor("greenPinColor", fallback: .systemGreen))
+        case "fuelpump.fill": return Color(uiColor: ClassicPinClass.stockColor("redPinColor", fallback: .systemRed))
         default: return .orange
         }
     }
