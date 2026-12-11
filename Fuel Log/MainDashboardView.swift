@@ -81,6 +81,34 @@ struct HingeTracker: ViewModifier {
 }
 
 // MARK: - Main Dashboard
+/// Which of a vehicle's stops the dashboard map shows and frames. Chosen from
+/// the map's recenter control (long press) and remembered per device.
+enum MapPinScope: String, CaseIterable, Identifiable {
+    case all, recent10, recent25, recent50
+
+    static let storageKey = "mapPinScope"
+    var id: String { rawValue }
+
+    /// Newest-first count to keep, nil for every stop.
+    var limit: Int? {
+        switch self {
+        case .all: return nil
+        case .recent10: return 10
+        case .recent25: return 25
+        case .recent50: return 50
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .all: return String(localized: "All stops")
+        case .recent10: return String(localized: "Last 10 stops")
+        case .recent25: return String(localized: "Last 25 stops")
+        case .recent50: return String(localized: "Last 50 stops")
+        }
+    }
+}
+
 struct MainDashboardView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -183,6 +211,15 @@ struct MainDashboardView: View {
     
     var displayedEvents: [VehicleEvent] {
         timelineEvents.filter { selectedLogTab == .fuel ? (String(describing: $0).contains("fillUp")) : (String(describing: $0).contains("service")) }
+    }
+
+    @AppStorage(MapPinScope.storageKey) private var mapPinScopeRaw: String = MapPinScope.all.rawValue
+    private var mapPinScope: MapPinScope { MapPinScope(rawValue: mapPinScopeRaw) ?? .all }
+    /// The events the map draws and frames: `displayedEvents` (newest first)
+    /// cut to the chosen scope.
+    var scopedMapEvents: [VehicleEvent] {
+        if let limit = mapPinScope.limit { return Array(displayedEvents.prefix(limit)) }
+        return displayedEvents
     }
     
     /// Insets kept out of the map's usable area: room for the floating controls
@@ -312,19 +349,27 @@ struct MainDashboardView: View {
     @ViewBuilder
     private func mapControlButton(systemImage: String, accessibilityLabel: LocalizedStringKey? = nil, action: @escaping () -> Void) -> some View {
         if #available(iOS 26.0, *) {
-            Button(action: action) {
-                Image(systemName: systemImage).font(.title3).foregroundColor(.primary)
-                    .frame(width: Self.mapControlButtonDiameter, height: Self.mapControlButtonDiameter)
-                    .glassEffect(.regular, in: Circle())
-            }
-            .buttonStyle(.plain)
-            .hoverEffect(.highlight)
-            .modifier(OptionalAccessibilityLabel(label: accessibilityLabel))
+            Button(action: action) { mapControlLabel(systemImage: systemImage) }
+                .buttonStyle(.plain)
+                .hoverEffect(.highlight)
+                .modifier(OptionalAccessibilityLabel(label: accessibilityLabel))
         } else {
-            Button(action: action) { Image(systemName: systemImage).font(.title3).foregroundColor(.primary).padding(12).background(.regularMaterial).clipShape(Circle()).shadow(radius: 2) }
+            Button(action: action) { mapControlLabel(systemImage: systemImage) }
                 .frame(width: Self.mapControlButtonDiameter, height: Self.mapControlButtonDiameter)
                 .hoverEffect(.highlight)
                 .modifier(OptionalAccessibilityLabel(label: accessibilityLabel))
+        }
+    }
+
+    /// The round glass face shared by the map controls (and the scope menu).
+    @ViewBuilder
+    private func mapControlLabel(systemImage: String) -> some View {
+        if #available(iOS 26.0, *) {
+            Image(systemName: systemImage).font(.title3).foregroundColor(.primary)
+                .frame(width: Self.mapControlButtonDiameter, height: Self.mapControlButtonDiameter)
+                .glassEffect(.regular, in: Circle())
+        } else {
+            Image(systemName: systemImage).font(.title3).foregroundColor(.primary).padding(12).background(.regularMaterial).clipShape(Circle()).shadow(radius: 2)
         }
     }
 
@@ -333,7 +378,7 @@ struct MainDashboardView: View {
     /// when there are none. For when a pinch or pan has left the map too far in or
     /// out to find its way back.
     private func recenterMap(_ proxy: GeometryProxy) {
-        let mapEvents = displayedEvents.filter { $0.coordinate != nil }
+        let mapEvents = scopedMapEvents.filter { $0.coordinate != nil }
         if mapEvents.isEmpty {
             if let loc = locationManager.location {
                 withAnimation(.easeInOut(duration: 0.5)) { mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 5000, longitudinalMeters: 5000)) }
@@ -365,8 +410,32 @@ struct MainDashboardView: View {
         }
     }
 
+    /// Tap recenters on the shown pins; press and hold picks how many of the
+    /// newest stops the map shows (`MapPinScope`), which is remembered.
     private func recenterMapButton(_ proxy: GeometryProxy) -> some View {
-        mapControlButton(systemImage: "viewfinder", accessibilityLabel: "Recenter map") { recenterMap(proxy) }
+        Menu {
+            // A Picker's own title is hidden inside a menu; the Section
+            // header is what shows the "Map shows" caption above the options.
+            Section("Map shows") {
+                Picker("Map shows", selection: $mapPinScopeRaw) {
+                    ForEach(MapPinScope.allCases) { scope in
+                        Text(scope.title).tag(scope.rawValue)
+                    }
+                }
+                .pickerStyle(.inline)
+            }
+        } label: {
+            mapControlLabel(systemImage: "viewfinder")
+        } primaryAction: {
+            recenterMap(proxy)
+        }
+        .buttonStyle(.plain)
+        .menuIndicator(.hidden)
+        .frame(width: Self.mapControlButtonDiameter, height: Self.mapControlButtonDiameter)
+        .hoverEffect(.highlight)
+        .accessibilityLabel(Text("Recenter map"))
+        .accessibilityHint(Text("Press and hold to choose how many stops the map shows"))
+        .onChange(of: mapPinScopeRaw) { _, _ in recenterMap(proxy) }
     }
 
     /// How much further left the reserved column's true centre sits than
@@ -868,7 +937,7 @@ struct MainDashboardView: View {
                 // as the sheet moved re-framed the camera mid-animation, which is
                 // what made resizing feel abrupt. The camera maths below accounts
                 // for this one fixed value.
-                FlightPathMap(events: displayedEvents, showLines: false, mapStyle: useSatellite ? .imagery : .standard,
+                FlightPathMap(events: scopedMapEvents, showLines: false, mapStyle: useSatellite ? .imagery : .standard,
                               bottomPadding: layout(proxy) == .sidePanel ? 0 : attributionInset(fullHeight(proxy)),
                               selectedItemID: $selectedEventID, position: $mapPosition,
                               // Beside the map, the panel occludes the trailing edge
@@ -914,7 +983,7 @@ struct MainDashboardView: View {
         }
         .onChange(of: isMapReady) { _, ready in
             if ready {
-                let mapEvents = displayedEvents.filter({ $0.coordinate != nil })
+                let mapEvents = scopedMapEvents.filter({ $0.coordinate != nil })
                 if mapEvents.isEmpty {
                     if let loc = locationManager.location {
                         mapPosition = .region(MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 5000, longitudinalMeters: 5000))
@@ -1458,7 +1527,7 @@ struct MainDashboardView: View {
     }
 
     private func refitMap(containerHeight: CGFloat, refreshZoom: Bool = false) {
-        let coords = displayedEvents.compactMap(\.coordinate)
+        let coords = scopedMapEvents.compactMap(\.coordinate)
         guard !coords.isEmpty, containerHeight > 0 else { return }
 
         if refreshZoom { fittedSpan = nil }
