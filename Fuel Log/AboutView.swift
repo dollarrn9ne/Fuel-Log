@@ -14,6 +14,7 @@ import CoreLocation
 import MapKit
 import PhotosUI
 import StoreKit
+import MessageUI
 import UniformTypeIdentifiers
 import Combine
 #if canImport(UIKit)
@@ -32,8 +33,24 @@ struct AboutView: View {
     @Environment(\.requestReview) private var requestReview
     @StateObject private var storeKit = StoreKitManager()
     @State private var showingSimulatorReviewNote = false
+    @State private var showingProblemComposer = false
+    @State private var showingMailUnavailable = false
 
     static let developerEmail = "fuellog@icloud.com"
+
+    /// In-app composer when Mail is set up (it can carry the crash report);
+    /// otherwise the mailto link, which the user's default mail app handles;
+    /// and if nothing claims that either, an alert that copies the report.
+    private func reportProblem() {
+        if MFMailComposeViewController.canSendMail() {
+            showingProblemComposer = true
+            return
+        }
+        guard let url = ProblemReport.mailURL(to: Self.developerEmail) else { return }
+        openURL(url) { accepted in
+            if !accepted { showingMailUnavailable = true }
+        }
+    }
 
     private var appVersion: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
@@ -78,7 +95,7 @@ struct AboutView: View {
                 Divider().padding(.leading, 56)
 
                 aboutRow(systemImage: "exclamationmark.bubble.fill", title: "Report a Problem") {
-                    if let url = ProblemReport.mailURL(to: Self.developerEmail) { openURL(url) }
+                    reportProblem()
                 }
                 Divider().padding(.leading, 56)
 
@@ -172,6 +189,16 @@ struct AboutView: View {
         } message: {
             Text(storeKit.errorMessage ?? "")
         }
+        .sheet(isPresented: $showingProblemComposer) {
+            ProblemReportComposer(address: Self.developerEmail)
+                .ignoresSafeArea()
+        }
+        .alert("Mail Isn't Set Up", isPresented: $showingMailUnavailable) {
+            Button("Copy Report") { UIPasteboard.general.string = ProblemReport.body(attachingCrashReport: false) }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("Copy the report and email it to \(Self.developerEmail) from any mail app.")
+        }
         .alert("Rating Is Only on Real Devices", isPresented: $showingSimulatorReviewNote) {
             Button("OK", role: .cancel) { }
         } message: {
@@ -217,18 +244,23 @@ enum ProblemReport {
         components.path = address
         components.queryItems = [
             URLQueryItem(name: "subject", value: String(localized: "Fuel Log Problem Report")),
-            URLQueryItem(name: "body", value: body)
+            URLQueryItem(name: "body", value: body(attachingCrashReport: false))
         ]
         return components.url
     }
 
-    static var body: String {
+    /// The crash reports worth attaching: the newest one, if any.
+    static var attachments: [URL] { CrashReportStore.shared.latestReport.map { [$0] } ?? [] }
+
+    static func body(attachingCrashReport: Bool) -> String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         let device = UIDevice.current
         let language = Locale.current.identifier
         let intro = String(localized: "What happened?")
-        let crashHint = String(localized: "If Fuel Log crashed, please attach the crash log from Settings › Privacy & Security › Analytics & Improvements › Analytics Data (files beginning with Fuel Log).")
+        let crashHint = attachingCrashReport
+            ? String(localized: "The latest crash report is attached.")
+            : String(localized: "If Fuel Log crashed, please attach the crash log from Settings › Privacy & Security › Analytics & Improvements › Analytics Data (files beginning with Fuel Log).")
         let diagnostics = [
             "Fuel Log \(version) (\(build))",
             "\(device.systemName) \(device.systemVersion)",
@@ -245,6 +277,40 @@ enum ProblemReport {
         uname(&systemInfo)
         return withUnsafeBytes(of: &systemInfo.machine) { buffer in
             String(decoding: buffer.prefix { $0 != 0 }, as: UTF8.self)
+        }
+    }
+}
+
+/// Apple Mail's compose sheet, pre-filled with the problem report and the
+/// latest MetricKit crash report when there is one.
+struct ProblemReportComposer: UIViewControllerRepresentable {
+    let address: String
+    @Environment(\.dismiss) private var dismiss
+
+    func makeCoordinator() -> Coordinator { Coordinator(dismiss: { dismiss() }) }
+
+    func makeUIViewController(context: Context) -> MFMailComposeViewController {
+        let composer = MFMailComposeViewController()
+        composer.mailComposeDelegate = context.coordinator
+        composer.setToRecipients([address])
+        composer.setSubject(String(localized: "Fuel Log Problem Report"))
+        let attachments = ProblemReport.attachments
+        composer.setMessageBody(ProblemReport.body(attachingCrashReport: !attachments.isEmpty), isHTML: false)
+        for url in attachments {
+            if let data = try? Data(contentsOf: url) {
+                composer.addAttachmentData(data, mimeType: "application/json", fileName: url.lastPathComponent)
+            }
+        }
+        return composer
+    }
+
+    func updateUIViewController(_ uiViewController: MFMailComposeViewController, context: Context) { }
+
+    final class Coordinator: NSObject, MFMailComposeViewControllerDelegate {
+        let dismiss: () -> Void
+        init(dismiss: @escaping () -> Void) { self.dismiss = dismiss }
+        func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?) {
+            dismiss()
         }
     }
 }

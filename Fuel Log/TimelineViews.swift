@@ -190,7 +190,7 @@ struct StopPin: MapContent {
             }.tag(event.id)
         } else {
             Annotation(event.title, coordinate: coordinate) {
-                Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white).frame(width: 32, height: 32).background(event.color, in: Circle()).overlay(Circle().stroke(Color.white, lineWidth: 2)).shadow(radius: 3, y: 2)
+                Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white).frame(width: 32, height: 32).background(event.color, in: Circle()).overlay(Circle().stroke(Color.white, lineWidth: 2))
             }.tag(event.id)
         }
     }
