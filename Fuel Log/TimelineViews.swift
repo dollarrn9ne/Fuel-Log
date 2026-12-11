@@ -49,44 +49,44 @@ enum MapPinStyle: String, CaseIterable, Identifiable {
     }
 }
 
-/// The pre-balloon iOS pin, as MKPinAnnotationView drew it: a small glossy
-/// ball with a highlight, a thin grey needle with a dark tip, and a soft
-/// shadow falling to the lower right. No glyph: the head's colour is the
-/// only cue, as it was then (blue fuel, green charge, orange service).
-private struct ClassicPinView: View {
+/// The real classic iOS pin: MapKit's own `MKPinAnnotationView` (deprecated
+/// since iOS 16 but still shipped), hosted inside a SwiftUI annotation so
+/// the artwork, tint and shadow are Apple's, not a redrawing. The view is
+/// wider than the pin because the shadow falls to the right; `anchor` maps
+/// the needle's point onto the coordinate using MapKit's own centerOffset.
+private struct ClassicPinView: UIViewRepresentable {
     let color: Color
 
-    private static let headDiameter: CGFloat = 14
-    private static let needleHeight: CGFloat = 17
+    /// Size and centre offset MapKit uses for the pin, read once from a
+    /// throwaway instance so the anchor below matches the shipped artwork.
+    static let metrics: (size: CGSize, centerOffset: CGPoint) = {
+        let view = MKPinAnnotationView(annotation: nil, reuseIdentifier: nil)
+        return (view.bounds.size, view.centerOffset)
+    }()
 
-    var body: some View {
-        VStack(spacing: -2) {
-            ZStack {
-                Circle()
-                    .fill(RadialGradient(colors: [color.opacity(0.75), color, color.opacity(0.55)],
-                                         center: UnitPoint(x: 0.35, y: 0.3), startRadius: 0, endRadius: Self.headDiameter * 0.75))
-                    .overlay(Circle().fill(Color.black.opacity(0.12)).blendMode(.multiply).mask(
-                        Circle().fill(LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom))))
-                // Specular highlight, top left.
-                Ellipse()
-                    .fill(Color.white.opacity(0.9))
-                    .frame(width: 4.5, height: 3.5)
-                    .offset(x: -2.8, y: -3.2)
-            }
-            .frame(width: Self.headDiameter, height: Self.headDiameter)
-            .shadow(color: .black.opacity(0.3), radius: 1.5, x: 3, y: 3)
-            // The needle: pale shaft, dark point.
-            VStack(spacing: 0) {
-                Rectangle()
-                    .fill(LinearGradient(colors: [Color(white: 0.95), Color(white: 0.62)], startPoint: .leading, endPoint: .trailing))
-                    .frame(width: 1.6, height: Self.needleHeight - 3)
-                Rectangle()
-                    .fill(Color(white: 0.25))
-                    .frame(width: 1.6, height: 3)
-            }
-            .shadow(color: .black.opacity(0.25), radius: 1, x: 2, y: 2)
-        }
-        .accessibilityHidden(true)
+    /// Where, in unit coordinates of the view, the needle's point sits.
+    static var anchor: UnitPoint {
+        let (size, offset) = metrics
+        guard size.width > 0, size.height > 0 else { return .bottom }
+        return UnitPoint(x: (size.width / 2 - offset.x) / size.width,
+                         y: (size.height / 2 - offset.y) / size.height)
+    }
+
+    func makeUIView(context: Context) -> MKPinAnnotationView {
+        let view = MKPinAnnotationView(annotation: nil, reuseIdentifier: nil)
+        view.animatesDrop = false
+        view.canShowCallout = false
+        view.isUserInteractionEnabled = false
+        view.pinTintColor = UIColor(color)
+        return view
+    }
+
+    func updateUIView(_ view: MKPinAnnotationView, context: Context) {
+        view.pinTintColor = UIColor(color)
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: MKPinAnnotationView, context: Context) -> CGSize? {
+        Self.metrics.size
     }
 }
 
@@ -124,8 +124,12 @@ struct FlightPathMap: View {
                         .tint(event.color)
                         .tag(event.id)
                 } else if pinStyle == .classicPins {
-                    Annotation(event.title, coordinate: event.coordinate!, anchor: .bottom) {
+                    Annotation(event.title, coordinate: event.coordinate!, anchor: ClassicPinView.anchor) {
                         ClassicPinView(color: event.color)
+                            .frame(width: ClassicPinView.metrics.size.width, height: ClassicPinView.metrics.size.height)
+                            // MapKit casts this shadow itself when the pin lives in
+                            // an MKMapView; hosted in SwiftUI's Map it has to be added.
+                            .shadow(color: .black.opacity(0.3), radius: 2.5, x: 5, y: 5)
                     }.tag(event.id)
                 } else {
                     Annotation(event.title, coordinate: event.coordinate!) {
