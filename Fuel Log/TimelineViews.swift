@@ -49,24 +49,44 @@ enum MapPinStyle: String, CaseIterable, Identifiable {
     }
 }
 
-/// The pre-balloon iOS pin: a coloured head on a short needle, its point on
-/// the coordinate. The stop's glyph sits on the head so the three kinds of
-/// stop stay apart at a glance, as they do with the other styles.
+/// The pre-balloon iOS pin, as MKPinAnnotationView drew it: a small glossy
+/// ball with a highlight, a thin grey needle with a dark tip, and a soft
+/// shadow falling to the lower right. No glyph: the head's colour is the
+/// only cue, as it was then (blue fuel, green charge, orange service).
 private struct ClassicPinView: View {
     let color: Color
-    let icon: String
+
+    private static let headDiameter: CGFloat = 14
+    private static let needleHeight: CGFloat = 17
 
     var body: some View {
-        VStack(spacing: -1) {
+        VStack(spacing: -2) {
             ZStack {
-                Circle().fill(color)
-                Circle().fill(.white.opacity(0.35)).frame(width: 7, height: 7).offset(x: -4, y: -4)
-                Image(systemName: icon).font(.system(size: 10, weight: .bold)).foregroundColor(.white)
+                Circle()
+                    .fill(RadialGradient(colors: [color.opacity(0.75), color, color.opacity(0.55)],
+                                         center: UnitPoint(x: 0.35, y: 0.3), startRadius: 0, endRadius: Self.headDiameter * 0.75))
+                    .overlay(Circle().fill(Color.black.opacity(0.12)).blendMode(.multiply).mask(
+                        Circle().fill(LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom))))
+                // Specular highlight, top left.
+                Ellipse()
+                    .fill(Color.white.opacity(0.9))
+                    .frame(width: 4.5, height: 3.5)
+                    .offset(x: -2.8, y: -3.2)
             }
-            .frame(width: 22, height: 22)
-            Capsule().fill(Color(white: 0.35)).frame(width: 2.5, height: 14)
+            .frame(width: Self.headDiameter, height: Self.headDiameter)
+            .shadow(color: .black.opacity(0.3), radius: 1.5, x: 3, y: 3)
+            // The needle: pale shaft, dark point.
+            VStack(spacing: 0) {
+                Rectangle()
+                    .fill(LinearGradient(colors: [Color(white: 0.95), Color(white: 0.62)], startPoint: .leading, endPoint: .trailing))
+                    .frame(width: 1.6, height: Self.needleHeight - 3)
+                Rectangle()
+                    .fill(Color(white: 0.25))
+                    .frame(width: 1.6, height: 3)
+            }
+            .shadow(color: .black.opacity(0.25), radius: 1, x: 2, y: 2)
         }
-        .shadow(color: .black.opacity(0.35), radius: 2, y: 1)
+        .accessibilityHidden(true)
     }
 }
 
@@ -105,7 +125,7 @@ struct FlightPathMap: View {
                         .tag(event.id)
                 } else if pinStyle == .classicPins {
                     Annotation(event.title, coordinate: event.coordinate!, anchor: .bottom) {
-                        ClassicPinView(color: event.color, icon: event.icon)
+                        ClassicPinView(color: event.color)
                     }.tag(event.id)
                 } else {
                     Annotation(event.title, coordinate: event.coordinate!) {
