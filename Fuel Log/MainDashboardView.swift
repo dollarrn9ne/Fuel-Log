@@ -1552,13 +1552,13 @@ struct MainDashboardView: View {
         // The camera spans the usable area, so zoom out by however much taller
         // that is than the strip, leaving a small margin so pins avoid the
         // edges. Every pin stays in frame; the margins were trimmed (0.8 ->
-        // 0.9 vertically, 1.4 -> 1.25 horizontally) because the old fit read
+        // 0.9 vertically, 1.4 -> 1.18 horizontally) because the old fit read
         // as "too far out" with a cross-country trip in the log. 1.12 clipped
         // the coastal pins against the screen edges on an 18 Pro Max.
         let scale = (usableHeight(containerHeight) / narrowestStrip) / 0.9
         return MKCoordinateSpan(
             latitudeDelta: max((maxLat - minLat) * scale, 0.05),
-            longitudeDelta: max((maxLon - minLon) * 1.25, 0.05)
+            longitudeDelta: max((maxLon - minLon) * 1.18, 0.05)
         )
     }
 
