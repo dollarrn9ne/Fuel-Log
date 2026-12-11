@@ -90,6 +90,47 @@ private struct ClassicPinView: UIViewRepresentable {
     }
 }
 
+extension VehicleEvent {
+    /// The classic pin's head colour: the three tints a classic map used,
+    /// red for fuel, green for charging, orange for service.
+    var classicPinColor: Color {
+        switch icon {
+        case "bolt.car.fill": return Color(uiColor: MKPinAnnotationView.greenPinColor())
+        case "fuelpump.fill": return Color(uiColor: MKPinAnnotationView.redPinColor())
+        default: return .orange
+        }
+    }
+}
+
+/// One stop on a map in the user's chosen pin style. Every map that shows a
+/// stop goes through this, so the dashboard, the trip maps and the stop's
+/// own preview all agree.
+struct StopPin: MapContent {
+    let event: VehicleEvent
+    let coordinate: CLLocationCoordinate2D
+    let style: MapPinStyle
+
+    var body: some MapContent {
+        if style == .markers {
+            Marker(event.title, systemImage: event.icon, coordinate: coordinate)
+                .tint(event.color)
+                .tag(event.id)
+        } else if style == .classicPins {
+            Annotation(event.title, coordinate: coordinate, anchor: ClassicPinView.anchor) {
+                ClassicPinView(color: event.classicPinColor)
+                    .frame(width: ClassicPinView.metrics.size.width, height: ClassicPinView.metrics.size.height)
+                    // MapKit casts this shadow itself when the pin lives in
+                    // an MKMapView; hosted in SwiftUI's Map it has to be added.
+                    .shadow(color: .black.opacity(0.3), radius: 2.5, x: 5, y: 5)
+            }.tag(event.id)
+        } else {
+            Annotation(event.title, coordinate: coordinate) {
+                Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white).frame(width: 32, height: 32).background(event.color, in: Circle()).overlay(Circle().stroke(Color.white, lineWidth: 2)).shadow(radius: 3, y: 2)
+            }.tag(event.id)
+        }
+    }
+}
+
 struct FlightPathMap: View {
     @AppStorage(MapPinStyle.storageKey) private var pinStyleRaw: String = MapPinStyle.circles.rawValue
     private var pinStyle: MapPinStyle { MapPinStyle(rawValue: pinStyleRaw) ?? .circles }
@@ -119,23 +160,7 @@ struct FlightPathMap: View {
         Map(position: $position, bounds: minDistance > 0 ? MapCameraBounds(minimumDistance: minDistance) : nil, selection: $selectedItemID) {
             if showLines { MapPolyline(coordinates: events.compactMap(\.coordinate)).stroke(.blue, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round)) }
             ForEach(events.filter { $0.coordinate != nil }.sorted { lhs, rhs in (lhs.icon == "fuelpump.fill" || lhs.icon == "bolt.car.fill") == (rhs.icon == "fuelpump.fill" || rhs.icon == "bolt.car.fill") ? lhs.date < rhs.date : (rhs.icon == "fuelpump.fill" || rhs.icon == "bolt.car.fill") }) { event in
-                if pinStyle == .markers {
-                    Marker(event.title, systemImage: event.icon, coordinate: event.coordinate!)
-                        .tint(event.color)
-                        .tag(event.id)
-                } else if pinStyle == .classicPins {
-                    Annotation(event.title, coordinate: event.coordinate!, anchor: ClassicPinView.anchor) {
-                        ClassicPinView(color: event.color)
-                            .frame(width: ClassicPinView.metrics.size.width, height: ClassicPinView.metrics.size.height)
-                            // MapKit casts this shadow itself when the pin lives in
-                            // an MKMapView; hosted in SwiftUI's Map it has to be added.
-                            .shadow(color: .black.opacity(0.3), radius: 2.5, x: 5, y: 5)
-                    }.tag(event.id)
-                } else {
-                    Annotation(event.title, coordinate: event.coordinate!) {
-                        Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white).frame(width: 32, height: 32).background(event.color, in: Circle()).overlay(Circle().stroke(Color.white, lineWidth: 2)).shadow(radius: 3, y: 2)
-                    }.tag(event.id)
-                }
+                StopPin(event: event, coordinate: event.coordinate!, style: pinStyle)
             }
             if #available(iOS 17.0, *) { UserAnnotation() }
         }
@@ -549,7 +574,7 @@ struct RecordReadOnlyDetailView: View {
                     Section {
                         Button { openInAppleMaps(coordinate) } label: {
                             Map(initialPosition: .region(MKCoordinateRegion(center: coordinate, latitudinalMeters: 1500, longitudinalMeters: 1500)), interactionModes: []) {
-                                Marker(event.title, systemImage: event.icon, coordinate: coordinate).tint(event.color)
+                                StopPin(event: event, coordinate: coordinate, style: MapPinStyle(rawValue: UserDefaults.standard.string(forKey: MapPinStyle.storageKey) ?? "") ?? .circles)
                             }
                             .frame(height: 180)
                             .overlay(alignment: .bottomTrailing) {
