@@ -2324,18 +2324,19 @@ struct DashboardSheetContent: View {
                 // short ("Post-Erase T..."). Where the icons are relocated or
                 // hidden (Duo) the name has the room, so the layout is unchanged.
                 let chevronBelow = !iconRowIsRelocated && !hidesInlineIcons
-                let sharedWithMe = sharing.ownerName(of: vehicle) != nil
-                let nameText = HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(vehicle.name)
-                        .font(.title2.weight(.heavy))
-                        .foregroundColor(.primary)
-                    if sharedWithMe {
-                        Image(systemName: "person.2.fill")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .accessibilityLabel(Text("Shared with you"))
-                    }
-                }
+                let nameText = Text(vehicle.name)
+                    .font(.title2.weight(.heavy))
+                    .foregroundColor(.primary)
+                // Marks a vehicle someone shared with this user. It sits on the
+                // chevron's row, not beside the name: the name already fills the
+                // width the header grants it, so an icon next to it forced the
+                // name to shrink (156.8 -> 127.8 pt wide on an 18 Pro Max).
+                let sharedBadge: AnyView? = sharing.ownerName(of: vehicle) == nil ? nil : AnyView(
+                    Image(systemName: "person.2.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(Text("Shared with you"))
+                )
                 // Single line, shrinking a long name to fit rather than
                 // wrapping it - wrapping pushed the header taller and
                 // crowded the row below it.
@@ -2347,12 +2348,16 @@ struct DashboardSheetContent: View {
                 if chevronBelow {
                     VStack(alignment: .leading, spacing: 0) {
                         nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
-                        chevron
+                        HStack(spacing: 6) {
+                            chevron
+                            if let sharedBadge { sharedBadge }
+                        }
                     }
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
                         chevron
+                        if let sharedBadge { sharedBadge }
                     }
                 }
             }
