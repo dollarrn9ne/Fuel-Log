@@ -533,10 +533,13 @@ struct FamilySharingSection: View {
     private func row(for vehicle: Vehicle, sharing: FamilySharing) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                Text(vehicle.name).font(.headline).foregroundStyle(.primary)
+                // Concrete colours, not the hierarchical styles: inside a
+                // Button label those resolve against the accent tint, which
+                // painted the name and status dim blue (low contrast in dark).
+                Text(vehicle.name).font(.headline).foregroundStyle(Color.primary)
                 Text(statusText(for: vehicle, sharing: sharing))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.secondary)
             }
             Spacer()
             Image(systemName: sharing.isShared(vehicle) ? "person.2.fill" : "person.2.badge.plus")

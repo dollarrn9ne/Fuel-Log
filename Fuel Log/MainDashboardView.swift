@@ -2574,7 +2574,10 @@ struct DashboardSheetContent: View {
     }
 
     private var quickActionButtons: some View {
-        HStack(spacing: 12) {
+        // Side by side normally; stacked at accessibility text sizes, where two
+        // pills in one row broke "Fuel / Charge" and "Service" mid-word.
+        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
             fuelQuickAction
                 // A read-only participant can look but not log.
                 .disabled(!sharing.canEdit(vehicle))

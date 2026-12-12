@@ -165,6 +165,19 @@ Accepted non-zero counts, with reasons:
 | `.onTapGesture` | 4 | One is a map tap with a coordinate; three are list rows that now carry the button trait |
 | fixed `.frame(width:/height:)` | 46 | Icon circles, map controls, widget tiles; none wrap body text |
 
-Not yet done: a recorded simulator pass per section 7 for the dashboard,
-the fill-up form and Settings under Dynamic Type XL, dark mode and Reduce
-Motion; press states on the custom dashboard buttons.
+### 2026-12-11, simulator pass (iPhone 18 Pro Max, dark, XXXL; light, AX3)
+
+Screens: dashboard (collapsed and expanded sheet), fill-up and service
+forms top to bottom, Settings root, Appearance, Shared Vehicles, About,
+vehicle menu, dashboard with Reduce Motion on (recenter tap). No clipped
+or truncated text at XXXL; the only truncation is a long station name in
+the form's single-line Location field, accepted. Fixed from the pass:
+
+- Dashboard action pills stacked vertically at accessibility sizes; side by
+  side they broke "Fuel / Charge" and "Service" mid-word at AX3.
+- Shared Vehicles rows used hierarchical `.primary`/`.secondary` inside a
+  Button, which resolved against the tint and painted name and status dim
+  blue (poor contrast in dark). Now concrete `Color.primary`/`Color.secondary`.
+- Editing a service seeded the cost field as "110.0"; now two decimals.
+
+Still open: press states on the custom dashboard buttons.

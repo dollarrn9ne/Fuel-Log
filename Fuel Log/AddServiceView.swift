@@ -199,7 +199,7 @@ struct AddServiceView: View {
         }
         .onAppear {
             if let s = editingService { 
-                date = s.date; locationName = s.location?.name ?? ""; latitude = s.location?.latitude ?? 0; longitude = s.location?.longitude ?? 0; odometerStr = s.odometer.odometerString; type = s.type; costStr = "\(s.cost)"; notes = s.notes
+                date = s.date; locationName = s.location?.name ?? ""; latitude = s.location?.latitude ?? 0; longitude = s.location?.longitude ?? 0; odometerStr = s.odometer.odometerString; type = s.type; costStr = String(format: "%.2f", s.cost); notes = s.notes
                 if let v = s.volume { volumeStr = "\(v)" }
                 filledToFull = s.filledToFull ?? true
                 if let rData = s.receiptData { scannedImage = UIImage(data: rData) }
