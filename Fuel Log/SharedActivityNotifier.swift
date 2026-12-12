@@ -23,7 +23,7 @@ final class SharedActivityNotifier {
     static var isEnabled: Bool { UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true }
 
     private static let tokenKey = "sharedActivityHistoryToken"
-    private static let importAuthorPrefix = "NSCloudKitMirroringDelegate"
+    private nonisolated static let importAuthorPrefix = "NSCloudKitMirroringDelegate"
 
     private var observer: NSObjectProtocol?
     private var pending: Task<Void, Never>?
