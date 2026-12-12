@@ -116,6 +116,7 @@ struct AssistantView: View {
                 if message.text.isEmpty {
                     ProgressView()
                         .padding(.horizontal, 14).padding(.vertical, 10)
+                        .accessibilityLabel("Fuel Log is thinking")
                 } else {
                     Text(message.text)
                         .padding(.horizontal, 14).padding(.vertical, 10)

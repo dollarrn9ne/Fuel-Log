@@ -200,7 +200,7 @@ struct AddFillUpView: View {
             if let plan = selectedRatePlan {
                 if !plan.isActive(on: date), let season = plan.seasonText {
                     Label("\(plan.name) is set for \(season), but this charge is dated outside it.", systemImage: "exclamationmark.triangle.fill")
-                        .font(.footnote).foregroundStyle(.orange)
+                        .font(.footnote).foregroundStyle(Color.warningText)
                 }
                 if plan.isTiered, !planPriceOverridden, let breakdown = planBreakdown {
                     ForEach(Array(breakdown.tierSlices.enumerated()).filter { $0.element.kWh > 0 }, id: \.offset) { index, slice in
@@ -324,6 +324,7 @@ struct AddFillUpView: View {
                             .scaledToFit()
                             .frame(maxHeight: 200)
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .accessibilityLabel("Receipt photo")
                             .frame(maxWidth: .infinity)
 
                         Button(action: { self.scannedImage = nil }) {
@@ -466,7 +467,7 @@ struct AddFillUpView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Label(warning, systemImage: "exclamationmark.triangle.fill")
                                 .font(.footnote)
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(Color.warningText)
                             Button("Mark as Partial Fill") { isFullTank = false }
                                 .font(.footnote.weight(.semibold))
                                 .buttonStyle(.borderless)
@@ -487,7 +488,7 @@ struct AddFillUpView: View {
                     FormTextField(title: "Battery End (%)", placeholder: "e.g., 80", text: $endSoCStr, keyboardType: .decimalPad)
                     if socOrderIsWrong {
                         Label("End % should be higher than start %.", systemImage: "exclamationmark.triangle.fill")
-                            .font(.footnote).foregroundStyle(.orange)
+                            .font(.footnote).foregroundStyle(Color.warningText)
                     }
                     if volumeStr.isEmpty, let estimate = estimatedKWhFromSoC {
                         Button("Estimate \(String(format: "%.1f", estimate)) kWh from battery %") {

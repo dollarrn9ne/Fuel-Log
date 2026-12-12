@@ -337,6 +337,7 @@ struct VehicleChartsView: View {
                     }
                 }
                 .frame(height: priceHeight)
+                .accessibilityLabel("Fuel price per unit over time")
                 .overlay(alignment: .topLeading) {
                     Text("\(vehicle.currencyRaw)/\(vehicle.fuelUnit == .gallons ? "gal" : vehicle.fuelUnit == .liters ? "L" : "kWh")")
                         .font(.caption.weight(.bold))
@@ -384,6 +385,7 @@ struct VehicleChartsView: View {
                     }
                 }
                 .frame(height: efficiencyHeight)
+                .accessibilityLabel(Text("Efficiency over time") + Text(verbatim: ", ") + Text(verbatim: vehicle.efficiencyUnit.rawValue))
                 .overlay(alignment: .topLeading) {
                     Text(vehicle.efficiencyUnit.rawValue)
                         .font(.caption.weight(.bold))
@@ -511,6 +513,7 @@ struct VehicleChartsView: View {
                             Image(systemName: entry.type?.systemImage ?? "questionmark.circle")
                                 .foregroundStyle(chargerColor(entry.type))
                                 .frame(width: 24)
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(entry.title).font(.subheadline.weight(.bold))
                                 Text("\(entry.sessions) sessions • \(Int(entry.kWh.rounded()).formatted()) kWh")
@@ -537,6 +540,8 @@ struct VehicleChartsView: View {
                         }
                     }
                     .frame(height: 10)
+                    // The caption below carries the numbers.
+                    .accessibilityHidden(true)
                     Text("Home is \(Int((energyShare * 100).rounded()))% of the energy" + (insights.homeCostShare.map { " and \(Int(($0 * 100).rounded()))% of the spend" } ?? "") + ".")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -561,6 +566,7 @@ struct VehicleChartsView: View {
                     // Keeps the first and last points off the plot's edges and clear of the axis labels.
                     .chartXScale(range: .plotDimension(padding: 14))
                     .frame(height: 150)
+                    .accessibilityLabel("Average power per charging session")
                 }
             }
             .padding()
@@ -716,6 +722,7 @@ private struct StatTile: View {
     let tint: Color
     let value: String
     let label: LocalizedStringKey
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -724,6 +731,7 @@ private struct StatTile: View {
                 .foregroundStyle(tint)
                 .frame(width: 28, height: 28)
                 .background(tint.opacity(0.15), in: Circle())
+                .accessibilityHidden(true)
             Text(value)
                 .font(.title3.weight(.bold))
                 .monospacedDigit()
@@ -732,9 +740,11 @@ private struct StatTile: View {
             Text(label)
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                // Wrap instead of shrink at accessibility sizes.
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.8)
         }
+        .accessibilityElement(children: .combine)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))

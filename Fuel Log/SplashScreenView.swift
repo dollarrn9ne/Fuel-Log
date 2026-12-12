@@ -36,6 +36,8 @@ struct AppLogoIcon: View {
             .resizable()
             .aspectRatio(1, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            // Decorative wherever it appears: a title names the app next to it.
+            .accessibilityHidden(true)
     }
 }
 
@@ -100,6 +102,7 @@ struct SplashScreenView: View {
             Image(systemName: "location.circle.fill")
                 .resizable()
                 .scaledToFit()
+                .accessibilityHidden(true)
                 .frame(width: 120, height: 120)
                 .foregroundStyle(.blue, Color.blue.opacity(0.2))
                 .shadow(color: .blue.opacity(0.3), radius: 15, x: 0, y: 8)

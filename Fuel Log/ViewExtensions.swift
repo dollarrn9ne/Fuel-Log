@@ -173,6 +173,18 @@ extension View {
 
 /// The few haptics the app adds itself, tied to the user's own actions.
 /// Native controls supply their own; these mark the moments a form commits.
+extension Color {
+    /// Orange and green that keep white large text at 3:1 or better (the
+    /// system shades sit near 2.2:1). Used for the dashboard action pills.
+    static let accessibleOrange = Color(red: 0.86, green: 0.46, blue: 0)
+    static let accessibleGreen = Color(red: 0.18, green: 0.62, blue: 0.29)
+    /// Warning text that reads on grouped backgrounds in light mode (system
+    /// orange is about 2.2:1 on white) while staying system orange in dark.
+    static let warningText = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark ? .systemOrange : UIColor(red: 0.70, green: 0.35, blue: 0, alpha: 1)
+    })
+}
+
 enum Haptics {
     static func success() {
         UINotificationFeedbackGenerator().notificationOccurred(.success)

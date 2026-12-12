@@ -93,6 +93,7 @@ struct TripsListView: View {
                                     .font(.title3.weight(.bold))
                                     .foregroundStyle(Color.accentColor)
                                     .frame(width: 24)
+                                    .accessibilityHidden(true)
                                 Text("Trip Cost Calculator")
                                     .font(.headline.weight(.bold))
                             }
@@ -104,6 +105,7 @@ struct TripsListView: View {
                                 Image(systemName: "clock.arrow.circlepath")
                                     .font(.title3.weight(.bold))
                                     .foregroundStyle(Color.accentColor)
+                                    .accessibilityHidden(true)
                                     .frame(width: 24)
                                 Text("Monthly Reports")
                                     .font(.headline.weight(.bold))
@@ -252,8 +254,8 @@ struct TripRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack { Text(trip.name).font(.headline.weight(.bold)); Spacer(); if let v = trip.vehicle { Text(v.name).font(.caption.weight(.heavy)).padding(.horizontal, 8).padding(.vertical, 4).background(Color.blue.opacity(0.2), in: Capsule()) }; if let cat = trip.category { Text(cat.name).font(.caption.weight(.heavy)).padding(.horizontal, 8).padding(.vertical, 4).background(Color.secondary.opacity(0.2), in: Capsule()) } }
-            HStack { Image(systemName: "clock"); if trip.startDate == .distantPast { Text("All Time") } else { Text(trip.startDate, style: .date); Text("-"); if trip.endDate == .distantFuture { Text("Present") } else { Text(trip.endDate, style: .date) } } }.font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
-            if let dist = trip.distance, dist > 0 { HStack { Image(systemName: "point.topleft.down.curvedto.point.bottomright.up"); Text("\(Int(dist).formatted()) distance").monospacedDigit() }.font(.caption.weight(.heavy)) }
+            HStack { Image(systemName: "clock").accessibilityHidden(true); if trip.startDate == .distantPast { Text("All Time") } else { Text(trip.startDate, style: .date); Text("-"); if trip.endDate == .distantFuture { Text("Present") } else { Text(trip.endDate, style: .date) } } }.font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+            if let dist = trip.distance, dist > 0 { HStack { Image(systemName: "point.topleft.down.curvedto.point.bottomright.up").accessibilityHidden(true); Text("\(Int(dist).formatted()) distance").monospacedDigit() }.font(.caption.weight(.heavy)) }
         }.padding(.vertical, 4)
     }
 }

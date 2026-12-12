@@ -72,7 +72,8 @@ struct ProgressOverlay: View {
             VStack(spacing: 16) {
                 Text(title).font(.headline)
                 ProgressView(value: progress, total: 1.0).progressViewStyle(.linear)
-                Text("\(Int(progress * 100))%").font(.subheadline)
+                    .accessibilityLabel(title)
+                Text("\(Int(progress * 100))%").font(.subheadline).accessibilityHidden(true)
             }
             .padding(24)
             .background(Color(uiColor: .systemBackground))
@@ -92,8 +93,10 @@ struct SuccessOverlay: View {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 50))
                     .foregroundStyle(.green)
+                    .accessibilityHidden(true)
                 Text(title).font(.headline)
             }
+            .accessibilityElement(children: .combine)
             .padding(32)
             .background(Color(uiColor: .systemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))

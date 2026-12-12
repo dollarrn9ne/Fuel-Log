@@ -1492,6 +1492,13 @@ struct MainDashboardView: View {
                     }
             )
             .accessibilityLabel("Resize card")
+            // A drag-only control is unreachable with VoiceOver; swiping up
+            // or down on it now expands or collapses the card.
+            .accessibilityValue(cardHeightFraction == Self.bottomCardMaxHeightFraction ? Text("Expanded") : Text("Collapsed"))
+            .accessibilityAdjustableAction { direction in
+                cardHeightFraction = direction == .increment ? Self.bottomCardMaxHeightFraction : Self.bottomCardRestingHeightFraction
+                Task { refitMap(containerHeight: full) }
+            }
     }
 
     private static func nearestCardFraction(to fraction: CGFloat) -> CGFloat {
@@ -1975,7 +1982,7 @@ struct DashboardSheetContent: View {
                     }
 
                     HStack {
-                        Image(systemName: "magnifyingglass").foregroundColor(.secondary)
+                        Image(systemName: "magnifyingglass").foregroundColor(.secondary).accessibilityHidden(true)
                         TextField("Search name, date, mileage...", text: $searchText)
                     }
                     .padding(10)
@@ -2418,7 +2425,7 @@ struct DashboardSheetContent: View {
                 // Single line, shrinking a long name to fit rather than
                 // wrapping it - wrapping pushed the header taller and
                 // crowded the row below it.
-                let chevron = Image(systemName: "chevron.down").font(.subheadline.weight(.bold)).foregroundColor(.secondary)
+                let chevron = Image(systemName: "chevron.down").font(.subheadline.weight(.bold)).foregroundColor(.secondary).accessibilityHidden(true)
                 // At accessibility text sizes a single shrunk line still
                 // truncated ("Prius Pri..."), so the name may take two lines
                 // there; the pill's height is measured, not fixed.
@@ -2448,6 +2455,8 @@ struct DashboardSheetContent: View {
             // system menu rows and may ignore this; if the menu still renders in
             // the default face, that's the platform's call, not a missing setting.
             .fontDesign(.rounded)
+            .accessibilityLabel(Text(vehicle.name))
+            .accessibilityHint(Text("Switch or manage vehicles"))
     }
 
     /// A single quick-action icon button, shared by `quickIconButtons`
@@ -2588,7 +2597,7 @@ struct DashboardSheetContent: View {
                         .font(.headline.weight(.bold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
-                        .background(Color.orange, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .background(Color.accessibleOrange, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .foregroundColor(.white)
                         .hoverEffect(.highlight)
                 }.accessibilityIdentifier("QuickAddService")
@@ -2644,7 +2653,7 @@ struct DashboardSheetContent: View {
             .font(.headline.weight(.bold))
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
-            .background(vehicle.fuelType == .electric ? Color.red : (vehicle.fuelType == .diesel ? Color.green : Color.blue), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .background(vehicle.fuelType == .electric ? Color.red : (vehicle.fuelType == .diesel ? Color.accessibleGreen : Color.blue), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .foregroundColor(.white)
             .hoverEffect(.highlight)
     }
@@ -2811,16 +2820,18 @@ struct MaintenanceAlertView: View {
     
     var body: some View {
         HStack {
-            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.white).font(.title3)
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.white).font(.title3).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 let due = vehicle.dueMaintenance.map(\.schedule.name)
                 Text(due.count > 1 ? LocalizedStringKey("\(due.count) SERVICES DUE") : LocalizedStringKey("MAINTENANCE DUE")).font(.subheadline.weight(.heavy)).foregroundStyle(.white)
-                Text(dueText(due)).font(.body).foregroundStyle(.white.opacity(0.8))
+                // Solid white, semibold: 80% white on red sat near 2.7:1.
+                Text(dueText(due)).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
             }
             Spacer()
         }
         .padding()
         .background(Color.red, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 
     /// "Oil Change is due." / "Oil Change and Tires are due." Falls back to

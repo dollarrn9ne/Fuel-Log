@@ -68,6 +68,7 @@ struct AddServiceView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(maxHeight: 200)
+                            .accessibilityLabel("Receipt photo")
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                             .frame(maxWidth: .infinity)
 

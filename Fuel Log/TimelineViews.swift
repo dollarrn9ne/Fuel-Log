@@ -190,7 +190,7 @@ struct StopPin: MapContent {
             }.tag(event.id)
         } else {
             Annotation(event.title, coordinate: coordinate) {
-                Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white).frame(width: 32, height: 32).background(event.color, in: Circle()).overlay(Circle().stroke(Color.white, lineWidth: 2))
+                Image(systemName: event.icon).font(.system(size: 14, weight: .bold)).foregroundColor(.white).frame(width: 32, height: 32).background(event.color, in: Circle()).overlay(Circle().stroke(Color.white, lineWidth: 2)).accessibilityHidden(true)
             }.tag(event.id)
         }
     }
@@ -345,14 +345,19 @@ struct FlightyStatBox: View {
     let value: String
     let unit: String
     var alignment: HorizontalAlignment
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     var body: some View {
+        // At accessibility sizes a 0.5 scale factor cancelled the growth, so
+        // the floor rises and the unit may wrap instead.
+        let scale: CGFloat = dynamicTypeSize.isAccessibilitySize ? 0.8 : 0.5
         VStack(alignment: alignment, spacing: -2) {
             // Text styles so the stats grow with the user's text size; the
             // scale factor still lets a long value fit its column.
-            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
-            if !unit.isEmpty { Text(unit).font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.5) }
-        }.frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center)).padding(.vertical, 12)
+            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(scale)
+            if !unit.isEmpty { Text(unit).font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary).lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(scale) }
+        }
+        .accessibilityElement(children: .combine).frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center)).padding(.vertical, 12)
     }
 }
 
@@ -484,7 +489,7 @@ struct TimelineRow: View {
                     if let flag = smallFullTankFlag {
                         Label(flag, systemImage: "exclamationmark.triangle.fill")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color.warningText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -654,7 +659,9 @@ struct RecordReadOnlyDetailView: View {
                         }
                         .buttonStyle(.plain)
                         .listRowInsets(EdgeInsets())
+                        .accessibilityElement(children: .ignore)
                         .accessibilityLabel("Open \(event.title) in Apple Maps")
+                        .accessibilityAddTraits(.isButton)
                     }
                 }
                 Section("Log Information") { LabeledContent("Location", value: event.title); LabeledContent("Date", value: event.date.formatted(date: .abbreviated, time: .shortened)); LabeledContent("Cost", value: event.cost.formatted(.currency(code: event.vehicle?.currencyRaw ?? "USD"))); if let odo = event.odometer { LabeledContent("Odometer", value: "\(Int(odo).formatted())") } }
@@ -687,6 +694,7 @@ struct RecordReadOnlyDetailView: View {
                             .resizable()
                             .scaledToFit()
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .accessibilityLabel("Receipt photo")
                     }
                 }
             }
