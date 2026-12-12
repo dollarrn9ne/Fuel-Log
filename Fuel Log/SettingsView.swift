@@ -582,9 +582,9 @@ struct SettingsView: View {
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.displayName).tag(theme) } }
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.displayName).tag($0) } }
             Picker("Map Shows", selection: $mapPinScopeRaw) { ForEach(MapPinScope.allCases) { Text($0.title).tag($0.rawValue) } }
+            Text("Pressing and holding the map's recenter control also changes how many stops it shows. Grouped stops show as a number; tap one to zoom in.").font(.caption).foregroundStyle(.secondary)
             Picker("Map Pins", selection: $mapPinStyleRaw) { ForEach(MapPinStyle.allCases) { Text($0.title).tag($0.rawValue) } }
             Toggle("Group Nearby Stops", isOn: $mapGroupsNearbyStops)
-            Text("Pressing and holding the map's recenter control also changes how many stops it shows. Grouped stops show as a number; tap one to zoom in.").font(.caption).foregroundStyle(.secondary)
             Toggle("Enter Prices in Cents", isOn: $priceEntryInCents)
             Text("Type pump prices the way they're posted in Australia and New Zealand, e.g. 277.9 for $2.779 per liter. Logs and totals still show dollars.").font(.caption).foregroundStyle(.secondary)
             serviceLoggingToggle

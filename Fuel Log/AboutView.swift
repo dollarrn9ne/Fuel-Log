@@ -36,7 +36,7 @@ struct AboutView: View {
     @State private var showingProblemComposer = false
     @State private var showingMailUnavailable = false
 
-    static let developerEmail = "fuellog@icloud.com"
+    static let developerEmail = "imotosung@icloud.com"
 
     /// In-app composer when Mail is set up (it can carry the crash report);
     /// otherwise the mailto link, which the user's default mail app handles;
