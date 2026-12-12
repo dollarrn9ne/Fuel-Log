@@ -1,16 +1,21 @@
 ## Name
+
 Fuel Log
 
 ## Subtitle
+
 Tanken, Laden & Service
 
 ## Promotional text
+
 Die Familienfreigabe ist da: Teilen Sie ein Auto mit den Menschen, die es fahren, und führen Sie gemeinsam ein Logbuch, live in iCloud. Nie ein Abo.
 
 ## Keywords
+
 Verbrauch,Benzin,Diesel,Elektroauto,Auto,Wartung,Kilometerstand,Fahrt,Kosten,Tankbuch,Beleg,Familie
 
 ## Description
+
 Fuel Log hält jeden Tankstopp, Ladevorgang, Service und jede Fahrt für alle Ihre Fahrzeuge an einem Ort fest, mit einer Karte Ihrer Stopps und den Zahlen, auf die es ankommt: Kosten pro Monat, Verbrauch, Preisentwicklung und was als Nächstes ansteht. Nie ein Abo. Alles bleibt auf Ihrem Gerät und in Ihrer eigenen iCloud.
 
 IN SEKUNDEN ERFASST
@@ -51,6 +56,7 @@ Fuel Log spricht Englisch, Spanisch, Deutsch, Französisch, brasilianisches Port
 Gemacht in Kalifornien, von einem Ukrainer. Wenn Ihnen Fuel Log nützt, helfen eine Bewertung oder ein kleines Trinkgeld in der App, damit das Licht anbleibt.
 
 ## What's New
+
 Familienfreigabe
 • Teilen Sie ein Fahrzeug mit einer anderen Person, die iCloud und Fuel Log nutzt. Sie beide sehen und bearbeiten Tankstopps, Services und Fahrten live, und nichts verlässt iCloud. Starten Sie unter Einstellungen › Geteilte Fahrzeuge; der Eigentümer kann die Freigabe auf „Nur lesen“ setzen, beenden oder weitere Autos zur selben Freigabe hinzufügen.
 • Erhalten Sie eine Mitteilung, wenn jemand, mit dem Sie ein Fahrzeug teilen, einen Tankstopp oder einen Service erfasst.
@@ -66,4 +72,5 @@ Außerdem
 • Verbesserungen für VoiceOver, größere Schriftgrößen und Farbkontraste in der gesamten App.
 
 ## App Clip card subtitle
+
 Tankstopp im Leihwagen erfassen. Ohne Installation.
