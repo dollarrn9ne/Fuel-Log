@@ -196,9 +196,89 @@ struct StopPin: MapContent {
     }
 }
 
+/// Stops close enough on screen to overlap, merged into one bubble.
+struct StopCluster: Identifiable {
+    let id: UUID
+    let members: [VehicleEvent]
+    let coordinate: CLLocationCoordinate2D
+
+    /// Greedy screen-space grouping: each stop joins the first cluster whose
+    /// seed lies within `radius` points at the current zoom. Run only when
+    /// the camera settles or the stops change, never per frame.
+    static func make(from events: [VehicleEvent], region: MKCoordinateRegion, size: CGSize, radius: CGFloat = 44) -> [StopCluster] {
+        guard size.width > 0, size.height > 0, region.span.longitudeDelta > 0, region.span.latitudeDelta > 0 else {
+            return events.compactMap { e in e.coordinate.map { StopCluster(id: e.id, members: [e], coordinate: $0) } }
+        }
+        let ptPerLon = size.width / region.span.longitudeDelta
+        let ptPerLat = size.height / region.span.latitudeDelta
+        var seeds: [(coord: CLLocationCoordinate2D, members: [VehicleEvent])] = []
+        for event in events {
+            guard let c = event.coordinate else { continue }
+            if let i = seeds.firstIndex(where: { seed in
+                let dx = (c.longitude - seed.coord.longitude) * ptPerLon
+                let dy = (c.latitude - seed.coord.latitude) * ptPerLat
+                return dx * dx + dy * dy < radius * radius
+            }) {
+                seeds[i].members.append(event)
+            } else {
+                seeds.append((c, [event]))
+            }
+        }
+        return seeds.map { seed in
+            guard seed.members.count > 1 else { return StopCluster(id: seed.members[0].id, members: seed.members, coordinate: seed.coord) }
+            let coords = seed.members.compactMap(\.coordinate)
+            let lat = coords.map(\.latitude).reduce(0, +) / Double(coords.count)
+            let lon = coords.map(\.longitude).reduce(0, +) / Double(coords.count)
+            // A stop belongs to exactly one cluster, so the seed's id is unique
+            // and stays put while the same stops stay grouped.
+            return StopCluster(id: seed.members[0].id, members: seed.members, coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon))
+        }
+    }
+
+    /// The map rect that frames every member with some room around it.
+    var fittingRect: MKMapRect {
+        let rect = members.compactMap(\.coordinate).map { MKMapPoint($0) }
+            .reduce(MKMapRect.null) { $0.union(MKMapRect(origin: $1, size: MKMapSize(width: 0, height: 0))) }
+        let pad = max(rect.size.width, rect.size.height, 2_000) * 0.35
+        return rect.insetBy(dx: -pad, dy: -pad)
+    }
+}
+
+/// A numbered bubble standing for several stops; tapping zooms in to them.
+struct StopClusterBubble: View {
+    let cluster: StopCluster
+    let style: MapPinStyle
+
+    private var tint: Color {
+        // The most common kind among the members sets the colour.
+        let counts = Dictionary(grouping: cluster.members) { style == .classicPins ? $0.classicPinColor : $0.color }.mapValues(\.count)
+        return counts.max { $0.value < $1.value }?.key ?? .blue
+    }
+
+    var body: some View {
+        Text(cluster.members.count, format: .number)
+            .font(.subheadline.weight(.bold))
+            .monospacedDigit()
+            .foregroundStyle(.white)
+            .padding(.horizontal, 8)
+            .frame(minWidth: 36, minHeight: 36)
+            .background(tint, in: Capsule())
+            .overlay(Capsule().stroke(Color.white, lineWidth: 2))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("\(cluster.members.count) stops"))
+            .accessibilityHint(Text("Zooms in to these stops"))
+            .accessibilityAddTraits(.isButton)
+    }
+}
+
 struct FlightPathMap: View {
     @AppStorage(MapPinStyle.storageKey) private var pinStyleRaw: String = MapPinStyle.circles.rawValue
     private var pinStyle: MapPinStyle { MapPinStyle(rawValue: pinStyleRaw) ?? .circles }
+    /// Settings › Appearance › Group Nearby Stops.
+    @AppStorage("mapGroupsNearbyStops") private var groupsNearbyStops = true
+    @State private var settledRegion: MKCoordinateRegion?
+    @State private var mapSize: CGSize = .zero
+    @State private var clustersCache: [StopCluster] = []
 
     let events: [VehicleEvent]
     let showLines: Bool
@@ -220,20 +300,60 @@ struct FlightPathMap: View {
     /// Reports the settled region so callers tracking zoom themselves stay in
     /// step with pinch gestures.
     var onCameraChange: ((MKCoordinateRegion) -> Void)? = nil
+    /// Merge stops that overlap at the current zoom into numbered bubbles.
+    /// Only for maps whose camera the caller drives (a bubble tap moves it).
+    var clustersNearbyStops: Bool = false
+
+    private var orderedEvents: [VehicleEvent] {
+        events.filter { $0.coordinate != nil }.sorted { lhs, rhs in (lhs.icon == "fuelpump.fill" || lhs.icon == "bolt.car.fill") == (rhs.icon == "fuelpump.fill" || rhs.icon == "bolt.car.fill") ? lhs.date < rhs.date : (rhs.icon == "fuelpump.fill" || rhs.icon == "bolt.car.fill") }
+    }
+
+    private var clustering: Bool { clustersNearbyStops && groupsNearbyStops }
+
+    private func recluster() {
+        guard clustering, let region = settledRegion else { clustersCache = []; return }
+        clustersCache = StopCluster.make(from: orderedEvents, region: region, size: mapSize)
+    }
 
     var body: some View {
         Map(position: $position, bounds: minDistance > 0 ? MapCameraBounds(minimumDistance: minDistance) : nil, selection: $selectedItemID) {
             if showLines { MapPolyline(coordinates: events.compactMap(\.coordinate)).stroke(.blue, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round)) }
-            ForEach(events.filter { $0.coordinate != nil }.sorted { lhs, rhs in (lhs.icon == "fuelpump.fill" || lhs.icon == "bolt.car.fill") == (rhs.icon == "fuelpump.fill" || rhs.icon == "bolt.car.fill") ? lhs.date < rhs.date : (rhs.icon == "fuelpump.fill" || rhs.icon == "bolt.car.fill") }) { event in
-                StopPin(event: event, coordinate: event.coordinate!, style: pinStyle)
+            if clustering && !clustersCache.isEmpty {
+                ForEach(clustersCache) { cluster in
+                    if cluster.members.count == 1, let event = cluster.members.first {
+                        StopPin(event: event, coordinate: cluster.coordinate, style: pinStyle)
+                    } else {
+                        Annotation("", coordinate: cluster.coordinate) {
+                            Button {
+                                Haptics.success()
+                                withAnimation(.easeInOut(duration: 0.5)) { position = .rect(cluster.fittingRect) }
+                            } label: {
+                                StopClusterBubble(cluster: cluster, style: pinStyle)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            } else {
+                ForEach(orderedEvents) { event in
+                    StopPin(event: event, coordinate: event.coordinate!, style: pinStyle)
+                }
             }
             if #available(iOS 17.0, *) { UserAnnotation() }
         }
         .mapStyle(mapStyle)
         .safeAreaPadding(insets)
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+            mapSize = size
+            recluster()
+        }
         .onMapCameraChange(frequency: .onEnd) { context in
+            settledRegion = context.region
+            recluster()
             onCameraChange?(context.region)
         }
+        .onChange(of: events.map(\.id)) { _, _ in recluster() }
+        .onChange(of: groupsNearbyStops) { _, _ in recluster() }
     }
 
     /// Insets steer where the camera frames content. When reserving room for
@@ -562,7 +682,7 @@ struct VehicleMapView: View {
     
     var body: some View {
         ZStack {
-            FlightPathMap(events: timelineEvents, showLines: false, mapStyle: colorScheme == .dark ? .standard : (useSatellite ? .imagery : .standard), bottomPadding: 0, selectedItemID: $selectedItemID, position: $position)
+            FlightPathMap(events: timelineEvents, showLines: false, mapStyle: colorScheme == .dark ? .standard : (useSatellite ? .imagery : .standard), bottomPadding: 0, selectedItemID: $selectedItemID, position: $position, clustersNearbyStops: true)
                 .onChange(of: selectedItemID) { _, newID in if let id = newID, let ev = timelineEvents.first(where: { $0.id == id }), let coord = ev.coordinate { withAnimation(.easeInOut(duration: 0.5)) { position = .region(MKCoordinateRegion(center: coord, latitudinalMeters: 250, longitudinalMeters: 250)) } } }
                 .sheet(item: $eventToView) { ev in RecordReadOnlyDetailView(event: ev).onDisappear { selectedItemID = nil } }
             

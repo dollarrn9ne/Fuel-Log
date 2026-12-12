@@ -949,7 +949,7 @@ struct MainDashboardView: View {
                               trailingPadding: layout(proxy) == .sidePanel ? panelWidth(proxy) : 0,
                               onCameraChange: { region in
                     adoptUserZoom(region.span)
-                })
+                }, clustersNearbyStops: true)
                     .transition(.opacity)
                     .onChange(of: selectedEventID) { _, newID in
                         if let id = newID, let ev = displayedEvents.first(where: { $0.id == id }) { mapEventToView = ev; selectedEventID = nil }
