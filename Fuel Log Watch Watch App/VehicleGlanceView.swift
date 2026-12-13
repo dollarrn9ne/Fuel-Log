@@ -19,6 +19,11 @@ struct VehicleGlanceView: View {
     /// from iCloud redraws the Glance.
     @FetchRequest private var fillUps: FetchedResults<FillUp>
 
+    @State private var charging = WatchChargingStore.shared
+    @State private var asksChargeKind = false
+    @State private var opensStartCharging = false
+    @State private var opensChargeLog = false
+
     init(vehicle: Vehicle, onSwitchVehicle: (() -> Void)? = nil) {
         self.vehicle = vehicle
         self.onSwitchVehicle = onSwitchVehicle
@@ -38,11 +43,20 @@ struct VehicleGlanceView: View {
                         lastLogLine(last)
                     }
                 }
+                if charging.isCharging(vehicle) || charging.hasPending(vehicle) {
+                    sessionCard
+                }
                 logButtons
                     .padding(.vertical, 4)
                 monthSpend
                 if let status = vehicle.soonestMaintenance {
-                    maintenance(status)
+                    NavigationLink {
+                        MaintenanceView(vehicle: vehicle)
+                    } label: {
+                        maintenance(status)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Shows every service schedule")
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -137,19 +151,72 @@ struct VehicleGlanceView: View {
                 .accessibilityLabel("Log Fuel")
             }
             if vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
-                NavigationLink {
-                    QuickLogView(vehicle: vehicle, mode: .charge)
+                Button {
+                    asksChargeKind = true
                 } label: {
                     Label("Charge", systemImage: "bolt.fill")
                         .font(.footnote.weight(.semibold))
                         .frame(maxWidth: .infinity)
                 }
                 .tint(.green)
-                .accessibilityLabel("Log Charge")
+                .accessibilityLabel("Charge")
+                .disabled(charging.isCharging(vehicle))
             }
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.capsule)
+        .confirmationDialog("Charge", isPresented: $asksChargeKind) {
+            Button("Start Session") { opensStartCharging = true }
+            Button("Log a Finished Charge") { opensChargeLog = true }
+        } message: {
+            Text("Time a charge from now, or log one that's already done.")
+        }
+        .navigationDestination(isPresented: $opensStartCharging) {
+            StartChargingView(vehicle: vehicle)
+        }
+        .navigationDestination(isPresented: $opensChargeLog) {
+            QuickLogView(vehicle: vehicle, mode: .charge)
+        }
+    }
+
+    /// The running session (live ring) or a finished one waiting to be logged.
+    private var sessionCard: some View {
+        NavigationLink {
+            ChargingSessionView(vehicle: vehicle)
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: charging.isCharging(vehicle) ? "bolt.fill" : "checkmark.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(.green)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    if let session = charging.active, charging.isCharging(vehicle) {
+                        Text("Charging")
+                            .font(.headline)
+                            .foregroundStyle(.green)
+                        Text(session.startDate, style: .timer)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    } else {
+                        Text("Charge Finished")
+                            .font(.headline)
+                            .foregroundStyle(.green)
+                        Text("Tap to log it")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .modifier(FormRowStyle())
+            .overlay {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(Color.green.opacity(0.6), lineWidth: 1.5)
+            }
+            .accessibilityElement(children: .combine)
+        }
+        .buttonStyle(.plain)
     }
 
     private var monthSpend: some View {
@@ -179,20 +246,10 @@ struct VehicleGlanceView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
-            if let progress = Self.progress(of: status) {
-                ProgressView(value: progress)
-                    .tint(status.isDue || progress > 0.85 ? .orange : .green)
-                    .accessibilityHidden(true)
+            if let progress = MaintenanceView.progress(of: status) {
+                ScheduleBar(progress: progress, color: status.isDue || progress > 0.85 ? .orange : .green)
             }
         }
-    }
-
-    /// How much of the interval is used up, 0...1, or nil with no distance rule.
-    private static func progress(of status: MaintenanceStatus) -> Double? {
-        if status.isDue { return 1 }
-        guard let interval = status.schedule.distanceInterval, interval > 0,
-              let remaining = status.remainingDistance else { return nil }
-        return min(1, max(0, 1 - remaining / interval))
     }
 
     // MARK: - Figures

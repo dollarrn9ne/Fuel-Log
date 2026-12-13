@@ -36,8 +36,20 @@ enum WatchDemoData {
             _ = FillUp(date: date, odometer: odometer, volume: 7.1, pricePerUnit: 4.59, vehicle: prius, location: index.isMultiple(of: 2) ? costco : chevron)
         }
 
+        prius.batteryCapacity = 13.6
+        prius.maintenanceInterval = 5_000
+        prius.maintenanceIntervalMonths = 6
+        prius.extraMaintenanceSchedules = [
+            MaintenanceSchedule(name: "Tire Rotation", serviceType: .tires, distanceInterval: 7_500, monthInterval: nil),
+            MaintenanceSchedule(name: "Inspection", serviceType: .general, distanceInterval: nil, monthInterval: 12)
+        ]
+        let fourMonthsAgo = calendar.date(byAdding: .month, value: -4, to: .now) ?? .now
+        _ = ServiceRecord(date: fourMonthsAgo, odometer: 38_600, type: .oilChange, cost: 79, vehicle: prius)
+        _ = ServiceRecord(date: fourMonthsAgo, odometer: 38_600, type: .tires, cost: 30, vehicle: prius)
+
         let model3 = Vehicle(name: "Model 3", make: "Tesla", model: "Model 3", fuelType: .electric, fuelUnit: .kwh, efficiencyUnit: .miPerKWh)
         context.insert(model3)
+        model3.batteryCapacity = 75
         for (index, odometer) in [12_100.0, 12_340, 12_590].enumerated() {
             let date = calendar.date(byAdding: .day, value: -6 * (2 - index) - 2, to: .now) ?? .now
             _ = FillUp(date: date, odometer: odometer, volume: 62, pricePerUnit: 0.18, unit: .kwh, vehicle: model3, chargerType: .home)

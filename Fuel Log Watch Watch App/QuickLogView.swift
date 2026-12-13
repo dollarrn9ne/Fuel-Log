@@ -21,6 +21,13 @@ struct QuickLogView: View {
 
     @ObservedObject var vehicle: Vehicle
     let mode: Mode
+    /// A finished charging session to log; fills in energy, price, charger,
+    /// battery levels, duration and start time.
+    var session: ChargingSession?
+    /// Runs after a successful save, before the screen closes.
+    var onSaved: (() -> Void)?
+    /// Shown as a Discard button when set (a finished session can be dropped).
+    var onDiscard: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
     @State private var volume: Double
@@ -34,9 +41,12 @@ struct QuickLogView: View {
     @State private var locationProvider = WatchLocationProvider()
     @State private var saveFailed = false
 
-    init(vehicle: Vehicle, mode: Mode) {
+    init(vehicle: Vehicle, mode: Mode, session: ChargingSession? = nil, onSaved: (() -> Void)? = nil, onDiscard: (() -> Void)? = nil) {
         self.vehicle = vehicle
         self.mode = mode
+        self.session = session
+        self.onSaved = onSaved
+        self.onDiscard = onDiscard
         let isCharge = mode == .charge
         let previous = (vehicle.fillUps ?? [])
             .filter { ($0.unit == .kwh) == isCharge && $0.volume > 0 }
@@ -46,6 +56,12 @@ struct QuickLogView: View {
         _pricePerUnit = State(initialValue: Self.rounded(previous.first?.pricePerUnit ?? (isCharge ? 0.15 : 3.50), step: 0.01))
         if isCharge, let lastType = previous.first?.chargerType {
             _chargerType = State(initialValue: lastType)
+        }
+        if let session {
+            let estimate = session.estimate()
+            if let kWh = estimate.kWh, kWh > 0 { _volume = State(initialValue: Self.rounded(kWh, step: 0.1)) }
+            if let price = session.pricePerKWh { _pricePerUnit = State(initialValue: Self.rounded(price, step: 0.01)) }
+            if let type = session.chargerType { _chargerType = State(initialValue: type) }
         }
     }
 
@@ -152,6 +168,15 @@ struct QuickLogView: View {
                 .buttonBorderShape(.capsule)
                 .disabled(volume <= 0)
                 .padding(.top, 4)
+
+                if let onDiscard {
+                    Button("Discard", role: .destructive) {
+                        onDiscard()
+                        dismiss()
+                    }
+                    .buttonStyle(.borderless)
+                    .frame(maxWidth: .infinity)
+                }
             }
         }
         .navigationTitle(mode == .charge ? Text("Log Charge") : Text("Log Fuel"))
@@ -161,6 +186,8 @@ struct QuickLogView: View {
         .onDisappear { locationProvider.stop() }
         .onChange(of: locationProvider.location) { _, location in
             guard !stationPickedByHand, let location else { return }
+            // A home charge isn't at a station; don't pin it to the one next door.
+            if mode == .charge && chargerType == .home { return }
             if let match = WatchStations.nearest(to: location, in: WatchStations.candidates(for: vehicle)) {
                 station = .existing(match.objectID)
             }
@@ -247,8 +274,9 @@ struct QuickLogView: View {
         }
 
         let isCharge = mode == .charge
+        let estimate = session?.estimate()
         let fill = FillUp(
-            date: .now,
+            date: session?.startDate ?? .now,
             odometer: enteredOdometer,
             volume: volume,
             pricePerUnit: pricePerUnit,
@@ -257,13 +285,17 @@ struct QuickLogView: View {
             grade: isCharge ? nil : vehicle.defaultFuelGrade,
             vehicle: vehicle,
             location: gasLocation,
-            chargerType: isCharge ? chargerType : nil
+            chargerType: isCharge ? chargerType : nil,
+            startSoC: session?.startSoC,
+            endSoC: estimate?.stateOfCharge.map { ($0 * 10).rounded() / 10 },
+            durationMinutes: estimate?.elapsedMinutes
         )
         context.insert(fill, alongside: vehicle)
 
         do {
             try context.save()
             WKInterfaceDevice.current().play(.success)
+            onSaved?()
             dismiss()
         } catch {
             context.rollback()
@@ -277,7 +309,7 @@ struct QuickLogView: View {
 }
 
 /// The dark rounded row every Quick Log field sits in.
-private struct FormRowStyle: ViewModifier {
+struct FormRowStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.horizontal, 10)
@@ -289,7 +321,7 @@ private struct FormRowStyle: ViewModifier {
 }
 
 /// Home, public Level 2 or DC fast, as a list so each row has room for its icon.
-private struct ChargerTypePicker: View {
+struct ChargerTypePicker: View {
     @Binding var selection: ChargerType
     @Environment(\.dismiss) private var dismiss
 
@@ -317,7 +349,7 @@ private struct ChargerTypePicker: View {
 
 /// A number set with the Digital Crown: tap to focus, turn to change.
 /// VoiceOver users swipe up and down to adjust it.
-private struct CrownNumberField: View {
+struct CrownNumberField: View {
     let title: LocalizedStringKey
     let unitLabel: String
     @Binding var value: Double
