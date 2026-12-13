@@ -97,11 +97,28 @@ struct QuickLogView: View {
                         .padding(.vertical, 6)
                         .background(.quaternary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 } else {
-                    Picker("Charger", selection: $chargerType) {
-                        ForEach(ChargerType.allCases) { type in
-                            Label(type.displayName, systemImage: type.systemImage).tag(type)
+                    NavigationLink {
+                        ChargerTypePicker(selection: $chargerType)
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: chargerType.systemImage)
+                                .foregroundStyle(.tint)
+                                .frame(width: 22)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Charger")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                Text(chargerType.displayName)
+                                    .foregroundStyle(.primary)
+                                    .lineLimit(1)
+                            }
+                            Spacer(minLength: 0)
                         }
+                        .modifier(FormRowStyle())
+                        .accessibilityElement(children: .combine)
                     }
+                    .buttonStyle(.plain)
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -110,7 +127,7 @@ struct QuickLogView: View {
                         Text("Last \(lastOdometer, format: .number.precision(.fractionLength(0)))")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
-                            .padding(.horizontal, 4)
+                            .padding(.horizontal, 10)
                     }
                 }
                 if let entered = enteredOdometer, let lastOdometer, entered < lastOdometer {
@@ -123,7 +140,9 @@ struct QuickLogView: View {
                     StationPickerView(vehicle: vehicle, location: locationProvider.location, choice: pickedStation)
                 } label: {
                     locationRow
+                        .modifier(FormRowStyle())
                 }
+                .buttonStyle(.plain)
 
                 Button(action: save) {
                     Label("Save", systemImage: "checkmark")
@@ -174,8 +193,10 @@ struct QuickLogView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Text(locationSummary)
+                    .foregroundStyle(.primary)
                     .lineLimit(2)
             }
+            Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
     }
@@ -255,6 +276,45 @@ struct QuickLogView: View {
     }
 }
 
+/// The dark rounded row every Quick Log field sits in.
+private struct FormRowStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.quaternary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+}
+
+/// Home, public Level 2 or DC fast, as a list so each row has room for its icon.
+private struct ChargerTypePicker: View {
+    @Binding var selection: ChargerType
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        List(ChargerType.allCases) { type in
+            Button {
+                selection = type
+                dismiss()
+            } label: {
+                HStack {
+                    Label(type.displayName, systemImage: type.systemImage)
+                    Spacer(minLength: 0)
+                    if type == selection {
+                        Image(systemName: "checkmark")
+                            .foregroundStyle(.tint)
+                            .accessibilityHidden(true)
+                    }
+                }
+            }
+            .accessibilityAddTraits(type == selection ? .isSelected : [])
+        }
+        .navigationTitle("Charger")
+    }
+}
+
 /// A number set with the Digital Crown: tap to focus, turn to change.
 /// VoiceOver users swipe up and down to adjust it.
 private struct CrownNumberField: View {
@@ -330,6 +390,17 @@ private struct CrownNumberField: View {
     request.predicate = NSPredicate(format: "name == %@", "Prius Prime 2.0")
     let vehicle = (try? context.fetch(request))?.first ?? Vehicle(name: "Preview")
     return NavigationStack { QuickLogView(vehicle: vehicle, mode: .fuel) }
+        .environment(\.managedObjectContext, context)
+}
+#endif
+
+#if DEBUG
+#Preview("Quick Log – Charge") {
+    let context = WatchDemoData.makeContext()
+    let request = NSFetchRequest<Vehicle>(entityName: "Vehicle")
+    request.predicate = NSPredicate(format: "name == %@", "Prius Prime 2.0")
+    let vehicle = (try? context.fetch(request))?.first ?? Vehicle(name: "Preview")
+    return NavigationStack { QuickLogView(vehicle: vehicle, mode: .charge) }
         .environment(\.managedObjectContext, context)
 }
 #endif
