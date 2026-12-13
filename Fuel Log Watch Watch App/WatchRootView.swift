@@ -28,8 +28,11 @@ struct WatchRootView: View {
         NavigationStack {
             Group {
                 if let vehicle = currentVehicle {
-                    VehicleGlanceView(vehicle: vehicle)
-                        .id(vehicle.objectID)
+                    VehicleGlanceView(
+                        vehicle: vehicle,
+                        onSwitchVehicle: vehicles.count > 1 ? { showsVehiclePicker = true } : nil
+                    )
+                    .id(vehicle.objectID)
                 } else if iCloudStatus == .noAccount {
                     ContentUnavailableView(
                         "iCloud Needed",
@@ -42,18 +45,6 @@ struct WatchRootView: View {
                         systemImage: "car",
                         description: Text("Add a vehicle in Fuel Log on your iPhone. It appears here once iCloud syncs.")
                     )
-                }
-            }
-            .toolbar {
-                if vehicles.count > 1 {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            showsVehiclePicker = true
-                        } label: {
-                            Image(systemName: "car.2.fill")
-                        }
-                        .accessibilityLabel("Switch Vehicle")
-                    }
                 }
             }
             .task {

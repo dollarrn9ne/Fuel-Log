@@ -62,35 +62,40 @@ struct QuickLogView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
                 CrownNumberField(
-                    title: unit == .kwh ? "Energy" : "Amount",
-                    unitLabel: unit.displayName,
+                    title: "Price",
+                    unitLabel: unit == .kwh ? "/kWh" : "",
+                    value: $pricePerUnit,
+                    step: 0.01,
+                    range: 0...50,
+                    fractionDigits: 2,
+                    focusesOnAppear: true
+                )
+
+                CrownNumberField(
+                    title: unit == .kwh ? "Energy" : (unit == .liters ? "Liters" : "Gallons"),
+                    unitLabel: unit == .kwh ? unit.displayName : "",
                     value: $volume,
                     step: 0.1,
                     range: 0...(unit == .kwh ? 200 : 300),
                     fractionDigits: 1
                 )
-                CrownNumberField(
-                    title: unit == .kwh ? "Price per kWh" : "Price per Unit",
-                    unitLabel: vehicle.currencyRaw,
-                    value: $pricePerUnit,
-                    step: 0.01,
-                    range: 0...50,
-                    fractionDigits: 2
-                )
-
                 HStack {
                     Text("Total")
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
                     Spacer()
                     Text(total, format: .currency(code: vehicle.currencyRaw))
-                        .font(.headline)
+                        .font(.title3.weight(.bold))
                         .monospacedDigit()
                 }
                 .accessibilityElement(children: .combine)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, 10)
 
                 if mode == .fuel {
                     Toggle("Full Tank", isOn: $isFullTank)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(.quaternary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 } else {
                     Picker("Charger", selection: $chargerType) {
                         ForEach(ChargerType.allCases) { type in
@@ -125,11 +130,14 @@ struct QuickLogView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
                 .disabled(volume <= 0)
                 .padding(.top, 4)
             }
         }
         .navigationTitle(mode == .charge ? Text("Log Charge") : Text("Log Fuel"))
+        .navigationBarTitleDisplayMode(.inline)
+        .tint(mode == .charge ? .green : .blue)
         .onAppear { locationProvider.locate() }
         .onDisappear { locationProvider.stop() }
         .onChange(of: locationProvider.location) { _, location in
@@ -256,32 +264,43 @@ private struct CrownNumberField: View {
     let step: Double
     let range: ClosedRange<Double>
     let fractionDigits: Int
+    /// Focus this field when the screen opens, so the crown works right away.
+    var focusesOnAppear = false
 
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        HStack(alignment: .firstTextBaseline) {
             Text(title)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(value, format: .number.precision(.fractionLength(fractionDigits)))
-                    .font(.title3.weight(.semibold))
-                    .monospacedDigit()
+            Spacer(minLength: 4)
+            Text(value, format: .number.precision(.fractionLength(fractionDigits)))
+                .font(.title3.weight(.semibold))
+                .monospacedDigit()
+            if !unitLabel.isEmpty {
                 Text(unitLabel)
-                    .font(.footnote)
+                    .font(.caption2)
                     .foregroundStyle(.secondary)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
         .background(.quaternary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(isFocused ? Color.accentColor : .clear, lineWidth: 2)
+                .strokeBorder(isFocused ? Color.green : .clear, lineWidth: 2)
         }
+        .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .focusable()
         .focused($isFocused)
+        // A tap alone doesn't move crown focus on watchOS; do it explicitly.
+        .onTapGesture { isFocused = true }
+        .task {
+            guard focusesOnAppear else { return }
+            try? await Task.sleep(for: .milliseconds(300))
+            isFocused = true
+        }
         .digitalCrownRotation(
             $value,
             from: range.lowerBound,
@@ -303,3 +322,14 @@ private struct CrownNumberField: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("Quick Log") {
+    let context = WatchDemoData.makeContext()
+    let request = NSFetchRequest<Vehicle>(entityName: "Vehicle")
+    request.predicate = NSPredicate(format: "name == %@", "Prius Prime 2.0")
+    let vehicle = (try? context.fetch(request))?.first ?? Vehicle(name: "Preview")
+    return NavigationStack { QuickLogView(vehicle: vehicle, mode: .fuel) }
+        .environment(\.managedObjectContext, context)
+}
+#endif
