@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(ActivityKit)
 import ActivityKit
+#endif
 
 // MARK: - Charging session
 
@@ -115,6 +117,7 @@ public enum ChargingSessionStore {
 
 // MARK: - Live Activity
 
+#if canImport(ActivityKit)
 /// Lock Screen / Dynamic Island activity for a charging session. The session
 /// itself is the static part; the estimates are refreshed by the app.
 public struct ChargingSessionAttributes: ActivityAttributes {
@@ -138,3 +141,4 @@ public struct ChargingSessionAttributes: ActivityAttributes {
     /// the Add Charge form prefilled.
     public static let finishURL = URL(string: "fuellog://finishCharging")!
 }
+#endif

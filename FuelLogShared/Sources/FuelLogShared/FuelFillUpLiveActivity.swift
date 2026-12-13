@@ -1,4 +1,5 @@
 import Foundation
+#if canImport(ActivityKit)
 import ActivityKit
 
 // MARK: - Fuel Fill-Up Live Activity
@@ -33,3 +34,5 @@ public struct FuelFillUpAttributes: ActivityAttributes {
         self.currencyRaw = currencyRaw
     }
 }
+
+#endif
