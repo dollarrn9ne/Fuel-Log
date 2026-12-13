@@ -22,11 +22,18 @@ enum WatchDemoData {
         let context = persistence.viewContext
         let calendar = Calendar.current
 
+        // Two stations around Apple Park; point the simulator at the first with
+        // `xcrun simctl location <udid> set 37.3326,-122.0053` to see a match.
+        let chevron = GasLocation(name: "Chevron Wolfe Rd", latitude: 37.3326, longitude: -122.0053)
+        let costco = GasLocation(name: "Costco Gas", latitude: 37.3498, longitude: -121.9991)
+        context.insert(chevron)
+        context.insert(costco)
+
         let prius = Vehicle(name: "Prius Prime 2.0", make: "Toyota", model: "Prius Prime", fuelType: .plugInHybrid)
         context.insert(prius)
         for (index, odometer) in [41_200.0, 41_560, 41_930, 42_300].enumerated() {
             let date = calendar.date(byAdding: .day, value: -9 * (3 - index) - 1, to: .now) ?? .now
-            _ = FillUp(date: date, odometer: odometer, volume: 7.1, pricePerUnit: 4.59, vehicle: prius)
+            _ = FillUp(date: date, odometer: odometer, volume: 7.1, pricePerUnit: 4.59, vehicle: prius, location: index.isMultiple(of: 2) ? costco : chevron)
         }
 
         let model3 = Vehicle(name: "Model 3", make: "Tesla", model: "Model 3", fuelType: .electric, fuelUnit: .kwh, efficiencyUnit: .miPerKWh)

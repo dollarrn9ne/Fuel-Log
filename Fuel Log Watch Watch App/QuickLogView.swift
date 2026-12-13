@@ -1,0 +1,305 @@
+//
+//  QuickLogView.swift
+//  Fuel Log Watch Watch App
+//
+//  Log a fill-up or a charge from the wrist. Amount and price start from the
+//  last log and are nudged with the Digital Crown; the station is picked up
+//  from GPS when the watch is at one the log already knows.
+//
+
+import SwiftUI
+import CoreData
+import CoreLocation
+import WatchKit
+import FuelLogShared
+
+struct QuickLogView: View {
+    enum Mode {
+        case fuel
+        case charge
+    }
+
+    @ObservedObject var vehicle: Vehicle
+    let mode: Mode
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var volume: Double
+    @State private var pricePerUnit: Double
+    @State private var isFullTank = true
+    @State private var chargerType: ChargerType = .home
+    @State private var odometerText = ""
+    @State private var station: StationChoice = .none
+    /// True once the user picks a station, so a late GPS fix can't override it.
+    @State private var stationPickedByHand = false
+    @State private var locationProvider = WatchLocationProvider()
+    @State private var saveFailed = false
+
+    init(vehicle: Vehicle, mode: Mode) {
+        self.vehicle = vehicle
+        self.mode = mode
+        let isCharge = mode == .charge
+        let previous = (vehicle.fillUps ?? [])
+            .filter { ($0.unit == .kwh) == isCharge && $0.volume > 0 }
+            .sorted { $0.date > $1.date }
+        let usualVolume = isCharge ? nil : vehicle.usualFullTankVolume()
+        _volume = State(initialValue: Self.rounded(usualVolume ?? previous.first?.volume ?? (isCharge ? 30 : 10), step: 0.1))
+        _pricePerUnit = State(initialValue: Self.rounded(previous.first?.pricePerUnit ?? (isCharge ? 0.15 : 3.50), step: 0.01))
+        if isCharge, let lastType = previous.first?.chargerType {
+            _chargerType = State(initialValue: lastType)
+        }
+    }
+
+    private var unit: FuelUnit { mode == .charge ? .kwh : vehicle.fuelUnit }
+    private var total: Double { volume * pricePerUnit }
+    private var lastOdometer: Double? {
+        (vehicle.fillUps ?? []).compactMap(\.odometer).max()
+    }
+    private var enteredOdometer: Double? {
+        Double(odometerText.replacingOccurrences(of: ",", with: ".").filter { !$0.isWhitespace })
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                CrownNumberField(
+                    title: unit == .kwh ? "Energy" : "Amount",
+                    unitLabel: unit.displayName,
+                    value: $volume,
+                    step: 0.1,
+                    range: 0...(unit == .kwh ? 200 : 300),
+                    fractionDigits: 1
+                )
+                CrownNumberField(
+                    title: unit == .kwh ? "Price per kWh" : "Price per Unit",
+                    unitLabel: vehicle.currencyRaw,
+                    value: $pricePerUnit,
+                    step: 0.01,
+                    range: 0...50,
+                    fractionDigits: 2
+                )
+
+                HStack {
+                    Text("Total")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Text(total, format: .currency(code: vehicle.currencyRaw))
+                        .font(.headline)
+                        .monospacedDigit()
+                }
+                .accessibilityElement(children: .combine)
+                .padding(.horizontal, 4)
+
+                if mode == .fuel {
+                    Toggle("Full Tank", isOn: $isFullTank)
+                } else {
+                    Picker("Charger", selection: $chargerType) {
+                        ForEach(ChargerType.allCases) { type in
+                            Label(type.displayName, systemImage: type.systemImage).tag(type)
+                        }
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    TextField("Odometer", text: $odometerText)
+                    if let lastOdometer {
+                        Text("Last \(lastOdometer, format: .number.precision(.fractionLength(0)))")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 4)
+                    }
+                }
+                if let entered = enteredOdometer, let lastOdometer, entered < lastOdometer {
+                    Text("That's lower than the last reading.")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
+                }
+
+                NavigationLink {
+                    StationPickerView(vehicle: vehicle, location: locationProvider.location, choice: pickedStation)
+                } label: {
+                    locationRow
+                }
+
+                Button(action: save) {
+                    Label("Save", systemImage: "checkmark")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(volume <= 0)
+                .padding(.top, 4)
+            }
+        }
+        .navigationTitle(mode == .charge ? Text("Log Charge") : Text("Log Fuel"))
+        .onAppear { locationProvider.locate() }
+        .onDisappear { locationProvider.stop() }
+        .onChange(of: locationProvider.location) { _, location in
+            guard !stationPickedByHand, let location else { return }
+            if let match = WatchStations.nearest(to: location, in: WatchStations.candidates(for: vehicle)) {
+                station = .existing(match.objectID)
+            }
+        }
+        .alert("Couldn't Save", isPresented: $saveFailed) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Try again, or log it on your iPhone.")
+        }
+    }
+
+    /// Binds the picker to `station` and remembers that the user chose.
+    private var pickedStation: Binding<StationChoice> {
+        Binding {
+            station
+        } set: { newValue in
+            station = newValue
+            stationPickedByHand = true
+        }
+    }
+
+    @ViewBuilder
+    private var locationRow: some View {
+        HStack(spacing: 6) {
+            Image(systemName: locationIcon)
+                .foregroundStyle(.tint)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Location")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text(locationSummary)
+                    .lineLimit(2)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var locationIcon: String {
+        switch station {
+        case .existing: return "mappin.circle.fill"
+        case .new: return "mappin.and.ellipse"
+        case .none: return locationProvider.state == .locating ? "location" : "location.slash"
+        }
+    }
+
+    private var locationSummary: String {
+        switch station {
+        case .existing(let id):
+            let name = (try? vehicle.managedObjectContext?.existingObject(with: id) as? GasLocation)?.name ?? ""
+            return name.isEmpty ? String(localized: "Unnamed Stop") : name
+        case .new(let name, _, _):
+            return name.isEmpty ? String(localized: "New Stop") : name
+        case .none:
+            switch locationProvider.state {
+            case .idle, .locating: return String(localized: "Finding you…")
+            case .located: return String(localized: "Choose a station")
+            case .unavailable: return String(localized: "None")
+            }
+        }
+    }
+
+    // MARK: - Saving
+
+    private func save() {
+        guard let context = vehicle.managedObjectContext else { saveFailed = true; return }
+        let gasLocation: GasLocation?
+        switch station {
+        case .none:
+            gasLocation = nil
+        case .existing(let id):
+            gasLocation = try? context.existingObject(with: id) as? GasLocation
+        case .new(let name, let latitude, let longitude):
+            // Reuse a station saved since the picker opened, as the iPhone does.
+            if let match = GasLocation.matching(name: name, latitude: latitude, longitude: longitude, in: WatchStations.candidates(for: vehicle)) {
+                gasLocation = match
+            } else {
+                let created = GasLocation(name: name, latitude: latitude, longitude: longitude)
+                context.insert(created, alongside: vehicle)
+                gasLocation = created
+            }
+        }
+
+        let isCharge = mode == .charge
+        let fill = FillUp(
+            date: .now,
+            odometer: enteredOdometer,
+            volume: volume,
+            pricePerUnit: pricePerUnit,
+            isFullTank: isCharge ? true : isFullTank,
+            unit: unit,
+            grade: isCharge ? nil : vehicle.defaultFuelGrade,
+            vehicle: vehicle,
+            location: gasLocation,
+            chargerType: isCharge ? chargerType : nil
+        )
+        context.insert(fill, alongside: vehicle)
+
+        do {
+            try context.save()
+            WKInterfaceDevice.current().play(.success)
+            dismiss()
+        } catch {
+            context.rollback()
+            saveFailed = true
+        }
+    }
+
+    private static func rounded(_ value: Double, step: Double) -> Double {
+        (value / step).rounded() * step
+    }
+}
+
+/// A number set with the Digital Crown: tap to focus, turn to change.
+/// VoiceOver users swipe up and down to adjust it.
+private struct CrownNumberField: View {
+    let title: LocalizedStringKey
+    let unitLabel: String
+    @Binding var value: Double
+    let step: Double
+    let range: ClosedRange<Double>
+    let fractionDigits: Int
+
+    @FocusState private var isFocused: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(value, format: .number.precision(.fractionLength(fractionDigits)))
+                    .font(.title3.weight(.semibold))
+                    .monospacedDigit()
+                Text(unitLabel)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(8)
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(isFocused ? Color.accentColor : .clear, lineWidth: 2)
+        }
+        .focusable()
+        .focused($isFocused)
+        .digitalCrownRotation(
+            $value,
+            from: range.lowerBound,
+            through: range.upperBound,
+            by: step,
+            sensitivity: .low,
+            isContinuous: false,
+            isHapticFeedbackEnabled: true
+        )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityValue(Text("\(value, format: .number.precision(.fractionLength(fractionDigits))) \(unitLabel)"))
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: value = min(range.upperBound, value + step)
+            case .decrement: value = max(range.lowerBound, value - step)
+            @unknown default: break
+            }
+        }
+    }
+}

@@ -990,6 +990,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Fuel-Log-Watch-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Fuel Log";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Fuel Log uses your location to recognize the station you're at when you log fuel or a charge.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "Motosung.Fuel-Log";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1025,6 +1026,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Fuel-Log-Watch-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Fuel Log";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Fuel Log uses your location to recognize the station you're at when you log fuel or a charge.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "Motosung.Fuel-Log";
 				LD_RUNPATH_SEARCH_PATHS = (

@@ -29,6 +29,7 @@ struct VehicleGlanceView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 economy
+                logButtons
                 if let last = fillUps.first {
                     lastFillUp(last)
                 }
@@ -64,6 +65,29 @@ struct VehicleGlanceView: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// Fuel for combustion cars, Charge for EVs, both for plug-in hybrids.
+    private var logButtons: some View {
+        HStack(spacing: 6) {
+            if vehicle.fuelType != .electric {
+                NavigationLink {
+                    QuickLogView(vehicle: vehicle, mode: .fuel)
+                } label: {
+                    Label("Fuel", systemImage: "fuelpump.fill")
+                }
+                .accessibilityLabel("Log Fuel")
+            }
+            if vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
+                NavigationLink {
+                    QuickLogView(vehicle: vehicle, mode: .charge)
+                } label: {
+                    Label("Charge", systemImage: "bolt.fill")
+                }
+                .accessibilityLabel("Log Charge")
+            }
+        }
+        .buttonStyle(.borderedProminent)
     }
 
     private func lastFillUp(_ fill: FillUp) -> some View {
