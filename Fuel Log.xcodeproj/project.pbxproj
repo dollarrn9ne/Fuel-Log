@@ -14,6 +14,10 @@
 		77A1D00000000000000000AC /* Fuel Log Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77A1D00000000000000000A4 /* Fuel Log Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		77CECC4730CE2B8800729F4D /* Fuel Log Watch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 77CECC4630CE2B8800729F4D /* Fuel Log Watch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		77CECCA030CE2B8800729F4D /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77CECCA130CE2B8800729F4D /* FuelLogShared */; };
+		77CECF6330CE360800729F4D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 77FBACFE2F705C6200B2CD00 /* WidgetKit.framework */; };
+		77CECF6430CE360800729F4D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 77FBAD002F705C6200B2CD00 /* SwiftUI.framework */; };
+		77CECF6F30CE360900729F4D /* Fuel Log Watch WidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77CECF6230CE360800729F4D /* Fuel Log Watch WidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		77CECFA030CE360800729F4D /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77CECFA130CE360800729F4D /* FuelLogShared */; };
 		77F30CA030C4F3E800ED72F1 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77F30CA130C4F3E800ED72F1 /* FuelLogShared */; };
 /* End PBXBuildFile section */
 
@@ -46,6 +50,13 @@
 			remoteGlobalIDString = 77CECC4530CE2B8800729F4D;
 			remoteInfo = "Fuel Log Watch Watch App";
 		};
+		77CECF6D30CE360900729F4D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 773D398A2F630BD30016115D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 77CECF6130CE360800729F4D;
+			remoteInfo = "Fuel Log Watch WidgetsExtension";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -71,6 +82,17 @@
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		77CECF7430CE360900729F4D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				77CECF6F30CE360900729F4D /* Fuel Log Watch WidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		77FBAD132F705C6300B2CD00 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -91,6 +113,7 @@
 		77CC00013015000000649401 /* FuelLogAppClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FuelLogAppClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		77CECC4630CE2B8800729F4D /* Fuel Log Watch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Fuel Log Watch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		77CECE8F30CE2D6600729F4D /* Fuel-Log-Watch-Watch-App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Fuel-Log-Watch-Watch-App-Info.plist"; sourceTree = "<group>"; };
+		77CECF6230CE360800729F4D /* Fuel Log Watch WidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Fuel Log Watch WidgetsExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		77F30C9030C4F3E800ED72F0 /* Fuel LogTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Fuel LogTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		77FBACFE2F705C6200B2CD00 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		77FBAD002F705C6200B2CD00 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -129,6 +152,13 @@
 			);
 			target = 77CC00023015000000649401 /* FuelLogAppClip */;
 		};
+		77CECF7330CE360900729F4D /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 77CECF6130CE360800729F4D /* Fuel Log Watch WidgetsExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -137,6 +167,7 @@
 		77B556382F86D3A400649401 /* Fuel LogUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Fuel LogUITests"; sourceTree = "<group>"; };
 		77CC00093015000000649401 /* FuelLogAppClip */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (77CC00133015000000649401 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FuelLogAppClip; sourceTree = "<group>"; };
 		77CECC4A30CE2B8800729F4D /* Fuel Log Watch Watch App */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Fuel Log Watch Watch App"; sourceTree = "<group>"; };
+		77CECF6530CE360800729F4D /* Fuel Log Watch Widgets */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (77CECF7330CE360900729F4D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Fuel Log Watch Widgets"; sourceTree = "<group>"; };
 		77F30C9130C4F3E800ED72F0 /* Fuel LogTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Fuel LogTests"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -180,6 +211,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		77CECF5F30CE360800729F4D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77CECF6430CE360800729F4D /* SwiftUI.framework in Frameworks */,
+				77CECF6330CE360800729F4D /* WidgetKit.framework in Frameworks */,
+				77CECFA030CE360800729F4D /* FuelLogShared in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		77F30C8D30C4F3E800ED72F0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -201,6 +242,7 @@
 				77B556382F86D3A400649401 /* Fuel LogUITests */,
 				77F30C9130C4F3E800ED72F0 /* Fuel LogTests */,
 				77CECC4A30CE2B8800729F4D /* Fuel Log Watch Watch App */,
+				77CECF6530CE360800729F4D /* Fuel Log Watch Widgets */,
 				77FBACFD2F705C6200B2CD00 /* Frameworks */,
 				773D39932F630BD30016115D /* Products */,
 			);
@@ -215,6 +257,7 @@
 				77B556372F86D3A400649401 /* Fuel LogUITests.xctest */,
 				77F30C9030C4F3E800ED72F0 /* Fuel LogTests.xctest */,
 				77CECC4630CE2B8800729F4D /* Fuel Log Watch Watch App.app */,
+				77CECF6230CE360800729F4D /* Fuel Log Watch WidgetsExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -336,10 +379,12 @@
 				77CECC4230CE2B8800729F4D /* Sources */,
 				77CECC4330CE2B8800729F4D /* Frameworks */,
 				77CECC4430CE2B8800729F4D /* Resources */,
+				77CECF7430CE360900729F4D /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				77CECF6E30CE360900729F4D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				77CECC4A30CE2B8800729F4D /* Fuel Log Watch Watch App */,
@@ -351,6 +396,29 @@
 			productName = "Fuel Log Watch Watch App";
 			productReference = 77CECC4630CE2B8800729F4D /* Fuel Log Watch Watch App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		77CECF6130CE360800729F4D /* Fuel Log Watch WidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 77CECF7030CE360900729F4D /* Build configuration list for PBXNativeTarget "Fuel Log Watch WidgetsExtension" */;
+			buildPhases = (
+				77CECF5E30CE360800729F4D /* Sources */,
+				77CECF5F30CE360800729F4D /* Frameworks */,
+				77CECF6030CE360800729F4D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				77CECF6530CE360800729F4D /* Fuel Log Watch Widgets */,
+			);
+			name = "Fuel Log Watch WidgetsExtension";
+			packageProductDependencies = (
+				77CECFA130CE360800729F4D /* FuelLogShared */,
+			);
+			productName = "Fuel Log Watch WidgetsExtension";
+			productReference = 77CECF6230CE360800729F4D /* Fuel Log Watch WidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		77F30C8F30C4F3E800ED72F0 /* Fuel LogTests */ = {
 			isa = PBXNativeTarget;
@@ -402,6 +470,9 @@
 					77CECC4530CE2B8800729F4D = {
 						CreatedOnToolsVersion = 27.2;
 					};
+					77CECF6130CE360800729F4D = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					77F30C8F30C4F3E800ED72F0 = {
 						CreatedOnToolsVersion = 27.2;
 					};
@@ -440,6 +511,7 @@
 				77B556362F86D3A400649401 /* Fuel LogUITests */,
 				77F30C8F30C4F3E800ED72F0 /* Fuel LogTests */,
 				77CECC4530CE2B8800729F4D /* Fuel Log Watch Watch App */,
+				77CECF6130CE360800729F4D /* Fuel Log Watch WidgetsExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -474,6 +546,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		77CECC4430CE2B8800729F4D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		77CECF6030CE360800729F4D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -525,6 +604,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		77CECF5E30CE360800729F4D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		77F30C8C30C4F3E800ED72F0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -554,6 +640,11 @@
 			isa = PBXTargetDependency;
 			target = 77CECC4530CE2B8800729F4D /* Fuel Log Watch Watch App */;
 			targetProxy = 77CECC4830CE2B8800729F4D /* PBXContainerItemProxy */;
+		};
+		77CECF6E30CE360900729F4D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 77CECF6130CE360800729F4D /* Fuel Log Watch WidgetsExtension */;
+			targetProxy = 77CECF6D30CE360900729F4D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1049,6 +1140,74 @@
 			};
 			name = Release;
 		};
+		77CECF7130CE360900729F4D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = "Fuel Log Watch Widgets/Fuel Log Watch Widgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6LB8V99SS9;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Fuel Log Watch Widgets/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Fuel Log";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Motosung.Fuel-Log.watchkitapp.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Debug;
+		};
+		77CECF7230CE360900729F4D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = "Fuel Log Watch Widgets/Fuel Log Watch Widgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6LB8V99SS9;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Fuel Log Watch Widgets/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Fuel Log";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Motosung.Fuel-Log.watchkitapp.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Release;
+		};
 		77F30C9530C4F3E800ED72F0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1158,6 +1317,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		77CECF7030CE360900729F4D /* Build configuration list for PBXNativeTarget "Fuel Log Watch WidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77CECF7130CE360900729F4D /* Debug */,
+				77CECF7230CE360900729F4D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		77F30C9430C4F3E800ED72F0 /* Build configuration list for PBXNativeTarget "Fuel LogTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1193,6 +1361,11 @@
 			productName = FuelLogShared;
 		};
 		77CECCA130CE2B8800729F4D /* FuelLogShared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 770A3EC4301434EB009C9ABC /* XCLocalSwiftPackageReference "FuelLogShared" */;
+			productName = FuelLogShared;
+		};
+		77CECFA130CE360800729F4D /* FuelLogShared */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 770A3EC4301434EB009C9ABC /* XCLocalSwiftPackageReference "FuelLogShared" */;
 			productName = FuelLogShared;

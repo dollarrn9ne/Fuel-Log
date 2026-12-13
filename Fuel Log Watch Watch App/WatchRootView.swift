@@ -16,7 +16,8 @@ struct WatchRootView: View {
         predicate: NSPredicate(format: "isArchived == NO")
     ) private var vehicles: FetchedResults<Vehicle>
 
-    @AppStorage("watchSelectedVehicleID") private var selectedVehicleID = ""
+    @AppStorage(ComplicationSnapshotWriter.selectedVehicleKey) private var selectedVehicleID = ""
+    @Environment(\.managedObjectContext) private var context
     @State private var showsVehiclePicker = false
     @State private var iCloudStatus: CKAccountStatus?
 
@@ -46,6 +47,18 @@ struct WatchRootView: View {
                         description: Text("Add a vehicle in Fuel Log on your iPhone. It appears here once iCloud syncs.")
                     )
                 }
+            }
+            .task {
+                // Refresh the complications now and whenever the store saves,
+                // locally or from an iCloud import.
+                ComplicationSnapshotWriter.update(from: context)
+                for await _ in NotificationCenter.default.notifications(named: .NSManagedObjectContextDidSave) {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    ComplicationSnapshotWriter.update(from: context)
+                }
+            }
+            .onChange(of: selectedVehicleID) {
+                ComplicationSnapshotWriter.update(from: context)
             }
             .task {
                 iCloudStatus = try? await CKContainer(identifier: SharedLogging.cloudKitContainerIdentifier).accountStatus()

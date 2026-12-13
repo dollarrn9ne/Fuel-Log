@@ -10,6 +10,7 @@
 import Foundation
 import Observation
 import UserNotifications
+import WidgetKit
 import FuelLogShared
 
 @MainActor
@@ -44,6 +45,7 @@ final class WatchChargingStore {
         ChargingSessionStore.saveActive(session)
         active = session
         scheduleFullNotification(for: session)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Ends the session and keeps it for logging.
@@ -56,6 +58,7 @@ final class WatchChargingStore {
         active = nil
         ChargingSessionStore.savePending(session)
         pending = session
+        WidgetCenter.shared.reloadAllTimelines()
         return session
     }
 
@@ -64,6 +67,7 @@ final class WatchChargingStore {
         if let active { cancelNotification(for: active) }
         ChargingSessionStore.clearActive()
         active = nil
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// The finished session was logged or discarded.
