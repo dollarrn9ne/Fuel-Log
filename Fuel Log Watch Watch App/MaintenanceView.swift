@@ -212,7 +212,7 @@ private struct LogServiceView: View {
                 .padding(.top, 4)
             }
         }
-        .navigationTitle("Log Service")
+        .navigationTitle("Service")  // "Log Service" clips in the 40 mm title bar once translated.
         .navigationBarTitleDisplayMode(.inline)
         .alert("Couldn't Save", isPresented: $saveFailed) {
             Button("OK", role: .cancel) {}

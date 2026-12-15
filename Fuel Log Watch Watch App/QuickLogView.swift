@@ -179,7 +179,8 @@ struct QuickLogView: View {
                 }
             }
         }
-        .navigationTitle(mode == .charge ? Text("Log Charge") : Text("Log Fuel"))
+        // Short titles: "Log Fuel" and friends clip in the 40 mm title bar once translated.
+        .navigationTitle(mode == .charge ? Text("Charge") : Text("Fuel"))
         .navigationBarTitleDisplayMode(.inline)
         .tint(mode == .charge ? .green : .blue)
         .onAppear { locationProvider.locate() }

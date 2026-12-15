@@ -368,7 +368,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Aktueller Ladestand"
+            "value" : "Ladestand"
           }
         },
         "es" : {
@@ -380,7 +380,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Batterie actuelle"
+            "value" : "Batterie"
           }
         },
         "pt-BR" : {
@@ -404,7 +404,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Акумулятор зараз"
+            "value" : "Заряд зараз"
           }
         }
       }
@@ -1428,7 +1428,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Standort suchen …"
+            "value" : "Ortung …"
           }
         },
         "es" : {
@@ -1446,13 +1446,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Localizando você…"
+            "value" : "Localizando…"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Определяем место…"
+            "value" : "Поиск места…"
           }
         },
         "sw" : {
@@ -1464,7 +1464,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Визначаємо місцезнаходження…"
+            "value" : "Геолокація…"
           }
         }
       }
@@ -1560,25 +1560,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kraftstoff"
+            "value" : "Tanken"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Combustible"
+            "value" : "Repostar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Carburant"
+            "value" : "Plein"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Combustível"
+            "value" : "Abastecer"
           }
         },
         "ru" : {
