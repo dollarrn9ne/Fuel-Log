@@ -408,7 +408,7 @@ struct LogFillUpToolIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        var intent = LogFuelIntent()
+        let intent = LogFuelIntent()
         intent.vehicle = vehicle
         intent.volume = fillUp.volume
         intent.pricePerUnit = fillUp.pricePerUnit
@@ -442,7 +442,7 @@ struct LogChargeToolIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        var intent = LogChargeIntent()
+        let intent = LogChargeIntent()
         intent.vehicle = vehicle
         intent.energy = charge.energy
         intent.pricePerKWh = charge.pricePerKWh
@@ -480,7 +480,7 @@ struct LogServiceToolIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        var intent = LogServiceIntent()
+        let intent = LogServiceIntent()
         intent.vehicle = vehicle
         intent.type = service.serviceType
         intent.cost = service.cost
@@ -534,7 +534,7 @@ struct ChargingSessionToolIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        var intent = ChargingSessionIntent()
+        let intent = ChargingSessionIntent()
         intent.action = action
         intent.vehicle = vehicle
         intent.chargerType = charger.chargerType
