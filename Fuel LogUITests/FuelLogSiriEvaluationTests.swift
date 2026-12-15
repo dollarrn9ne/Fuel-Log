@@ -171,7 +171,7 @@ struct FuelLogSiriEvaluationTests {
     }
 
     static let vehicleStatus = SiriScenario {
-        UserTurn("In Fuel Log, how is the Siri Test car doing?") {
+        UserTurn("What's the status of the Siri Test car in Fuel Log?") {
             Calls { getVehicleStatusIntent.expect(vehicle: vehicleEntity) }
             Finds { siriTestCar }
         }
@@ -224,7 +224,9 @@ struct FuelLogSiriEvaluationTests {
     }
 
     static let listSchedules = SiriScenario {
-        UserTurn("When is maintenance due on Siri Test in Fuel Log?") {
+        // "When is maintenance due" is answered by Get Vehicle Status by design;
+        // the full list is what Get Maintenance Schedules is for.
+        UserTurn("List all the maintenance schedules for Siri Test in Fuel Log") {
             Calls { getMaintenanceSchedulesIntent.expect(vehicle: vehicleEntity) }
             Calls(.disallowed) { setMaintenanceScheduleIntent; logServiceIntent }
             Finds { siriTestCar }

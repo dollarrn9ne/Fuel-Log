@@ -530,7 +530,7 @@ struct GetLastFillUpIntent: AppIntent {
 
 struct GetVehicleStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Vehicle Status"
-    static let description = IntentDescription("Gives a vehicle's latest odometer reading, its average economy and its next maintenance, including whether any service is due now.", searchKeywords: ["odometer", "mileage", "service due", "oil change due", "maintenance"])
+    static let description = IntentDescription("Gives a vehicle's latest odometer reading, its average economy and its next maintenance, including whether any service is due now.", searchKeywords: ["odometer", "mileage", "service due", "oil change due", "maintenance", "how is my car", "how's my car doing", "check up"])
 
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
