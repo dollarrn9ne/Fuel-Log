@@ -173,7 +173,7 @@ enum FuelLogIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
 // MARK: - Shared helpers
 
 @MainActor
-private func openContext() throws -> NSManagedObjectContext {
+func openContext() throws -> NSManagedObjectContext {
     try FuelLogContainer.viewContext()
 }
 
@@ -181,7 +181,7 @@ private func openContext() throws -> NSManagedObjectContext {
 /// the dashboard, else the first in the garage. `preferPlugIn` steers a
 /// charge logged with no vehicle named to something that can actually charge.
 @MainActor
-private func resolveVehicle(_ entity: VehicleEntity?, in context: NSManagedObjectContext, preferPlugIn: Bool = false) throws -> Vehicle {
+func resolveVehicle(_ entity: VehicleEntity?, in context: NSManagedObjectContext, preferPlugIn: Bool = false) throws -> Vehicle {
     let unarchived = try context.fetch(Vehicle.self).filter { !$0.isArchived }
     if let id = entity?.id, let match = unarchived.first(where: { $0.id == id }) { return match }
     let selectedID = UUID(uuidString: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
@@ -215,7 +215,7 @@ private func resolveLocation(named name: String?, for vehicle: Vehicle, in conte
 /// Save, then the same follow-ups the in-app forms run: smart reminders and
 /// the widget snapshot (logging from Siri must not leave widgets stale).
 @MainActor
-private func finishLogging(for vehicle: Vehicle, in context: NSManagedObjectContext) throws {
+func finishLogging(for vehicle: Vehicle, in context: NSManagedObjectContext) throws {
     try context.save()
     if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
         SmartRemindersManager.shared.updateReminders(for: vehicle)
