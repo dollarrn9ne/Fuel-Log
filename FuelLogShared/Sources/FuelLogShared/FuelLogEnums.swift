@@ -305,9 +305,9 @@ public enum ServiceType: String, Codable, CaseIterable, Identifiable, Sendable {
 extension ChargerType: AppEnum {
     public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Charger Type"
     public static let caseDisplayRepresentations: [ChargerType: DisplayRepresentation] = [
-        .home: "Home",
-        .publicLevel2: "Public Level 2",
-        .dcFast: "DC Fast"
+        .home: DisplayRepresentation(title: "Home", subtitle: "Charging at home, on your own charger or outlet", synonyms: ["home charger", "garage", "wall box"]),
+        .publicLevel2: DisplayRepresentation(title: "Public Charger", subtitle: "A public Level 2 charger, such as at work, a store or a parking garage", synonyms: ["Level 2", "public Level 2", "destination charger"]),
+        .dcFast: DisplayRepresentation(title: "DC Fast Charger", subtitle: "A DC fast charger, such as a Supercharger or on a highway", synonyms: ["DC fast", "fast charger", "supercharger", "rapid charger"])
     ]
 }
 #endif

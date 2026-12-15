@@ -227,7 +227,7 @@ private func finishLogging(for vehicle: Vehicle, in context: NSManagedObjectCont
 
 struct LogFuelIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Fuel"
-    static let description = IntentDescription("Log a fuel fill-up for one of your vehicles.")
+    static let description = IntentDescription("Logs a fuel fill-up (gas or diesel) for one of your vehicles: the volume, the price per gallon or liter, and optionally the odometer and station. For an EV charge that already happened, use Log Charge instead.", searchKeywords: ["gas", "petrol", "diesel", "fill up", "refuel", "pump"])
 
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
@@ -235,13 +235,13 @@ struct LogFuelIntent: AppIntent {
     @Parameter(title: "Volume", description: "Amount of fuel added, in the vehicle's unit (gallons or liters).")
     var volume: Double
 
-    @Parameter(title: "Price per Unit", description: "Price paid per gallon or liter.")
+    @Parameter(title: "Price per Unit", description: "Price paid per gallon or liter, in the vehicle's currency, such as 3.49.")
     var pricePerUnit: Double
 
     @Parameter(title: "Odometer", description: "Odometer reading at the time, in the vehicle's distance unit.")
     var odometer: Double?
 
-    @Parameter(title: "Location", description: "Station or place name.")
+    @Parameter(title: "Location", description: "Name of the station or place, such as Costco or Shell on Main Street. A saved station with the same name is reused.")
     var location: String?
 
     @Parameter(title: "Date", description: "When it happened. Leave empty for right now.")
@@ -286,7 +286,7 @@ struct LogFuelIntent: AppIntent {
 
 struct LogChargeIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Charge"
-    static let description = IntentDescription("Log an EV charging session for one of your plug-in vehicles.")
+    static let description = IntentDescription("Logs a finished EV charging session for a plug-in vehicle: the energy in kWh, the price per kWh, and optionally the charger, battery levels and duration. To start or stop timing a session that is happening now, use Charging Session instead.", searchKeywords: ["EV", "electric", "plug in", "kWh", "charger", "supercharger"])
 
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
@@ -312,10 +312,10 @@ struct LogChargeIntent: AppIntent {
     @Parameter(title: "Duration (minutes)", description: "How long the charging session lasted, in minutes.")
     var durationMinutes: Int?
 
-    @Parameter(title: "Session Fee", description: "Flat fee charged for the session on top of the energy.")
+    @Parameter(title: "Session Fee", description: "Flat fee charged for the session on top of the energy, in the vehicle's currency.")
     var sessionFee: Double?
 
-    @Parameter(title: "Location", description: "Station or place name.")
+    @Parameter(title: "Location", description: "Name of the station or place, such as Costco or Shell on Main Street. A saved station with the same name is reused.")
     var location: String?
 
     @Parameter(title: "Date", description: "When it happened. Leave empty for right now.")
@@ -366,7 +366,7 @@ struct LogChargeIntent: AppIntent {
 
 struct LogServiceIntent: AppIntent {
     static let title: LocalizedStringResource = "Log Service"
-    static let description = IntentDescription("Log maintenance or a service visit for one of your vehicles.")
+    static let description = IntentDescription("Logs maintenance or a service visit for one of your vehicles, such as an oil change, tire rotation or repair, with its cost and odometer reading.", searchKeywords: ["oil change", "maintenance", "repair", "mechanic", "tires", "brakes"])
 
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
@@ -374,13 +374,13 @@ struct LogServiceIntent: AppIntent {
     @Parameter(title: "Service Type", description: "The kind of service or maintenance performed.")
     var type: ServiceType
 
-    @Parameter(title: "Cost", description: "What the service cost.")
+    @Parameter(title: "Cost", description: "What the service cost in total, in the vehicle's currency.")
     var cost: Double
 
     @Parameter(title: "Odometer", description: "Odometer reading at the time, in the vehicle's distance unit.")
     var odometer: Double
 
-    @Parameter(title: "Location", description: "Station or place name.")
+    @Parameter(title: "Location", description: "Name of the station or place, such as Costco or Shell on Main Street. A saved station with the same name is reused.")
     var location: String?
 
     @Parameter(title: "Date", description: "When it happened. Leave empty for right now.")
@@ -423,7 +423,7 @@ struct LogServiceIntent: AppIntent {
 
 struct GetFuelSpendIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Fuel Spend"
-    static let description = IntentDescription("Tells you how much you spent on fuel and charging over a period.")
+    static let description = IntentDescription("Totals what was spent on fuel and charging for a vehicle over a period, such as this month or this year, with the number of fill-ups and the volume.", searchKeywords: ["cost", "money", "expenses", "budget", "spent"])
 
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
@@ -468,7 +468,7 @@ struct GetFuelSpendIntent: AppIntent {
 
 struct GetFuelEconomyIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Fuel Economy"
-    static let description = IntentDescription("Tells you a vehicle's average fuel economy from its full-tank fill-ups.")
+    static let description = IntentDescription("Gives a vehicle's average fuel economy (such as MPG, L/100 km or mi/kWh) measured from its full-tank fill-ups.", searchKeywords: ["MPG", "mileage", "efficiency", "consumption", "L/100km"])
 
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
@@ -492,7 +492,7 @@ struct GetFuelEconomyIntent: AppIntent {
 
 struct GetLastFillUpIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Last Fill-Up"
-    static let description = IntentDescription("Tells you when, where and how much you last filled up or charged.")
+    static let description = IntentDescription("Gives the most recent fill-up or charge for a vehicle: when it was, the station, the amount and the cost.", searchKeywords: ["last time", "refuel", "recent", "latest"])
 
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
@@ -530,7 +530,7 @@ struct GetLastFillUpIntent: AppIntent {
 
 struct GetVehicleStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Vehicle Status"
-    static let description = IntentDescription("Reads out a vehicle's odometer, average economy and whether maintenance is due.")
+    static let description = IntentDescription("Gives a vehicle's latest odometer reading, its average economy and its next maintenance, including whether any service is due now.", searchKeywords: ["odometer", "mileage", "service due", "oil change due", "maintenance"])
 
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
@@ -563,7 +563,7 @@ struct GetVehicleStatusIntent: AppIntent {
 
 struct OpenVehicleIntent: OpenIntent {
     static let title: LocalizedStringResource = "Open Vehicle"
-    static let description = IntentDescription("Opens Fuel Log to one of your vehicles.")
+    static let description = IntentDescription("Opens Fuel Log and shows one of your vehicles on the dashboard.")
 
     @Parameter(title: "Vehicle", description: "The vehicle to show.")
     var target: VehicleEntity
@@ -580,9 +580,9 @@ struct OpenVehicleIntent: OpenIntent {
 
 struct AskFuelLogIntent: AppIntent {
     static let title: LocalizedStringResource = "Ask Fuel Log"
-    static let description = IntentDescription("Ask a question about your fuel, charging, service history or vehicles. Answered on-device by Foundation Intelligence from your own log.")
+    static let description = IntentDescription("Answers an open question about your logged fuel, charging, service history or vehicles, such as the cheapest station or the longest gap between fill-ups. Answered on-device from your own log. For spend, economy, the last fill-up or vehicle status, the dedicated Fuel Log tools are more precise.", searchKeywords: ["question", "history", "cheapest", "compare", "trend"])
 
-    @Parameter(title: "Question", description: "The question, in plain language.", requestValueDialog: "What would you like to know?")
+    @Parameter(title: "Question", description: "The person's question, in plain language, such as \"Which station is cheapest?\"", requestValueDialog: "What would you like to know?")
     var question: String
 
     static var parameterSummary: some ParameterSummary {
@@ -648,8 +648,8 @@ enum ChargingAction: String, AppEnum {
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Charging Action"
     static let caseDisplayRepresentations: [ChargingAction: DisplayRepresentation] = [
-        .start: "Start",
-        .stop: "Stop"
+        .start: DisplayRepresentation(title: "Start", subtitle: "Begin timing a new charging session"),
+        .stop: DisplayRepresentation(title: "Stop", subtitle: "End the running session and open it ready to log")
     ]
 }
 
@@ -716,6 +716,24 @@ struct ChargingSessionIntent: AppIntent {
         }
     }
 }
+
+// MARK: - Siri tools (Siri AI, iOS 27.3)
+
+// Every intent above is a tool Siri's model can call mid-conversation. Once an
+// app has any tool, its App Shortcuts phrases stop reaching Siri (they still
+// work in Spotlight and the Action button), so every shortcut's job must be
+// covered here. Conformances are gated so the intents keep shipping unchanged
+// on earlier releases.
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension LogFuelIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension LogChargeIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension LogServiceIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension GetFuelSpendIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension GetFuelEconomyIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension GetLastFillUpIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension GetVehicleStatusIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension OpenVehicleIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension AskFuelLogIntent: ToolIntent {}
+@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension ChargingSessionIntent: ToolIntent {}
 
 // MARK: - App Shortcuts
 
