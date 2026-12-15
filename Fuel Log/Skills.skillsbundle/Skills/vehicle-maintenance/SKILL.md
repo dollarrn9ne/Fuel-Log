@@ -7,7 +7,7 @@ description: Handle car maintenance in Fuel Log. Use when the user says they had
 
 There are three kinds of request.
 
-A service was done ("I got an oil change today at 48,200 miles"): use the Log Service tool. Logging the service restarts the matching maintenance schedule, so don't also change the schedule. The tool needs the cost and the odometer reading; if the user didn't say them, ask. A free service has a cost of 0.
+A service was done ("I got an oil change today at 48,200 miles"): use the Log Service Visit tool. Logging the service restarts the matching maintenance schedule, so don't also change the schedule. The tool needs the cost and the odometer reading; if the user didn't say them, ask. A free service has a cost of 0.
 
 A question about what's due ("when's my next oil change?", "is anything due?"): for the single most urgent item, the Get Vehicle Status tool is enough. For a specific service or a full list, use the Get Maintenance Schedules tool and answer from the schedule that matches.
 

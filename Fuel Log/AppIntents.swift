@@ -719,21 +719,20 @@ struct ChargingSessionIntent: AppIntent {
 
 // MARK: - Siri tools (Siri AI, iOS 27.3)
 
-// Every intent above is a tool Siri's model can call mid-conversation. Once an
+// The intents below are tools Siri's model can call mid-conversation. Once an
 // app has any tool, its App Shortcuts phrases stop reaching Siri (they still
 // work in Spotlight and the Action button), so every shortcut's job must be
-// covered here. Conformances are gated so the intents keep shipping unchanged
-// on earlier releases.
-@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension LogFuelIntent: ToolIntent {}
-@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension LogChargeIntent: ToolIntent {}
-@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension LogServiceIntent: ToolIntent {}
+// covered by a tool. Conformances are gated so the intents keep shipping
+// unchanged on earlier releases. Log Fuel, Log Charge, Log Service and
+// Charging Session have too many parameters (or a charger enum with stored
+// raw values) for Siri, so their tools are the Siri-only versions in
+// SiriTools.swift instead.
 @available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension GetFuelSpendIntent: ToolIntent {}
 @available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension GetFuelEconomyIntent: ToolIntent {}
 @available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension GetLastFillUpIntent: ToolIntent {}
 @available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension GetVehicleStatusIntent: ToolIntent {}
 @available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension OpenVehicleIntent: ToolIntent {}
 @available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension AskFuelLogIntent: ToolIntent {}
-@available(iOS 27.3, macOS 27.3, visionOS 27.3, *) extension ChargingSessionIntent: ToolIntent {}
 
 // MARK: - App Shortcuts
 
