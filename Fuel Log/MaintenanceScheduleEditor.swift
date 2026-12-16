@@ -3,8 +3,8 @@
 //  Fuel Log
 //
 //  Add or edit one extra maintenance schedule (tyres, brakes, inspection...)
-//  from the vehicle editor. The main oil-change / inspection interval stays
-//  on the vehicle form itself.
+//  from Settings > Maintenance Schedules. The main oil-change / inspection
+//  interval stays on the vehicle form itself.
 //
 
 import SwiftUI

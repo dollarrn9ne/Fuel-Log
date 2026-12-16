@@ -97,7 +97,7 @@ struct SettingsView: View {
     
     /// Settings categories, shown as the iPad sidebar.
     private enum SettingsSection: String, CaseIterable, Identifiable {
-        case assistant, appearance, backup, security, notifications, reports, charging, transfer, sharing, danger, whatsNew, about
+        case assistant, appearance, backup, security, notifications, budget, maintenance, reports, charging, transfer, sharing, danger, whatsNew, about
 
         var id: String { rawValue }
 
@@ -108,6 +108,8 @@ struct SettingsView: View {
             case .backup: return String(localized: "Backup & Restore")
             case .security: return String(localized: "Security")
             case .notifications: return String(localized: "Notifications")
+            case .budget: return String(localized: "Fuel Budget")
+            case .maintenance: return String(localized: "Maintenance Schedules")
             case .reports: return String(localized: "Reports")
             case .charging: return String(localized: "Home Charging Rates")
             case .transfer: return String(localized: "Import & Export")
@@ -125,6 +127,8 @@ struct SettingsView: View {
             case .backup: return "arrow.triangle.2.circlepath"
             case .security: return "lock.fill"
             case .notifications: return "bell.badge.fill"
+            case .budget: return "banknote.fill"
+            case .maintenance: return "wrench.and.screwdriver.fill"
             case .reports: return "doc.text.fill"
             case .charging: return "bolt.fill"
             case .transfer: return "square.and.arrow.up.on.square.fill"
@@ -143,6 +147,8 @@ struct SettingsView: View {
             case .backup: return .blue
             case .security: return .green
             case .notifications: return .red
+            case .budget: return .mint
+            case .maintenance: return .brown
             case .reports: return .indigo
             case .charging: return .orange
             case .transfer: return .teal
@@ -159,7 +165,7 @@ struct SettingsView: View {
         static let phoneGroups: [[SettingsSection]] = [
             [.assistant],
             [.appearance, .notifications, .security],
-            [.charging, .sharing],
+            [.budget, .maintenance, .charging, .sharing],
             [.transfer, .reports],
             [.danger],
             [.whatsNew, .about]
@@ -171,8 +177,17 @@ struct SettingsView: View {
             if #available(iOS 26.0, *) { return FuelLogAssistant.isAvailable }
             return false
         }
-        static var visibleCases: [SettingsSection] { allCases.filter { $0 != .assistant || assistantSupported } }
-        static var visiblePhoneGroups: [[SettingsSection]] { phoneGroups.map { $0.filter { $0 != .assistant || assistantSupported } }.filter { !$0.isEmpty } }
+        /// Extra schedules only matter while services are being logged;
+        /// the page follows the same switch as the vehicle form's fields did.
+        static func isVisible(_ section: SettingsSection) -> Bool {
+            switch section {
+            case .assistant: return assistantSupported
+            case .maintenance: return ServiceLogging.isEnabled
+            default: return true
+            }
+        }
+        static var visibleCases: [SettingsSection] { allCases.filter { isVisible($0) } }
+        static var visiblePhoneGroups: [[SettingsSection]] { phoneGroups.map { $0.filter { isVisible($0) } }.filter { !$0.isEmpty } }
 
         /// Which section a File-menu command's controls live in, so the
         /// phone layout can push it (and the iPad sidebar select it) before
@@ -495,6 +510,8 @@ struct SettingsView: View {
         case .whatsNew: WhatsNewHistoryView()
         case .charging: RatePlansView()
         case .sharing: SharedLinksView()
+        case .budget: FuelBudgetSettingsView()
+        case .maintenance: MaintenanceSchedulesView()
         default:
             Form { sectionContent(for: section) }
                 .navigationTitle(section.title)
@@ -519,6 +536,7 @@ struct SettingsView: View {
         case .backup: backupSection
         case .security: securitySection
         case .notifications: notificationsSection
+        case .budget, .maintenance: EmptyView()
         case .reports: reportsSection
         case .charging: chargingSection
         case .transfer: transferSection
