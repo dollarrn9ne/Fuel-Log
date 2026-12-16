@@ -71,6 +71,18 @@ struct BackupVehicle: Codable {
     var fillUps: [BackupFillUp]
     var services: [BackupService]
     var trips: [BackupTrip]
+    /// Optional so backups written before vehicle documents still decode.
+    var documents: [BackupDocument]?
+}
+
+struct BackupDocument: Codable {
+    var id: UUID
+    var kindRaw: String
+    var name: String
+    var expiryDate: Date
+    var notes: String
+    var reminderDays: Int
+    var photoData: Data?
 }
 
 struct BackupFillUp: Codable {
@@ -210,6 +222,10 @@ enum FullBackup {
                     trips: (v.trips ?? []).sorted { $0.startDate < $1.startDate }.map { t in
                         BackupTrip(id: t.id, name: t.name, startDate: t.startDate, endDate: t.endDate,
                                    startOdometer: t.startOdometer, endOdometer: t.endOdometer, categoryID: t.category?.id)
+                    },
+                    documents: v.documentsByExpiry.map { d in
+                        BackupDocument(id: d.id, kindRaw: d.kindRaw, name: d.name, expiryDate: d.expiryDate,
+                                       notes: d.notes, reminderDays: Int(d.reminderDays), photoData: d.photoData)
                     }
                 )
             },
@@ -372,6 +388,13 @@ enum FullBackup {
                     id: trip.id, name: trip.name, startDate: trip.startDate, endDate: trip.endDate,
                     startOdometer: trip.startOdometer, endOdometer: trip.endOdometer,
                     category: trip.categoryID.flatMap { categories[$0] }, vehicle: object
+                ))
+            }
+            for document in vehicle.documents ?? [] {
+                context.insert(VehicleDocument(
+                    id: document.id, kind: DocumentKind(rawValue: document.kindRaw) ?? .other, name: document.name,
+                    expiryDate: document.expiryDate, notes: document.notes, reminderDays: document.reminderDays,
+                    photoData: document.photoData, vehicle: object
                 ))
             }
         }

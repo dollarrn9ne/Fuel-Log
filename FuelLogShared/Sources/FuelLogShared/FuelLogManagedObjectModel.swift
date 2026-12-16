@@ -33,6 +33,7 @@ public enum FuelLogManagedObjectModel {
     public static let tripEntityName = "Trip"
     public static let tripCategoryEntityName = "TripCategory"
     public static let shareTokenEntityName = "ShareToken"
+    public static let vehicleDocumentEntityName = "VehicleDocument"
 
     /// Swift classes the entities map to.
     static let managedObjectClassNames: [String: String] = [
@@ -43,6 +44,7 @@ public enum FuelLogManagedObjectModel {
         tripEntityName: NSStringFromClass(Trip.self),
         tripCategoryEntityName: NSStringFromClass(TripCategory.self),
         shareTokenEntityName: NSStringFromClass(ShareToken.self),
+        vehicleDocumentEntityName: NSStringFromClass(VehicleDocument.self),
     ]
 
     /// Entity description from the shared model, for the convenience
@@ -65,6 +67,7 @@ public enum FuelLogManagedObjectModel {
         let trip = NSEntityDescription(name: tripEntityName)
         let category = NSEntityDescription(name: tripCategoryEntityName)
         let shareToken = NSEntityDescription(name: shareTokenEntityName)
+        let document = NSEntityDescription(name: vehicleDocumentEntityName)
 
         // Vehicle
         vehicle.properties = [
@@ -170,17 +173,32 @@ public enum FuelLogManagedObjectModel {
             .bool("isActive", default: true),
         ]
 
+        // VehicleDocument. Added 2026-12-16 (document expiry reminders): a new
+        // entity is additive, so existing stores migrate lightly and CloudKit
+        // gains a CD_VehicleDocument record type (deploy it to Production
+        // before release). The photo is external binary, like receipts.
+        document.properties = [
+            .uuid("id"),
+            .string("kindRaw", default: "Insurance"),
+            .string("name", default: ""),
+            .date("expiryDate"),
+            .string("notes", default: ""),
+            .integer64("reminderDays", default: 30),
+            .binary("photoData", optional: true, external: true),
+        ]
+
         // Relationships. SwiftData's `@Relationship(deleteRule: .cascade)` on the
         // to-many side becomes cascade on that side and nullify on the to-one
         // inverse; `.nullify` is nullify on both.
         link(toMany: vehicle, "fillUps", cascade: true, toOne: fillUp, "vehicle")
         link(toMany: vehicle, "services", cascade: true, toOne: service, "vehicle")
         link(toMany: vehicle, "trips", cascade: true, toOne: trip, "vehicle")
+        link(toMany: vehicle, "documents", cascade: true, toOne: document, "vehicle")
         link(toMany: location, "fillUps", cascade: false, toOne: fillUp, "location")
         link(toMany: location, "services", cascade: false, toOne: service, "location")
         link(toMany: category, "trips", cascade: false, toOne: trip, "category")
 
-        let entities = [vehicle, fillUp, service, location, trip, category, shareToken]
+        let entities = [vehicle, fillUp, service, location, trip, category, shareToken, document]
         for entity in entities {
             if let className = managedObjectClassNames[entity.name ?? ""] {
                 entity.managedObjectClassName = className

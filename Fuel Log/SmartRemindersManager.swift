@@ -15,6 +15,7 @@ final class SmartRemindersManager: Sendable {
         let identifier = "maint_\(vehicle.id.uuidString)"
         center.removePendingNotificationRequests(withIdentifiers: [identifier])
         updateAdBlueReminder(for: vehicle)
+        updateDocumentReminders(for: vehicle)
         
         if vehicle.isArchived { return }
         // Service logging hidden (see ServiceLogging): no maintenance reminder.
@@ -89,6 +90,73 @@ final class SmartRemindersManager: Sendable {
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         
         center.add(request)
+    }
+
+    // MARK: - Document expiry
+
+    /// When to remind about a document: once when its reminder window opens
+    /// (`reminderDays` before the expiry date) and once on the expiry day,
+    /// both at 9 AM. Dates already behind `now` are dropped, so an expired
+    /// document schedules nothing; the dashboard keeps showing it instead.
+    static func documentReminderDates(expiryDate: Date, reminderDays: Int, now: Date = .now, calendar: Calendar = .current) -> [Date] {
+        func nineAM(_ date: Date) -> Date? { calendar.date(bySettingHour: 9, minute: 0, second: 0, of: date) }
+        var dates: [Date] = []
+        if reminderDays > 0,
+           let windowStart = calendar.date(byAdding: .day, value: -reminderDays, to: expiryDate),
+           let first = nineAM(windowStart), first > now {
+            dates.append(first)
+        }
+        if let onTheDay = nineAM(expiryDate), onTheDay > now {
+            dates.append(onTheDay)
+        }
+        return dates
+    }
+
+    /// One notification per reminder date per document. Identifiers carry
+    /// the vehicle id, so everything this vehicle had pending is cleared by
+    /// prefix first; a document deleted here or on another device therefore
+    /// loses its reminders at the next refresh.
+    private func updateDocumentReminders(for vehicle: Vehicle) {
+        struct Planned: Sendable {
+            let identifier: String
+            let title: String
+            let body: String
+            let date: Date
+        }
+        let center = UNUserNotificationCenter.current()
+        let calendar = Calendar.current
+        let prefix = "doc_\(vehicle.id.uuidString)_"
+        var planned: [Planned] = []
+        if !vehicle.isArchived {
+            for document in vehicle.documents ?? [] {
+                let title = document.title
+                for date in Self.documentReminderDates(expiryDate: document.expiryDate, reminderDays: Int(document.reminderDays), calendar: calendar) {
+                    let onTheDay = calendar.isDate(date, inSameDayAs: document.expiryDate)
+                    let body: String
+                    if onTheDay {
+                        body = String(localized: "\(title) for \(vehicle.name) expires today.")
+                    } else {
+                        let days = DocumentStatus.daysBetween(date, document.expiryDate, calendar: calendar)
+                        let expiry = document.expiryDate.formatted(date: .abbreviated, time: .omitted)
+                        body = String(localized: "\(title) for \(vehicle.name) expires on \(expiry), in \(days) days.")
+                    }
+                    planned.append(Planned(identifier: prefix + document.id.uuidString + (onTheDay ? "_due" : "_soon"), title: title, body: body, date: date))
+                }
+            }
+        }
+        center.getPendingNotificationRequests { requests in
+            let stale = requests.map(\.identifier).filter { $0.hasPrefix(prefix) }
+            if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
+            for item in planned {
+                let content = UNMutableNotificationContent()
+                content.title = item.title
+                content.body = item.body
+                content.sound = .default
+                let components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: item.date)
+                center.add(UNNotificationRequest(identifier: item.identifier, content: content,
+                                                 trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: false)))
+            }
+        }
     }
 
     // MARK: - AdBlue / DEF refill

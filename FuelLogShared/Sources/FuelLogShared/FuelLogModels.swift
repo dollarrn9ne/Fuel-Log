@@ -152,6 +152,11 @@ public class Vehicle: NSManagedObject {
         get { toManyArray(forKey: "trips") }
         set { setToManyArray(newValue, forKey: "trips") }
     }
+    /// Insurance, registration and the like; see `VehicleDocument`.
+    public var documents: [VehicleDocument]? {
+        get { toManyArray(forKey: "documents") }
+        set { setToManyArray(newValue, forKey: "documents") }
+    }
 
     public var fuelType: FuelType {
         get { FuelType(rawValue: fuelTypeRaw) ?? .gas }
@@ -997,6 +1002,115 @@ public extension GasLocation {
     }
 
     var hasCoordinates: Bool { latitude != 0 || longitude != 0 }
+}
+
+// MARK: - VehicleDocument
+
+/// A piece of paperwork that expires on a date: insurance, registration,
+/// inspection, road tax... Unlike a maintenance schedule it has no distance
+/// rule and nothing resets it; renewing means editing the expiry date. The
+/// optional photo is the document itself (external binary, like receipts).
+public class VehicleDocument: NSManagedObject {
+    public var id: UUID {
+        get { uuidValue(forKey: "id") }
+        set { setValue(newValue, forKey: "id") }
+    }
+    public var kindRaw: String {
+        get { stringValue(forKey: "kindRaw") }
+        set { setValue(newValue, forKey: "kindRaw") }
+    }
+    /// Optional custom title ("Allianz comprehensive"); empty means the
+    /// kind's name is shown. See `title`.
+    public var name: String {
+        get { stringValue(forKey: "name") }
+        set { setValue(newValue, forKey: "name") }
+    }
+    public var expiryDate: Date {
+        get { dateValue(forKey: "expiryDate") }
+        set { setValue(newValue, forKey: "expiryDate") }
+    }
+    public var notes: String {
+        get { stringValue(forKey: "notes") }
+        set { setValue(newValue, forKey: "notes") }
+    }
+    /// How many days before the expiry date the document counts as expiring
+    /// soon (dashboard amber, first reminder). Default 30.
+    @NSManaged public var reminderDays: Int64
+    @NSManaged public var photoData: Data?
+    @NSManaged public var vehicle: Vehicle?
+
+    public var kind: DocumentKind {
+        get { DocumentKind(rawValue: kindRaw) ?? .other }
+        set { kindRaw = newValue.rawValue }
+    }
+
+    /// The name if one was given, else the kind ("Insurance").
+    public var title: String {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? kind.displayName : trimmed
+    }
+
+    public func status(now: Date = .now, calendar: Calendar = .current) -> DocumentStatus {
+        DocumentStatus(expiryDate: expiryDate, reminderDays: Int(reminderDays), now: now, calendar: calendar)
+    }
+
+    public convenience init(id: UUID = UUID(), kind: DocumentKind, name: String = "", expiryDate: Date, notes: String = "", reminderDays: Int = 30, photoData: Data? = nil, vehicle: Vehicle? = nil) {
+        self.init(entity: FuelLogManagedObjectModel.entity(named: "VehicleDocument"), insertInto: vehicle?.managedObjectContext)
+        adoptRelated(vehicle)
+        self.id = id
+        self.kindRaw = kind.rawValue
+        self.name = name
+        self.expiryDate = expiryDate
+        self.notes = notes
+        self.reminderDays = Int64(reminderDays)
+        self.photoData = photoData
+        self.vehicle = vehicle
+    }
+}
+
+/// Where a document stands against its expiry date, in whole calendar days
+/// so "expires today" reads as 0 whatever the time. Pure, so the dashboard,
+/// the Settings rows and the reminder scheduler agree.
+public struct DocumentStatus: Equatable, Sendable {
+    public enum Level: Sendable { case valid, expiringSoon, expired }
+
+    /// Calendar days from today to the expiry day; negative once expired.
+    public let daysLeft: Int
+    public let level: Level
+
+    public init(expiryDate: Date, reminderDays: Int, now: Date = .now, calendar: Calendar = .current) {
+        let days = Self.daysBetween(now, expiryDate, calendar: calendar)
+        daysLeft = days
+        if days < 0 {
+            level = .expired
+        } else if days <= max(0, reminderDays) {
+            level = .expiringSoon
+        } else {
+            level = .valid
+        }
+    }
+
+    public var isExpired: Bool { level == .expired }
+    /// Expired or inside the reminder window: anything worth flagging.
+    public var needsAttention: Bool { level != .valid }
+
+    /// Whole days from the start of `from`'s day to the start of `to`'s day.
+    public static func daysBetween(_ from: Date, _ to: Date, calendar: Calendar) -> Int {
+        calendar.dateComponents([.day], from: calendar.startOfDay(for: from), to: calendar.startOfDay(for: to)).day ?? 0
+    }
+}
+
+public extension Vehicle {
+    /// Every document, soonest expiry first.
+    var documentsByExpiry: [VehicleDocument] {
+        (documents ?? []).sorted { ($0.expiryDate, $0.id.uuidString) < ($1.expiryDate, $1.id.uuidString) }
+    }
+
+    /// Documents that have expired or are inside their reminder window,
+    /// soonest first. Drives the dashboard alert.
+    func documentsNeedingAttention(now: Date = .now, calendar: Calendar = .current) -> [VehicleDocument] {
+        documentsByExpiry.filter { $0.status(now: now, calendar: calendar).needsAttention }
+    }
 }
 
 // MARK: - TripCategory

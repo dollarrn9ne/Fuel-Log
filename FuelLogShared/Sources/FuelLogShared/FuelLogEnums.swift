@@ -420,3 +420,55 @@ public enum TaxTimeframe: String, CaseIterable, Identifiable {
         }
     }
 }
+
+// MARK: - Vehicle documents
+
+/// What a `VehicleDocument` is: the paperwork that runs out on a date rather
+/// than at a mileage. Raw values are stored; add cases, never rename them.
+public enum DocumentKind: String, Codable, CaseIterable, Identifiable, Sendable {
+    case insurance = "Insurance"
+    case registration = "Registration"
+    case inspection = "Inspection"
+    case roadTax = "Road Tax"
+    case emissions = "Emissions Test"
+    case warranty = "Warranty"
+    case other = "Other"
+    public var id: String { rawValue }
+
+    /// What to show on screen; the raw value stays as stored.
+    public var displayName: String {
+        switch self {
+        case .insurance: return String(localized: "Insurance", bundle: sharedLocalizationBundle)
+        case .registration: return String(localized: "Registration", bundle: sharedLocalizationBundle)
+        case .inspection: return String(localized: "Inspection", bundle: sharedLocalizationBundle)
+        case .roadTax: return String(localized: "Road Tax", bundle: sharedLocalizationBundle)
+        case .emissions: return String(localized: "Emissions Test", bundle: sharedLocalizationBundle)
+        case .warranty: return String(localized: "Warranty", bundle: sharedLocalizationBundle)
+        case .other: return String(localized: "Other", bundle: sharedLocalizationBundle)
+        }
+    }
+
+    public var icon: String {
+        switch self {
+        case .insurance: return "shield.lefthalf.filled"
+        case .registration: return "doc.text.fill"
+        case .inspection: return "checkmark.seal.fill"
+        case .roadTax: return "road.lanes"
+        case .emissions: return "leaf.fill"
+        case .warranty: return "wrench.and.screwdriver.fill"
+        case .other: return "doc.fill"
+        }
+    }
+
+    public var color: Color {
+        switch self {
+        case .insurance: return .blue
+        case .registration: return .indigo
+        case .inspection: return .green
+        case .roadTax: return .orange
+        case .emissions: return .mint
+        case .warranty: return .brown
+        case .other: return .gray
+        }
+    }
+}
