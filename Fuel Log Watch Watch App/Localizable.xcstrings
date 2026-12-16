@@ -2070,7 +2070,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Hou aan laai"
+            "value" : "Laai verder"
           }
         },
         "am" : {
@@ -2722,6 +2722,7 @@
       }
     },
     "Log Charge" : {
+      "extractionState" : "stale",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -5140,7 +5141,7 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pima muda wa chaji kuanzia sasa, au rekodi iliyokwisha kukamilika."
+            "value" : "Pima muda wa chaji kuanzia sasa, au rekodi chaji iliyokwisha kukamilika."
           }
         },
         "uk" : {
