@@ -48,6 +48,13 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
     /// The vehicle's monthly fuel budget, or nil when none is set. Optional
     /// so snapshots written by older builds still decode.
     public var monthlyBudget: Double?
+    /// Monthly charging budget (EVs and plug-in hybrids), or nil.
+    public var monthlyChargingBudget: Double?
+    /// This month's spend split the way the budgets are: fuel fill-ups and
+    /// kWh charges. Optional for the same decode reason; `thisMonthSpend`
+    /// stays the total of both.
+    public var thisMonthFuelSpend: Double?
+    public var thisMonthChargingSpend: Double?
 
     public init(
         id: UUID,
@@ -72,7 +79,10 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
         thisYearFuelSpend: Double = 0,
         thisYearServiceSpend: Double = 0,
         recentEfficiencyPoints: [Double] = [],
-        monthlyBudget: Double? = nil
+        monthlyBudget: Double? = nil,
+        monthlyChargingBudget: Double? = nil,
+        thisMonthFuelSpend: Double? = nil,
+        thisMonthChargingSpend: Double? = nil
     ) {
         self.id = id
         self.name = name
@@ -97,5 +107,22 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
         self.thisYearServiceSpend = thisYearServiceSpend
         self.recentEfficiencyPoints = recentEfficiencyPoints
         self.monthlyBudget = monthlyBudget
+        self.monthlyChargingBudget = monthlyChargingBudget
+        self.thisMonthFuelSpend = thisMonthFuelSpend
+        self.thisMonthChargingSpend = thisMonthChargingSpend
+    }
+
+    /// The budgets this snapshot can show, fuel first, measured against the
+    /// calendar at render time (the snapshot can be hours old).
+    public func budgetProgresses(now: Date = .now) -> [BudgetProgress] {
+        let elapsed = BudgetProgress.monthElapsed(now: now)
+        var result: [BudgetProgress] = []
+        if !isElectric, let target = monthlyBudget, target > 0 {
+            result.append(BudgetProgress(kind: .fuel, budget: target, spent: thisMonthFuelSpend ?? thisMonthSpend, monthElapsed: elapsed))
+        }
+        if let target = monthlyChargingBudget, target > 0 {
+            result.append(BudgetProgress(kind: .charging, budget: target, spent: thisMonthChargingSpend ?? 0, monthElapsed: elapsed))
+        }
+        return result
     }
 }

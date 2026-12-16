@@ -45,6 +45,7 @@ struct SettingsView: View {
     @AppStorage("smartRemindersEnabled") private var smartRemindersEnabled: Bool = false
     @AppStorage("appLockEnabled") private var appLockEnabled: Bool = false
     @AppStorage("liveActivityEnabled") private var liveActivityEnabled: Bool = true
+    @AppStorage(BudgetAlerts.enabledKey) private var budgetAlertsEnabled: Bool = false
     @FetchRequest(sortDescriptors: []) private var vehiclesResults: FetchedResults<Vehicle>
     private var vehicles: [Vehicle] { Array(vehiclesResults) }
     @ObservedObject private var syncManager = SyncManager.shared
@@ -743,6 +744,18 @@ struct SettingsView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                Toggle("Budget Alerts", isOn: $budgetAlertsEnabled)
+                    .onChange(of: budgetAlertsEnabled) { _, isEnabled in
+                        guard isEnabled else { return }
+                        SmartRemindersManager.shared.requestPermission { granted in
+                            Task { @MainActor in
+                                if !granted { budgetAlertsEnabled = false }
+                            }
+                        }
+                    }
+                Text("When a fill-up or charge takes a vehicle past nine tenths of a monthly budget, and again when it goes over. Checked as you save, so nothing runs in the background.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 Toggle("Fill-Up Live Activity", isOn: $liveActivityEnabled)
                 Text("While you enter a fill-up, the running total appears on the lock screen and Dynamic Island. Turn off to stop starting new Live Activities.")
                     .font(.caption)

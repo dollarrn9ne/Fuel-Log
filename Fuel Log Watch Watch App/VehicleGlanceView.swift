@@ -224,14 +224,22 @@ struct VehicleGlanceView: View {
             Text(thisMonthSpend, format: .currency(code: vehicle.currencyRaw))
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
-            // Fuel and charging against the monthly budget; the figure above
-            // also counts services, so the bar explains itself with a caption.
-            if let budget = vehicle.budgetProgress() {
+            // Each budget against this month's spend of its kind; the figure
+            // above also counts services, so the bars explain themselves
+            // with a caption.
+            ForEach(vehicle.budgetProgresses(), id: \.kind) { budget in
                 let color: Color = budget.level == .onTrack ? .green : (budget.level == .warning ? .orange : .red)
-                Text("Fuel budget: \(budget.statusText(currencyCode: vehicle.currencyRaw))")
-                    .font(.footnote)
-                    .foregroundStyle(color)
-                    .monospacedDigit()
+                let status = budget.statusText(currencyCode: vehicle.currencyRaw)
+                Group {
+                    if budget.kind == .charging {
+                        Text("Charging budget: \(status)")
+                    } else {
+                        Text("Fuel budget: \(status)")
+                    }
+                }
+                .font(.footnote)
+                .foregroundStyle(color)
+                .monospacedDigit()
                 ScheduleBar(progress: min(1, budget.fraction), color: color)
             }
         }

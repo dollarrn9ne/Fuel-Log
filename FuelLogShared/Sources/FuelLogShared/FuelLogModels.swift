@@ -133,6 +133,11 @@ public class Vehicle: NSManagedObject {
         get { optionalValue(forKey: "monthlyBudget") }
         set { setOptionalValue(newValue, forKey: "monthlyBudget") }
     }
+    /// Monthly charging target for EVs and plug-in hybrids; see BudgetKind.
+    public var monthlyChargingBudget: Double? {
+        get { optionalValue(forKey: "monthlyChargingBudget") }
+        set { setOptionalValue(newValue, forKey: "monthlyChargingBudget") }
+    }
 
     // CloudKit strict rule: Arrays MUST be Optional.
     public var fillUps: [FillUp]? {

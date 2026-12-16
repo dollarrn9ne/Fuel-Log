@@ -66,6 +66,7 @@ struct BackupVehicle: Codable {
     var currentValue: Double?
     /// Optional so backups written before fuel budgets still decode.
     var monthlyBudget: Double?
+    var monthlyChargingBudget: Double?
     var isArchived: Bool
     var fillUps: [BackupFillUp]
     var services: [BackupService]
@@ -191,7 +192,7 @@ enum FullBackup {
                     maintenanceInterval: v.maintenanceInterval, maintenanceIntervalMonths: v.maintenanceIntervalMonths,
                     maintenanceSchedulesJSON: v.maintenanceSchedulesJSON,
                     purchaseDate: v.purchaseDate, purchasePrice: v.purchasePrice, currentValue: v.currentValue,
-                    monthlyBudget: v.monthlyBudget,
+                    monthlyBudget: v.monthlyBudget, monthlyChargingBudget: v.monthlyChargingBudget,
                     isArchived: v.isArchived,
                     fillUps: (v.fillUps ?? []).sorted { $0.date < $1.date }.map { f in
                         BackupFillUp(id: f.id, date: f.date, odometer: f.odometer, volume: f.volume, pricePerUnit: f.pricePerUnit,
@@ -335,6 +336,7 @@ enum FullBackup {
             object.purchasePrice = vehicle.purchasePrice
             object.currentValue = vehicle.currentValue
             object.monthlyBudget = vehicle.monthlyBudget
+            object.monthlyChargingBudget = vehicle.monthlyChargingBudget
             object.isArchived = vehicle.isArchived
             object.usesAdBlue = vehicle.usesAdBlue ?? false
             object.adBlueCapacity = vehicle.adBlueCapacity

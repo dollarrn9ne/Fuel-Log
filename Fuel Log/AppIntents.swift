@@ -461,17 +461,22 @@ struct GetFuelSpendIntent: AppIntent {
             spoken = String(localized: "You spent \(total) on \(name) \(when): \(fuel) on fuel and \(charging) on charging.")
         }
 
-        // The budget is a monthly figure, so it only belongs in this month's answer.
-        let budget = period == .thisMonth ? resolvedVehicle.budgetProgress() : nil
-        if let budget {
+        // Budgets are monthly figures, so they only belong in this month's answer.
+        let budgets = period == .thisMonth ? resolvedVehicle.budgetProgresses() : []
+        for budget in budgets {
             let target = VehicleFacts.currency(budget.budget, for: resolvedVehicle)
             let difference = VehicleFacts.currency(abs(budget.remaining), for: resolvedVehicle)
-            spoken += " " + (budget.isOver
-                ? String(localized: "That is \(difference) over the \(target) monthly fuel budget.")
-                : String(localized: "That leaves \(difference) of the \(target) monthly fuel budget."))
+            let sentence: String
+            switch (budget.kind, budget.isOver) {
+            case (.fuel, true): sentence = String(localized: "That is \(difference) over the \(target) monthly fuel budget.")
+            case (.fuel, false): sentence = String(localized: "That leaves \(difference) of the \(target) monthly fuel budget.")
+            case (.charging, true): sentence = String(localized: "That is \(difference) over the \(target) monthly charging budget.")
+            case (.charging, false): sentence = String(localized: "That leaves \(difference) of the \(target) monthly charging budget.")
+            }
+            spoken += " " + sentence
         }
 
-        let card = FuelSpendSnippetView(vehicleName: name, periodName: period.displayName, summary: summary, currencyCode: resolvedVehicle.currencyRaw, fuelUnitName: resolvedVehicle.fuelUnit.displayName.lowercased(), budget: budget)
+        let card = FuelSpendSnippetView(vehicleName: name, periodName: period.displayName, summary: summary, currencyCode: resolvedVehicle.currencyRaw, fuelUnitName: resolvedVehicle.fuelUnit.displayName.lowercased(), budgets: budgets)
         return .result(value: summary.totalCost, dialog: "\(spoken)", view: card)
     }
 }

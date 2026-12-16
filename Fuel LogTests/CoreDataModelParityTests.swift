@@ -22,8 +22,8 @@ struct CoreDataModelParityTests {
     /// If a hash here changes, the store needs a migration and the CloudKit
     /// schema a review; change this table only on purpose.
     static let swiftDataVersionHashes: [String: String] = [
-        // 2026-12-15: monthlyBudget added (optional double); stores migrate lightly.
-        "Vehicle": "1b34f57d63d72bbc8b1c3eaa5376d83783be948f0631ee53d91eeaa21ae73af1",
+        // 2026-12-15: monthlyBudget, then monthlyChargingBudget added (optional doubles); stores migrate lightly.
+        "Vehicle": "1ceba274b3490e6572bcffc2f7304229bb7eb62ffc0b08967b2c49d4651d59af",
         "FillUp": "7a4f9a7ff2a15eac54ed70cfe6636eb4784a17812caaffafeda556cd63a8af12",
         "ServiceRecord": "4551c2a2a2508b45e9bbe5639cd47e356d1c4f8c54ba042989bfa72026c5e660",
         "GasLocation": "c3630a915a0324376bfabdb3b892a94c85f1f08c444f0724f86b523ee4df28e5",

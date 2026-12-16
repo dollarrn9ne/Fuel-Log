@@ -10,6 +10,10 @@ import FuelLogShared
 enum WidgetSnapshotUpdater {
     static func update(from context: NSManagedObjectContext, lastSelectedVehicleID: String) {
         let vehicles = (try? context.fetch(Vehicle.self)) ?? []
+        // Every path that changes a log ends up here (the app, Siri, the App
+        // Clip relay), which makes it the one place to notice a budget
+        // crossing without any background work.
+        BudgetAlerts.check(vehicles: vehicles)
         let mapped = vehicles.filter { !$0.isArchived }.map { makeVehicle($0) }
         let selectedID = UUID(uuidString: lastSelectedVehicleID) ?? mapped.first?.id
         let snapshot = FuelLogWidgetSnapshot(lastSelectedVehicleID: selectedID, vehicles: mapped)
@@ -34,6 +38,9 @@ enum WidgetSnapshotUpdater {
         let monthInterval = calendar.dateInterval(of: .month, for: now)
             ?? DateInterval(start: now, duration: 60 * 60 * 24 * 31)
         let thisMonthSpend = (v.fillUps ?? []).filter { monthInterval.contains($0.date) }.map(\.totalCost).reduce(0, +)
+        // Split the same way the budgets are (see BudgetKind).
+        let thisMonthFuelSpend = v.fillUpSpend(in: monthInterval, kind: .fuel)
+        let thisMonthChargingSpend = v.fillUpSpend(in: monthInterval, kind: .charging)
 
         // Year-to-date spend (fuel vs. service) and most recent price paid.
         let yearInterval = calendar.dateInterval(of: .year, for: now)
@@ -113,7 +120,10 @@ enum WidgetSnapshotUpdater {
             thisYearFuelSpend: thisYearFuelSpend,
             thisYearServiceSpend: thisYearServiceSpend,
             recentEfficiencyPoints: recentEfficiencyPoints,
-            monthlyBudget: v.monthlyBudget
+            monthlyBudget: v.monthlyBudget,
+            monthlyChargingBudget: v.monthlyChargingBudget,
+            thisMonthFuelSpend: thisMonthFuelSpend,
+            thisMonthChargingSpend: thisMonthChargingSpend
         )
     }
 }

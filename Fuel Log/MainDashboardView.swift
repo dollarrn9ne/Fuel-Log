@@ -1933,7 +1933,7 @@ struct DashboardSheetContent: View {
                     }
                     if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
                     // Fuel budget belongs with the fuel figures, so it hides on the service tab.
-                    if selectedLogTab != .service, vehicle.monthlyBudget != nil {
+                    if selectedLogTab != .service, vehicle.hasBudget {
                         FuelBudgetCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
                     }
 

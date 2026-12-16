@@ -96,6 +96,9 @@ public enum FuelLogManagedObjectModel {
             // Added 2026-12-15 (fuel budget). Optional, so existing stores pick it up
             // with a lightweight migration and older builds ignore the CloudKit field.
             .double("monthlyBudget", optional: true),
+            // Added 2026-12-15 (split budgets): the charging target for EVs and
+            // plug-in hybrids; monthlyBudget stays the fuel one.
+            .double("monthlyChargingBudget", optional: true),
         ]
 
         // FillUp

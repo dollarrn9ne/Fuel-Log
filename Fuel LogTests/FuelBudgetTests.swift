@@ -22,9 +22,44 @@ struct FuelBudgetTests {
         let context = try TestStore.makeContext()
         let vehicle = Vehicle(name: "Car")
         context.insert(vehicle)
-        #expect(vehicle.budgetProgress() == nil)
+        #expect(vehicle.budgetProgress(for: .fuel) == nil)
+        #expect(vehicle.budgetProgresses().isEmpty)
+        #expect(!vehicle.hasBudget)
         vehicle.monthlyBudget = 0
-        #expect(vehicle.budgetProgress() == nil)
+        #expect(vehicle.budgetProgress(for: .fuel) == nil)
+        #expect(!vehicle.hasBudget)
+    }
+
+    @Test("A plug-in keeps fuel and charging apart; an EV has no fuel budget at all")
+    func splitBudgets() throws {
+        let context = try TestStore.makeContext()
+        let vehicle = Vehicle(name: "Prius", fuelType: .plugInHybrid)
+        context.insert(vehicle)
+        vehicle.monthlyBudget = 100
+        vehicle.monthlyChargingBudget = 40
+        vehicle.addFillUp(in: context, date: TestStore.date(2026, 12, 3), odometer: 1_000, volume: 10, price: 3)   // fuel 30
+        let charge = FillUp(date: TestStore.date(2026, 12, 9), odometer: 1_200, volume: 20, pricePerUnit: 0.5, unit: .kwh, vehicle: vehicle) // charging 10
+        context.insert(charge)
+        vehicle.fillUps?.append(charge)
+
+        let now = TestStore.date(2026, 12, 15)
+        let progresses = vehicle.budgetProgresses(now: now, calendar: calendar)
+        #expect(progresses.map(\.kind) == [.fuel, .charging])
+        #expect(progresses[0].spent == 30)
+        #expect(progresses[0].remaining == 70)
+        #expect(progresses[1].spent == 10)
+        #expect(progresses[1].remaining == 30)
+        #expect(vehicle.hasBudget)
+
+        // A fuel budget left over from before a car became electric is ignored.
+        let ev = Vehicle(name: "Leaf", fuelType: .electric)
+        context.insert(ev)
+        ev.monthlyBudget = 100
+        #expect(ev.budgetKinds == [.charging])
+        #expect(ev.budgetProgresses(now: now, calendar: calendar).isEmpty)
+        #expect(!ev.hasBudget)
+        ev.monthlyChargingBudget = 50
+        #expect(ev.budgetProgresses(now: now, calendar: calendar).map(\.kind) == [.charging])
     }
 
     @Test("Only this month's fill-ups count; last month's and services never do")
@@ -40,7 +75,7 @@ struct FuelBudgetTests {
         context.insert(service)
         vehicle.services = (vehicle.services ?? []) + [service]
 
-        let progress = try #require(vehicle.budgetProgress(now: TestStore.date(2026, 12, 15), calendar: calendar))
+        let progress = try #require(vehicle.budgetProgress(for: .fuel, now: TestStore.date(2026, 12, 15), calendar: calendar))
         #expect(progress.budget == 200)
         #expect(progress.spent == 90)
         #expect(progress.remaining == 110)

@@ -2,9 +2,10 @@
 //  FuelBudgetCard.swift
 //  Fuel Log
 //
-//  Dashboard card for the vehicle's monthly fuel budget: spent against the
+//  Dashboard card for the vehicle's monthly budgets: spent against each
 //  target, what is left, and a bar whose colour follows BudgetProgress.Level.
-//  Shown only while a budget is set (see Edit Vehicle).
+//  One row per budget, so a plug-in hybrid shows fuel and charging apart.
+//  Shown only while a budget is set (Settings > Fuel Budget).
 //
 
 import SwiftUI
@@ -14,22 +15,32 @@ struct FuelBudgetCard: View {
     @ObservedObject var vehicle: Vehicle
 
     var body: some View {
-        if let progress = vehicle.budgetProgress() {
-            card(progress)
+        let progresses = vehicle.budgetProgresses()
+        if !progresses.isEmpty {
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(progresses, id: \.kind) { progress in
+                    row(progress)
+                }
+            }
+            .padding()
+            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
     }
 
-    private func card(_ progress: BudgetProgress) -> some View {
+    private func row(_ progress: BudgetProgress) -> some View {
         let code = vehicle.currencyRaw
         let tint = Self.tint(for: progress.level)
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Image(systemName: "banknote.fill")
+                Image(systemName: Self.icon(for: progress.kind))
                     .foregroundStyle(tint)
                     .font(.title3)
+                    // Fixed width so the fuel and charging rows' text lines up
+                    // even though the banknote and bolt glyphs differ in width.
+                    .frame(width: 28)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("FUEL BUDGET")
+                    Self.title(for: progress.kind)
                         .font(.subheadline.weight(.heavy))
                         .foregroundStyle(.secondary)
                     Text(progress.summaryText(currencyCode: code))
@@ -45,8 +56,6 @@ struct FuelBudgetCard: View {
             }
             BudgetBar(fraction: progress.fraction, tint: tint)
         }
-        .padding()
-        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -55,6 +64,21 @@ struct FuelBudgetCard: View {
         case .onTrack: return .green
         case .warning: return .orange
         case .over: return .red
+        }
+    }
+
+    /// All-caps card title, matching the other dashboard cards.
+    static func title(for kind: BudgetKind) -> Text {
+        switch kind {
+        case .fuel: return Text("FUEL BUDGET")
+        case .charging: return Text("CHARGING BUDGET")
+        }
+    }
+
+    static func icon(for kind: BudgetKind) -> String {
+        switch kind {
+        case .fuel: return "banknote.fill"
+        case .charging: return "bolt.fill"
         }
     }
 }
@@ -80,9 +104,10 @@ struct BudgetBar: View {
 }
 
 #if DEBUG
-#Preview("Fuel budget") {
-    let vehicle = Vehicle(name: "Preview", currency: .usd)
+#Preview("Plug-in budgets") {
+    let vehicle = Vehicle(name: "Preview", fuelType: .plugInHybrid, currency: .usd)
     vehicle.monthlyBudget = 200
+    vehicle.monthlyChargingBudget = 60
     return FuelBudgetCard(vehicle: vehicle).padding()
 }
 #endif

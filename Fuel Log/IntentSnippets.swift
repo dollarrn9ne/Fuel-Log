@@ -15,8 +15,8 @@ struct FuelSpendSnippetView: View {
     let summary: FuelSpendSummary
     let currencyCode: String
     let fuelUnitName: String
-    /// Set only for this month's answer, when the vehicle has a budget.
-    var budget: BudgetProgress? = nil
+    /// Set only for this month's answer, when the vehicle has budgets.
+    var budgets: [BudgetProgress] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -28,8 +28,13 @@ struct FuelSpendSnippetView: View {
             }
             Text(summary.totalCost.formatted(.currency(code: currencyCode)))
                 .font(.system(.largeTitle, design: .rounded).weight(.bold))
-            if let budget {
+            ForEach(budgets, id: \.kind) { budget in
                 let tint = FuelBudgetCard.tint(for: budget.level)
+                if budgets.count > 1 {
+                    FuelBudgetCard.title(for: budget.kind)
+                        .font(.caption.weight(.heavy))
+                        .foregroundStyle(.secondary)
+                }
                 BudgetBar(fraction: budget.fraction, tint: tint)
                 HStack {
                     Text(budget.summaryText(currencyCode: currencyCode)).foregroundStyle(.secondary)

@@ -39,11 +39,16 @@ struct SpendWidgetView: View {
         return WidgetFormatting.currency(v.thisMonthSpend, raw: v.currencyRaw)
     }
 
-    /// Progress against the vehicle's monthly budget, measured against the
-    /// calendar at render time (the snapshot can be hours old).
-    private var budget: BudgetProgress? {
-        guard let v = entry.vehicle, let target = v.monthlyBudget, target > 0 else { return nil }
-        return BudgetProgress(budget: target, spent: v.thisMonthSpend, monthElapsed: BudgetProgress.monthElapsed())
+    /// The vehicle's budgets (fuel, charging, or both for a plug-in),
+    /// measured against the calendar at render time.
+    private var budgets: [BudgetProgress] { entry.vehicle?.budgetProgresses() ?? [] }
+
+    /// "Fuel" / "Charging", only needed when both budgets are shown.
+    private static func kindLabel(_ kind: BudgetKind) -> Text {
+        switch kind {
+        case .fuel: return Text("Fuel")
+        case .charging: return Text("Charging")
+        }
     }
 
     private static func tint(_ level: BudgetProgress.Level) -> Color {
@@ -89,13 +94,21 @@ struct SpendWidgetView: View {
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
 
-                if let budget {
-                    WidgetBudgetBar(fraction: budget.fraction, tint: Self.tint(budget.level))
-                        .padding(.vertical, 2)
-                    Text(budget.statusText(currencyCode: vehicle.currencyRaw))
+                if !budgets.isEmpty {
+                    ForEach(budgets, id: \.kind) { budget in
+                        WidgetBudgetBar(fraction: budget.fraction, tint: Self.tint(budget.level))
+                            .padding(.vertical, 2)
+                        HStack(spacing: 4) {
+                            if budgets.count > 1 {
+                                Self.kindLabel(budget.kind)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Text(budget.statusText(currencyCode: vehicle.currencyRaw))
+                                .foregroundStyle(Self.tint(budget.level))
+                        }
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Self.tint(budget.level))
                         .lineLimit(1)
+                    }
                 } else {
                     Text("Fuel & fuel add-ons")
                         .font(.caption2)
@@ -151,12 +164,26 @@ struct SpendWidgetView: View {
                 .foregroundStyle(.secondary)
             if let vehicle = entry.vehicle, let spend = spendText {
                 Text(spend).font(.headline)
-                if let budget {
+                if budgets.count == 1, let budget = budgets.first {
                     WidgetBudgetBar(fraction: budget.fraction, tint: .primary)
                     Text(budget.statusText(currencyCode: vehicle.currencyRaw))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
+                } else if budgets.count > 1 {
+                    // Two budgets in the lock-screen rectangle: a short bar
+                    // each, then the label and status on the same line.
+                    ForEach(budgets, id: \.kind) { budget in
+                        HStack(spacing: 4) {
+                            WidgetBudgetBar(fraction: budget.fraction, tint: .primary)
+                                .frame(width: 28)
+                            Self.kindLabel(budget.kind)
+                                .foregroundStyle(.secondary)
+                            Text(budget.statusText(currencyCode: vehicle.currencyRaw))
+                        }
+                        .font(.caption2)
+                        .lineLimit(1)
+                    }
                 } else {
                     Text(vehicle.name)
                         .font(.caption2)

@@ -129,7 +129,8 @@ final class SharedActivityNotifier {
 
     /// Asks once if the person has never been asked; otherwise respects the
     /// existing answer.
-    private static func ensureAuthorized() async -> Bool {
+    /// Shared with BudgetAlerts, which posts the same kind of one-off alert.
+    static func ensureAuthorized() async -> Bool {
         let center = UNUserNotificationCenter.current()
         let settings = await center.notificationSettings()
         switch settings.authorizationStatus {
