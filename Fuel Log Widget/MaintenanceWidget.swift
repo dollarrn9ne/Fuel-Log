@@ -47,12 +47,38 @@ struct MaintenanceWidgetView: View {
         case .accessoryInline: inlineView
         case .accessoryCircular: circularView
         case .accessoryRectangular: rectangularView
+        case .systemMedium:
+            if let vehicle = entry.vehicle {
+                HStack(alignment: .center, spacing: 16) {
+                    maintenanceContent(vehicle)
+                    Spacer(minLength: 0)
+                    logServiceLink(vehicle)
+                }
+            } else {
+                emptyContent
+            }
         default:
             if let vehicle = entry.vehicle {
                 maintenanceContent(vehicle)
             } else {
                 emptyContent
             }
+        }
+    }
+
+    /// Opens Add Service for this widget's vehicle. A link rather than an
+    /// intent button: logging a service needs the odometer and cost, so it
+    /// has to happen in the app (buttons are for actions done in place).
+    private func logServiceLink(_ vehicle: FuelLogWidgetVehicle) -> some View {
+        Link(destination: URL(string: "fuellog://addService?vehicle=\(vehicle.id.uuidString)")!) {
+            Label("Log Service", systemImage: "wrench.and.screwdriver.fill")
+                .font(.caption.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: 170)
+                .background((vehicle.isMaintenanceDue ? Color.red : Color.accentColor).opacity(0.18), in: Capsule())
         }
     }
 
@@ -178,6 +204,6 @@ struct MaintenanceWidget: Widget {
         }
         .configurationDisplayName("Next Maintenance")
         .description("Shows when your next service is due, whichever comes first: distance or time.")
-        .supportedFamilies([.systemSmall, .accessoryInline, .accessoryCircular, .accessoryRectangular])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryCircular, .accessoryRectangular])
     }
 }

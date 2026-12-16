@@ -10,6 +10,7 @@
 import SwiftUI
 import CoreData
 import ActivityKit
+import WidgetKit
 import UserNotifications
 import FuelLogShared
 
@@ -69,17 +70,22 @@ final class ChargingSessionCoordinator {
         requestActivity(for: session)
         scheduleFullNotification(for: session)
         startRefreshing()
+        WidgetCenter.shared.reloadTimelines(ofKind: FuelLogWidgetSnapshot.chargingWidgetKind)
     }
 
     /// Ends the running session (menu, Live Activity link or Siri) and queues
     /// it for logging. Returns the finished session, or nil if none was running.
+    /// `keepActivityVisible` is for the Stop button on the Live Activity or
+    /// widget: the app is not opening, so the finished activity stays on the
+    /// Lock Screen as the way back in to log the charge.
     @discardableResult
-    func finish(at date: Date = .now) -> ChargingSession? {
+    func finish(at date: Date = .now, keepActivityVisible: Bool = false) -> ChargingSession? {
         guard var session = activeSession else { return nil }
         session.endDate = date
         let state = contentState(for: session, finished: true)
         if let activity {
-            Task { await activity.end(ActivityContent(state: state, staleDate: nil), dismissalPolicy: .immediate) }
+            let policy: ActivityUIDismissalPolicy = keepActivityVisible ? .default : .immediate
+            Task { await activity.end(ActivityContent(state: state, staleDate: nil), dismissalPolicy: policy) }
         }
         activity = nil
         refreshTask?.cancel()
@@ -89,11 +95,38 @@ final class ChargingSessionCoordinator {
         activeSession = nil
         ChargingSessionStore.savePending(session)
         pendingLog = session
+        WidgetCenter.shared.reloadTimelines(ofKind: FuelLogWidgetSnapshot.chargingWidgetKind)
         return session
+    }
+
+    // MARK: Widget bridge
+
+    /// Lets the Stop / Start buttons on the Charging widget and Live Activity
+    /// (ChargingIntents.swift, which the widget extension also compiles) reach
+    /// this coordinator. Installed from Fuel_LogApp.init so it is in place even
+    /// when the system launches the app in the background just to run the
+    /// intent, before any scene exists.
+    @MainActor
+    static func installWidgetBridge() {
+        ChargingIntentBridge.stop = { shared.finish(keepActivityVisible: true) != nil }
+        ChargingIntentBridge.start = { vehicleID in
+            let context = try FuelLogContainer.viewContext()
+            guard let vehicle = try context.fetch(Vehicle.self, predicate: NSPredicate(format: "id == %@", vehicleID as CVarArg)).first,
+                  vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid else { return }
+            shared.start(vehicle: vehicle, chargerType: .home, powerKW: ChargerType.home.typicalPowerKW, startSoC: nil, pricePerKWh: nil, ratePlanName: nil)
+        }
     }
 
     /// The Add Charge form has taken (or discarded) the pending session.
     func consumePending() {
+        // A session stopped from the Live Activity or widget left its finished
+        // activity on the Lock Screen as the way back in; it has served its
+        // purpose now, so take it down rather than letting it sit for hours.
+        if let pending = pendingLog {
+            for stale in Activity<ChargingSessionAttributes>.activities where stale.attributes.session.id == pending.id {
+                Task { await stale.end(nil, dismissalPolicy: .immediate) }
+            }
+        }
         ChargingSessionStore.clearPending()
         pendingLog = nil
     }

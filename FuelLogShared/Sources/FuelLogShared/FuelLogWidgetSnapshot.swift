@@ -19,6 +19,8 @@ public struct FuelLogWidgetSnapshot: Codable, Sendable {
     /// App Group key a Control writes to request the app open a quick action
     /// (e.g. "addFuel") the next time it becomes active.
     public static let pendingActionKey = "pendingControlAction"
+    /// Kind of the Charging widget; the app reloads it when a session starts or stops.
+    public static let chargingWidgetKind = "ChargingWidget"
 }
 
 public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
@@ -55,6 +57,9 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
     /// stays the total of both.
     public var thisMonthFuelSpend: Double?
     public var thisMonthChargingSpend: Double?
+    /// True for EVs and plug-in hybrids, the vehicles the Charging widget
+    /// serves. Optional for the same decode reason; nil falls back to isElectric.
+    public var canCharge: Bool?
 
     public init(
         id: UUID,
@@ -82,7 +87,8 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
         monthlyBudget: Double? = nil,
         monthlyChargingBudget: Double? = nil,
         thisMonthFuelSpend: Double? = nil,
-        thisMonthChargingSpend: Double? = nil
+        thisMonthChargingSpend: Double? = nil,
+        canCharge: Bool? = nil
     ) {
         self.id = id
         self.name = name
@@ -110,6 +116,7 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
         self.monthlyChargingBudget = monthlyChargingBudget
         self.thisMonthFuelSpend = thisMonthFuelSpend
         self.thisMonthChargingSpend = thisMonthChargingSpend
+        self.canCharge = canCharge
     }
 
     /// The budgets this snapshot can show, fuel first, measured against the

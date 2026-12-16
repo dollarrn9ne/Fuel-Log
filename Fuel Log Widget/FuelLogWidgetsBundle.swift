@@ -11,6 +11,7 @@ struct FuelLogWidgetsBundle: WidgetBundle {
         MaintenanceWidget()
         EfficiencyWidget()
         SpendWidget()
+        ChargingWidget()
         AllVehiclesWidget()
         OdometerWidget()
         FillUpRecencyWidget()

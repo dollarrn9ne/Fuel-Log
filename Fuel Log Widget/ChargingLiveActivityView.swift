@@ -1,6 +1,7 @@
 import WidgetKit
 import SwiftUI
 import ActivityKit
+import AppIntents
 import FuelLogShared
 
 // MARK: - Charging session Live Activity
@@ -34,7 +35,11 @@ struct ChargingLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 6) {
                         fullProgress(context)
-                        detailRow(context)
+                        HStack {
+                            detailRow(context)
+                            Spacer()
+                            actionControl(context)
+                        }
                     }
                 }
             } compactLeading: {
@@ -68,15 +73,7 @@ struct ChargingLiveActivity: Widget {
             HStack {
                 detailRow(context)
                 Spacer()
-                if !context.state.isFinished {
-                    Link(destination: ChargingSessionAttributes.finishURL) {
-                        Text("Finish")
-                            .font(.caption.weight(.semibold))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(Color.green.opacity(0.2), in: Capsule())
-                    }
-                }
+                actionControl(context)
             }
         }
         .padding()
@@ -84,6 +81,31 @@ struct ChargingLiveActivity: Widget {
     }
 
     // MARK: Pieces
+
+    /// Stop ends the session right here (a LiveActivityIntent, so the app
+    /// is not brought forward); once finished, Log Charge opens the app to
+    /// the prefilled charge.
+    @ViewBuilder
+    private func actionControl(_ context: ActivityViewContext<ChargingSessionAttributes>) -> some View {
+        if context.state.isFinished {
+            Link(destination: ChargingSessionAttributes.finishURL) {
+                pill(Text("Log Charge"), tint: .green)
+            }
+        } else {
+            Button(intent: StopChargingIntent()) {
+                pill(Text("Stop"), tint: .red)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func pill(_ text: Text, tint: Color) -> some View {
+        text
+            .font(.caption.weight(.semibold))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(tint.opacity(0.2), in: Capsule())
+    }
 
     /// Live timer while charging; the final duration once finished.
     @ViewBuilder

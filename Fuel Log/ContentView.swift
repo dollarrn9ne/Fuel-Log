@@ -232,6 +232,12 @@ struct ContentView: View {
         }
         .onOpenURL { url in
             guard url.scheme == "fuellog" else { return }
+            // Widgets name the vehicle they show (?vehicle=<id>); switch to it
+            // first so the action below lands on that vehicle's dashboard.
+            if let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "vehicle" })?.value,
+               UUID(uuidString: id) != nil {
+                lastSelectedVehicleID = id
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 if url.host == "addFuel" { quickActionManager.action = .addFuel }
                 else if url.host == "addService" { quickActionManager.action = .addService }

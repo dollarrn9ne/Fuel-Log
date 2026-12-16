@@ -684,6 +684,12 @@ struct Fuel_LogApp: App {
 
     var persistenceResult: Result<FuelLogPersistence, Error> = FuelLogContainer.makePersistence()
 
+    init() {
+        // The widget / Live Activity charging buttons run their intents in
+        // this process, possibly before any scene exists (background launch).
+        ChargingSessionCoordinator.installWidgetBridge()
+    }
+
     var body: some Scene {
         WindowGroup {
             switch persistenceResult {

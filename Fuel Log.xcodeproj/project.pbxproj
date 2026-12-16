@@ -159,10 +159,17 @@
 			);
 			target = 77CECF6130CE360800729F4D /* Fuel Log Watch WidgetsExtension */;
 		};
+		7B7C0DE1A5C0DE0000000001 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ChargingIntents.swift,
+			);
+			target = 77A1D00000000000000000A0 /* Fuel Log Widget */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		773D39942F630BD30016115D /* Fuel Log */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (773D399F2F630BD30016115D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 77909FF93058CC820095D51C /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Fuel Log"; sourceTree = "<group>"; };
+		773D39942F630BD30016115D /* Fuel Log */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (773D399F2F630BD30016115D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 77909FF93058CC820095D51C /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 7B7C0DE1A5C0DE0000000001 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Fuel Log"; sourceTree = "<group>"; };
 		77A1D00000000000000000A5 /* Fuel Log Widget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (77A1D00000000000000000A6 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Fuel Log Widget"; sourceTree = "<group>"; };
 		77B556382F86D3A400649401 /* Fuel LogUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Fuel LogUITests"; sourceTree = "<group>"; };
 		77CC00093015000000649401 /* FuelLogAppClip */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (77CC00133015000000649401 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FuelLogAppClip; sourceTree = "<group>"; };

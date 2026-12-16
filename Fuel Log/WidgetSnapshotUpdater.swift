@@ -123,7 +123,8 @@ enum WidgetSnapshotUpdater {
             monthlyBudget: v.monthlyBudget,
             monthlyChargingBudget: v.monthlyChargingBudget,
             thisMonthFuelSpend: thisMonthFuelSpend,
-            thisMonthChargingSpend: thisMonthChargingSpend
+            thisMonthChargingSpend: thisMonthChargingSpend,
+            canCharge: v.fuelType == .electric || v.fuelType == .plugInHybrid
         )
     }
 }
