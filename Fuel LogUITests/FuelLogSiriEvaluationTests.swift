@@ -15,6 +15,9 @@
 //  question and trip-cost scenarios need the two fill-ups logged first.
 //
 
+// The framework ships in the device SDK only; without this guard the UI test
+// target fails to build for a simulator and takes every unit test run with it.
+#if canImport(SiriEvaluations)
 import SiriEvaluations
 import Testing
 
@@ -284,3 +287,4 @@ struct FuelLogSiriEvaluationTests {
         #expect(result.aggregateValue(.mean(of: .skillsLoadedAllPass)) == 1.0)
     }
 }
+#endif

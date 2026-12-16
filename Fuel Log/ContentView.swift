@@ -85,7 +85,7 @@ struct ContentView: View {
     }
 
     private var widgetDataSignature: String {
-        "\(vehicles.count)-\(fillUps.count)-\(services.count)-\(lastSelectedVehicleID)"
+        "\(vehicles.count)-\(fillUps.count)-\(services.count)-\(lastSelectedVehicleID)-\(vehicles.map { $0.monthlyBudget ?? 0 }.reduce(0, +))"
     }
 
     /// Changes whenever a vehicle is added, renamed, re-badged or archived -

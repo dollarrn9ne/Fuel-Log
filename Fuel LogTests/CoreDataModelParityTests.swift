@@ -16,13 +16,14 @@ struct CoreDataModelParityTests {
     private func hex(_ data: Data) -> String { data.map { String(format: "%02x", $0) }.joined() }
 
     /// Per-entity version hashes of the model SwiftData derived from the
-    /// original `@Model` classes, captured 2026-12-07 with
+    /// original `@Model` classes (plus later additive fields, noted inline), captured 2026-12-07 with
     /// `NSManagedObjectModel.makeManagedObjectModel(for:)` on iOS 27.2 and
     /// equal to `NSStoreModelVersionHashes` in every store the app has written.
     /// If a hash here changes, the store needs a migration and the CloudKit
     /// schema a review; change this table only on purpose.
     static let swiftDataVersionHashes: [String: String] = [
-        "Vehicle": "18f7a76bf536da6e806341980754b5794cd68b6e2943e29c518dc79a1502c5f9",
+        // 2026-12-15: monthlyBudget added (optional double); stores migrate lightly.
+        "Vehicle": "1b34f57d63d72bbc8b1c3eaa5376d83783be948f0631ee53d91eeaa21ae73af1",
         "FillUp": "7a4f9a7ff2a15eac54ed70cfe6636eb4784a17812caaffafeda556cd63a8af12",
         "ServiceRecord": "4551c2a2a2508b45e9bbe5639cd47e356d1c4f8c54ba042989bfa72026c5e660",
         "GasLocation": "c3630a915a0324376bfabdb3b892a94c85f1f08c444f0724f86b523ee4df28e5",
@@ -49,16 +50,16 @@ struct CoreDataModelParityTests {
         #expect(expected?.standardizedFileURL == FuelLogPersistence.privateStoreURL.standardizedFileURL)
     }
 
-    @Test("The on-disk store is compatible with the model and opens without migration")
+    /// Opened with automatic *lightweight* migration only: an additive change
+    /// (a new optional attribute) must still load; anything needing a custom
+    /// mapping model fails inference here and fails this test.
+    @Test("The on-disk store opens with at most a lightweight migration")
     func liveStoreOpensWithoutMigration() throws {
         let storeURL = FuelLogPersistence.privateStoreURL
         guard FileManager.default.fileExists(atPath: storeURL.path) else {
             // Fresh simulator without an app store yet: nothing to compare.
             return
         }
-        let metadata = try NSPersistentStoreCoordinator.metadataForPersistentStore(type: .sqlite, at: storeURL)
-        #expect(FuelLogManagedObjectModel.shared.isConfiguration(withName: nil, compatibleWithStoreMetadata: metadata))
-
         // Open a copy, never the live file (the app host has it open through SwiftData).
         let copyDirectory = FileManager.default.temporaryDirectory.appendingPathComponent("FuelLogParity-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: copyDirectory, withIntermediateDirectories: true)
@@ -73,13 +74,13 @@ struct CoreDataModelParityTests {
 
         let container = NSPersistentContainer(name: "FuelLogParity", managedObjectModel: FuelLogManagedObjectModel.shared)
         let description = NSPersistentStoreDescription(url: copyURL)
-        description.shouldMigrateStoreAutomatically = false
-        description.shouldInferMappingModelAutomatically = false
+        description.shouldMigrateStoreAutomatically = true
+        description.shouldInferMappingModelAutomatically = true
         description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         container.persistentStoreDescriptions = [description]
         var loadError: Error?
         container.loadPersistentStores { _, error in loadError = error }
-        #expect(loadError == nil, "Store failed to load without migration: \(String(describing: loadError))")
+        #expect(loadError == nil, "Store failed to load with lightweight migration: \(String(describing: loadError))")
         guard loadError == nil else { return }
 
         let context = container.viewContext

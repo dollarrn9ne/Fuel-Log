@@ -127,6 +127,7 @@ struct AddVehicleView: View {
     @State private var usesAdBlue: Bool = false
     @State private var vin: String = ""
     @State private var adBlueCapacityStr: String = ""
+    @State private var monthlyBudgetStr: String = ""
     @State private var maintenanceIntervalStr: String = "5000"
     @State private var maintenanceIntervalMonthsStr: String = "6"
     /// Extra schedules beyond the main one (see Vehicle.extraMaintenanceSchedules).
@@ -189,6 +190,8 @@ struct AddVehicleView: View {
             }
             Section("Settings & Units") {
                 Picker("Currency", selection: $currency) { ForEach(Currency.allCases) { c in Text(c.rawValue).tag(c) } }
+                // Fuel and charging only; services are not part of the budget.
+                FormTextField(title: "Monthly Fuel Budget (\(currency.rawValue))", placeholder: "Optional", text: $monthlyBudgetStr, keyboardType: .decimalPad)
                 Picker("Distance", selection: $odometerUnit) { ForEach(OdometerUnit.allCases) { u in Text(u.displayName).tag(u) } }
                 Picker("Fuel / Energy", selection: $fuelUnit) { ForEach(FuelUnit.allCases) { u in Text(u.displayName).tag(u) } }
                 // Vehicles that always take the same fuel set it once here
@@ -277,6 +280,7 @@ struct AddVehicleView: View {
                 if let cap = v.batteryCapacity { batteryCapacityStr = "\(cap)" }
                 usesAdBlue = v.usesAdBlue
                 if let cap = v.adBlueCapacity { adBlueCapacityStr = "\(cap)" }
+                if let budget = v.monthlyBudget { monthlyBudgetStr = budget.formatted(.number.precision(.fractionLength(0...2)).grouping(.never)) }
                 defaultGrade = v.defaultFuelGrade
                 customGradeLabel = v.customGradeLabel ?? ""
                 photoData = v.photoData
@@ -307,6 +311,8 @@ struct AddVehicleView: View {
         // Only a diesel with the switch on keeps AdBlue settings.
         let finalUsesAdBlue = fuelType == .diesel && usesAdBlue
         let parsedAdBlueCapacity: Double? = finalUsesAdBlue ? Double(adBlueCapacityStr.replacingOccurrences(of: ",", with: ".")) : nil
+        // Blank or zero clears the budget.
+        let parsedBudget: Double? = Double(monthlyBudgetStr.replacingOccurrences(of: ",", with: ".")).flatMap { $0 > 0 ? $0 : nil }
         let trimmedVIN = vin.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         let finalVIN: String? = trimmedVIN.isEmpty ? nil : trimmedVIN
         // Only meaningful alongside the "Other" grade.
@@ -323,6 +329,7 @@ struct AddVehicleView: View {
             v.batteryCapacity = parsedBatteryCapacity
             v.usesAdBlue = finalUsesAdBlue
             v.adBlueCapacity = parsedAdBlueCapacity
+            v.monthlyBudget = parsedBudget
             v.vin = finalVIN
             v.defaultFuelGrade = defaultGrade
             v.customGradeLabel = finalGradeLabel
@@ -335,6 +342,7 @@ struct AddVehicleView: View {
             newVehicle.extraMaintenanceSchedules = extraSchedules
             newVehicle.usesAdBlue = finalUsesAdBlue
             newVehicle.adBlueCapacity = parsedAdBlueCapacity
+            newVehicle.monthlyBudget = parsedBudget
             newVehicle.vin = finalVIN
             newVehicle.defaultFuelGrade = defaultGrade
             newVehicle.customGradeLabel = finalGradeLabel

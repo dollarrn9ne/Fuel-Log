@@ -34,6 +34,7 @@ struct VehicleCSVDetails: Codable {
     var purchaseDate: Date?
     var purchasePrice: Double?
     var currentValue: Double?
+    var monthlyBudget: Double?
     var isArchived: Bool?
 
     init(vehicle v: Vehicle) {
@@ -46,6 +47,7 @@ struct VehicleCSVDetails: Codable {
         maintenanceInterval = v.maintenanceInterval; maintenanceIntervalMonths = v.maintenanceIntervalMonths
         maintenanceSchedulesJSON = v.maintenanceSchedulesJSON
         purchaseDate = v.purchaseDate; purchasePrice = v.purchasePrice; currentValue = v.currentValue
+        monthlyBudget = v.monthlyBudget
         isArchived = v.isArchived
     }
 
@@ -89,6 +91,7 @@ struct VehicleCSVDetails: Codable {
         if let purchaseDate { v.purchaseDate = purchaseDate }
         if let purchasePrice { v.purchasePrice = purchasePrice }
         if let currentValue { v.currentValue = currentValue }
+        if let monthlyBudget { v.monthlyBudget = monthlyBudget }
         if let isArchived { v.isArchived = isArchived }
     }
 }

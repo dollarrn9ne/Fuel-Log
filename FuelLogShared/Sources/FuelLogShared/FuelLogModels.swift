@@ -125,6 +125,14 @@ public class Vehicle: NSManagedObject {
         set { setOptionalValue(newValue, forKey: "currentValue") }
     }
     @NSManaged public var isArchived: Bool
+    /// Monthly spending target for fuel and charging, in the vehicle's
+    /// currency. Nil means no budget. Services are left out on purpose: the
+    /// budget tracks what the car drinks month to month; a repair bill is a
+    /// separate event. See `budgetProgress(now:calendar:)`.
+    public var monthlyBudget: Double? {
+        get { optionalValue(forKey: "monthlyBudget") }
+        set { setOptionalValue(newValue, forKey: "monthlyBudget") }
+    }
 
     // CloudKit strict rule: Arrays MUST be Optional.
     public var fillUps: [FillUp]? {

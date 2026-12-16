@@ -1932,6 +1932,10 @@ struct DashboardSheetContent: View {
                             .padding(.horizontal, 24).padding(.bottom, 16)
                     }
                     if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
+                    // Fuel budget belongs with the fuel figures, so it hides on the service tab.
+                    if selectedLogTab != .service, vehicle.monthlyBudget != nil {
+                        FuelBudgetCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
+                    }
 
                     // Above View Trends & Charts (requested directly), so the
                     // pill's small stop - measured at this control's bottom edge -
