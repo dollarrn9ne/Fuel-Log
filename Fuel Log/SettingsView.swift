@@ -46,6 +46,7 @@ struct SettingsView: View {
     @AppStorage("appLockEnabled") private var appLockEnabled: Bool = false
     @AppStorage("liveActivityEnabled") private var liveActivityEnabled: Bool = true
     @AppStorage(BudgetAlerts.enabledKey) private var budgetAlertsEnabled: Bool = false
+    @AppStorage(SharedActivityNotifier.enabledKey) private var sharedLogAlertsEnabled: Bool = true
     @FetchRequest(sortDescriptors: []) private var vehiclesResults: FetchedResults<Vehicle>
     private var vehicles: [Vehicle] { Array(vehiclesResults) }
     @ObservedObject private var syncManager = SyncManager.shared
@@ -754,6 +755,18 @@ struct SettingsView: View {
                         }
                     }
                 Text("When a fill-up or charge takes a vehicle past nine tenths of a monthly budget, and again when it goes over. Checked as you save, so nothing runs in the background.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Toggle("New Log Alerts", isOn: $sharedLogAlertsEnabled)
+                    .onChange(of: sharedLogAlertsEnabled) { _, isEnabled in
+                        guard isEnabled else { return }
+                        SmartRemindersManager.shared.requestPermission { granted in
+                            Task { @MainActor in
+                                if !granted { sharedLogAlertsEnabled = false }
+                            }
+                        }
+                    }
+                Text("Get a notification when someone you share a vehicle with logs a fill-up or service.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Toggle("Fill-Up Live Activity", isOn: $liveActivityEnabled)

@@ -485,19 +485,11 @@ struct FamilySharingSection: View {
     @Binding var vehicleToManage: Vehicle?
     @Binding var showingJoinPrompt: Bool
     @Binding var joinLinkText: String
-    @AppStorage(SharedActivityNotifier.enabledKey) private var newLogAlerts = true
 
     var body: some View {
         let sharing = FamilySharing.shared
-        Section {
-            Toggle("New Log Alerts", isOn: $newLogAlerts)
-                .onChange(of: newLogAlerts) { _, isOn in
-                    guard isOn else { return }
-                    Task { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) }
-                }
-        } footer: {
-            Text("Get a notification when someone you share a vehicle with logs a fill-up or service.")
-        }
+        // The "New Log Alerts" toggle lives in Settings > Notifications with
+        // the other alert switches (moved 2026-12-16).
         Section {
             if vehicles.isEmpty {
                 Text("Add a vehicle to share it with your family.")
