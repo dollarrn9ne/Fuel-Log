@@ -39,6 +39,21 @@ struct SpendWidgetView: View {
         return WidgetFormatting.currency(v.thisMonthSpend, raw: v.currencyRaw)
     }
 
+    /// Progress against the vehicle's monthly budget, measured against the
+    /// calendar at render time (the snapshot can be hours old).
+    private var budget: BudgetProgress? {
+        guard let v = entry.vehicle, let target = v.monthlyBudget, target > 0 else { return nil }
+        return BudgetProgress(budget: target, spent: v.thisMonthSpend, monthElapsed: BudgetProgress.monthElapsed())
+    }
+
+    private static func tint(_ level: BudgetProgress.Level) -> Color {
+        switch level {
+        case .onTrack: return .green
+        case .warning: return .orange
+        case .over: return .red
+        }
+    }
+
     var body: some View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: family == .accessoryInline ? .center : .leading)
@@ -74,10 +89,19 @@ struct SpendWidgetView: View {
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
 
-                Text("Fuel & fuel add-ons")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
+                if let budget {
+                    WidgetBudgetBar(fraction: budget.fraction, tint: Self.tint(budget.level))
+                        .padding(.vertical, 2)
+                    Text(budget.statusText(currencyCode: vehicle.currencyRaw))
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(Self.tint(budget.level))
+                        .lineLimit(1)
+                } else {
+                    Text("Fuel & fuel add-ons")
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
+                }
 
                 Text(vehicle.name)
                     .font(.caption2)
@@ -127,14 +151,39 @@ struct SpendWidgetView: View {
                 .foregroundStyle(.secondary)
             if let vehicle = entry.vehicle, let spend = spendText {
                 Text(spend).font(.headline)
-                Text(vehicle.name)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                if let budget {
+                    WidgetBudgetBar(fraction: budget.fraction, tint: .primary)
+                    Text(budget.statusText(currencyCode: vehicle.currencyRaw))
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                } else {
+                    Text(vehicle.name)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
             } else {
                 Text("No fill-ups this month").font(.caption)
             }
         }
+    }
+}
+
+/// Thin budget bar; the fill is capped so an overspent month reads as full.
+private struct WidgetBudgetBar: View {
+    let fraction: Double
+    let tint: Color
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.primary.opacity(0.12))
+                Capsule().fill(tint).frame(width: max(fraction > 0 ? 4 : 0, proxy.size.width * min(1, max(0, fraction))))
+            }
+        }
+        .frame(height: 4)
+        .accessibilityHidden(true)
     }
 }
 

@@ -446,23 +446,33 @@ struct GetFuelSpendIntent: AppIntent {
         let when = period.spokenPhrase()
         let total = VehicleFacts.currency(summary.totalCost, for: resolvedVehicle)
 
-        let dialog: IntentDialog
+        var spoken: String
         if summary.entryCount == 0 {
-            dialog = "Nothing was logged for \(name) \(when)."
+            spoken = String(localized: "Nothing was logged for \(name) \(when).")
         } else if summary.chargeCount == 0 {
             let volume = "\(VehicleFacts.volume(summary.fuelVolume)) \(resolvedVehicle.fuelUnit.displayName.lowercased())"
-            dialog = "You spent \(total) on fuel for \(name) \(when), across \(summary.fillUpCount) fill-ups and \(volume)."
+            spoken = String(localized: "You spent \(total) on fuel for \(name) \(when), across \(summary.fillUpCount) fill-ups and \(volume).")
         } else if summary.fillUpCount == 0 {
             let energy = "\(VehicleFacts.volume(summary.energyKWh)) kWh"
-            dialog = "You spent \(total) charging \(name) \(when), across \(summary.chargeCount) sessions and \(energy)."
+            spoken = String(localized: "You spent \(total) charging \(name) \(when), across \(summary.chargeCount) sessions and \(energy).")
         } else {
             let fuel = VehicleFacts.currency(summary.fuelCost, for: resolvedVehicle)
             let charging = VehicleFacts.currency(summary.chargeCost, for: resolvedVehicle)
-            dialog = "You spent \(total) on \(name) \(when): \(fuel) on fuel and \(charging) on charging."
+            spoken = String(localized: "You spent \(total) on \(name) \(when): \(fuel) on fuel and \(charging) on charging.")
         }
 
-        let card = FuelSpendSnippetView(vehicleName: name, periodName: period.displayName, summary: summary, currencyCode: resolvedVehicle.currencyRaw, fuelUnitName: resolvedVehicle.fuelUnit.displayName.lowercased())
-        return .result(value: summary.totalCost, dialog: dialog, view: card)
+        // The budget is a monthly figure, so it only belongs in this month's answer.
+        let budget = period == .thisMonth ? resolvedVehicle.budgetProgress() : nil
+        if let budget {
+            let target = VehicleFacts.currency(budget.budget, for: resolvedVehicle)
+            let difference = VehicleFacts.currency(abs(budget.remaining), for: resolvedVehicle)
+            spoken += " " + (budget.isOver
+                ? String(localized: "That is \(difference) over the \(target) monthly fuel budget.")
+                : String(localized: "That leaves \(difference) of the \(target) monthly fuel budget."))
+        }
+
+        let card = FuelSpendSnippetView(vehicleName: name, periodName: period.displayName, summary: summary, currencyCode: resolvedVehicle.currencyRaw, fuelUnitName: resolvedVehicle.fuelUnit.displayName.lowercased(), budget: budget)
+        return .result(value: summary.totalCost, dialog: "\(spoken)", view: card)
     }
 }
 

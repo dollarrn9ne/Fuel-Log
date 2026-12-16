@@ -15,6 +15,8 @@ struct FuelSpendSnippetView: View {
     let summary: FuelSpendSummary
     let currencyCode: String
     let fuelUnitName: String
+    /// Set only for this month's answer, when the vehicle has a budget.
+    var budget: BudgetProgress? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -26,6 +28,17 @@ struct FuelSpendSnippetView: View {
             }
             Text(summary.totalCost.formatted(.currency(code: currencyCode)))
                 .font(.system(.largeTitle, design: .rounded).weight(.bold))
+            if let budget {
+                let tint = FuelBudgetCard.tint(for: budget.level)
+                BudgetBar(fraction: budget.fraction, tint: tint)
+                HStack {
+                    Text(budget.summaryText(currencyCode: currencyCode)).foregroundStyle(.secondary)
+                    Spacer()
+                    Text(budget.statusText(currencyCode: currencyCode)).foregroundStyle(tint).fontWeight(.semibold)
+                }
+                .font(.subheadline)
+                .monospacedDigit()
+            }
             if summary.entryCount == 0 {
                 Text("Nothing logged in this period.").foregroundStyle(.secondary)
             }

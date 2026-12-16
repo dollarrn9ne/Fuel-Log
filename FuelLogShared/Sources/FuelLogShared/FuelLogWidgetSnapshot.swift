@@ -48,9 +48,6 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
     /// The vehicle's monthly fuel budget, or nil when none is set. Optional
     /// so snapshots written by older builds still decode.
     public var monthlyBudget: Double?
-    /// Share of the current month already elapsed when the snapshot was
-    /// written, 0...1, so the widget can judge pace without a calendar.
-    public var monthElapsed: Double?
 
     public init(
         id: UUID,
@@ -75,8 +72,7 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
         thisYearFuelSpend: Double = 0,
         thisYearServiceSpend: Double = 0,
         recentEfficiencyPoints: [Double] = [],
-        monthlyBudget: Double? = nil,
-        monthElapsed: Double? = nil
+        monthlyBudget: Double? = nil
     ) {
         self.id = id
         self.name = name
@@ -101,6 +97,5 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
         self.thisYearServiceSpend = thisYearServiceSpend
         self.recentEfficiencyPoints = recentEfficiencyPoints
         self.monthlyBudget = monthlyBudget
-        self.monthElapsed = monthElapsed
     }
 }

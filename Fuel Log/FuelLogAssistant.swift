@@ -326,6 +326,9 @@ struct VehiclesTool: Tool {
         if let price = v.purchasePrice { facts.append("purchase price \(ToolText.money(price, cur))") }
         if let value = v.currentValue { facts.append("current value \(ToolText.money(value, cur))") }
         if !facts.isEmpty { lines.append("Details: " + facts.joined(separator: "; ") + ".") }
+        if let budget = v.budgetProgress() {
+            lines.append("Monthly fuel budget \(ToolText.money(budget.budget, cur)): \(ToolText.money(budget.spent, cur)) spent so far this month, \(ToolText.money(abs(budget.remaining), cur)) \(budget.isOver ? "over" : "left") (fuel and charging only, services excluded).")
+        }
         lines.append(VehicleFacts.odometerText(for: v).map { "Odometer \($0); \(Int(v.totalDistanceLogged).formatted()) \(dist) tracked in the app." } ?? "No odometer reading logged.")
         let all = FuelSpendSummary(vehicle: v, interval: nil)
         let services = v.services ?? []

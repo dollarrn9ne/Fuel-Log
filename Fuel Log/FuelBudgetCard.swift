@@ -32,12 +32,12 @@ struct FuelBudgetCard: View {
                     Text("FUEL BUDGET")
                         .font(.subheadline.weight(.heavy))
                         .foregroundStyle(.secondary)
-                    Text("\(progress.spent.formatted(.currency(code: code))) of \(progress.budget.formatted(.currency(code: code)))")
+                    Text(progress.summaryText(currencyCode: code))
                         .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
                 }
                 Spacer(minLength: 8)
-                Text(Self.statusText(progress, code: code))
+                Text(progress.statusText(currencyCode: code))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(tint)
                     .monospacedDigit()
@@ -48,12 +48,6 @@ struct FuelBudgetCard: View {
         .padding()
         .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .accessibilityElement(children: .combine)
-    }
-
-    /// "$80 left" or "$20 over".
-    static func statusText(_ progress: BudgetProgress, code: String) -> String {
-        let amount = abs(progress.remaining).formatted(.currency(code: code))
-        return progress.isOver ? String(localized: "\(amount) over") : String(localized: "\(amount) left")
     }
 
     static func tint(for level: BudgetProgress.Level) -> Color {

@@ -113,8 +113,7 @@ enum WidgetSnapshotUpdater {
             thisYearFuelSpend: thisYearFuelSpend,
             thisYearServiceSpend: thisYearServiceSpend,
             recentEfficiencyPoints: recentEfficiencyPoints,
-            monthlyBudget: v.monthlyBudget,
-            monthElapsed: BudgetProgress.monthElapsed(now: now, calendar: calendar)
+            monthlyBudget: v.monthlyBudget
         )
     }
 }

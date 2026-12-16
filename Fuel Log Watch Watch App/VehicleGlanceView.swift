@@ -224,6 +224,16 @@ struct VehicleGlanceView: View {
             Text(thisMonthSpend, format: .currency(code: vehicle.currencyRaw))
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
+            // Fuel and charging against the monthly budget; the figure above
+            // also counts services, so the bar explains itself with a caption.
+            if let budget = vehicle.budgetProgress() {
+                let color: Color = budget.level == .onTrack ? .green : (budget.level == .warning ? .orange : .red)
+                Text("Fuel budget: \(budget.statusText(currencyCode: vehicle.currencyRaw))")
+                    .font(.footnote)
+                    .foregroundStyle(color)
+                    .monospacedDigit()
+                ScheduleBar(progress: min(1, budget.fraction), color: color)
+            }
         }
     }
 

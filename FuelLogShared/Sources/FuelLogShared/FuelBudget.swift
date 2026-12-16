@@ -39,6 +39,19 @@ public struct BudgetProgress: Equatable, Sendable {
         return .onTrack
     }
 
+    /// "$80 left" or "$20 over", in the vehicle's currency.
+    public func statusText(currencyCode: String) -> String {
+        let amount = abs(remaining).formatted(.currency(code: currencyCode))
+        return isOver
+            ? String(localized: "\(amount) over", bundle: sharedLocalizationBundle)
+            : String(localized: "\(amount) left", bundle: sharedLocalizationBundle)
+    }
+
+    /// "$120 of $200".
+    public func summaryText(currencyCode: String) -> String {
+        String(localized: "\(spent.formatted(.currency(code: currencyCode))) of \(budget.formatted(.currency(code: currencyCode)))", bundle: sharedLocalizationBundle)
+    }
+
     /// How far through the month `now` is, 0 at the first instant and 1 at
     /// the last. Shared so every surface measures pace the same way.
     public static func monthElapsed(now: Date = .now, calendar: Calendar = .current) -> Double {
