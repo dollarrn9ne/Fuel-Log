@@ -1932,6 +1932,8 @@ struct DashboardSheetContent: View {
                             .padding(.horizontal, 24).padding(.bottom, 16)
                     }
                     if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
+                    // Paperwork about to run out, or already gone (Settings > Documents).
+                    DocumentAlertCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
                     // Fuel budget belongs with the fuel figures, so it hides on the service tab.
                     if selectedLogTab != .service, vehicle.hasBudget {
                         FuelBudgetCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)

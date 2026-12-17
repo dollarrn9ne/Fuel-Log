@@ -99,7 +99,7 @@ struct SettingsView: View {
     
     /// Settings categories, shown as the iPad sidebar.
     private enum SettingsSection: String, CaseIterable, Identifiable {
-        case assistant, appearance, backup, security, notifications, budget, maintenance, reports, charging, transfer, sharing, danger, whatsNew, about
+        case assistant, appearance, backup, security, notifications, budget, maintenance, documents, reports, charging, transfer, sharing, danger, whatsNew, about
 
         var id: String { rawValue }
 
@@ -112,6 +112,7 @@ struct SettingsView: View {
             case .notifications: return String(localized: "Notifications")
             case .budget: return String(localized: "Fuel Budget")
             case .maintenance: return String(localized: "Maintenance Schedules")
+            case .documents: return String(localized: "Documents")
             case .reports: return String(localized: "Reports")
             case .charging: return String(localized: "Home Charging Rates")
             case .transfer: return String(localized: "Import & Export")
@@ -131,6 +132,7 @@ struct SettingsView: View {
             case .notifications: return "bell.badge.fill"
             case .budget: return "banknote.fill"
             case .maintenance: return "wrench.and.screwdriver.fill"
+            case .documents: return "doc.badge.clock.fill"
             case .reports: return "doc.text.fill"
             case .charging: return "bolt.fill"
             case .transfer: return "square.and.arrow.up.on.square.fill"
@@ -151,6 +153,7 @@ struct SettingsView: View {
             case .notifications: return .red
             case .budget: return .mint
             case .maintenance: return .brown
+            case .documents: return .blue
             case .reports: return .indigo
             case .charging: return .orange
             case .transfer: return .teal
@@ -167,7 +170,7 @@ struct SettingsView: View {
         static let phoneGroups: [[SettingsSection]] = [
             [.assistant],
             [.appearance, .notifications, .security],
-            [.budget, .maintenance, .charging, .sharing],
+            [.budget, .maintenance, .documents, .charging, .sharing],
             [.transfer, .reports],
             [.danger],
             [.whatsNew, .about]
@@ -514,6 +517,7 @@ struct SettingsView: View {
         case .sharing: SharedLinksView()
         case .budget: FuelBudgetSettingsView()
         case .maintenance: MaintenanceSchedulesView()
+        case .documents: VehicleDocumentsView()
         default:
             Form { sectionContent(for: section) }
                 .navigationTitle(section.title)
@@ -538,7 +542,7 @@ struct SettingsView: View {
         case .backup: backupSection
         case .security: securitySection
         case .notifications: notificationsSection
-        case .budget, .maintenance: EmptyView()
+        case .budget, .maintenance, .documents: EmptyView()
         case .reports: reportsSection
         case .charging: chargingSection
         case .transfer: transferSection
@@ -741,7 +745,7 @@ struct SettingsView: View {
                         }
                     }
                 if smartRemindersEnabled {
-                    Text("We remind you when your next service is due; whichever comes first: distance (e.g., 5,000 mi) or time (e.g., 6 months). For diesels that track AdBlue / DEF, we also remind you when it should be running low. All predictions run privately, on-device.")
+                    Text("We remind you when your next service is due; whichever comes first: distance (e.g., 5,000 mi) or time (e.g., 6 months). For diesels that track AdBlue / DEF, we also remind you when it should be running low. Documents (Settings > Documents) remind you before they expire and on the day. All predictions run privately, on-device.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
