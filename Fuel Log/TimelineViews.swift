@@ -411,6 +411,12 @@ struct FlightyStatsGrid: View {
     /// The caption names which figure it is, so the two modes can't be
     /// confused at a glance - "miles tracked" vs "odometer miles".
     private func distanceStat(_ mode: DistanceStatMode) -> (value: String, unit: String) {
+        Self.distanceStat(for: vehicle, mode: mode)
+    }
+
+    /// Shared with `CompactStatsLine`, so the melted header shows the very
+    /// same figure the grid did.
+    static func distanceStat(for vehicle: Vehicle, mode: DistanceStatMode) -> (value: String, unit: String) {
         let isMiles = vehicle.odometerUnit == .miles
         let unit = vehicle.odometerUnit.displayName.lowercased()
         guard let last = vehicle.lastOdometer else { return ("-", unit) }
@@ -458,6 +464,69 @@ struct FlightyStatsGrid: View {
             FlightyStatBox(value: lastFillUpEfficiency.map { String(format: "%.1f", $0) } ?? "-", unit: String(localized: "last \(vehicle.efficiencyUnit.rawValue)"), alignment: .center)
             FlightyStatBox(value: lastFillUp.map { $0.totalCost.formatted(.currency(code: vehicle.currencyRaw)) } ?? "-", unit: String(localized: "last fill-up cost"), alignment: .trailing)
         }
+    }
+}
+
+/// `FlightyStatsGrid` boiled down to one line, for the dashboard sheet's
+/// melted header: the same three figures (distance, efficiency, cost) with
+/// their units as captions, then a badge for each alert card that has
+/// scrolled out of view. The cost carries no caption on screen - the
+/// currency symbol says what it is - but VoiceOver still hears the grid's
+/// wording. Not used at accessibility text sizes, where one line can't
+/// hold three figures; the pinned control stands alone there.
+struct CompactStatsLine: View {
+    @ObservedObject var vehicle: Vehicle
+    let selectedTab: LogTabChoice
+    var maintenanceDue = false
+    var documentsDue = false
+    @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
+
+    var body: some View {
+        let distance = FlightyStatsGrid.distanceStat(for: vehicle, mode: distanceStatMode)
+        let isFuelStat = selectedTab != .service
+        let cost = isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost
+        let costText = cost > 0 ? cost.formatted(.currency(code: vehicle.currencyRaw)) : "-"
+        let costCaption = isFuelStat ? (vehicle.fuelType == .electric ? String(localized: "total energy cost") : String(localized: "total fuel cost")) : String(localized: "total service cost")
+        HStack(spacing: 10) {
+            stat(distance.value, caption: distance.unit)
+            if isFuelStat {
+                separator
+                stat(vehicle.averageEfficiency.map { String(format: "%.1f", $0) } ?? "-", caption: vehicle.efficiencyUnit.rawValue)
+            }
+            separator
+            stat(costText, caption: nil)
+                .accessibilityLabel(Text(verbatim: "\(costText) \(costCaption)"))
+            Spacer(minLength: 0)
+            if maintenanceDue { badge("wrench.and.screwdriver.fill", label: Text("MAINTENANCE DUE")) }
+            if documentsDue { badge("doc.text.fill", label: Text("DOCUMENTS")) }
+        }
+        .lineLimit(1)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func stat(_ value: String, caption: String?) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
+            Text(value).font(.subheadline.weight(.heavy)).fontDesign(.rounded).foregroundStyle(.primary).monospacedDigit()
+            if let caption, !caption.isEmpty {
+                Text(caption).font(.caption.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary)
+            }
+        }
+        .minimumScaleFactor(0.8)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var separator: some View {
+        Circle().fill(.tertiary).frame(width: 3, height: 3).accessibilityHidden(true)
+    }
+
+    /// Same orange as the alert cards it stands in for.
+    private func badge(_ systemImage: String, label: Text) -> some View {
+        Image(systemName: systemImage)
+            .font(.caption.weight(.bold))
+            .foregroundStyle(Color.accessibleOrange)
+            .frame(width: 24, height: 24)
+            .background(Color.accessibleOrange.opacity(0.15), in: Circle())
+            .accessibilityLabel(label)
     }
 }
 

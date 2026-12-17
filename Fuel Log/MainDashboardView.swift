@@ -1858,6 +1858,22 @@ struct DashboardSheetContent: View {
     /// for why a measurement beats a formula here.
     @State private var measuredRestingIconTargetY: CGFloat? = nil
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// How far the sheet's content has scrolled past its top. Drives the
+    /// melting header (see `meltProgress`); stays at zero below the large
+    /// detent, where a drag moves the sheet rather than the content.
+    @State private var scrollOffset: CGFloat = 0
+    /// Content-space edges the melt is keyed to: the stats grid fades out
+    /// over its own height, the strip takes over as the control's top
+    /// reaches the sheet's top.
+    @State private var measuredStatsGridBottom: CGFloat?
+    @State private var measuredLogTabsTop: CGFloat?
+    @State private var measuredStripHeight: CGFloat = 62
+    /// Where the strip's own control sits below the scroll area's top, so
+    /// the handover can be timed for the offset at which the in-flow
+    /// control passes through that very frame.
+    @State private var measuredStripPickerTop: CGFloat = 0
+
     var body: some View {
         // GeometryReader here (rather than threading a detent-based offset
         // in from MainDashboardView, as an earlier version did) is what
@@ -1925,7 +1941,16 @@ struct DashboardSheetContent: View {
                 // buttons already do over the map, and needs nothing from
                 // this content at all.
                 VStack(spacing: 0) {
-                    FlightyStatsGrid(vehicle: vehicle, selectedTab: selectedLogTab).padding(.horizontal, 24).padding(.bottom, 24)
+                    FlightyStatsGrid(vehicle: vehicle, selectedTab: selectedLogTab)
+                        .padding(.horizontal, 24)
+                        // Melts as it leaves: fades over its own height and
+                        // shrinks a touch, except under Reduce Motion, where
+                        // the whole header change is a plain crossfade.
+                        .opacity(1 - gridMeltProgress)
+                        .scaleEffect(reduceMotion ? 1 : 1 - 0.06 * gridMeltProgress, anchor: .top)
+                        .accessibilityHidden(gridMeltProgress >= 1)
+                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredStatsGridBottom = $0 }
+                        .padding(.bottom, 24)
                     quickActionButtons
                     if !importer.pending.isEmpty {
                         BorrowerReviewBanner(count: importer.pending.count, firstName: importer.pending.first?.payload.loggedBy) { showingPendingReview = true }
@@ -1945,18 +1970,17 @@ struct DashboardSheetContent: View {
                     // goes and the stop ends at the quick-action row instead
                     // (see smallStopBottom).
                     if serviceLoggingEnabled {
-                        Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.displayName).tag(tab) } }
-                            .pickerStyle(.segmented)
-                            // The pill turns near-white over a pale map and the native
-                            // control's selected segment is white too, so the active tab
-                            // vanished into the track. A clearly darker track (it adapts to
-                            // dark mode, being a share of the primary colour) keeps the white
-                            // active segment distinct whatever is under the pill. The control
-                            // itself stays the native one - SwiftUI can't recolour its
-                            // selected segment for just this instance.
-                            .padding(3)
-                            .background(Color.primary.opacity(0.16), in: Capsule())
-                            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredLogTabsBottom = $0 }
+                        logTabPicker
+                            // Handed over to the pinned strip's copy as it
+                            // passes through that copy's frame (see
+                            // `controlSwap`), so the swap is between identical
+                            // pixels and never reads as two controls.
+                            .opacity(1 - controlSwap)
+                            .accessibilityHidden(controlSwap >= 0.5)
+                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.scrollContentSpace)) } action: { frame in
+                                measuredLogTabsBottom = frame.maxY
+                                measuredLogTabsTop = frame.minY
+                            }
                             .padding(.horizontal, 24)
                             .padding(.bottom, 16)
                     }
@@ -2001,6 +2025,26 @@ struct DashboardSheetContent: View {
                 // Measured in the scroll content's own space, so scrolling doesn't
                 // move the numbers (and the stops with them).
                 .coordinateSpace(name: Self.scrollContentSpace)
+            }
+            .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, offset in
+                // Only tracked where the header melts; elsewhere the value
+                // stays at zero so nothing re-renders per scrolled frame.
+                let tracked = meltsHeader ? max(offset, 0) : 0
+                if abs(tracked - scrollOffset) > 0.5 || (tracked == 0 && scrollOffset != 0) { scrollOffset = tracked }
+            }
+            // The content melts away under the strip instead of being
+            // clipped by it; an identity mask (all black) when not melting.
+            .mask { meltMask }
+            .overlay(alignment: .top) {
+                // Not built while the sheet rests, so nothing of it sits in
+                // the accessibility tree at the small and middle stops; built
+                // (invisible) as soon as scrolling begins so its control's
+                // position is measured before the handover needs it.
+                if meltsHeader && scrollOffset > 0 {
+                    compactHeaderStrip
+                        .allowsHitTesting(controlSwap > 0.5)
+                        .accessibilityHidden(meltProgress < 0.5)
+                }
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { measuredSafeBottom = $0 }
@@ -2174,6 +2218,125 @@ struct DashboardSheetContent: View {
     /// a vertical column fits in the header's own corner regardless of how
     /// tall the sheet is.
     private var iconRowIsRelocated: Bool { clusterWidth > 0 }
+
+    // MARK: Melting header
+
+    /// The regular-iPhone bottom sheet at its large detent, and nowhere
+    /// else: Duo's outer display (`clusterWidth > 0`), book mode, the side
+    /// panel and the Split View pane keep the full header so their tuned
+    /// layouts don't move. The melt only changes the opacity and scale of
+    /// rows that are already laid out - never the layout - so the measured
+    /// detent stops are untouched.
+    private var meltsHeader: Bool {
+        onMeasureStops != nil && clusterWidth == 0 && !duoBookModePortrait && !hidesInlineIcons && !leadingPaneIconColumn && !isSidePanelLayout && sheetDetent == .large
+    }
+
+    /// 0 with the stats grid fully on screen, 1 once it has scrolled out
+    /// past the header; it fades (and shrinks) over its own height.
+    private var gridMeltProgress: CGFloat {
+        guard meltsHeader, let bottom = measuredStatsGridBottom, bottom > 0 else { return 0 }
+        return min(max(scrollOffset / bottom, 0), 1)
+    }
+
+    /// The scroll offset at which the in-flow Fuel Logs / Service Logs
+    /// control sits exactly where the strip's copy of it is drawn - the
+    /// one moment the two are the same pixels. With service logging off
+    /// there is no control, so the quick-action row's exit stands in.
+    private var coincidenceOffset: CGFloat? {
+        serviceLoggingEnabled ? measuredLogTabsTop.map { $0 - measuredStripPickerTop } : measuredQuickActionsBottom
+    }
+
+    /// 0 with the header in the flow, 1 once the pinned strip's stats line
+    /// is in and the content under it is masked. Fades in over
+    /// `meltDistance` points, finishing at `coincidenceOffset`.
+    private var meltProgress: CGFloat {
+        guard meltsHeader, let end = coincidenceOffset else { return 0 }
+        return min(max((scrollOffset - (end - Self.meltDistance)) / Self.meltDistance, 0), 1)
+    }
+    private static let meltDistance: CGFloat = 24
+
+    /// The control's own handover: a 2 pt window centred on
+    /// `coincidenceOffset`, so the in-flow control and the strip's copy
+    /// swap while they overlap to within a point - a cut in all but name,
+    /// which is what identical pixels want. A 16 pt crossfade showed both
+    /// at partial opacity a few points apart (doubled text); even 4 pt
+    /// read as a brief contrast dip where the two half-opaque copies
+    /// didn't sum to full coverage.
+    private var controlSwap: CGFloat {
+        guard serviceLoggingEnabled else { return meltProgress }
+        guard meltsHeader, let centre = coincidenceOffset else { return 0 }
+        return min(max((scrollOffset - (centre - Self.swapDistance / 2)) / Self.swapDistance, 0), 1)
+    }
+    private static let swapDistance: CGFloat = 2
+    private static let stripSpace = "dashboardMeltStrip"
+
+    /// The strip the header melts into: one line of stats, a badge per
+    /// alert card that has scrolled away, and the log control.
+    private var compactHeaderStrip: some View {
+        VStack(spacing: 8) {
+            if !dynamicTypeSize.isAccessibilitySize {
+                CompactStatsLine(vehicle: vehicle, selectedTab: selectedLogTab, maintenanceDue: serviceLoggingEnabled && vehicle.isMaintenanceDue, documentsDue: !vehicle.documentsNeedingAttention().isEmpty)
+                    .opacity(meltProgress)
+            }
+            if serviceLoggingEnabled {
+                logTabPicker
+                    .opacity(controlSwap)
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.stripSpace)).minY } action: { measuredStripPickerTop = $0 }
+            }
+        }
+        .coordinateSpace(name: Self.stripSpace)
+        .padding(.horizontal, 24)
+        .padding(.bottom, 12)
+        .contentShape(Rectangle())
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measuredStripHeight = $0 }
+    }
+
+    /// Hides the scrolled content behind the strip and brings it back over
+    /// the next 24 pt. Two bands, since they fill at different times: the
+    /// stats-line region follows `meltProgress`, the control region
+    /// follows `controlSwap` (so the in-flow control stays visible right
+    /// up to its swap). Before the strip is in, a short fade at the very
+    /// top (`edgeFade`, only once scrolling has begun) softens the edge
+    /// the pills and grid leave under, instead of a hard clip. At rest
+    /// everything is black, which masks nothing.
+    private var meltMask: some View {
+        let hiddenStats = 1 - meltProgress
+        let hiddenControl = 1 - controlSwap
+        let statsBand = max(measuredStripPickerTop, 0)
+        // The edge fade lies in whichever band starts at the top.
+        let hiddenTop = statsBand >= Self.edgeFadeHeight ? hiddenStats : hiddenControl
+        return VStack(spacing: 0) {
+            LinearGradient(colors: [.black.opacity(hiddenTop * (1 - edgeFade)), .black.opacity(hiddenTop)], startPoint: .top, endPoint: .bottom)
+                .frame(height: Self.edgeFadeHeight)
+            Color.black.opacity(hiddenStats).frame(height: max(statsBand - Self.edgeFadeHeight, 0))
+            Color.black.opacity(hiddenControl).frame(height: max(measuredStripHeight - max(statsBand, Self.edgeFadeHeight), 0))
+            LinearGradient(colors: [.black.opacity(hiddenControl), .black], startPoint: .top, endPoint: .bottom).frame(height: 24)
+            Color.black
+        }
+    }
+    private static let edgeFadeHeight: CGFloat = 20
+    /// Ramps in over the first points of scrolling, so the grid's own top
+    /// edge is untouched while the sheet rests.
+    private var edgeFade: CGFloat {
+        guard meltsHeader else { return 0 }
+        return min(scrollOffset / 24, 1)
+    }
+
+    /// The Fuel Logs / Service Logs control, one definition for both the
+    /// content flow and the pinned strip so the two read as one.
+    private var logTabPicker: some View {
+        Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.displayName).tag(tab) } }
+            .pickerStyle(.segmented)
+            // The pill turns near-white over a pale map and the native
+            // control's selected segment is white too, so the active tab
+            // vanished into the track. A clearly darker track (it adapts to
+            // dark mode, being a share of the primary colour) keeps the white
+            // active segment distinct whatever is under the pill. The control
+            // itself stays the native one - SwiftUI can't recolour its
+            // selected segment for just this instance.
+            .padding(3)
+            .background(Color.primary.opacity(0.16), in: Capsule())
+    }
 
     /// The icon row when the pill isn't at its smallest detent, relocated
     /// into Duo's outer-display reserved column - same technique
