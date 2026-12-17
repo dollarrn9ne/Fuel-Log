@@ -1,5 +1,6 @@
 import SwiftUI
 import Charts
+import CoreData
 import FuelLogShared
 
 struct VehicleChartsView: View {
@@ -182,6 +183,7 @@ struct VehicleChartsView: View {
                                         statsTileGrid(columns: 3)
                                         gradeComparisonCard
                                         chargingInsightsCard
+                                        carbonCard
                                         adBlueInsightsCard
                                     }
                                     .padding(.horizontal)
@@ -196,6 +198,7 @@ struct VehicleChartsView: View {
                                             statsTileGrid(columns: 2)
                                             gradeComparisonCard
                                             chargingInsightsCard
+                                            carbonCard
                                             adBlueInsightsCard
                                         }
                                         .frame(width: 380)
@@ -209,6 +212,7 @@ struct VehicleChartsView: View {
                                     statsTileGrid(columns: 2)
                                     gradeComparisonCard
                                     chargingInsightsCard
+                                    carbonCard
                                     adBlueInsightsCard
                                 }
                                 .padding(.horizontal)
@@ -645,6 +649,146 @@ struct VehicleChartsView: View {
         }
     }
 
+    // MARK: CO₂ estimate
+
+    /// Grams of CO₂ per kWh the person set, or 0 for the region default.
+    @AppStorage(GridIntensity.overrideKey) private var gridOverrideGrams: Int = 0
+    @State private var showingCustomGrid = false
+    @State private var customGridText = ""
+    /// Grows with the text size so the axis labels keep their spacing at
+    /// accessibility sizes instead of stacking on a fixed-height plot.
+    @ScaledMetric(relativeTo: .body) private var carbonChartHeight: CGFloat = 150
+
+    private var gridGrams: Int { gridOverrideGrams > 0 ? gridOverrideGrams : GridIntensity.regionDefaultGrams }
+
+    /// "128 kg" or "1.3 t", in the user's number format.
+    private func carbonMassText(_ kg: Double) -> String {
+        if kg >= 1000 {
+            return Measurement(value: kg / 1000, unit: UnitMass.metricTons)
+                .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1))))
+        }
+        return Measurement(value: kg, unit: UnitMass.kilograms)
+            .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0))))
+    }
+
+    /// Carbon behind the logs in the chosen timeframe: a total, the figure per
+    /// mile or kilometre, how fuel and electricity split for a plug-in, and a
+    /// month-by-month chart. Fuel factors are fixed; the electricity figure
+    /// follows the grid, so the card says which grid figure it used and lets
+    /// the person change it.
+    @ViewBuilder private var carbonCard: some View {
+        let insights = CarbonInsights(fillUps: filteredFills, fuelType: vehicle.fuelType, gridGramsPerKWh: gridGrams)
+        if insights.totalKg > 0 {
+            let fuelLabel = String(localized: "Fuel")
+            let electricityLabel = String(localized: "Electricity")
+            let distanceSuffix = vehicle.odometerUnit == .miles ? "mi" : "km"
+            VStack(alignment: .leading, spacing: 14) {
+                Text("CO₂ ESTIMATE")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    StatTile(icon: "carbon.dioxide.cloud.fill", tint: .gray,
+                             value: carbonMassText(insights.totalKg),
+                             label: "Total CO₂")
+                    if let grams = insights.gramsPerDistance(distance: totalDistance) {
+                        StatTile(icon: "road.lanes", tint: .teal,
+                                 value: "\(Int(grams.rounded()).formatted()) g/\(distanceSuffix)",
+                                 label: vehicle.odometerUnit == .miles ? LocalizedStringKey("CO₂ per Mile") : LocalizedStringKey("CO₂ per Kilometre"))
+                    }
+                }
+
+                if let fuelShare = insights.fuelShare {
+                    Divider()
+                    Text("FUEL VS ELECTRICITY")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.secondary)
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Color.green.opacity(0.35))
+                            Capsule().fill(Color.orange).frame(width: geo.size.width * fuelShare)
+                        }
+                    }
+                    .frame(height: 10)
+                    // The caption below carries the numbers.
+                    .accessibilityHidden(true)
+                    Text("Fuel is \(Int((fuelShare * 100).rounded()))% of the CO₂, electricity \(Int(((1 - fuelShare) * 100).rounded()))%.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                if insights.months.count > 1 {
+                    Divider()
+                    Text("BY MONTH (kg CO₂)")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.secondary)
+                    Chart(insights.months) { bucket in
+                        if bucket.fuelKg > 0 {
+                            BarMark(x: .value("Month", bucket.month, unit: .month), y: .value("kg", bucket.fuelKg))
+                                .foregroundStyle(by: .value("Source", fuelLabel))
+                        }
+                        if bucket.electricKg > 0 {
+                            BarMark(x: .value("Month", bucket.month, unit: .month), y: .value("kg", bucket.electricKg))
+                                .foregroundStyle(by: .value("Source", electricityLabel))
+                        }
+                    }
+                    .chartForegroundStyleScale([fuelLabel: Color.orange, electricityLabel: Color.green])
+                    .chartLegend(insights.fuelShare == nil ? .hidden : .visible)
+                    // A handful of labels whatever the span: "All" can be three
+                    // years of months, which labelled one by one smeared together.
+                    .chartXAxis {
+                        AxisMarks(values: .automatic(desiredCount: 5)) { _ in
+                            AxisGridLine()
+                            AxisValueLabel(format: .dateTime.month(.abbreviated).year(.twoDigits))
+                        }
+                    }
+                    .frame(height: carbonChartHeight)
+                    .accessibilityLabel("CO₂ by month")
+                }
+
+                if insights.kWh > 0 || vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
+                    Menu {
+                        Button {
+                            gridOverrideGrams = 0
+                        } label: {
+                            Label("Region Default: \(GridIntensity.regionDefaultGrams) g/kWh", systemImage: gridOverrideGrams == 0 ? "checkmark" : "globe")
+                        }
+                        .disabled(gridOverrideGrams == 0)
+                        Button {
+                            customGridText = String(gridGrams)
+                            showingCustomGrid = true
+                        } label: {
+                            Label("Custom…", systemImage: gridOverrideGrams > 0 ? "checkmark" : "pencil")
+                        }
+                    } label: {
+                        Label("Grid: \(gridGrams) g CO₂/kWh", systemImage: "bolt.fill")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .menuStyle(.button)
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .accessibilityHint("Changes the carbon intensity used for charging")
+                }
+
+                Text("Tailpipe CO₂ from the fuel logged, plus the grid's average for the electricity. An estimate: refining, transmission losses and building the car are not counted.")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            }
+            .padding()
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .alert("Grid Carbon Intensity", isPresented: $showingCustomGrid) {
+                TextField("g CO₂ per kWh", text: $customGridText)
+                    .keyboardType(.numberPad)
+                Button("Save") {
+                    if let grams = Int(customGridText.trimmingCharacters(in: .whitespaces)), grams > 0 { gridOverrideGrams = grams }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Grams of CO₂ per kilowatt-hour for the electricity you charge with. Your utility, or a site such as Electricity Maps, publishes it. Zero carbon? Enter 1.")
+            }
+        }
+    }
+
     @ViewBuilder private var gradeComparisonCard: some View {
         let comparison = vehicle.efficiencyByGrade
         if comparison.count > 1 {
@@ -750,3 +894,54 @@ private struct StatTile: View {
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
+
+#if DEBUG
+/// A plug-in with nine months of fill-ups and home charges, so the CO₂ card's
+/// fuel-versus-electricity branch can be seen without logging charges on a
+/// real store.
+/// Kept alive for the preview's lifetime: objects only hold their context
+/// weakly, so a stack local to the preview body is gone before the first
+/// render and every relationship reads back empty.
+private enum ChartsPreviewStore {
+    static let persistence = try! FuelLogPersistence(mode: .inMemory)
+}
+
+#Preview("Plug-in CO₂") {
+    let context = ChartsPreviewStore.persistence.viewContext
+    let vehicle = Vehicle(name: "Volt", fuelType: .plugInHybrid, odometerUnit: .miles, fuelUnit: .gallons, efficiencyUnit: .mpgUS, currency: .usd)
+    context.insert(vehicle)
+    let calendar = Calendar.current
+    var odometer = 10_000.0
+    for monthsAgo in stride(from: 8, through: 0, by: -1) {
+        let date = calendar.date(byAdding: .month, value: -monthsAgo, to: .now) ?? .now
+        odometer += 900
+        _ = FillUp(date: date, odometer: odometer, volume: 7, pricePerUnit: 3.6, unit: .gallons, grade: .regular, vehicle: vehicle)
+        _ = FillUp(date: calendar.date(byAdding: .day, value: 10, to: date) ?? date, odometer: odometer + 300, volume: 180, pricePerUnit: 0.16, unit: .kwh, vehicle: vehicle, chargerType: .home)
+    }
+    return VehicleChartsView(vehicle: vehicle)
+}
+
+extension VehicleChartsView {
+    /// The CO₂ card on its own, so the preview below lands on it instead of
+    /// the screen's top half.
+    fileprivate var carbonCardForPreview: some View {
+        ScrollView { carbonCard.padding() }
+            .background(Color(uiColor: .systemGroupedBackground))
+    }
+}
+
+#Preview("Plug-in CO₂ card") {
+    let context = ChartsPreviewStore.persistence.viewContext
+    let vehicle = Vehicle(name: "Volt", fuelType: .plugInHybrid, odometerUnit: .miles, fuelUnit: .gallons, efficiencyUnit: .mpgUS, currency: .usd)
+    context.insert(vehicle)
+    let calendar = Calendar.current
+    var odometer = 10_000.0
+    for monthsAgo in stride(from: 5, through: 0, by: -1) {
+        let date = calendar.date(byAdding: .month, value: -monthsAgo, to: .now) ?? .now
+        odometer += 900
+        _ = FillUp(date: date, odometer: odometer, volume: 7, pricePerUnit: 3.6, unit: .gallons, grade: .regular, vehicle: vehicle)
+        _ = FillUp(date: calendar.date(byAdding: .day, value: 10, to: date) ?? date, odometer: odometer + 300, volume: 180, pricePerUnit: 0.16, unit: .kwh, vehicle: vehicle, chargerType: .home)
+    }
+    return VehicleChartsView(vehicle: vehicle).carbonCardForPreview
+}
+#endif
