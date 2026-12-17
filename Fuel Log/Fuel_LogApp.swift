@@ -71,8 +71,6 @@ final class MenuCommandBus: ObservableObject {
     /// for SettingsView to pick up as it appears.
     enum SettingsAction: Equatable {
         case exportBackup, exportCSV, importCSV, taxReport, serviceReport
-        /// Opens Settings on the Shared Vehicles page (the family-sharing tip's button).
-        case showSharing
     }
 
     @Published var pending: Command?
@@ -692,7 +690,6 @@ struct Fuel_LogApp: App {
         // The widget / Live Activity charging buttons run their intents in
         // this process, possibly before any scene exists (background launch).
         ChargingSessionCoordinator.installWidgetBridge()
-        FeatureTips.configure()
     }
 
     var body: some Scene {
