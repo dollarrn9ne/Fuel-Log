@@ -12,6 +12,7 @@ import SwiftUI
 import CoreData
 import CloudKit
 import UserNotifications
+import os
 @preconcurrency import FuelLogShared
 
 /// Share state for the garage, kept in step with the Core Data stack.
@@ -52,12 +53,58 @@ final class FamilySharing {
 
     /// The owner's display name for a vehicle shared with this user; nil when
     /// we are the owner. Never empty: a link-based share often carries no
-    /// name components, so it falls back to the address, then to "Owner".
+    /// name components, so it falls back to the name the owner typed in
+    /// Settings (carried on the share record), then the address, then "Owner".
     func ownerName(of vehicle: Vehicle) -> String? {
         guard let share = share(for: vehicle), !isOwner(of: share) else { return nil }
-        if let name = displayName(for: share.owner) { return name }
+        return ownerName(in: share) ?? String(localized: "Owner")
+    }
+
+    private func ownerName(in share: CKShare) -> String? {
+        if let name = formattedName(for: share.owner) { return name }
+        if let typed = share[Self.ownerDisplayNameKey] as? String, !typed.trimmingCharacters(in: .whitespaces).isEmpty { return typed }
+        if let handle = contactHandle(for: share.owner) { return handle }
         if let cached = fetchedOwnerNames[share.recordID], !cached.isEmpty { return cached }
-        return String(localized: "Owner")
+        return nil
+    }
+
+    // MARK: Owner display name
+
+    /// Custom field on the share record carrying the name the owner typed in
+    /// Settings, for participants whose copy of the owner identity is nameless.
+    static let ownerDisplayNameKey: CKRecord.FieldKey = "ownerDisplayName"
+    /// UserDefaults key for that name on the owner's device.
+    static let displayNameDefaultsKey = "familySharingDisplayName"
+
+    var ownerDisplayName: String {
+        UserDefaults.standard.string(forKey: Self.displayNameDefaultsKey)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
+
+    /// Shares this device owns whose record already carries the current name,
+    /// so a refresh doesn't re-save a share that is up to date (or one whose
+    /// save just failed).
+    private var ownerNamePushed: [CKRecord.ID: String] = [:]
+
+    /// Writes the typed name onto the owned share when it differs. Done as a
+    /// separate save after the share exists, so the cosmetic field can never
+    /// stand in the way of sharing itself; a failure is logged, not shown.
+    private func syncOwnerDisplayName() {
+        guard let share = ownedShare, let persistence, let store = persistence.privateStore else { return }
+        let name = ownerDisplayName
+        let onRecord = (share[Self.ownerDisplayNameKey] as? String) ?? ""
+        guard name != onRecord, ownerNamePushed[share.recordID] != name else { return }
+        ownerNamePushed[share.recordID] = name
+        share[Self.ownerDisplayNameKey] = name.isEmpty ? nil : name as CKRecordValue
+        persistence.container.persistUpdatedShare(share, in: store) { _, error in
+            Task { @MainActor in
+                if let error {
+                    Logger(subsystem: Bundle.main.bundleIdentifier ?? "FuelLog", category: "FamilySharing")
+                        .error("Owner name not saved on share: \(error.localizedDescription, privacy: .public)")
+                } else {
+                    self.scheduleRefresh()
+                }
+            }
+        }
     }
 
     /// Everyone on the share except the current user.
@@ -72,7 +119,7 @@ final class FamilySharing {
     func participantName(withUserRecordID id: CKRecord.ID?, in share: CKShare) -> String? {
         guard let id else { return nil }
         if share.owner.userIdentity.userRecordID == id {
-            return displayName(for: share.owner) ?? fetchedOwnerNames[share.recordID]
+            return ownerName(in: share)
         }
         guard let participant = share.participants.first(where: { $0.userIdentity.userRecordID == id }) else { return nil }
         return displayName(for: participant)
@@ -81,11 +128,18 @@ final class FamilySharing {
     /// Formatted name if CloudKit supplied one, otherwise the email or phone
     /// the participant was invited with; nil when nothing usable is present.
     private func displayName(for participant: CKShare.Participant) -> String? {
-        let identity = participant.userIdentity
-        let formatted = identity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) } ?? ""
-        if !formatted.trimmingCharacters(in: .whitespaces).isEmpty { return formatted }
-        if let email = identity.lookupInfo?.emailAddress, !email.isEmpty { return email }
-        if let phone = identity.lookupInfo?.phoneNumber, !phone.isEmpty { return phone }
+        formattedName(for: participant) ?? contactHandle(for: participant)
+    }
+
+    private func formattedName(for participant: CKShare.Participant) -> String? {
+        let formatted = participant.userIdentity.nameComponents.map { PersonNameComponentsFormatter.localizedString(from: $0, style: .default) } ?? ""
+        return formatted.trimmingCharacters(in: .whitespaces).isEmpty ? nil : formatted
+    }
+
+    private func contactHandle(for participant: CKShare.Participant) -> String? {
+        let info = participant.userIdentity.lookupInfo
+        if let email = info?.emailAddress, !email.isEmpty { return email }
+        if let phone = info?.phoneNumber, !phone.isEmpty { return phone }
         return nil
     }
 
@@ -146,6 +200,7 @@ final class FamilySharing {
         zoneByObjectID = shares.mapValues { $0.recordID.zoneID }
         shareByVehicleID = shares.filter { vehicleIDs.contains($0.key) }
         resolveMissingOwnerNames()
+        syncOwnerDisplayName()
     }
 
     /// Fetches the server copy of each share we participate in whose local
@@ -485,6 +540,8 @@ struct FamilySharingSection: View {
     @Binding var vehicleToManage: Vehicle?
     @Binding var showingJoinPrompt: Bool
     @Binding var joinLinkText: String
+    /// What participants see as the owner's name; see FamilySharing.ownerDisplayName.
+    @AppStorage(FamilySharing.displayNameDefaultsKey) private var displayName = ""
 
     var body: some View {
         let sharing = FamilySharing.shared
@@ -520,6 +577,18 @@ struct FamilySharingSection: View {
             Text("Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live. Everything stays in iCloud; nothing goes through a third party.")
         }
         .onAppear { sharing.scheduleRefresh() }
+
+        // iCloud gives participants of a link share no name for the owner,
+        // only "Owner" or an address; this travels on the share record instead.
+        Section {
+            TextField("Your Name", text: $displayName)
+                .textContentType(.name)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .onChange(of: displayName) { _, _ in sharing.scheduleRefresh() }
+        } footer: {
+            Text("Shown to the people you share a vehicle with, since iCloud links don\u{2019}t always carry your name.")
+        }
     }
 
     private func row(for vehicle: Vehicle, sharing: FamilySharing) -> some View {
