@@ -17696,6 +17696,70 @@
         }
       }
     },
+    "BY MONTH (kg CO₂)" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PER MAAND (kg CO₂)"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በወር (kg CO₂)"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "حسب الشهر (kg CO₂)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "NACH MONAT (kg CO₂)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "POR MES (kg CO₂)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PAR MOIS (kg de CO₂)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "POR MÊS (kg de CO₂)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ПО МЕСЯЦАМ (kg CO₂)"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "KWA MWEZI (kg CO₂)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ЗА МІСЯЦЯМИ (кг CO₂)"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "af" : {
@@ -18020,6 +18084,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Змінено %1$@ для %2$@ на %3$@. %4$@."
+          }
+        }
+      }
+    },
+    "Changes the carbon intensity used for charging" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verander die koolstofintensiteit wat vir laai gebruik word"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ለቻርጅ የሚያገለግለውን የካርበን መጠን ይለውጣል"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يغيّر كثافة الكربون المستخدمة في الشحن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ändert die CO₂-Intensität, die beim Laden verwendet wird"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cambia la intensidad de carbono que se usa para la carga"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Modifie l’intensité carbone utilisée pour la recharge"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Altera a intensidade de carbono usada na recarga"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Изменяет углеродоёмкость, используемую для зарядки"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hubadilisha kiwango cha kaboni kinachotumika kuchaji"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Змінює вуглецеву інтенсивність, яку враховано для заряджання"
           }
         }
       }
@@ -20563,6 +20691,262 @@
         }
       }
     },
+    "CO₂ by month" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ per maand"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ በወር"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ حسب الشهر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ nach Monat"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ por mes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ par mois"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ por mês"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ по месяцам"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ kwa mwezi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ за місяцями"
+          }
+        }
+      }
+    },
+    "CO₂ ESTIMATE" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂-SKATTING"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የCO₂ ግምት"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تقدير CO₂"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂-SCHÄTZUNG"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ESTIMACIÓN DE CO₂"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ESTIMATION DU CO₂"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ESTIMATIVA DE CO₂"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ОЦЕНКА CO₂"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MAKADIRIO YA CO₂"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ОРІЄНТОВНИЙ ВИКИД CO₂"
+          }
+        }
+      }
+    },
+    "CO₂ per Kilometre" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ per kilometer"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ በኪሎ ሜትር"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ لكل كيلومتر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ pro Kilometer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ por kilómetro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ par kilomètre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ por quilômetro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ на километр"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ kwa Kilomita"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ на кілометр"
+          }
+        }
+      }
+    },
+    "CO₂ per Mile" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ per myl"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ በማይል"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ لكل ميل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ pro Meile"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ por milla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ par mile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ por milha"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ на милю"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ kwa Maili"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ на милю"
+          }
+        }
+      }
+    },
     "Collapsed" : {
       "localizations" : {
         "af" : {
@@ -21913,6 +22297,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Власний"
+          }
+        }
+      }
+    },
+    "Custom…" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pasgemaak…"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ብጁ…"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مخصص…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Benutzerdefiniert …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Personalizado…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Personnalisée…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Personalizado…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Другое…"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maalum…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Власне значення…"
           }
         }
       }
@@ -27346,6 +27794,72 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "електро"
+          }
+        }
+      }
+    },
+    "Electricity" : {
+      "comment" : "Label for electricity-based CO₂ emissions.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Elektrisiteit"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ኤሌክትሪክ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الكهرباء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Strom"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Electricidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Électricité"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Eletricidade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Электричество"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Umeme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Електроенергія"
           }
         }
       }
@@ -33969,6 +34483,76 @@
         }
       }
     },
+    "Fuel is %lld%% of the CO₂, electricity %lld%%." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Brandstof is %1$lld%% van die CO₂, elektrisiteit %2$lld%%."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ %1$lld%% የCO₂ ነው፤ ኤሌክትሪክ %2$lld%%።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يشكّل الوقود %1$lld%% من CO₂، والكهرباء %2$lld%%."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kraftstoff macht %1$lld %% des CO₂ aus, Strom %2$lld %%."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fuel is %1$lld%% of the CO₂, electricity %2$lld%%."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El combustible supone el %lld %% del CO₂ y la electricidad, el %lld %%."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le carburant représente %1$lld %% du CO₂, l’électricité %2$lld %%."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O combustível responde por %1$lld%% do CO₂ e a eletricidade, por %2$lld%%."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "На топливо приходится %1$lld %% CO₂, на электричество — %2$lld %%."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mafuta ni %1$lld%% ya CO₂, umeme %2$lld%%."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пальне — %1$lld%% CO₂, електроенергія — %2$lld%%."
+          }
+        }
+      }
+    },
     "Fuel Log" : {
       "localizations" : {
         "af" : {
@@ -35326,6 +35910,70 @@
         }
       }
     },
+    "FUEL VS ELECTRICITY" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "BRANDSTOF TEENOOR ELEKTRISITEIT"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ እና ኤሌክትሪክ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الوقود مقابل الكهرباء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "KRAFTSTOFF VS. STROM"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "COMBUSTIBLE VS ELECTRICIDAD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CARBURANT OU ÉLECTRICITÉ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "COMBUSTÍVEL VS ELETRICIDADE"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ТОПЛИВО И ЭЛЕКТРИЧЕСТВО"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MAFUTA DHIDI YA UMEME"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ПАЛЬНЕ ЧИ ЕЛЕКТРОЕНЕРГІЯ"
+          }
+        }
+      }
+    },
     "Fuel-Only Mode" : {
       "localizations" : {
         "af" : {
@@ -35708,6 +36356,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Повніший експорт та імпорт CSV"
+          }
+        }
+      }
+    },
+    "g CO₂ per kWh" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g CO₂ per kWh"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g CO₂ በkWh"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g CO₂ لكل kWh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g CO₂ pro kWh"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g de CO₂ por kWh"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g de CO₂ par kWh"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g de CO₂ por kWh"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g CO₂ на kWh"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "g CO₂ kwa kWh"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "г CO₂ на кВт·год"
           }
         }
       }
@@ -37334,6 +38046,200 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Назва марки"
+          }
+        }
+      }
+    },
+    "Grams of CO₂ per kilowatt-hour for the electricity you charge with. Your utility, or a site such as Electricity Maps, publishes it. Zero carbon? Enter 1." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gram CO₂ per kilowatt-uur vir die elektrisiteit waarmee jy laai. Jou kragverskaffer, of ’n webwerf soos Electricity Maps, publiseer dit. Nul koolstof? Voer 1 in."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ለሚሞሉበት ኤሌክትሪክ በእያንዳንዱ ኪሎዋት-ሰዓት የCO₂ ግራም። የኤሌክትሪክ አቅራቢዎ ወይም እንደ Electricity Maps ያለ ድረ-ገጽ ያትመዋል። ዜሮ ካርበን ነው? 1 ያስገቡ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "غرامات CO₂ لكل كيلوواط ساعة للكهرباء التي تشحن بها. تنشرها شركة الكهرباء أو موقع مثل Electricity Maps. بلا انبعاثات كربونية؟ يرجى إدخال 1."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gramm CO₂ pro Kilowattstunde für den Strom, mit dem geladen wird. Der Wert wird vom Stromanbieter oder auf Websites wie Electricity Maps veröffentlicht. Klimaneutral? 1 eingeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gramos de CO₂ por kilovatio hora de la electricidad con la que cargas. Tu compañía eléctrica, o un sitio como Electricity Maps, publica esta cifra. ¿Sin emisiones de carbono? Introduce 1."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Grammes de CO₂ par kilowattheure pour l’électricité avec laquelle vous rechargez. Votre fournisseur d’énergie, ou un site comme Electricity Maps, la publie. Sans carbone ? Saisissez 1."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gramas de CO₂ por quilowatt-hora da eletricidade com que você recarrega. A concessionária de energia, ou um site como o Electricity Maps, publica esse valor. Carbono zero? Digite 1."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Граммы CO₂ на киловатт-час для электричества, которым заряжается автомобиль. Это значение публикует поставщик электроэнергии или сайт вроде Electricity Maps. Нет выбросов углерода? Введите 1."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gramu za CO₂ kwa kilowati-saa ya umeme unaochajia. Kampuni yako ya umeme, au tovuti kama Electricity Maps, huichapisha. Hakuna kaboni? Weka 1."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Грами CO₂ на кіловат-годину для електроенергії, якою заряджаєте. Це значення публікує постачальник електроенергії або сайт на кшталт Electricity Maps. Нульовий викид? Введіть 1."
+          }
+        }
+      }
+    },
+    "Grid Carbon Intensity" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kragnet-koolstofintensiteit"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የኃይል መረብ የካርበን መጠን"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "كثافة الكربون في الشبكة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂-Intensität des Stromnetzes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intensidad de carbono de la red"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intensité carbone du réseau"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intensidade de carbono da rede"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Углеродоёмкость электросети"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kiwango cha Kaboni cha Gridi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вуглецева інтенсивність мережі"
+          }
+        }
+      }
+    },
+    "Grid: %lld g CO₂/kWh" : {
+      "comment" : "A label that lets the user change the carbon intensity of electricity for charging.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kragnet: %lld g CO₂/kWh"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የኃይል መረብ፦ %lld g CO₂/kWh"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الشبكة: %lld g CO₂/kWh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Netz: %lld g CO₂/kWh"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Red eléctrica: %lld g CO₂/kWh"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Réseau : %lld g de CO₂/kWh"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rede: %lld g CO₂/kWh"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Электросеть: %lld g CO₂/kWh"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gridi: %lld g CO₂/kWh"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Мережа: %lld г CO₂/кВт·год"
           }
         }
       }
@@ -41034,6 +41940,72 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Зберігайте всі заміни оливи, перестановки шин і техогляди з нагадуваннями, коли настає час наступного інтервалу."
+          }
+        }
+      }
+    },
+    "kg" : {
+      "comment" : "Label for the CO₂ emitted from the fuel.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "кг"
           }
         }
       }
@@ -61708,6 +62680,72 @@
         }
       }
     },
+    "Region Default: %lld g/kWh" : {
+      "comment" : "A label that lets the user choose the default carbon intensity for charging electricity.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Streekstandaard: %lld g/kWh"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የክልል ነባሪ፦ %lld g/kWh"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الافتراضي للمنطقة: %lld g/kWh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Regionsstandard: %lld g/kWh"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Predeterminado de la región: %lld g/kWh"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Valeur de la région : %lld g/kWh"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Padrão da Região: %lld g/kWh"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "По умолчанию для региона: %lld g/kWh"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chaguomsingi cha Eneo: %lld g/kWh"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Типове для регіону: %lld г/кВт·год"
+          }
+        }
+      }
+    },
     "remind" : {
       "comment" : "Verb used in the description of a Siri intent.",
       "isCommentAutoGenerated" : true,
@@ -68704,6 +69742,72 @@
         }
       }
     },
+    "Source" : {
+      "comment" : "The label for the CO₂ from the fuel.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bron"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ምንጭ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "المصدر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quelle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Origen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Source"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fonte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Источник"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chanzo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Джерело"
+          }
+        }
+      }
+    },
     "Spare Fuel" : {
       "comment" : "Siri: service type option (mirrors the FuelLogShared catalog).",
       "extractionState" : "manual",
@@ -70947,6 +72051,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Синхронізувати зараз"
+          }
+        }
+      }
+    },
+    "Tailpipe CO₂ from the fuel logged, plus the grid's average for the electricity. An estimate: refining, transmission losses and building the car are not counted." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Uitlaat-CO₂ van die brandstof wat aangeteken is, plus die kragnet se gemiddelde vir die elektrisiteit. ’n Skatting: raffinering, transmissieverliese en die bou van die voertuig word nie getel nie."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ከተመዘገበው ነዳጅ የሚወጣ የጭስ ማውጫ CO₂፣ እና ለኤሌክትሪክ የኃይል መረቡ አማካይ። ይህ ግምት ነው፤ ነዳጅ ማጣራት፣ በማስተላለፍ የሚጠፋ ኃይል እና መኪናውን መገንባት አይቆጠሩም።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ الصادر من عادم الوقود المسجّل، إضافةً إلى متوسط الشبكة للكهرباء. هذا تقدير: لا تُحتسب عمليات التكرير وفاقد النقل وتصنيع السيارة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ aus dem Auspuff für den erfassten Kraftstoff, plus der Netzdurchschnitt für den Strom. Eine Schätzung: Raffinierung, Übertragungsverluste und die Herstellung des Fahrzeugs sind nicht enthalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ del tubo de escape del combustible registrado, más la media de la red para la electricidad. Es una estimación: no se cuentan el refinado, las pérdidas de transmisión ni la fabricación del vehículo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ émis à l’échappement par le carburant enregistré, plus la moyenne du réseau pour l’électricité. Il s’agit d’une estimation : le raffinage, les pertes de transport et la fabrication du véhicule ne sont pas pris en compte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ do escapamento pelo combustível registrado, mais a média da rede para a eletricidade. É uma estimativa: refino, perdas na transmissão e fabricação do veículo não são contabilizados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ выхлопа от записанного топлива плюс средний показатель электросети для электричества. Это оценка: переработка топлива, потери при передаче энергии и производство автомобиля не учитываются."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ ya moshi wa gari kutoka kwa mafuta yaliyorekodiwa, pamoja na wastani wa gridi kwa umeme. Ni makadirio: usafishaji wa mafuta, upotevu wa umeme katika usafirishaji na utengenezaji wa gari havijahesabiwa."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ з вихлопу від записаного пального плюс середній показник мережі для електроенергії. Це оцінка: переробку палива, втрати під час передавання та виробництво авто не враховано."
           }
         }
       }
@@ -76591,6 +77759,72 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "загальна вартість (%@)"
+          }
+        }
+      }
+    },
+    "Total CO₂" : {
+      "comment" : "Label for the total CO₂ emitted.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Totale CO₂"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጠቅላላ CO₂"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إجمالي CO₂"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ gesamt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ total"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ total"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂ total"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всего CO₂"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jumla ya CO₂"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Загалом CO₂"
           }
         }
       }
