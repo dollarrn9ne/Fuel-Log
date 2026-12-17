@@ -5,6 +5,7 @@
 
 import WidgetKit
 import SwiftUI
+import AppIntents
 import FuelLogShared
 
 // MARK: - Timeline
@@ -12,11 +13,18 @@ import FuelLogShared
 struct SnapshotEntry: TimelineEntry {
     let date: Date
     let snapshot: WatchComplicationSnapshot?
+    /// Set by the Service complication only; the summary and economy ones
+    /// have nothing time-critical to say.
+    var relevance: TimelineEntryRelevance? = nil
 }
 
 /// One entry from the latest snapshot. The app reloads the timelines after
 /// every change; the hourly refresh only catches a new month starting.
 struct SnapshotProvider: TimelineProvider {
+    /// Which complication this provider feeds. Only the Service one reports
+    /// Smart Stack relevance, so a due service doesn't float all three up.
+    var reportsServiceRelevance = false
+
     func placeholder(in context: Context) -> SnapshotEntry {
         SnapshotEntry(date: .now, snapshot: .sample)
     }
@@ -26,8 +34,30 @@ struct SnapshotProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SnapshotEntry>) -> Void) {
-        let entry = SnapshotEntry(date: .now, snapshot: WatchComplicationSnapshot.load())
+        let snapshot = WatchComplicationSnapshot.load()
+        var entry = SnapshotEntry(date: .now, snapshot: snapshot)
+        if reportsServiceRelevance, let snapshot {
+            if snapshot.serviceIsDue {
+                entry.relevance = TimelineEntryRelevance(score: 80, duration: 24 * 3600)
+            } else if let due = snapshot.serviceDueDate, due.timeIntervalSinceNow < 7 * 24 * 3600 {
+                entry.relevance = TimelineEntryRelevance(score: 40, duration: 24 * 3600)
+            }
+        }
         completion(Timeline(entries: [entry], policy: .after(.now.addingTimeInterval(3600))))
+    }
+
+    /// Contextual clues for the watch Smart Stack: a due service is relevant
+    /// now, a dated one on its day.
+    func relevance() async -> WidgetRelevance<Void> {
+        guard reportsServiceRelevance, let snapshot = WatchComplicationSnapshot.load() else { return WidgetRelevance([]) }
+        let now = Date()
+        if snapshot.serviceIsDue {
+            return WidgetRelevance([WidgetRelevanceAttribute(context: .date(range: now...now.addingTimeInterval(7 * 24 * 3600), kind: .scheduled))])
+        }
+        if let due = snapshot.serviceDueDate, due > now {
+            return WidgetRelevance([WidgetRelevanceAttribute(context: .date(due, kind: .scheduled))])
+        }
+        return WidgetRelevance([])
     }
 }
 
@@ -200,7 +230,7 @@ struct EconomyView: View {
 
 struct ServiceComplication: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "FuelLogService", provider: SnapshotProvider()) { entry in
+        StaticConfiguration(kind: "FuelLogService", provider: SnapshotProvider(reportsServiceRelevance: true)) { entry in
             ServiceGaugeView(snapshot: entry.snapshot)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
@@ -254,6 +284,13 @@ struct ServiceGaugeView: View {
 struct ChargingEntry: TimelineEntry {
     let date: Date
     let session: ChargingSession?
+
+    /// A running session is the most relevant thing the app can show.
+    var relevance: TimelineEntryRelevance? {
+        guard let session else { return nil }
+        let end = ChargingEstimate.fullDate(for: session) ?? date.addingTimeInterval(2 * 3600)
+        return TimelineEntryRelevance(score: 100, duration: max(5 * 60, end.timeIntervalSince(date)))
+    }
 }
 
 /// While charging, an entry every five minutes until full (or two hours),
@@ -279,6 +316,14 @@ struct ChargingProvider: TimelineProvider {
         }
         entries.append(ChargingEntry(date: end, session: session))
         completion(Timeline(entries: entries, policy: .atEnd))
+    }
+
+    /// Contextual clue for the Smart Stack: relevant from plug-in until the
+    /// estimated full charge (or two hours).
+    func relevance() async -> WidgetRelevance<Void> {
+        guard let session = ChargingSessionStore.loadActive() else { return WidgetRelevance([]) }
+        let end = ChargingEstimate.fullDate(for: session) ?? session.startDate.addingTimeInterval(2 * 3600)
+        return WidgetRelevance([WidgetRelevanceAttribute(context: .date(range: session.startDate...max(end, Date().addingTimeInterval(5 * 60)), kind: .scheduled))])
     }
 }
 

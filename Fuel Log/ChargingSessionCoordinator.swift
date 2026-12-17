@@ -61,8 +61,13 @@ final class ChargingSessionCoordinator {
 
     // MARK: Start / finish
 
-    func start(vehicle: Vehicle, chargerType: ChargerType, powerKW: Double?, startSoC: Double?, pricePerKWh: Double?, ratePlanName: String?) {
-        if activeSession != nil { finish() }
+    /// `donate` is false when Siri or a widget button is the caller: the system
+    /// already knows about those runs, so only in-app starts are donated.
+    func start(vehicle: Vehicle, chargerType: ChargerType, powerKW: Double?, startSoC: Double?, pricePerKWh: Double?, ratePlanName: String?, donate: Bool = true) {
+        if activeSession != nil { finish(donate: donate) }
+        if donate {
+            IntentDonations.chargingStarted(vehicle: vehicle, chargerType: chargerType, powerKW: powerKW, startSoC: startSoC)
+        }
         let capacity = vehicle.batteryCapacity ?? (vehicle.fuelType == .electric ? vehicle.tankCapacity : nil)
         let session = ChargingSession(vehicleID: vehicle.id, vehicleName: vehicle.name, currencyRaw: vehicle.currencyRaw, chargerTypeRaw: chargerType.rawValue, powerKW: powerKW, startSoC: startSoC, batteryCapacityKWh: capacity, pricePerKWh: pricePerKWh, ratePlanName: ratePlanName)
         ChargingSessionStore.saveActive(session)
@@ -79,8 +84,9 @@ final class ChargingSessionCoordinator {
     /// widget: the app is not opening, so the finished activity stays on the
     /// Lock Screen as the way back in to log the charge.
     @discardableResult
-    func finish(at date: Date = .now, keepActivityVisible: Bool = false) -> ChargingSession? {
+    func finish(at date: Date = .now, keepActivityVisible: Bool = false, donate: Bool = true) -> ChargingSession? {
         guard var session = activeSession else { return nil }
+        if donate { IntentDonations.chargingStopped() }
         session.endDate = date
         let state = contentState(for: session, finished: true)
         if let activity {
@@ -108,12 +114,12 @@ final class ChargingSessionCoordinator {
     /// intent, before any scene exists.
     @MainActor
     static func installWidgetBridge() {
-        ChargingIntentBridge.stop = { shared.finish(keepActivityVisible: true) != nil }
+        ChargingIntentBridge.stop = { shared.finish(keepActivityVisible: true, donate: false) != nil }
         ChargingIntentBridge.start = { vehicleID in
             let context = try FuelLogContainer.viewContext()
             guard let vehicle = try context.fetch(Vehicle.self, predicate: NSPredicate(format: "id == %@", vehicleID as CVarArg)).first,
                   vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid else { return }
-            shared.start(vehicle: vehicle, chargerType: .home, powerKW: ChargerType.home.typicalPowerKW, startSoC: nil, pricePerKWh: nil, ratePlanName: nil)
+            shared.start(vehicle: vehicle, chargerType: .home, powerKW: ChargerType.home.typicalPowerKW, startSoC: nil, pricePerKWh: nil, ratePlanName: nil, donate: false)
         }
     }
 

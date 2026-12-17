@@ -113,7 +113,12 @@ struct ContentView: View {
                     if unarchivedVehicles.isEmpty {
                         EmptyGarageView(showingAdd: $showingAddVehicle)
                     } else if let vehicle = selectedVehicle {
-                        MainDashboardView(vehicle: vehicle, allVehicles: unarchivedVehicles, onSelectVehicle: { newID in lastSelectedVehicleID = newID.uuidString }, newReportMonth: newReportMonth, onAcknowledgeReport: { acknowledgedReportMonth = Date().monthIdentifier })
+                        MainDashboardView(vehicle: vehicle, allVehicles: unarchivedVehicles, onSelectVehicle: { newID in
+                            lastSelectedVehicleID = newID.uuidString
+                            if let picked = unarchivedVehicles.first(where: { $0.id == newID }) {
+                                IntentDonations.vehicleOpened(picked)
+                            }
+                        }, newReportMonth: newReportMonth, onAcknowledgeReport: { acknowledgedReportMonth = Date().monthIdentifier })
                             // Tells Siri and Apple Intelligence which vehicle is on
                             // screen, so "log fuel for this car" resolves to it.
                             .userActivity(VehicleEntity.viewActivityType, element: vehicle.id) { id, activity in

@@ -20,6 +20,17 @@ struct ChargingEntry: TimelineEntry {
     let hasAnyVehicle: Bool
 
     var canCharge: Bool { vehicle.map { $0.canCharge ?? $0.isElectric } ?? false }
+
+    /// Smart Stack hint: a running session is the most relevant thing the app
+    /// has to show; a stopped-but-unlogged one still wants attention.
+    var relevance: TimelineEntryRelevance? {
+        if let active {
+            let end = ChargingEstimate.fullDate(for: active) ?? date.addingTimeInterval(2 * 3600)
+            return TimelineEntryRelevance(score: 100, duration: max(15 * 60, end.timeIntervalSince(date)))
+        }
+        if pending != nil { return TimelineEntryRelevance(score: 60, duration: 6 * 3600) }
+        return nil
+    }
 }
 
 struct ChargingProvider: AppIntentTimelineProvider {
@@ -41,6 +52,17 @@ struct ChargingProvider: AppIntentTimelineProvider {
         let minutes = entry.active == nil ? 6 * 60 : 15
         let refresh = Calendar.current.date(byAdding: .minute, value: minutes, to: Date()) ?? Date().addingTimeInterval(Double(minutes) * 60)
         return Timeline(entries: [entry], policy: .after(refresh))
+    }
+
+    /// Contextual clue for the Smart Stack: the charging vehicle's widget is
+    /// relevant from plug-in until the estimated full charge (or two hours).
+    @available(iOS 18.0, *)
+    func relevance() async -> WidgetRelevance<VehicleSelectionIntent> {
+        guard let session = ChargingSessionStore.loadActive() else { return WidgetRelevance([]) }
+        let configuration = VehicleSelectionIntent()
+        configuration.vehicle = VehicleWidgetEntity(id: session.vehicleID, name: session.vehicleName)
+        let end = ChargingEstimate.fullDate(for: session) ?? session.startDate.addingTimeInterval(2 * 3600)
+        return WidgetRelevance([WidgetRelevanceAttribute(configuration: configuration, context: .date(from: session.startDate, to: max(end, Date().addingTimeInterval(15 * 60))))])
     }
 
     private func makeEntry(for configuration: VehicleSelectionIntent) -> ChargingEntry {

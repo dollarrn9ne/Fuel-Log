@@ -1,5 +1,6 @@
 import WidgetKit
 import SwiftUI
+import AppIntents
 import FuelLogShared
 
 // MARK: - Maintenance Widget
@@ -8,6 +9,25 @@ struct MaintenanceEntry: TimelineEntry {
     let date: Date
     let vehicle: FuelLogWidgetVehicle?
     let hasAnyVehicle: Bool
+
+    /// Smart Stack hint: a due service puts the widget forward; one due within
+    /// a week or a few hundred units of distance gets a smaller nudge. Scores
+    /// share the 0-100 scale used by the Charging widget.
+    var relevance: TimelineEntryRelevance? {
+        guard let vehicle else { return nil }
+        if vehicle.isMaintenanceDue { return TimelineEntryRelevance(score: 80, duration: 24 * 3600) }
+        if vehicle.isMaintenanceSoon(from: date) { return TimelineEntryRelevance(score: 40, duration: 24 * 3600) }
+        return nil
+    }
+}
+
+extension FuelLogWidgetVehicle {
+    /// Service falls due within seven days or within a tenth of the interval.
+    func isMaintenanceSoon(from date: Date) -> Bool {
+        if let next = maintenanceNextDate, next > date, next.timeIntervalSince(date) < 7 * 24 * 3600 { return true }
+        if let remaining = maintenanceRemainingDistance, maintenanceInterval > 0, remaining > 0, remaining < maintenanceInterval / 10 { return true }
+        return false
+    }
 }
 
 struct MaintenanceProvider: AppIntentTimelineProvider {
@@ -23,6 +43,28 @@ struct MaintenanceProvider: AppIntentTimelineProvider {
         let entry = makeEntry(for: configuration)
         let refresh = Calendar.current.date(byAdding: .hour, value: 3, to: Date()) ?? Date().addingTimeInterval(3 * 3600)
         return Timeline(entries: [entry], policy: .after(refresh))
+    }
+
+    /// Contextual clues for the Smart Stack (acted on by watchOS, where iPhone
+    /// widgets can appear too): each vehicle with a service due is relevant
+    /// now, and one with a dated schedule is relevant on that date. Due
+    /// vehicles come first because the system may only take the top few.
+    @available(iOS 18.0, *)
+    func relevance() async -> WidgetRelevance<VehicleSelectionIntent> {
+        guard let snapshot = WidgetSnapshotStore.load() else { return WidgetRelevance([]) }
+        let now = Date()
+        var due: [WidgetRelevanceAttribute<VehicleSelectionIntent>] = []
+        var scheduled: [WidgetRelevanceAttribute<VehicleSelectionIntent>] = []
+        for vehicle in snapshot.vehicles {
+            let configuration = VehicleSelectionIntent()
+            configuration.vehicle = VehicleWidgetEntity(id: vehicle.id, name: vehicle.name)
+            if vehicle.isMaintenanceDue {
+                due.append(WidgetRelevanceAttribute(configuration: configuration, context: .date(from: now, to: now.addingTimeInterval(7 * 24 * 3600))))
+            } else if let next = vehicle.maintenanceNextDate, next > now {
+                scheduled.append(WidgetRelevanceAttribute(configuration: configuration, context: .date(from: next, to: next.addingTimeInterval(24 * 3600))))
+            }
+        }
+        return WidgetRelevance(due + scheduled)
     }
 
     private func makeEntry(for configuration: VehicleSelectionIntent) -> MaintenanceEntry {

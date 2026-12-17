@@ -650,6 +650,35 @@ enum IntentDonations {
         donate(intent)
     }
 
+    /// The person switched the dashboard to this vehicle. Repeated at the same
+    /// time of day, that lets Siri suggest "Open <vehicle>" before they ask.
+    @MainActor
+    static func vehicleOpened(_ vehicle: Vehicle) {
+        let intent = OpenVehicleIntent()
+        intent.target = VehicleEntity(vehicle: vehicle)
+        donate(intent)
+    }
+
+    /// A charging session was started from inside the app (not by Siri).
+    @MainActor
+    static func chargingStarted(vehicle: Vehicle, chargerType: ChargerType, powerKW: Double?, startSoC: Double?) {
+        let intent = ChargingSessionIntent()
+        intent.action = .start
+        intent.vehicle = VehicleEntity(vehicle: vehicle)
+        intent.chargerType = chargerType
+        intent.powerKW = powerKW
+        intent.startSoC = startSoC
+        donate(intent)
+    }
+
+    /// The running charging session was stopped from inside the app.
+    @MainActor
+    static func chargingStopped() {
+        let intent = ChargingSessionIntent()
+        intent.action = .stop
+        donate(intent)
+    }
+
     private static func donate(_ intent: some AppIntent) {
         Task { _ = try? await IntentDonationManager.shared.donate(intent: intent) }
     }
@@ -716,10 +745,10 @@ struct ChargingSessionIntent: AppIntent {
             guard resolvedVehicle.fuelType == .electric || resolvedVehicle.fuelType == .plugInHybrid else {
                 throw FuelLogIntentError.vehicleCannotCharge(resolvedVehicle.name)
             }
-            coordinator.start(vehicle: resolvedVehicle, chargerType: chargerType, powerKW: powerKW ?? chargerType.typicalPowerKW, startSoC: startSoC, pricePerKWh: nil, ratePlanName: nil)
+            coordinator.start(vehicle: resolvedVehicle, chargerType: chargerType, powerKW: powerKW ?? chargerType.typicalPowerKW, startSoC: startSoC, pricePerKWh: nil, ratePlanName: nil, donate: false)
             return .result(dialog: "Charging \(resolvedVehicle.name). I'll keep track of the time; say stop charging when you unplug.")
         case .stop:
-            guard let session = coordinator.finish() else { throw FuelLogIntentError.noChargingSession }
+            guard let session = coordinator.finish(donate: false) else { throw FuelLogIntentError.noChargingSession }
             QuickActionManager.shared.requestFromMenu(.finishCharging)
             let estimate = session.estimate()
             let duration = FillUp.durationText(minutes: estimate.elapsedMinutes)
