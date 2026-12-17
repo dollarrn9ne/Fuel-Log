@@ -8939,70 +8939,6 @@
         }
       }
     },
-    "%lld%%" : {
-      "localizations" : {
-        "af" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        },
-        "am" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld %%"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%%"
-          }
-        }
-      }
-    },
     "${action} charging" : {
       "localizations" : {
         "af" : {
@@ -34483,72 +34419,72 @@
         }
       }
     },
-    "Fuel is %lld%% of the CO₂, electricity %lld%%." : {
+    "Fuel is %@ of the CO₂, electricity %@." : {
       "localizations" : {
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Brandstof is %1$lld%% van die CO₂, elektrisiteit %2$lld%%."
+            "value" : "Brandstof is %1$@ van die CO₂, elektrisiteit %2$@."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ነዳጅ %1$lld%% የCO₂ ነው፤ ኤሌክትሪክ %2$lld%%።"
+            "value" : "ነዳጅ %1$@ የCO₂ ነው፤ ኤሌክትሪክ %2$@።"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "يشكّل الوقود %1$lld%% من CO₂، والكهرباء %2$lld%%."
+            "value" : "يشكّل الوقود %1$@ من CO₂، والكهرباء %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kraftstoff macht %1$lld %% des CO₂ aus, Strom %2$lld %%."
+            "value" : "Kraftstoff macht %1$@ des CO₂ aus, Strom %2$@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Fuel is %1$lld%% of the CO₂, electricity %2$lld%%."
+            "value" : "Fuel is %1$@ of the CO₂, electricity %2$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "El combustible supone el %lld %% del CO₂ y la electricidad, el %lld %%."
+            "value" : "El combustible supone el %1$@ del CO₂ y la electricidad, el %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Le carburant représente %1$lld %% du CO₂, l’électricité %2$lld %%."
+            "value" : "Le carburant représente %1$@ du CO₂, l’électricité %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "O combustível responde por %1$lld%% do CO₂ e a eletricidade, por %2$lld%%."
+            "value" : "O combustível responde por %1$@ do CO₂ e a eletricidade, por %2$@."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "На топливо приходится %1$lld %% CO₂, на электричество — %2$lld %%."
+            "value" : "На топливо приходится %1$@ CO₂, на электричество — %2$@."
           }
         },
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mafuta ni %1$lld%% ya CO₂, umeme %2$lld%%."
+            "value" : "Mafuta ni %1$@ ya CO₂, umeme %2$@."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Пальне — %1$lld%% CO₂, електроенергія — %2$lld%%."
+            "value" : "Пальне — %1$@ CO₂, електроенергія — %2$@."
           }
         }
       }

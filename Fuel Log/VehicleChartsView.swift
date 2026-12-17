@@ -69,13 +69,19 @@ struct VehicleChartsView: View {
     }
     
     var totalCost: Double { filteredFills.reduce(0) { $0 + $1.totalCost } }
-    var totalVolume: Double { filteredFills.reduce(0) { $0 + $1.volume } }
+    /// Fill-ups in the vehicle's own unit: for a plug-in, the petrol stops
+    /// without the kWh charges, so volume and price per unit stay in one unit.
+    var fuelFills: [FillUp] { filteredFills.filter { ($0.unit == .kwh) == (vehicle.fuelUnit == .kwh) } }
+    var totalVolume: Double { fuelFills.reduce(0) { $0 + $1.volume } }
     var totalDistance: Double {
         let odos = filteredFills.compactMap(\.odometer)
         guard let minOdo = odos.min(), let maxOdo = odos.max(), maxOdo > minOdo else { return 0 }
         return maxOdo - minOdo
     }
-    var avgPrice: Double { totalVolume > 0 ? totalCost / totalVolume : 0 }
+    var avgPrice: Double {
+        let fuelCost = fuelFills.reduce(0) { $0 + $1.totalCost }
+        return totalVolume > 0 ? fuelCost / totalVolume : 0
+    }
     var avgEff: Double? {
         // Accumulate full-tank segments (rolling partial fills into the next full
         // tank) so this matches Vehicle.averageEfficiency / the dashboard value.
@@ -712,7 +718,7 @@ struct VehicleChartsView: View {
                     .frame(height: 10)
                     // The caption below carries the numbers.
                     .accessibilityHidden(true)
-                    Text("Fuel is \(Int((fuelShare * 100).rounded()))% of the CO₂, electricity \(Int(((1 - fuelShare) * 100).rounded()))%.")
+                    Text("Fuel is \(fuelShare.formatted(.percent.precision(.fractionLength(0)))) of the CO₂, electricity \((1 - fuelShare).formatted(.percent.precision(.fractionLength(0)))).")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -879,8 +885,10 @@ private struct StatTile: View {
             Text(value)
                 .font(.title3.weight(.bold))
                 .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                // Shrink a little at regular sizes; wrap at accessibility sizes,
+                // where shrinking still truncated amounts like "$6,04…".
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.7)
             Text(label)
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)

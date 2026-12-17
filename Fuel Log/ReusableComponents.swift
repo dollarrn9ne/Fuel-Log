@@ -73,7 +73,7 @@ struct ProgressOverlay: View {
                 Text(title).font(.headline)
                 ProgressView(value: progress, total: 1.0).progressViewStyle(.linear)
                     .accessibilityLabel(title)
-                Text("\(Int(progress * 100))%").font(.subheadline).accessibilityHidden(true)
+                Text(progress, format: .percent.precision(.fractionLength(0))).font(.subheadline).accessibilityHidden(true)
             }
             .padding(24)
             .background(Color(uiColor: .systemBackground))
