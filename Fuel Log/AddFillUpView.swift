@@ -5,6 +5,7 @@ import MapKit
 import PhotosUI
 import ActivityKit
 import UniformTypeIdentifiers
+import TipKit
 import FuelLogShared
 
 enum FillUpEntryMode: String, CaseIterable, Identifiable {
@@ -101,6 +102,7 @@ struct AddFillUpView: View {
     @State private var isParsingReceipt = false
     @State private var showingScannerUnavailableAlert = false
     @State private var receiptPickerItem: PhotosPickerItem?
+    private let scanReceiptTip = ScanReceiptTip()
     /// Highlights the receipt row while a drag is over it. iPad's multitasking
     /// makes dragging a receipt photo in from Photos a real path, not just the
     /// scan button or the picker.
@@ -338,8 +340,15 @@ struct AddFillUpView: View {
                     }
                     .onDrop(of: [.image], isTargeted: $isTargetingReceiptDrop) { handleReceiptDrop($0) }
                 } else {
+                    // Hint for the scanner, from the second fuel fill-up on
+                    // (see FeatureTips). Inline so it pushes nothing around.
+                    if !isChargeMode, editingFillUp == nil {
+                        TipView(scanReceiptTip)
+                            .listRowInsets(EdgeInsets())
+                    }
                     VStack(spacing: 12) {
                         Button(action: {
+                            scanReceiptTip.invalidate(reason: .actionPerformed)
                             #if targetEnvironment(simulator)
                             showingScannerUnavailableAlert = true
                             #else
@@ -544,6 +553,7 @@ struct AddFillUpView: View {
             }
         }
         .onChange(of: receiptPickerItem) { _, newItem in
+            if newItem != nil { scanReceiptTip.invalidate(reason: .actionPerformed) }
             Task {
                 if let data = try? await newItem?.loadTransferable(type: Data.self), let image = UIImage(data: data) {
                     await MainActor.run { scannedImage = image }
@@ -556,6 +566,7 @@ struct AddFillUpView: View {
             if prefill != nil { ChargingSessionCoordinator.shared.consumePending() }
         }
         .onAppear {
+            if !isChargeMode, editingFillUp == nil { FeatureTips.fuelFormOpened.sendDonation() }
             if let prefill, editingFillUp == nil {
                 date = prefill.date
                 chargerType = prefill.chargerType

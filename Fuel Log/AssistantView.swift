@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 @available(iOS 26.0, *)
 struct AssistantView: View {
@@ -50,7 +51,10 @@ struct AssistantView: View {
         .sheet(isPresented: $showingHistory) {
             NavigationStack { ConversationHistoryView() }
         }
-        .task { assistant.prewarm() }
+        .task {
+            assistant.prewarm()
+            AskFuelLogTip().invalidate(reason: .actionPerformed)
+        }
     }
 
     private var conversation: some View {

@@ -202,6 +202,7 @@ struct SettingsView: View {
             case .exportBackup: return .backup
             case .exportCSV, .importCSV: return .transfer
             case .taxReport, .serviceReport: return .reports
+            case .showSharing: return .sharing
             }
         }
     }
@@ -242,6 +243,7 @@ struct SettingsView: View {
             case .importCSV: showingImportSourcePicker = true
             case .taxReport: showingTaxReportSheet = true
             case .serviceReport: if serviceLoggingEnabled { showingServiceReportSheet = true }
+            case .showSharing: break
             }
         }
         .fileExporter(isPresented: $showFileExporter, document: csvDocument, contentType: .commaSeparatedText, defaultFilename: exportFilename) { result in

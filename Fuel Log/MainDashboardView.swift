@@ -15,6 +15,7 @@ import MapKit
 import PhotosUI
 import StoreKit
 import UniformTypeIdentifiers
+import TipKit
 import Combine
 #if canImport(UIKit)
 import UIKit
@@ -979,6 +980,7 @@ struct MainDashboardView: View {
             if trailingClusterWidth(proxy) > 0 { trailingClusterObserver }
         }
         .onAppear {
+            FeatureTips.noteAppOpened()
             locationManager.requestLocation()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                 withAnimation(.easeOut(duration: 0.3)) { isMapReady = true }
@@ -1832,6 +1834,14 @@ struct DashboardSheetContent: View {
     @Binding var showingAddService: Bool
     @Binding var showingTrips: Bool
     @Binding var showingSettings: Bool
+    /// The dashboard's feature hints, one at a time and in this order (see
+    /// FeatureTips). They sit with the alert cards, below the measured pill
+    /// stops, so the sheet's detents don't move when one appears.
+    @State private var dashboardTips = TipGroup(.ordered) {
+        AskFuelLogTip()
+        ShareWithFamilyTip()
+    }
+    @State private var showingAssistant = false
     @Binding var showingArchivedVehicles: Bool
     @Binding var showingAddVehicle: Bool
     @Binding var showingDeleteConfirmation: Bool
@@ -1937,6 +1947,21 @@ struct DashboardSheetContent: View {
                     // Fuel budget belongs with the fuel figures, so it hides on the service tab.
                     if selectedLogTab != .service, vehicle.hasBudget {
                         FuelBudgetCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
+                    }
+                    if let tip = dashboardTips.currentTip {
+                        TipView(tip) { action in
+                            tip.invalidate(reason: .actionPerformed)
+                            switch action.id {
+                            case "ask": showingAssistant = true
+                            case "open":
+                                MenuCommandBus.shared.pendingSettingsAction = .showSharing
+                                showingSettings = true
+                            default: break
+                            }
+                        }
+                        .tipBackground(Color(uiColor: .secondarySystemGroupedBackground))
+                        .tipCornerRadius(16)
+                        .padding(.horizontal, 24).padding(.bottom, 16)
                     }
 
                     // Above View Trends & Charts (requested directly), so the
@@ -2112,6 +2137,12 @@ struct DashboardSheetContent: View {
         .sheet(isPresented: $showingAddVehicle) { NavigationStack { AddVehicleView() }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(item: $vehicleToEdit) { v in NavigationStack { AddVehicleView(editingVehicle: v) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(isPresented: $showingArchivedVehicles) { ArchivedVehiclesView().roomySheetOnPad() }
+        .sheet(isPresented: $showingAssistant) {
+            if #available(iOS 26.0, *) {
+                NavigationStack { AssistantView(showsDoneButton: true) }.roomySheetOnPad()
+            }
+        }
+        .onAppear { ShareWithFamilyTip.hasSharedVehicle = allVehicles.contains { sharing.isShared($0) } }
         .sheet(item: $vehicleShareItem) { item in ActivityView(activityItems: [item.url]) }
         .sheet(isPresented: $showingPendingReview) { NavigationStack { PendingSubmissionsView() }.roomySheetOnPad() }
         .alert("Delete \(vehicle.name)?", isPresented: $showingDeleteConfirmation) { Button("Cancel", role: .cancel) {}; Button("Delete", role: .destructive) { deleteVehicle() } } message: { Text("This will permanently delete this vehicle and all logs.") }
