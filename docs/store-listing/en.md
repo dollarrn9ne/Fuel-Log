@@ -69,7 +69,21 @@ Made in California, by a Ukrainian. If Fuel Log is useful to you, a rating or a 
 Family Sharing
 • Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live, and nothing leaves iCloud. Start from Settings › Shared Vehicles; the owner can make it read-only, stop sharing or add more cars to the same share.
 • Get a notification when someone you share a vehicle with logs a fill-up or a service.
-• Shared vehicles show a small two-person badge beside their name.
+• Tell the people you share with who you are: Settings › Shared Vehicles › Your Name.
+
+Apple Watch
+• Your fuel economy, this month's spend, the next service and a running charge, on your wrist.
+• Log a fill-up, a charge or a service from the watch, with the station picked from where you are.
+• Complications for every watch face.
+
+Budgets, documents and CO₂
+• A monthly budget per vehicle, separately for fuel and for charging, on the dashboard, in a widget and on the watch, with optional alerts at 90 % and when you go over.
+• Insurance, registration and inspection documents with their expiry dates and a photo of each; Fuel Log reminds you before one lapses.
+• Trends & Charts estimates the CO₂ behind your fuel and charging, month by month, with a grid intensity you can set for your region.
+
+Widgets and Siri
+• Start or stop a charge and log a service straight from the widgets.
+• Siri learns when you open a vehicle or start a charge and can suggest it next time; the Maintenance and Charging widgets move up the Smart Stack when they matter.
 
 Map
 • Choose how many stops the map shows: all of them or the last 10, 25 or 50. Press and hold the recenter control, or set it in Settings › Appearance.
@@ -78,7 +92,7 @@ Map
 Also
 • Report a Problem in About sends the developer an email with the app and device details, and attaches the latest crash report when there is one.
 • Four new languages: Arabic, Swahili, Afrikaans and Amharic, plus a native-speaker review of all the others.
-• Improvements for VoiceOver, larger text sizes and colour contrast throughout.
+• Plug-in hybrids: Trends & Charts no longer adds kWh to gallons in Total Volume and Avg Price.
 
 ## App Clip card subtitle (56)
 
