@@ -14192,7 +14192,68 @@
       }
     },
     "Apple Watch" : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
+          }
+        }
+      }
     },
     "Applies %@" : {
       "localizations" : {
@@ -19843,7 +19904,68 @@
       }
     },
     "Choose how many stops the map shows and a pin style: circles, markers or the classic pins, with red for fuel, green for charging and orange for service." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kies hoeveel stoppe die kaart wys en ’n spelde-styl: sirkels, merkers of die klassieke spelde, met rooi vir brandstof, groen vir laai en oranje vir diens."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ካርታው ስንት ማቆሚያዎችን እንደሚያሳይ እና የፒን ዓይነት ይምረጡ፦ ክበቦች፣ ምልክቶች ወይም ክላሲክ ፒኖች፤ ቀይ ለነዳጅ፣ አረንጓዴ ለቻርጅ እና ብርቱካናማ ለአገልግሎት።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يمكنك اختيار عدد المحطات التي تعرضها الخريطة ونمط الدبابيس: دوائر أو علامات أو الدبابيس الكلاسيكية، باللون الأحمر للوقود والأخضر للشحن والبرتقالي للصيانة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Legen Sie fest, wie viele Stopps die Karte zeigt, und wählen Sie einen Markierungsstil: Kreise, Marker oder die klassischen Stecknadeln, mit Rot für Tanken, Grün für Laden und Orange für Service."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Elige cuántas paradas muestra el mapa y un estilo de chincheta: círculos, marcadores o las chinchetas clásicas, con rojo para combustible, verde para carga y naranja para servicio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choisissez le nombre d’arrêts affichés sur la carte et un style d’épingle : cercles, repères ou épingles classiques, avec le rouge pour le carburant, le vert pour la recharge et l’orange pour l’entretien."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Escolha quantas paradas o mapa mostra e um estilo de pino: círculos, marcadores ou os alfinetes clássicos, com vermelho para combustível, verde para recarga e laranja para serviço."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выберите, сколько остановок показывает карта, и стиль меток: круги, маркеры или классические булавки; красные для топлива, зелёные для зарядки и оранжевые для обслуживания."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chagua vituo vingapi ramani ionyeshe na mtindo wa pini: duara, alama au pini za kawaida, nyekundu kwa mafuta, kijani kwa kuchaji na rangi ya machungwa kwa huduma."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Оберіть, скільки зупинок показувати на мапі, і стиль позначок: кола, маркери чи класичні шпильки, де червоний позначає пальне, зелений заряджання, а помаранчевий обслуговування."
+          }
+        }
+      }
     },
     "Choose on Map" : {
       "localizations" : {
@@ -20698,7 +20820,68 @@
       }
     },
     "CO₂ Estimate" : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂-skatting"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የCO₂ ግምት"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تقدير CO₂"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CO₂-Schätzung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Estimación de CO₂"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Estimation du CO₂"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Estimativa de CO₂"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Оценка CO₂"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Makadirio ya CO₂"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Оцінка CO₂"
+          }
+        }
+      }
     },
     "CO₂ ESTIMATE" : {
       "localizations" : {
@@ -24132,7 +24315,68 @@
       }
     },
     "Document Reminders" : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dokumentherinneringe"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የሰነድ አስታዋሾች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تذكيرات المستندات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dokumenterinnerungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recordatorios de documentos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rappels de documents"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lembretes de documentos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Напоминания о документах"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vikumbusho vya Hati"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нагадування про документи"
+          }
+        }
+      }
     },
     "Document scanning requires a physical device with a camera. It isn't available in the Simulator." : {
       "comment" : "A message that appears when the user tries to scan a document but the device doesn't have a camera.",
@@ -33391,7 +33635,68 @@
       }
     },
     "Four New Languages" : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vier nuwe tale"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አራት አዳዲስ ቋንቋዎች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "أربع لغات جديدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vier neue Sprachen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cuatro idiomas nuevos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quatre nouvelles langues"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quatro novos idiomas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Четыре новых языка"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lugha Nne Mpya"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Чотири нові мови"
+          }
+        }
+      }
     },
     "Free-form notes to keep with the entry." : {
       "comment" : "The user's notes for the fuel entry.",
@@ -33716,7 +34021,68 @@
       }
     },
     "Fuel & Charging Budgets" : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Brandstof- en laaibegrotings"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የነዳጅ እና የቻርጅ በጀቶች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ميزانيات الوقود والشحن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Budgets für Kraftstoff & Laden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Presupuestos de combustible y carga"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Budgets carburant et recharge"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Orçamentos de combustível e recarga"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бюджеты на топливо и зарядку"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bajeti za Mafuta na Kuchaji"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бюджети на пальне й заряджання"
+          }
+        }
+      }
     },
     "Fuel & Efficiency" : {
       "localizations" : {
@@ -34831,7 +35197,68 @@
       }
     },
     "Fuel Log now also speaks Arabic, Swahili, Afrikaans and Amharic, and every other language had a native-speaker review." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log praat nou ook Arabies, Swahili, Afrikaans en Amhaars, en elke ander taal is deur moedertaalsprekers hersien."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log አሁን ዓረብኛ፣ ስዋሂሊ፣ አፍሪካንስ እና አማርኛም ይናገራል፤ ሌሎቹ ቋንቋዎች ሁሉም በቋንቋው ተናጋሪዎች ተገምግመዋል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يتحدث Fuel Log الآن أيضًا العربية والسواحيلية والأفريكانية والأمهرية، وخضعت كل اللغات الأخرى لمراجعة من متحدثين أصليين."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log spricht jetzt auch Arabisch, Swahili, Afrikaans und Amharisch, und alle anderen Sprachen wurden von Muttersprachlern geprüft."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log ahora también habla árabe, suajili, afrikáans y amhárico, y todos los demás idiomas han pasado por una revisión de hablantes nativos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log parle aussi arabe, swahili, afrikaans et amharique, et toutes les autres langues ont fait l’objet d’une relecture par des locuteurs natifs."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O Fuel Log agora também fala árabe, suaíli, africâner e amárico, e todos os outros idiomas passaram por uma revisão de falantes nativos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log теперь говорит ещё и на арабском, суахили, африкаанс и амхарском, а все остальные языки проверили носители."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log sasa pia inazungumza Kiarabu, Kiswahili, Kiafrikaans na Kiamhari, na kila lugha nyingine ilikaguliwa na wazungumzaji asilia."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log тепер розмовляє також арабською, суахілі, африкаанс та амхарською, а всі інші мови перевірили носії."
+          }
+        }
+      }
     },
     "Fuel Log now speaks Spanish, German, French, Brazilian Portuguese, Ukrainian and Russian, including widgets, Siri and the App Clip." : {
       "localizations" : {
@@ -37032,7 +37459,68 @@
       }
     },
     "Get a notification when someone you share a vehicle with logs a fill-up or a service." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kry ’n kennisgewing wanneer iemand met wie jy ’n voertuig deel ’n vulbeurt of ’n diens aanteken."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪ የሚጋሩት ሰው ነዳጅ መሙላት ወይም አገልግሎት ሲመዘግብ ማሳወቂያ ያግኙ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يصلك إشعار عندما يسجّل شخص تشارك معه مركبة تعبئة أو صيانة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erhalten Sie eine Mitteilung, wenn jemand, mit dem Sie ein Fahrzeug teilen, einen Tankstopp oder einen Service erfasst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recibe una notificación cuando alguien con quien compartes un vehículo registre un repostaje o un servicio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recevez une notification lorsqu’une personne avec qui vous partagez un véhicule enregistre un plein ou un entretien."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Receba uma notificação quando alguém com quem você compartilha um veículo registrar um abastecimento ou um serviço."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Получайте уведомление, когда тот, с кем вы делитесь автомобилем, записывает заправку или обслуживание."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pata arifa mtu unayeshiriki naye gari anaporekodi kujaza mafuta au huduma."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Отримуйте сповіщення, коли хтось, з ким ви ділитеся авто, записує заправку чи обслуговування."
+          }
+        }
+      }
     },
     "Get a notification when someone you share a vehicle with logs a fill-up or service." : {
       "localizations" : {
@@ -40995,7 +41483,68 @@
       }
     },
     "Interactive Widgets" : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Interaktiewe legstukke"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በይነተገናኝ ዊጀቶች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "أدوات تفاعلية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Interaktive Widgets"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets interactivos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets interactifs"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Widgets interativos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Интерактивные виджеты"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wijeti Shirikishi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Інтерактивні віджети"
+          }
+        }
+      }
     },
     "interval" : {
       "comment" : "The name of the parameter that lets the user specify the interval between maintenance services.",
@@ -41908,7 +42457,68 @@
       }
     },
     "Keep insurance, registration and inspection documents with their expiry dates and a photo of each. Fuel Log reminds you before one lapses." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hou versekering-, registrasie- en inspeksiedokumente by saam met hul vervaldatums en ’n foto van elk. Fuel Log herinner jou voordat een verval."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የኢንሹራንስ፣ የምዝገባ እና የፍተሻ ሰነዶችን ከሚያበቁበት ቀን እና ከእያንዳንዳቸው ፎቶ ጋር ያስቀምጡ። አንዱ ከማብቃቱ በፊት Fuel Log ያስታውስዎታል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يمكنك حفظ مستندات التأمين والتسجيل والفحص مع تواريخ انتهائها وصورة لكل منها. يذكّرك Fuel Log قبل انتهاء صلاحية أي منها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bewahren Sie Versicherungs-, Zulassungs- und Inspektionsdokumente mit Ablaufdatum und je einem Foto auf. Fuel Log erinnert Sie, bevor eines davon abläuft."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guarda los documentos del seguro, el registro del vehículo y la inspección con sus fechas de caducidad y una foto de cada uno. Fuel Log te avisa antes de que caduque alguno."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gardez vos documents d’assurance, d’immatriculation et d’inspection avec leurs dates d’expiration et une photo de chacun. Fuel Log vous prévient avant qu’un document n’expire."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guarde documentos de seguro, licenciamento e inspeção com as datas de vencimento e uma foto de cada um. O Fuel Log avisa você antes que algum deles vença."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Храните документы на страховку, регистрацию и техосмотр со сроками действия и фото каждого. Fuel Log напомнит, прежде чем срок истечёт."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hifadhi hati za bima, usajili na ukaguzi pamoja na tarehe zake za kuisha muda na picha ya kila moja. Fuel Log hukukumbusha kabla ya hati kuisha muda."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зберігайте документи на страхування, реєстрацію та огляд зі строками дії й фото кожного. Fuel Log нагадає, перш ніж строк дії мине."
+          }
+        }
+      }
     },
     "kg" : {
       "comment" : "Label for the CO₂ emitted from the fuel.",
@@ -48271,7 +48881,68 @@
       }
     },
     "Map Pins & Stops" : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kaartspelde en stoppe"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የካርታ ፒኖች እና ማቆሚያዎች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "دبابيس الخريطة والمحطات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kartenmarkierungen & Stopps"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chinchetas y paradas del mapa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Repères et arrêts de la carte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pinos e paradas do mapa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Метки и остановки на карте"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pini na Vituo vya Ramani"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Позначки та зупинки на мапі"
+          }
+        }
+      }
     },
     "Map shows" : {
       "comment" : "A label for a picker that lets the user choose how many of the newest stops the map shows.",
@@ -63242,7 +63913,68 @@
       }
     },
     "Report a Problem in About sends the developer an email with the app and device details, and attaches the latest crash report when there is one." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rapporteer ’n probleem in Oor stuur die ontwikkelaar ’n e-pos met die toep- en toestelbesonderhede, en heg die nuutste ongelukverslag aan wanneer daar een is."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በስለ መተግበሪያው ውስጥ ችግር ሪፖርት ያድርጉ ለገንቢው የመተግበሪያውን እና የመሣሪያውን ዝርዝር የያዘ ኢሜይል ይልካል፤ የቅርብ ጊዜ የብልሽት ሪፖርት ካለም ያያይዛል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يرسل الإبلاغ عن مشكلة في حول التطبيق رسالة بريد إلكتروني إلى المطوّر بتفاصيل التطبيق والجهاز، ويرفق أحدث تقرير انهيار إن وُجد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "„Problem melden“ unter „Über Fuel Log“ sendet dem Entwickler eine E-Mail mit App- und Gerätedaten und hängt den neuesten Absturzbericht an, falls vorhanden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informar de un problema, en Acerca de, envía un correo al desarrollador con los datos de la app y del dispositivo, y adjunta el último informe de fallos cuando lo hay."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Signaler un problème, dans À propos, envoie au développeur un e-mail avec les informations sur l’app et l’appareil, et joint le dernier rapport de plantage s’il y en a un."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Relatar um problema, em Sobre, envia ao desenvolvedor um e-mail com os detalhes do app e do aparelho e anexa o relatório de falha mais recente, quando houver."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "«Сообщить о проблеме» в разделе «О приложении» отправляет разработчику письмо со сведениями о приложении и устройстве и прикладывает последний отчёт о сбое, если он есть."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ripoti Tatizo katika Kuhusu humtumia msanidi barua pepe yenye maelezo ya programu na kifaa, na huambatisha ripoti ya hivi karibuni ya hitilafu ikiwepo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "«Повідомити про проблему» в розділі «Про Fuel Log» надсилає розробнику листа з даними про програму та пристрій і додає останній звіт про збій, якщо він є."
+          }
+        }
+      }
     },
     "Reports" : {
       "comment" : "A heading for the user's reports.",
@@ -66785,7 +67517,68 @@
       }
     },
     "Set a monthly budget per vehicle, separately for fuel and for charging, and watch it fill on the dashboard, in a widget and on the watch. Optional alerts at 90 % and when you go over." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stel ’n maandelikse begroting per voertuig, afsonderlik vir brandstof en vir laai, en kyk hoe dit op die paneelbord, in ’n legstuk en op die horlosie vul. Opsionele kennisgewings by 90 % en wanneer jy oorgaan."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ለእያንዳንዱ ተሽከርካሪ ወርሃዊ በጀት ለነዳጅ እና ለቻርጅ ለየብቻ ያዘጋጁ፤ በዳሽቦርዱ፣ በዊጀት እና በሰዓቱ ላይ ሲሞላ ይመልከቱ። ከተፈለገ በ90% እና ሲያልፉ ማሳወቂያዎች ይደርስዎታል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يمكنك تحديد ميزانية شهرية لكل مركبة، بشكل منفصل للوقود وللشحن، ومتابعة امتلائها في لوحة المعلومات وفي أداة وعلى الساعة. تنبيهات اختيارية عند 90٪ وعند تجاوز الميزانية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Legen Sie pro Fahrzeug ein Monatsbudget fest, getrennt für Kraftstoff und fürs Laden, und verfolgen Sie, wie es sich füllt, im Dashboard, in einem Widget und auf der Uhr. Optionale Hinweise bei 90 % und bei Überschreitung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fija un presupuesto mensual por vehículo, por separado para combustible y para carga, y míralo llenarse en el panel, en un widget y en el reloj. Avisos opcionales al llegar al 90 % y al superarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Définissez un budget mensuel par véhicule, séparément pour le carburant et pour la recharge, et regardez-le se remplir sur le tableau de bord, dans un widget et sur la montre. Alertes facultatives à 90 % et en cas de dépassement."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Defina um orçamento mensal por veículo, separado para combustível e para recarga, e acompanhe o progresso no painel, em um widget e no relógio. Alertas opcionais aos 90% e quando você ultrapassar o valor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Задайте месячный бюджет для каждого автомобиля отдельно на топливо и на зарядку и следите за его расходом на панели, в виджете и на часах. Можно включить уведомления при достижении 90 % и при превышении."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Weka bajeti ya kila mwezi kwa kila gari, tofauti kwa mafuta na kwa kuchaji, na uitazame ikijaa kwenye dashibodi, kwenye wijeti na kwenye saa. Arifa za hiari ifikapo 90% na unapovuka."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Задайте місячний бюджет для кожного авто, окремо на пальне й на заряджання, та стежте за його заповненням на панелі, у віджеті й на годиннику. За бажання можна ввімкнути сповіщення на 90 % і в разі перевищення."
+          }
+        }
+      }
     },
     "Set Maintenance Schedule" : {
       "comment" : "Title of the Siri intent that lets the user set a maintenance schedule.",
@@ -68945,7 +69738,69 @@
     },
     "Shown to the people you share a vehicle with, since iCloud links don’t always carry your name." : {
       "comment" : "Text describing the display name for iCloud family sharing.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Word gewys aan die mense met wie jy ’n voertuig deel, aangesien iCloud-skakels nie altyd jou naam saamdra nie."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "iCloud አገናኞች ሁልጊዜ ስምዎን ስለማይይዙ፣ ተሽከርካሪ ለሚጋሯቸው ሰዎች ይታያል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يظهر للأشخاص الذين تشارك معهم مركبة، لأن روابط iCloud لا تحمل اسمك دائمًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wird den Personen angezeigt, mit denen Sie ein Fahrzeug teilen, da iCloud-Links nicht immer Ihren Namen enthalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se muestra a las personas con quienes compartes un vehículo, ya que los enlaces de iCloud no siempre incluyen tu nombre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Affiché aux personnes avec qui vous partagez un véhicule, car les liens iCloud ne contiennent pas toujours votre nom."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Exibido para as pessoas com quem você compartilha um veículo, já que os links do iCloud nem sempre trazem seu nome."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показывается тем, с кем вы делитесь автомобилем, так как ссылки iCloud не всегда содержат ваше имя."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Huonyeshwa kwa watu unaoshiriki nao gari, kwa kuwa viungo vya iCloud havibebi jina lako kila mara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Показується людям, з якими ви ділитеся авто, оскільки посилання iCloud не завжди містять ваше імʼя."
+          }
+        }
+      }
     },
     "Shows it full screen" : {
       "localizations" : {
@@ -69204,10 +70059,132 @@
       }
     },
     "Siri learns when you open a vehicle or start a charge and can suggest it next time, and the Maintenance and Charging widgets move up the Smart Stack when they matter." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri leer wanneer jy ’n voertuig oopmaak of ’n laaisessie begin en kan dit die volgende keer voorstel, en die Onderhoud- en Laai-legstukke skuif op in die Smart Stack wanneer dit saak maak."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri ተሽከርካሪ ሲከፍቱ ወይም ቻርጅ ሲጀምሩ ይማራል፤ በሚቀጥለው ጊዜም ሊጠቁም ይችላል፤ የጥገና እና የቻርጅ ዊጀቶችም በሚያስፈልጉበት ጊዜ በSmart Stack ውስጥ ወደ ላይ ይወጣሉ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تتعلم Siri متى تفتح مركبة أو تبدأ شحنًا، ويمكنها اقتراح ذلك في المرة التالية، وترتفع أداتا الصيانة والشحن في Smart Stack عندما تكونان مهمتين."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri lernt, wann Sie ein Fahrzeug öffnen oder einen Ladevorgang starten, und kann es Ihnen beim nächsten Mal vorschlagen. Die Widgets „Wartung“ und „Laden“ rücken im Smart Stack nach oben, wenn sie wichtig werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri aprende cuándo abres un vehículo o inicias una carga y puede sugerírtelo la próxima vez, y los widgets Mantenimiento y Cargando suben en Smart Stack cuando son relevantes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri apprend quand vous ouvrez un véhicule ou lancez une recharge et peut vous le suggérer la fois suivante, et les widgets Entretien et Recharge remontent dans la pile intelligente quand ils sont utiles."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A Siri aprende quando você abre um veículo ou inicia uma recarga e pode sugerir isso na próxima vez, e os widgets de Manutenção e Recarga sobem na Pilha Inteligente quando são importantes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri запоминает, когда вы открываете автомобиль или начинаете зарядку, и в следующий раз может предложить это действие, а виджеты «Обслуживание» и «Зарядка» поднимаются в смарт-стопке, когда они нужны."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri hujifunza ni lini unafungua gari au kuanza kuchaji na inaweza kukupendekezea wakati ujao, na wijeti za Matengenezo na Kuchaji hupanda juu kwenye Smart Stack zinapohitajika."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri запамʼятовує, коли ви відкриваєте авто чи починаєте заряджання, і наступного разу може це запропонувати, а віджети «Обслуговування» та «Заряджання» підіймаються в Розумному наборі, коли стають потрібними."
+          }
+        }
+      }
     },
     "Siri Suggestions" : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri-voorstelle"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የSiri ጥቆማዎች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اقتراحات Siri"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Siri-Vorschläge"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sugerencias de Siri"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Suggestions Siri"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sugestões da Siri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Подсказки Siri"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mapendekezo ya Siri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пропозиції Siri"
+          }
+        }
+      }
     },
     "Six New Languages" : {
       "localizations" : {
@@ -70714,7 +71691,68 @@
       }
     },
     "Start or stop a charge and log a service straight from the widgets, without opening the app." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Begin of stop ’n laaisessie en teken ’n diens aan reguit vanaf die legstukke, sonder om die toep oop te maak."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "መተግበሪያውን ሳይከፍቱ ቻርጅ ከዊጀቶቹ በቀጥታ ይጀምሩ ወይም ያቁሙ፣ አገልግሎትም ይመዝግቡ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يمكنك بدء الشحن أو إيقافه وتسجيل صيانة مباشرةً من الأدوات، دون فتح التطبيق."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Starten oder beenden Sie einen Ladevorgang und erfassen Sie einen Service direkt über die Widgets, ohne die App zu öffnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inicia o detén una carga y registra un servicio directamente desde los widgets, sin abrir la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Démarrez ou arrêtez une recharge et enregistrez un entretien directement depuis les widgets, sans ouvrir l’app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inicie ou pare uma recarga e registre um serviço direto dos widgets, sem abrir o app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Начинайте и останавливайте зарядку и записывайте обслуживание прямо из виджетов, не открывая приложение."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Anza au simamisha kuchaji na urekodi huduma moja kwa moja kutoka kwenye wijeti, bila kufungua programu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Починайте чи зупиняйте заряджання та записуйте обслуговування просто з віджетів, не відкриваючи програму."
+          }
+        }
+      }
     },
     "Start or Stop Charging" : {
       "comment" : "Title of the Siri intent to start or stop a charging session.",
@@ -79332,7 +80370,68 @@
       }
     },
     "Trends & Charts estimates the CO₂ behind your fuel and charging, month by month, with a grid intensity you can set for your region." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Neigings en grafieke skat die CO₂ agter jou brandstof en laai, maand vir maand, met ’n kragnet-intensiteit wat jy vir jou streek kan stel."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አዝማሚያዎች እና ገበታዎች ከነዳጅዎ እና ከቻርጅዎ ጀርባ ያለውን CO₂ በየወሩ ይገምታል፤ ለአካባቢዎ ሊያዘጋጁት በሚችሉት የኃይል መረብ የካርበን መጠን።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تقدّر شاشة الاتجاهات والمخططات انبعاثات CO₂ الناتجة عن وقودك وشحنك شهرًا بشهر، مع كثافة كربون للشبكة يمكنك ضبطها لمنطقتك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "„Trends und Diagramme“ schätzt den CO₂-Ausstoß hinter Ihrem Tanken und Laden, Monat für Monat, mit einer CO₂-Intensität des Stromnetzes, die Sie für Ihre Region festlegen können."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tendencias y gráficos estima el CO₂ del combustible y de la carga, mes a mes, con una intensidad de carbono de la red que puedes ajustar para tu región."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tendances et graphiques estime le CO₂ lié à votre carburant et à vos recharges, mois par mois, avec une intensité carbone du réseau que vous pouvez régler selon votre région."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tendências e gráficos estima o CO₂ do seu combustível e das suas recargas, mês a mês, com uma intensidade de carbono da rede que você pode ajustar para sua região."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Раздел «Тенденции и графики» оценивает выбросы CO₂ от топлива и зарядки по месяцам; углеродоёмкость электросети можно задать для своего региона."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mienendo na Chati hukadiria CO₂ inayotokana na mafuta na kuchaji kwako, mwezi baada ya mwezi, kwa Kiwango cha Kaboni cha Gridi unachoweza kukiweka kwa eneo lako."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "«Тенденції та діаграми» оцінюють CO₂ від пального й заряджання за місяцями, з вуглецевою інтенсивністю мережі, яку можна задати для вашого регіону."
+          }
+        }
+      }
     },
     "trip" : {
       "comment" : "Keyword for the \"trip\" intent.",
@@ -85320,7 +86419,68 @@
       }
     },
     "Your fuel economy, this month's spend, the next service and a running charge, on your wrist. Log a fill-up, a charge or a service from the watch, with the station picked from where you are, and add complications to any watch face." : {
-
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jou brandstofverbruik, hierdie maand se bestee, die volgende diens en ’n laaisessie wat loop, op jou pols. Teken ’n vulbeurt, ’n laaisessie of ’n diens vanaf die horlosie aan, met die stasie gekies volgens waar jy is, en voeg komplikasies by enige horlosiewyserplaat."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የነዳጅ ፍጆታዎ፣ የዚህ ወር ወጪ፣ ቀጣዩ አገልግሎት እና እየተካሄደ ያለ ቻርጅ፣ በእጅ አንጓዎ ላይ። ነዳጅ መሙላትን፣ ቻርጅን ወይም አገልግሎትን ከሰዓቱ ይመዝግቡ፤ ማደያው ባሉበት ቦታ መሠረት ይመረጣል፤ እንዲሁም ለማንኛውም የሰዓት ገጽ ኮምፕሊኬሽኖችን ያክሉ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "استهلاك الوقود وإنفاق هذا الشهر والصيانة التالية وشحنة جارية، كلها على معصمك. يمكنك تسجيل تعبئة أو شحنة أو صيانة من الساعة مع اختيار المحطة تلقائيًا بحسب موقعك، وإضافة تعقيدات إلى أي واجهة ساعة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ihr Verbrauch, die Ausgaben dieses Monats, der nächste Service und ein laufender Ladevorgang, direkt am Handgelenk. Erfassen Sie einen Tankstopp, einen Ladevorgang oder einen Service auf der Uhr, wobei die Tankstelle anhand Ihres Standorts ausgewählt wird, und fügen Sie Komplikationen zu jedem Zifferblatt hinzu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El consumo, el gasto de este mes, el próximo servicio y una carga en curso, en la muñeca. Registra un repostaje, una carga o un servicio desde el reloj, con la gasolinera elegida según dónde estés, y añade complicaciones a cualquier esfera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Votre consommation, les dépenses du mois, le prochain entretien et une recharge en cours, à votre poignet. Enregistrez un plein, une recharge ou un entretien depuis la montre, avec la station choisie selon l’endroit où vous êtes, et ajoutez des complications à n’importe quel cadran."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seu consumo, o gasto do mês, o próximo serviço e uma recarga em andamento, no pulso. Registre um abastecimento, uma recarga ou um serviço pelo relógio, com o posto escolhido de acordo com onde você está, e adicione complicações a qualquer mostrador."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расход топлива, траты за этот месяц, ближайшее обслуживание и текущая зарядка — на запястье. Записывайте заправку, зарядку или обслуживание прямо с часов: заправка выбирается по вашему местоположению. Добавляйте компликации на любой циферблат."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Matumizi yako ya mafuta, matumizi ya mwezi huu, huduma ijayo na kipindi cha kuchaji kinachoendelea, kwenye mkono wako. Rekodi kujaza mafuta, kuchaji au huduma kutoka kwenye saa, huku kituo kikichaguliwa kulingana na ulipo, na uongeze complication kwenye sura yoyote ya saa."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрата пального, витрати цього місяця, наступне обслуговування й заряджання, що триває, просто на запʼясті. Записуйте заправку, заряджання чи обслуговування з годинника, а станцію буде обрано за вашим розташуванням. Додавайте ускладнення на будь-який циферблат."
+          }
+        }
+      }
     },
     "Your monthly reports will appear here after you log fuel or services." : {
       "localizations" : {
@@ -85388,7 +86548,69 @@
     },
     "Your Name" : {
       "comment" : "Label for the user's name in the Family Sharing section.",
-      "isCommentAutoGenerated" : true
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jou naam"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የእርስዎ ስም"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اسمك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ihr Name"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tu nombre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Votre nom"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seu nome"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваше имя"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jina Lako"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ваше імʼя"
+          }
+        }
+      }
     },
     "Your nearest saved stations come first, and duplicates are merged." : {
       "localizations" : {

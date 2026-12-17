@@ -59,8 +59,22 @@ Gemaak in Kalifornië, deur ’n Oekraïner. As Fuel Log vir jou nuttig is, help
 
 Gesinsdeling
 • Deel ’n voertuig met ’n ander iCloud-gebruiker wat Fuel Log het. Julle sien en wysig albei sy vulbeurte, dienste en ritte, regstreeks, en niks verlaat iCloud nie. Begin by Instellings › Gedeelde voertuie; die eienaar kan dit leesalleen maak, ophou deel of meer motors by dieselfde deling voeg.
-• Kry ’n kennisgewing wanneer iemand met wie jy ’n voertuig deel ’n vulbeurt of ’n diens log.
-• Gedeelde voertuie wys ’n klein twee-persoon-kenteken langs hul naam.
+• Kry ’n kennisgewing wanneer iemand met wie jy ’n voertuig deel ’n vulbeurt of ’n diens aanteken.
+• Vertel die mense met wie jy deel wie jy is: Instellings › Gedeelde voertuie › Jou naam.
+
+Apple Watch
+• Jou brandstofverbruik, hierdie maand se bestee, die volgende diens en ’n laaisessie wat loop, op jou pols.
+• Teken ’n vulbeurt, ’n laaisessie of ’n diens vanaf die horlosie aan, met die stasie gekies volgens waar jy is.
+• Komplikasies vir elke horlosiewyserplaat.
+
+Begrotings, dokumente en CO₂
+• ’n Maandelikse begroting per voertuig, afsonderlik vir brandstof en vir laai, op die paneelbord, in ’n legstuk en op die horlosie, met opsionele kennisgewings by 90 % en wanneer jy oorgaan.
+• Versekering-, registrasie- en inspeksiedokumente met hul vervaldatums en ’n foto van elk; Fuel Log herinner jou voordat een verval.
+• Neigings en grafieke skat die CO₂ agter jou brandstof en laai, maand vir maand, met ’n kragnet-intensiteit wat jy vir jou streek kan stel.
+
+Legstukke en Siri
+• Begin of stop ’n laaisessie en teken ’n diens aan reguit vanaf die legstukke.
+• Siri leer wanneer jy ’n voertuig oopmaak of ’n laaisessie begin en kan dit die volgende keer voorstel; die Onderhoud- en Laai-legstukke skuif op in die Smart Stack wanneer dit saak maak.
 
 Kaart
 • Kies hoeveel stoppe die kaart wys: almal of die laaste 10, 25 of 50. Druk en hou die hersentreer-knoppie, of stel dit in Instellings › Voorkoms.
@@ -69,7 +83,7 @@ Kaart
 Ook
 • Rapporteer ’n probleem in Oor stuur die ontwikkelaar ’n e-pos met die toep- en toestelbesonderhede, en heg die nuutste ongelukverslag aan wanneer daar een is.
 • Vier nuwe tale: Arabies, Swahili, Afrikaans en Amhaars, plus ’n hersiening deur moedertaalsprekers van al die ander.
-• Verbeterings vir VoiceOver, groter teksgroottes en kleurkontras oor die hele toep.
+• Plug-in-hibriede: Neigings en grafieke tel nie meer kWh by gelling by Totale volume en Gem. prys nie.
 
 ## App Clip card subtitle
 

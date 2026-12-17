@@ -60,16 +60,30 @@ Feito na Califórnia, por um ucraniano. Se o Fuel Log é útil para você, uma a
 Compartilhamento Familiar
 • Compartilhe um veículo com outra pessoa que use iCloud e tenha o Fuel Log. Vocês dois veem e editam abastecimentos, serviços e viagens, ao vivo, e nada sai do iCloud. Comece em Ajustes › Veículos Compartilhados; o proprietário pode deixá-lo somente leitura, parar de compartilhar ou adicionar mais carros ao mesmo compartilhamento.
 • Receba uma notificação quando alguém com quem você compartilha um veículo registrar um abastecimento ou um serviço.
-• Veículos compartilhados mostram um pequeno selo de duas pessoas ao lado do nome.
+• Diga às pessoas com quem você compartilha quem você é: Ajustes › Veículos Compartilhados › Seu nome.
+
+Apple Watch
+• Seu consumo, o gasto do mês, o próximo serviço e uma recarga em andamento, no pulso.
+• Registre um abastecimento, uma recarga ou um serviço pelo relógio, com o posto escolhido de acordo com onde você está.
+• Complicações para todos os mostradores.
+
+Orçamentos, documentos e CO₂
+• Um orçamento mensal por veículo, separado para combustível e para recarga, no painel, em um widget e no relógio, com alertas opcionais aos 90% e quando você ultrapassar o valor.
+• Documentos de seguro, licenciamento e inspeção com as datas de vencimento e uma foto de cada um; o Fuel Log avisa você antes que algum deles vença.
+• Tendências e gráficos estima o CO₂ do seu combustível e das suas recargas, mês a mês, com uma intensidade de carbono da rede que você pode ajustar para sua região.
+
+Widgets e Siri
+• Inicie ou pare uma recarga e registre um serviço direto dos widgets.
+• A Siri aprende quando você abre um veículo ou inicia uma recarga e pode sugerir isso na próxima vez; os widgets de Manutenção e Recarga sobem na Pilha Inteligente quando são importantes.
 
 Mapa
 • Escolha quantas paradas o mapa mostra: todas ou as últimas 10, 25 ou 50. Mantenha pressionado o controle de recentralizar ou defina em Ajustes › Aparência.
 • Escolha um estilo de pino: círculos, marcadores ou os pinos clássicos do iOS, com vermelho para combustível, verde para recarga e laranja para serviço.
 
 Também
-• Relatar um Problema, em Sobre, envia ao desenvolvedor um e-mail com os detalhes do app e do aparelho e anexa o relatório de falha mais recente, quando houver.
+• Relatar um problema, em Sobre, envia ao desenvolvedor um e-mail com os detalhes do app e do aparelho e anexa o relatório de falha mais recente, quando houver.
 • Quatro novos idiomas: árabe, suaíli, africâner e amárico, além de uma revisão por falantes nativos de todos os outros.
-• Melhorias para VoiceOver, tamanhos de texto maiores e contraste de cores em todo o app.
+• Híbridos plug-in: Tendências e gráficos não soma mais kWh a galões em Volume total e Preço médio.
 
 ## App Clip card subtitle (56)
 

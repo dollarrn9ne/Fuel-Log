@@ -60,18 +60,32 @@ Conçu en Californie, par un Ukrainien. Si Fuel Log vous est utile, une note ou 
 ## What's New (4000) — version 2027.1.1
 
 Partage familial
-• Partagez un véhicule avec un autre utilisateur d’iCloud qui a Fuel Log. Vous voyez et modifiez tous les deux ses pleins, entretiens et trajets, en direct, et rien ne quitte iCloud. Commencez depuis Réglages › Véhicules partagés ; le propriétaire peut le passer en lecture seule, arrêter le partage ou ajouter d’autres voitures au même partage.
-• Recevez une notification quand une personne avec qui vous partagez un véhicule enregistre un plein ou un entretien.
-• Les véhicules partagés affichent un petit badge à deux personnes à côté de leur nom.
+• Partagez un véhicule avec un autre utilisateur d’iCloud qui a Fuel Log. Vous voyez et modifiez tous les deux ses pleins, entretiens et trajets, en direct, et rien ne quitte iCloud. Commencez depuis Réglages › Véhicules partagés ; le propriétaire peut le passer en lecture seule, arrêter le partage ou ajouter d’autres voitures au même partage.
+• Recevez une notification lorsqu’une personne avec qui vous partagez un véhicule enregistre un plein ou un entretien.
+• Dites aux personnes avec qui vous partagez qui vous êtes : Réglages › Véhicules partagés › Votre nom.
+
+Apple Watch
+• Votre consommation, les dépenses du mois, le prochain entretien et une recharge en cours, à votre poignet.
+• Enregistrez un plein, une recharge ou un entretien depuis la montre, avec la station choisie selon l’endroit où vous êtes.
+• Des complications pour tous les cadrans.
+
+Budgets, documents et CO₂
+• Un budget mensuel par véhicule, séparément pour le carburant et pour la recharge, sur le tableau de bord, dans un widget et sur la montre, avec des alertes facultatives à 90 % et en cas de dépassement.
+• Vos documents d’assurance, d’immatriculation et d’inspection avec leurs dates d’expiration et une photo de chacun ; Fuel Log vous prévient avant qu’un document n’expire.
+• Tendances et graphiques estime le CO₂ lié à votre carburant et à vos recharges, mois par mois, avec une intensité carbone du réseau que vous pouvez régler selon votre région.
+
+Widgets et Siri
+• Démarrez ou arrêtez une recharge et enregistrez un entretien directement depuis les widgets.
+• Siri apprend quand vous ouvrez un véhicule ou lancez une recharge et peut vous le suggérer la fois suivante ; les widgets Entretien et Recharge remontent dans la pile intelligente quand ils sont utiles.
 
 Carte
-• Choisissez le nombre d’arrêts affichés sur la carte : tous, ou les 10, 25 ou 50 derniers. Maintenez appuyé le bouton de recentrage, ou réglez-le dans Réglages › Apparence.
-• Choisissez un style d’épingle : cercles, repères ou épingles iOS classiques, avec le rouge pour le carburant, le vert pour la recharge et l’orange pour l’entretien.
+• Choisissez le nombre d’arrêts affichés sur la carte : tous, ou les 10, 25 ou 50 derniers. Maintenez appuyé le bouton de recentrage, ou réglez-le dans Réglages › Apparence.
+• Choisissez un style d’épingle : cercles, repères ou épingles iOS classiques, avec le rouge pour le carburant, le vert pour la recharge et l’orange pour l’entretien.
 
 Et aussi
-• Signaler un problème, dans À propos, envoie au développeur un e-mail avec les informations sur l’app et l’appareil, et joint le dernier rapport d’incident s’il y en a un.
-• Quatre nouvelles langues : arabe, swahili, afrikaans et amharique, ainsi qu’une relecture par des locuteurs natifs de toutes les autres.
-• Améliorations pour VoiceOver, les grandes tailles de texte et le contraste des couleurs partout dans l’app.
+• Signaler un problème, dans À propos, envoie au développeur un e-mail avec les informations sur l’app et l’appareil, et joint le dernier rapport de plantage s’il y en a un.
+• Quatre nouvelles langues : arabe, swahili, afrikaans et amharique, ainsi qu’une relecture par des locuteurs natifs de toutes les autres.
+• Hybrides rechargeables : Tendances et graphiques n’additionne plus les kWh aux gallons dans Volume total et Prix moyen.
 
 ## App Clip card subtitle (56)
 

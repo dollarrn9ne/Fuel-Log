@@ -60,16 +60,30 @@ Gemacht in Kalifornien, von einem Ukrainer. Wenn Ihnen Fuel Log nützt, helfen e
 Familienfreigabe
 • Teilen Sie ein Fahrzeug mit einer anderen Person, die iCloud und Fuel Log nutzt. Sie beide sehen und bearbeiten Tankstopps, Services und Fahrten live, und nichts verlässt iCloud. Starten Sie unter Einstellungen › Geteilte Fahrzeuge; der Eigentümer kann die Freigabe auf „Nur lesen“ setzen, beenden oder weitere Autos zur selben Freigabe hinzufügen.
 • Erhalten Sie eine Mitteilung, wenn jemand, mit dem Sie ein Fahrzeug teilen, einen Tankstopp oder einen Service erfasst.
-• Geteilte Fahrzeuge zeigen neben ihrem Namen ein kleines Zwei-Personen-Symbol.
+• Sagen Sie den Personen, mit denen Sie teilen, wer Sie sind: Einstellungen › Geteilte Fahrzeuge › Ihr Name.
+
+Apple Watch
+• Ihr Verbrauch, die Ausgaben dieses Monats, der nächste Service und ein laufender Ladevorgang, direkt am Handgelenk.
+• Erfassen Sie einen Tankstopp, einen Ladevorgang oder einen Service auf der Uhr, wobei die Tankstelle anhand Ihres Standorts ausgewählt wird.
+• Komplikationen für jedes Zifferblatt.
+
+Budgets, Dokumente und CO₂
+• Ein Monatsbudget pro Fahrzeug, getrennt für Kraftstoff und fürs Laden, im Dashboard, in einem Widget und auf der Uhr, mit optionalen Hinweisen bei 90 % und bei Überschreitung.
+• Versicherungs-, Zulassungs- und Inspektionsdokumente mit Ablaufdatum und je einem Foto; Fuel Log erinnert Sie, bevor eines davon abläuft.
+• „Trends und Diagramme“ schätzt den CO₂-Ausstoß hinter Ihrem Tanken und Laden, Monat für Monat, mit einer CO₂-Intensität des Stromnetzes, die Sie für Ihre Region festlegen können.
+
+Widgets und Siri
+• Starten oder beenden Sie einen Ladevorgang und erfassen Sie einen Service direkt über die Widgets.
+• Siri lernt, wann Sie ein Fahrzeug öffnen oder einen Ladevorgang starten, und kann es Ihnen beim nächsten Mal vorschlagen; die Widgets „Wartung“ und „Laden“ rücken im Smart Stack nach oben, wenn sie wichtig werden.
 
 Karte
 • Wählen Sie, wie viele Stopps die Karte zeigt: alle oder die letzten 10, 25 oder 50. Halten Sie die Taste zum Zentrieren gedrückt oder stellen Sie es unter Einstellungen › Erscheinungsbild ein.
-• Wählen Sie einen Markerstil: Kreise, Markierungen oder die klassischen iOS-Marker, mit Rot für Tanken, Grün für Laden und Orange für Service.
+• Wählen Sie einen Markierungsstil: Kreise, Marker oder die klassischen iOS-Stecknadeln, mit Rot für Tanken, Grün für Laden und Orange für Service.
 
 Außerdem
-• „Problem melden“ unter Info sendet dem Entwickler eine E-Mail mit App- und Gerätedaten und hängt den neuesten Absturzbericht an, falls vorhanden.
+• „Problem melden“ unter „Über Fuel Log“ sendet dem Entwickler eine E-Mail mit App- und Gerätedaten und hängt den neuesten Absturzbericht an, falls vorhanden.
 • Vier neue Sprachen: Arabisch, Swahili, Afrikaans und Amharisch, dazu eine Prüfung aller anderen durch Muttersprachler.
-• Verbesserungen für VoiceOver, größere Schriftgrößen und Farbkontraste in der gesamten App.
+• Plug-in-Hybride: „Trends und Diagramme“ addiert kWh nicht mehr zu Gallonen bei „Gesamtmenge“ und „Ø Preis“.
 
 ## App Clip card subtitle
 

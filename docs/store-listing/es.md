@@ -60,7 +60,21 @@ Hecha en California, por un ucraniano. Si Fuel Log te resulta útil, una valorac
 Compartir con la familia
 • Comparte un vehículo con otra persona con iCloud que tenga Fuel Log. Los dos veis y editáis sus repostajes, servicios y viajes, en directo, y nada sale de iCloud. Empieza desde Ajustes › Vehículos compartidos; quien lo creó puede ponerlo en solo lectura, dejar de compartir o añadir más coches al mismo grupo.
 • Recibe una notificación cuando alguien con quien compartes un vehículo registre un repostaje o un servicio.
-• Los vehículos compartidos muestran una pequeña insignia de dos personas junto al nombre.
+• Dile a las personas con quienes compartes quién eres: Ajustes › Vehículos compartidos › Tu nombre.
+
+Apple Watch
+• El consumo, el gasto de este mes, el próximo servicio y una carga en curso, en la muñeca.
+• Registra un repostaje, una carga o un servicio desde el reloj, con la gasolinera elegida según dónde estés.
+• Complicaciones para cualquier esfera.
+
+Presupuestos, documentos y CO₂
+• Un presupuesto mensual por vehículo, por separado para combustible y para carga, en el panel, en un widget y en el reloj, con avisos opcionales al llegar al 90 % y al superarlo.
+• Documentos del seguro, el registro del vehículo y la inspección con sus fechas de caducidad y una foto de cada uno; Fuel Log te avisa antes de que caduque alguno.
+• Tendencias y gráficos estima el CO₂ del combustible y de la carga, mes a mes, con una intensidad de carbono de la red que puedes ajustar para tu región.
+
+Widgets y Siri
+• Inicia o detén una carga y registra un servicio directamente desde los widgets.
+• Siri aprende cuándo abres un vehículo o inicias una carga y puede sugerírtelo la próxima vez; los widgets Mantenimiento y Cargando suben en Smart Stack cuando son relevantes.
 
 Mapa
 • Elige cuántas paradas muestra el mapa: todas o las últimas 10, 25 o 50. Mantén pulsado el control de recentrado o ajústalo en Ajustes › Apariencia.
@@ -69,7 +83,7 @@ Mapa
 Además
 • Informar de un problema, en Acerca de, envía un correo al desarrollador con los datos de la app y del dispositivo, y adjunta el último informe de fallos cuando lo hay.
 • Cuatro idiomas nuevos: árabe, suajili, afrikáans y amhárico, además de una revisión de todos los demás por hablantes nativos.
-• Mejoras en VoiceOver, en los tamaños de texto grandes y en el contraste de color en toda la app.
+• Híbridos enchufables: Tendencias y gráficos ya no suma kWh a galones en Volumen total ni en Precio medio.
 
 ## App Clip card subtitle
 
