@@ -16,42 +16,49 @@ kilometraje,consumo,gasolina,diésel,eléctrico,coche,mantenimiento,viaje,gastos
 
 ## Description
 
-Fuel Log guarda todos los repostajes, cargas, servicios y viajes de todos tus vehículos en un solo sitio, con un mapa de dónde has parado y las cifras que importan: coste al mes, consumo, evolución de precios y qué toca a continuación. Sin suscripción, nunca. Todo se queda en tu dispositivo y en tu propio iCloud.
+Registra combustible, cargas, mantenimiento y viajes de todos tus vehículos en una sola app nativa. Sin suscripciones. Sin anuncios. Solo tus datos, en tu propio iCloud.
+
+Fuel Log guarda repostajes, cargas, servicios y viajes en un solo sitio, con un mapa de tus paradas y las cifras que importan: coste al mes, consumo, evolución de precios y qué toca a continuación. Sirve para gasolina, diésel, híbridos, híbridos enchufables, eléctricos, hidrógeno y extensor de autonomía.
 
 REGISTRA EN SEGUNDOS
-• Repostajes, sesiones de carga de vehículos eléctricos y servicios con precio, volumen, cuentakilómetros y ubicación.
-• Escanea un recibo y el precio, el volumen y el total se rellenan solos.
-• Te sugerimos las gasolineras cercanas y recordamos los lugares que ya has usado.
-• Inicia una sesión de carga y síguela en la pantalla bloqueada y en la Dynamic Island: tiempo transcurrido, kWh estimados, coste y cuándo estará llena la batería.
+• Repostajes, cargas de eléctricos y servicios con precio, volumen, cuentakilómetros y ubicación.
+• Escanea un recibo y precio, volumen y total se rellenan solos.
+• Sugerimos gasolineras cercanas y recordamos tus lugares habituales.
+• Inicia una sesión de carga y síguela en la pantalla bloqueada y en la Dynamic Island: tiempo, kWh estimados, coste y cuándo estará llena la batería.
 
 DESCUBRE CUÁNTO TE CUESTA
-• Consumo por repostaje en MPG, L/100 km, km/L o kWh por distancia, medido desde el último depósito lleno para que los repostajes parciales nunca lo falseen.
-• Gasto mensual, coste total, precio por unidad a lo largo del tiempo y distancia recorrida, en gráficos que puedes acotar a cualquier periodo.
-• Tarifas de carga en casa, con precios punta y valle, por tramos y por temporada, para que cada carga en casa se calcule automáticamente.
-• Viajes por categoría con puntos de inicio y fin, y una calculadora del coste del viaje.
+• Consumo por repostaje en MPG, L/100 km, km/L, kWh o kg por distancia, medido desde el último depósito lleno para que los repostajes parciales no lo falseen.
+• Gasto mensual, precio por unidad y distancia recorrida, en gráficos que puedes acotar a cualquier periodo, y un resumen cada mes.
+• Presupuesto mensual por vehículo, para combustible y carga, con avisos opcionales antes de pasarte.
+• Tarifas de carga en casa, con precios punta y valle, por tramos y por temporada, para calcular cada carga en casa automáticamente.
+• Estimación del CO₂ de tu combustible y tus cargas.
+• Viajes por categoría en un mapa y calculadora del coste del próximo viaje.
 
 QUE NO SE TE PASE NINGÚN SERVICIO
-• Cambios de aceite, neumáticos, frenos e inspecciones, cada uno con su propio calendario, que se reinicia al registrar ese servicio.
-• Avisos antes de que venza un intervalo y un recordatorio de recarga de AdBlue / DEF para los diésel.
+• Aceite, neumáticos, frenos e inspecciones, cada uno con su propio calendario, que se reinicia al registrar el servicio.
+• Avisos antes de que venza un intervalo y recordatorio de AdBlue / DEF para los diésel.
+• Documentos del seguro, la matrícula y la inspección con foto, y un aviso antes de que caduquen.
 • Historial de servicios exportable e informe fiscal de viajes, kilometraje y gastos.
 
 COMPARTE UN COCHE
-• Compartir con la familia: comparte un vehículo con otra persona con iCloud que tenga Fuel Log. Los dos veis y editáis sus repostajes, servicios y viajes, en directo, y recibes una notificación cuando la otra persona registra algo. Nada sale de iCloud.
-• Presta un coche con un enlace: quien lo use podrá registrar combustible desde un App Clip ligero sin instalar nada, y tú revisas cada repostaje antes de que pase a tu registro.
+• Compartir con la familia: comparte un vehículo con otra persona con iCloud que tenga Fuel Log. Los dos veis y editáis su registro, en directo, y recibes una notificación cuando la otra persona añade algo.
+• Presta un coche con un enlace: quien lo use registra combustible desde un App Clip ligero sin instalar nada, y tú revisas cada repostaje antes de que entre en tu registro.
 
 EN TODOS LOS SITIOS
-• Widgets en la pantalla de inicio, la pantalla bloqueada, StandBy y el Centro de control para gasto, eficiencia, cuentakilómetros, mantenimiento y todos tus vehículos a la vez.
-• Siri: pregunta cuánto has gastado, tu consumo, tu último repostaje o si toca mantenimiento; registra una carga por voz.
-• Ask Fuel Log: pregunta por tu historial de combustible, cargas y servicios con tus propias palabras y recibe una respuesta a partir de tu propio registro, en tu dispositivo.
+• Apple Watch: el gasto de este mes, el consumo y el próximo servicio en la muñeca, registro rápido y complicaciones para cualquier esfera.
+• Widgets en la pantalla de inicio, la pantalla bloqueada, StandBy y el Centro de control, con botones para iniciar una carga o registrar un servicio.
+• Siri: pregunta cuánto has gastado, tu consumo o si toca mantenimiento; registra un repostaje o una carga por voz.
+• Ask Fuel Log: pregunta por tu historial con tus propias palabras y recibe respuestas de tu propio registro, en tu dispositivo.
 • Acciones de Atajos para registrar y consultar informes.
 
 TUS DATOS, A TU MANERA
-• Importa desde otras apps de combustible y exporta a CSV cuando quieras.
-• Copia de seguridad completa en iCloud o en un archivo, con restauración en un dispositivo nuevo.
+• Se sincroniza entre tu iPhone, iPad y Apple Watch con tu propio iCloud. Sin cuenta, sin rastreo, sin anuncios.
+• ¿Vienes de otra app? Importa un CSV de otras apps de combustible y kilometraje, y exporta tu registro a una hoja de cálculo cuando quieras. Tus datos nunca quedan atrapados.
+• Copia de seguridad completa en iCloud o en un archivo, y restauración en un dispositivo nuevo.
 • Bloqueo de la app con Face ID, Touch ID o tu código.
-• Elige entre chinchetas clásicas o marcadores modernos en el mapa, cuántas paradas muestra, tema claro u oscuro y el icono de la app.
+• Elige chinchetas del mapa, tema e icono de la app.
 
-Fuel Log habla inglés, español, alemán, francés, portugués de Brasil, ucraniano, ruso, árabe, suajili, afrikáans y amhárico, incluidos los widgets, Siri y el App Clip. Es accesible con VoiceOver, Tamaño de texto dinámico y Reducir movimiento.
+Fuel Log habla inglés, español, alemán, francés, portugués de Brasil, ucraniano, ruso, árabe, suajili, afrikáans y amhárico. Accesible con VoiceOver, Tamaño de texto dinámico y Reducir movimiento.
 
 Hecha en California, por un ucraniano. Si Fuel Log te resulta útil, una valoración o una pequeña propina en la app ayuda a mantener las luces encendidas.
 

@@ -16,42 +16,49 @@ Verbrauch,Benzin,Diesel,Elektroauto,Auto,Wartung,Kilometerstand,Fahrt,Kosten,Tan
 
 ## Description
 
-Fuel Log hält jeden Tankstopp, Ladevorgang, Service und jede Fahrt für alle Ihre Fahrzeuge an einem Ort fest, mit einer Karte Ihrer Stopps und den Zahlen, auf die es ankommt: Kosten pro Monat, Verbrauch, Preisentwicklung und was als Nächstes ansteht. Nie ein Abo. Alles bleibt auf Ihrem Gerät und in Ihrer eigenen iCloud.
+Tanken, Laden, Wartung und Fahrten für jedes Fahrzeug in einer schönen, nativen App. Keine Abos. Keine Werbung. Nur Ihre Daten, in Ihrer eigenen iCloud.
+
+Fuel Log hält jeden Tankstopp, Ladevorgang, Service und jede Fahrt an einem Ort fest mit einer Karte Ihrer Stopps und den wichtigen Zahlen: Kosten pro Monat, Verbrauch, Preisentwicklung und was als Nächstes ansteht. Für Benzin, Diesel, Hybrid, Plug-in-Hybrid, Elektro, Wasserstoff und Reichweitenverlängerer.
 
 IN SEKUNDEN ERFASST
 • Tankstopps, Ladevorgänge und Services mit Preis, Menge, Kilometerstand und Standort.
-• Beleg scannen, und Preis, Menge und Gesamtbetrag werden von selbst ausgefüllt.
-• Tankstellen in der Nähe werden vorgeschlagen, bereits genutzte Orte werden gemerkt.
-• Starten Sie einen Ladevorgang und verfolgen Sie ihn auf dem Sperrbildschirm und in der Dynamic Island: Dauer, geschätzte kWh, Kosten und wann die Batterie voll ist.
+• Beleg scannen, und Preis, Menge und Betrag füllen sich von selbst.
+• Tankstellen in der Nähe werden vorgeschlagen, bekannte Orte gemerkt.
+• Starten Sie einen Ladevorgang und verfolgen Sie ihn auf dem Sperrbildschirm und in der Dynamic Island: Dauer, geschätzte kWh, Kosten und Ladeende.
 
 SEHEN, WAS ES KOSTET
-• Verbrauch pro Tankstopp in MPG, l/100 km, km/l oder kWh pro Strecke, gemessen ab dem letzten vollen Tank, damit Nachtanken nichts verfälscht.
-• Monatliche Ausgaben, Gesamtkosten, Preis pro Einheit im Zeitverlauf und gefahrene Strecke, in Diagrammen, die Sie auf jeden Zeitraum eingrenzen können.
-• Ladetarife für zu Hause, auch mit Spitzen- und Nebenzeiten sowie gestaffelten und saisonalen Preisen, damit ein Ladevorgang zu Hause automatisch bepreist wird.
-• Fahrten nach Kategorie mit Start- und Endpunkt sowie ein Fahrtkostenrechner.
+• Verbrauch pro Tankstopp in MPG, l/100 km, km/l, kWh oder kg pro Strecke, gemessen ab dem letzten vollen Tank, damit Nachtanken nichts verfälscht.
+• Monatliche Ausgaben, Preis pro Einheit im Zeitverlauf und gefahrene Strecke, in Diagrammen für jeden Zeitraum, dazu ein Monatsrückblick.
+• Ein Monatsbudget pro Fahrzeug, getrennt für Kraftstoff und fürs Laden, mit optionalen Hinweisen, bevor Sie es überschreiten.
+• Ladetarife für zu Hause, auch mit Spitzen- und Nebenzeiten sowie gestaffelten und saisonalen Preisen, damit Heimladen automatisch bepreist wird.
+• CO₂-Schätzung für Tanken und Laden.
+• Fahrten nach Kategorie auf der Karte und ein Fahrtkostenrechner.
 
 KEINE WARTUNG VERPASSEN
 • Ölwechsel, Reifen, Bremsen und Inspektionen mit eigenen Intervallen, die sich jeweils zurücksetzen, sobald Sie den Service erfassen.
-• Erinnerungen, bevor ein Intervall fällig wird, und eine Erinnerung ans AdBlue-Nachfüllen für Diesel.
-• Exportierbare Service-Historie und ein Steuerbericht mit Fahrten, Kilometern und Ausgaben.
+• Erinnerungen vor Fälligkeit und ans AdBlue-Nachfüllen für Diesel.
+• Versicherungs-, Zulassungs- und Inspektionsdokumente mit Foto und Ablauferinnerung.
+• Exportierbare Service-Historie und Steuerbericht zu Fahrten, Kilometern und Ausgaben.
 
 AUTO TEILEN
-• Familienfreigabe: Teilen Sie ein Fahrzeug mit einer anderen Person, die iCloud und Fuel Log nutzt. Sie beide sehen und bearbeiten Tankstopps, Services und Fahrten live und erhalten eine Mitteilung, wenn die andere Person etwas erfasst. Nichts verlässt iCloud.
-• Auto per Link verleihen: Wer es sich ausleiht, kann Tankstopps über einen schlanken App Clip erfassen, ohne etwas zu installieren, und Sie prüfen jeden Tankstopp, bevor er in Ihr Logbuch kommt.
+• Familienfreigabe: Teilen Sie ein Fahrzeug mit einer anderen Person, die iCloud und Fuel Log nutzt. Sie beide bearbeiten das Logbuch live und erhalten eine Mitteilung, wenn die andere Person etwas erfasst.
+• Auto per Link verleihen: Wer es ausleiht, erfasst Tankstopps über einen schlanken App Clip, ohne etwas zu installieren, und Sie prüfen jeden Tankstopp, bevor er in Ihr Logbuch kommt.
 
 ÜBERALL ZUR HAND
-• Widgets für Home-Bildschirm, Sperrbildschirm, StandBy und Kontrollzentrum zu Ausgaben, Verbrauch, Kilometerstand, Wartung und allen Fahrzeugen auf einmal.
-• Siri: Fragen Sie, wie viel Sie ausgegeben haben, wie hoch Ihr Verbrauch ist, wie Ihr letzter Tankstopp war oder ob eine Wartung fällig ist; erfassen Sie einen Ladevorgang per Sprache.
-• Ask Fuel Log: Fragen Sie in ganz normaler Sprache nach Ihrer Tank-, Lade- und Service-Historie und erhalten Sie eine Antwort aus Ihrem eigenen Logbuch, direkt auf Ihrem Gerät.
+• Apple Watch: Ausgaben dieses Monats, Verbrauch und nächster Service am Handgelenk, schnelles Erfassen und Komplikationen für jedes Zifferblatt.
+• Widgets für Home-Bildschirm, Sperrbildschirm, StandBy und Kontrollzentrum, auch mit Tasten zum Starten eines Ladevorgangs oder Erfassen eines Services.
+• Siri: Fragen Sie nach Ausgaben, Verbrauch, letztem Tankstopp oder fälliger Wartung; erfassen Sie einen Tankstopp oder Ladevorgang per Sprache.
+• Ask Fuel Log: Fragen Sie in normaler Sprache nach Ihrer Historie und erhalten Sie Antworten aus Ihrem eigenen Logbuch, direkt auf dem Gerät.
 • Kurzbefehle-Aktionen zum Erfassen und für Berichte.
 
 IHRE DATEN, IHR WEG
-• Import aus anderen Tank-Apps und jederzeit CSV-Export.
+• Synchronisiert über Ihre iCloud zwischen iPhone, iPad und Apple Watch. Kein Konto, kein Tracking.
+• Importieren Sie CSV-Exporte aus anderen Tank- und Fahrtenbuch-Apps und exportieren Sie Ihr Logbuch jederzeit als Tabelle.
 • Vollständige Sicherung in iCloud oder in eine Datei, mit Wiederherstellung auf einem neuen Gerät.
 • App-Sperre mit Face ID, Touch ID oder Ihrem Code.
-• Wählen Sie einen klassischen Kartenmarker oder moderne Markierungen, wie viele Stopps die Karte zeigt, helles oder dunkles Erscheinungsbild und Ihr App-Symbol.
+• Wählen Sie Kartenmarker, Design und App-Symbol.
 
-Fuel Log spricht Englisch, Spanisch, Deutsch, Französisch, brasilianisches Portugiesisch, Ukrainisch, Russisch, Arabisch, Swahili, Afrikaans und Amharisch, auch bei Widgets, Siri und im App Clip. Die App ist zugänglich mit VoiceOver, dynamischer Schrift und „Bewegung reduzieren“.
+Fuel Log spricht Englisch, Spanisch, Deutsch, Französisch, brasilianisches Portugiesisch, Ukrainisch, Russisch, Arabisch, Swahili, Afrikaans und Amharisch. Barrierefrei mit VoiceOver, dynamischer Schrift und „Bewegung reduzieren“.
 
 Gemacht in Kalifornien, von einem Ukrainer. Wenn Ihnen Fuel Log nützt, helfen eine Bewertung oder ein kleines Trinkgeld in der App, damit das Licht anbleibt.
 
