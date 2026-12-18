@@ -4,7 +4,7 @@ and subtitle on top, and the raw simulator screenshot below with rounded
 corners and a gentle shadow, bleeding off the bottom edge.
 
 Usage: python3 compose.py <raw_dir> <out_dir> <slides.json>
-slides.json: {"canvas": [w, h] (optional, defaults to the raw size),
+slides.json: {"canvas": [w, h] (optional, defaults to the raw size; a slide may set its own "canvas"),
               "slides": [{"file": "01_map.png", "title": "...", "subtitle": "...", "tint": "#E8F1FF"}]}
 """
 import json, sys, os
@@ -58,14 +58,14 @@ def compose(raw_path, slide, canvas):
     y += int(unit * 0.05)
 
     shot = Image.open(raw_path).convert("RGB")
-    scale = slide.get("scale", 0.84 if not landscape else 0.80)
+    scale = slide.get("scale", 0.84 if not landscape else 0.72)
     sw = int(W * scale)
     sh = int(shot.height * sw / shot.width)
     avail = H - y + int(H * 0.30)  # allowed to bleed off the bottom
     if sh > avail:
         sh = avail; sw = int(shot.width * sh / shot.height)
     shot = shot.resize((sw, sh), Image.LANCZOS)
-    radius = int(sw * 0.075)
+    radius = int(min(sw, sh) * 0.075)
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw - 1, sh - 1], radius=radius, fill=255)
     x = (W - sw) // 2
@@ -88,7 +88,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     for i, slide in enumerate(cfg["slides"], 1):
         raw = os.path.join(raw_dir, slide["file"])
-        canvas = tuple(cfg.get("canvas") or Image.open(raw).size)
+        canvas = tuple(slide.get("canvas") or cfg.get("canvas") or Image.open(raw).size)
         out = os.path.join(out_dir, f"{i:02d}_{os.path.splitext(slide['file'])[0].split('_', 1)[-1]}.png")
         compose(raw, slide, canvas).save(out, optimize=True)
         print(out, canvas)
