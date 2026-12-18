@@ -478,6 +478,58 @@ struct VehicleChartsView: View {
         }
     }
 
+    /// The selected timeframe as whole months, for the CO₂ chart's axis: from
+    /// the first month of the window to the end of its last month. "All"
+    /// starts at the first fill-up.
+    private var carbonMonthDomain: ClosedRange<Date> {
+        let cal = Calendar.current
+        let now = Date()
+        let start: Date
+        var end = now
+        switch timeframe {
+        case .oneMonth: start = cal.date(byAdding: .month, value: -1, to: now) ?? now
+        case .sixMonths: start = cal.date(byAdding: .month, value: -6, to: now) ?? now
+        case .year: start = cal.date(byAdding: .year, value: -1, to: now) ?? now
+        case .twoYears: start = cal.date(byAdding: .year, value: -2, to: now) ?? now
+        case .all: start = filteredFills.first?.date ?? now
+        case .custom:
+            start = customStart
+            end = customEnd
+        }
+        let first = cal.dateInterval(of: .month, for: start)?.start ?? start
+        let last = cal.dateInterval(of: .month, for: end)?.end ?? end
+        return first...max(first, last)
+    }
+
+    /// Months between axis labels: every month up to half a year, then
+    /// quarterly, half-yearly, yearly as the window grows.
+    private var carbonAxisStride: Int {
+        let months = Calendar.current.dateComponents([.month], from: carbonMonthDomain.lowerBound, to: carbonMonthDomain.upperBound).month ?? 0
+        switch months {
+        case ...7: return 1
+        case ...13: return 3
+        case ...25: return 6
+        default: return 12
+        }
+    }
+
+    /// Label positions: every `carbonAxisStride` months from the window's
+    /// first month, stopping inside the window. A stride tick on the closing
+    /// boundary (the month after the window, "Jan 27") would sit in the end
+    /// padding.
+    private var carbonAxisDates: [Date] {
+        let cal = Calendar.current
+        let domain = carbonMonthDomain
+        var dates: [Date] = []
+        var date = domain.lowerBound
+        while date < domain.upperBound {
+            dates.append(date)
+            guard let next = cal.date(byAdding: .month, value: carbonAxisStride, to: date) else { break }
+            date = next
+        }
+        return dates
+    }
+
     /// A plug-in's or range extender's fuel: cost, volume and price per unit,
     /// from the fuel fill-ups alone. Nothing until one has been logged.
     @ViewBuilder private var fuelTiles: some View {
@@ -784,10 +836,14 @@ struct VehicleChartsView: View {
                     }
                     .chartForegroundStyleScale([fuelLabel: Color.orange, electricityLabel: Color.green])
                     .chartLegend(insights.fuelShare == nil ? .hidden : .visible)
-                    // A handful of labels whatever the span: "All" can be three
-                    // years of months, which labelled one by one smeared together.
+                    // The axis spans the whole selected timeframe (2Y is two
+                    // years of months even with gaps at either end), with a
+                    // label stride that keeps it to a handful of labels.
+                    // End padding leaves room for the last label (the current
+                    // month), which otherwise ran off the plot and was dropped.
+                    .chartXScale(domain: carbonMonthDomain, range: .plotDimension(endPadding: 28))
                     .chartXAxis {
-                        AxisMarks(values: .automatic(desiredCount: 5)) { _ in
+                        AxisMarks(values: carbonAxisDates) { _ in
                             AxisGridLine()
                             AxisValueLabel(format: .dateTime.month(.abbreviated).year(.twoDigits))
                         }
