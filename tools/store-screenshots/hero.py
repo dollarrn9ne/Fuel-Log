@@ -117,6 +117,8 @@ def main():
     for rtl, suffix in ((False, ""), (True, "_arabic_rtl")):
         compose(3840, 1646, (1097, 493, 1646, 661), duo, phones, icon, grow=1.25, rtl=rtl).save(os.path.join(out, f"header_3840x1646{suffix}.png"), optimize=True)
         compose(3840, 2560, (836, 765, 2168, 1030), duo, phones, icon, rtl=rtl).save(os.path.join(out, f"search_results_3840x2560{suffix}.png"), optimize=True)
+        # Universal asset (both placements), 16:9.
+        compose(5244, 2950, (1921, 660, 1402, 962), duo, phones, icon, rtl=rtl).save(os.path.join(out, f"universal_5244x2950{suffix}.png"), optimize=True)
 
 if __name__ == "__main__":
     main()
