@@ -25,7 +25,9 @@ mileage,mpg,gas,petrol,diesel,ev,charge,car,maintenance,odometer,trip,expense,fi
 
 ## Description (4000)
 
-Fuel Log keeps every fill-up, charge, service and trip for all your vehicles in one place, with a map of where you stopped and the numbers that matter: cost per month, fuel economy, price trends and what is due next. No subscription, ever. Everything stays on your device and in your own iCloud.
+Track fuel, charging, maintenance and road trips for every vehicle in one beautiful, native app. No subscriptions. No ads. Just your data, in your own iCloud.
+
+Fuel Log keeps every fill-up, charge, service and trip in one place, with a map of where you stopped and the numbers that matter: cost per month, fuel economy, price trends and what is due next. It works with petrol, diesel, hybrid, plug-in hybrid, electric, hydrogen and range-extender vehicles.
 
 LOG IN SECONDS
 • Fill-ups, EV charging sessions and services with price, volume, odometer and location.
@@ -34,33 +36,38 @@ LOG IN SECONDS
 • Start a charging session and follow it on the Lock Screen and in the Dynamic Island: elapsed time, estimated kWh, cost and when the battery will be full.
 
 SEE WHAT IT COSTS
-• Fuel economy per fill-up in MPG, L/100 km, km/L or kWh per distance, measured from the last full tank so top-ups never skew it.
-• Monthly spend, total cost, price per unit over time and distance driven, in charts you can narrow to any period.
+• Fuel economy per fill-up in MPG, L/100 km, km/L, kWh or kg per distance, measured from the last full tank so top-ups never skew it.
+• Monthly spend, price per unit over time and distance driven, in charts you can narrow to any period, plus a recap at the start of each month.
+• A monthly budget per vehicle, for fuel and for charging, with optional alerts before you go over.
 • Home charging rate plans, including peak and off-peak, tiered and seasonal pricing, so a home charge is priced automatically.
-• Trips by category with start and end points, and a trip cost calculator.
+• An estimate of the CO₂ behind your fuel and charging.
+• Trips by category on a map, and a trip cost calculator for the next one.
 
 NEVER MISS A SERVICE
 • Oil changes, tyres, brakes and inspections on their own schedules, each one resetting when you log that service.
 • Reminders before an interval comes due, and an AdBlue / DEF refill reminder for diesels.
+• Insurance, registration and inspection documents with a photo, and a reminder before one expires.
 • Exportable service history and a tax report of trips, mileage and expenses.
 
 SHARE A CAR
-• Family Sharing: share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live, and get a notification when the other person logs something. Nothing leaves iCloud.
+• Family Sharing: share a vehicle with another iCloud user who has Fuel Log. You both see and edit its log, live, and get a notification when the other person adds something.
 • Lend a car with a link: whoever borrows it can log fuel from a lightweight App Clip without installing anything, and you review each fill-up before it joins your log.
 
 EVERYWHERE YOU LOOK
-• Home Screen, Lock Screen, StandBy and Control Center widgets for spend, efficiency, odometer, maintenance and all vehicles at once.
-• Siri: ask how much you spent, your fuel economy, your last fill-up or whether maintenance is due; log a charge by voice.
-• Ask Fuel Log: ask about your fuel, charging and service history in plain language and get an answer from your own log, on your device.
+• Apple Watch: this month's spend, fuel economy and the next service on your wrist, quick logging, and complications for every watch face.
+• Home Screen, Lock Screen, StandBy and Control Center widgets, including buttons to start a charge or log a service.
+• Siri: ask what you spent, your fuel economy, your last fill-up or whether maintenance is due; log a fill-up or a charge by voice.
+• Ask Fuel Log: ask about your history in plain language and get an answer from your own log, on your device.
 • Shortcuts actions for logging and reporting.
 
 YOUR DATA, YOUR WAY
-• Import from other fuel apps and export CSV any time.
+• Syncs across your iPhone, iPad and Apple Watch through your own iCloud. No account, no tracking, no ads.
+• Switching from another app? Import a CSV export from other fuel and mileage apps, and export your own log to a spreadsheet any time. Your data is never locked in.
 • Full backup to iCloud or a file, with restore on a new device.
 • App Lock with Face ID, Touch ID or your passcode.
-• Choose a classic map pin style or modern markers, how many stops the map shows, light or dark theme and your app icon.
+• Pick your map pin style, theme and app icon.
 
-Fuel Log speaks English, Spanish, German, French, Brazilian Portuguese, Ukrainian, Russian, Arabic, Swahili, Afrikaans and Amharic, including widgets, Siri and the App Clip. It is accessible with VoiceOver, Dynamic Type and Reduce Motion.
+Fuel Log speaks English, Spanish, German, French, Brazilian Portuguese, Ukrainian, Russian, Arabic, Swahili, Afrikaans and Amharic. It is accessible with VoiceOver, Dynamic Type and Reduce Motion.
 
 Made in California, by a Ukrainian. If Fuel Log is useful to you, a rating or a small tip in the app helps keep the lights on.
 
