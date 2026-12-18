@@ -186,7 +186,7 @@ func resolveVehicle(_ entity: VehicleEntity?, in context: NSManagedObjectContext
     if let id = entity?.id, let match = unarchived.first(where: { $0.id == id }) { return match }
     let selectedID = UUID(uuidString: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
     if preferPlugIn {
-        let plugIns = unarchived.filter { $0.fuelType == .electric || $0.fuelType == .plugInHybrid }
+        let plugIns = unarchived.filter { $0.fuelType.canCharge }
         if let selected = plugIns.first(where: { $0.id == selectedID }) { return selected }
         if let first = plugIns.first { return first }
     }
@@ -232,7 +232,7 @@ struct LogFuelIntent: AppIntent {
     @Parameter(title: "Vehicle", description: "The vehicle to use. Leave empty for the vehicle shown on the dashboard.")
     var vehicle: VehicleEntity?
 
-    @Parameter(title: "Volume", description: "Amount of fuel added, in the vehicle's unit (gallons or liters).")
+    @Parameter(title: "Volume", description: "Amount of fuel added, in the vehicle's unit (gallons or liters, or kilograms for a hydrogen car).")
     var volume: Double
 
     @Parameter(title: "Price per Unit", description: "Price paid per gallon or liter, in the vehicle's currency, such as 3.49.")
@@ -346,7 +346,7 @@ struct LogChargeIntent: AppIntent {
 
         let context = try openContext()
         let resolvedVehicle = try resolveVehicle(vehicle, in: context, preferPlugIn: true)
-        guard resolvedVehicle.fuelType == .electric || resolvedVehicle.fuelType == .plugInHybrid else {
+        guard resolvedVehicle.fuelType.canCharge else {
             throw FuelLogIntentError.vehicleCannotCharge(resolvedVehicle.name)
         }
         let resolvedLocation = try resolveLocation(named: location, for: resolvedVehicle, in: context)
@@ -742,7 +742,7 @@ struct ChargingSessionIntent: AppIntent {
         case .start:
             let context = try openContext()
             let resolvedVehicle = try resolveVehicle(vehicle, in: context, preferPlugIn: true)
-            guard resolvedVehicle.fuelType == .electric || resolvedVehicle.fuelType == .plugInHybrid else {
+            guard resolvedVehicle.fuelType.canCharge else {
                 throw FuelLogIntentError.vehicleCannotCharge(resolvedVehicle.name)
             }
             coordinator.start(vehicle: resolvedVehicle, chargerType: chargerType, powerKW: powerKW ?? chargerType.typicalPowerKW, startSoC: startSoC, pricePerKWh: nil, ratePlanName: nil, donate: false)

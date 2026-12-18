@@ -150,7 +150,7 @@ struct VehicleGlanceView: View {
                 .tint(.blue)
                 .accessibilityLabel("Log Fuel")
             }
-            if vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
+            if vehicle.fuelType.canCharge {
                 Button {
                     asksChargeKind = true
                 } label: {

@@ -72,7 +72,7 @@ final class SmartRemindersManager: Sendable {
         let content = UNMutableNotificationContent()
         content.title = String(localized: "\(vehicle.name) Maintenance")
         let interval = schedule.intervalDescription(odometerUnit: vehicle.odometerUnit).lowercased()
-        if vehicle.fuelType == .electric && schedule.isPrimary {
+        if !vehicle.fuelType.hasEngineOil && schedule.isPrimary {
             content.body = String(localized: "Your EV is approaching its next scheduled inspection interval. Time to book an appointment!")
         } else {
             content.body = String(localized: "\(schedule.name) is due soon (\(interval), whichever comes first). Based on your recent driving, time to book an appointment!")

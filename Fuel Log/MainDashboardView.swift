@@ -2564,7 +2564,7 @@ struct DashboardSheetContent: View {
                 }
                 .labelsHidden()
 
-                if vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
+                if vehicle.fuelType.canCharge {
                     Section {
                         if charging.isCharging(vehicle) {
                             Button {
@@ -2793,7 +2793,7 @@ struct DashboardSheetContent: View {
     }
     
     @ViewBuilder private var fuelQuickAction: some View {
-        if vehicle.fuelType == .plugInHybrid {
+        if vehicle.fuelType.logsFuelAndCharging {
             Menu {
                 Button {
                     fillUpEntryMode = .fuel
@@ -2827,10 +2827,20 @@ struct DashboardSheetContent: View {
         }
     }
 
+    private var fuelPillColor: Color {
+        switch vehicle.fuelType {
+        case .electric: return .red
+        case .diesel: return .accessibleGreen
+        case .hydrogen: return .indigo
+        default: return .blue
+        }
+    }
+
     private var fuelPillLabel: some View {
         Label {
             if vehicle.fuelType == .electric { Text("Charge") }
-            else if vehicle.fuelType == .plugInHybrid { Text("Fuel / Charge") }
+            else if vehicle.fuelType.logsFuelAndCharging { Text("Fuel / Charge") }
+            else if vehicle.fuelType == .hydrogen { Text("Hydrogen") }
             else { Text("Fuel") }
         } icon: {
             Image(systemName: vehicle.fuelType == .electric ? "bolt.car.fill" : "fuelpump.fill")
@@ -2838,7 +2848,7 @@ struct DashboardSheetContent: View {
             .font(.headline.weight(.bold))
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
-            .background(vehicle.fuelType == .electric ? Color.red : (vehicle.fuelType == .diesel ? Color.accessibleGreen : Color.blue), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .background(fuelPillColor, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .foregroundColor(.white)
             .hoverEffect(.highlight)
     }
@@ -3023,7 +3033,7 @@ struct MaintenanceAlertView: View {
     /// the old wording if nothing specific is known.
     private func dueText(_ names: [String]) -> String {
         switch names.count {
-        case 0: return vehicle.fuelType == .electric ? String(localized: "Time for a routine inspection.") : String(localized: "Time for an oil change & inspection.")
+        case 0: return !vehicle.fuelType.hasEngineOil ? String(localized: "Time for a routine inspection.") : String(localized: "Time for an oil change & inspection.")
         case 1: return String(localized: "\(names[0]) is due.")
         default: return String(localized: "\(names.formatted(.list(type: .and))) are due.")
         }

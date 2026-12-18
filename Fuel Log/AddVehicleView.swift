@@ -186,11 +186,12 @@ struct AddVehicleView: View {
             Section("Settings & Units") {
                 Picker("Currency", selection: $currency) { ForEach(Currency.allCases) { c in Text(c.rawValue).tag(c) } }
                 Picker("Distance", selection: $odometerUnit) { ForEach(OdometerUnit.allCases) { u in Text(u.displayName).tag(u) } }
-                Picker("Fuel / Energy", selection: $fuelUnit) { ForEach(FuelUnit.allCases) { u in Text(u.displayName).tag(u) } }
+                // EVs and hydrogen cars have one unit; liquid fuel is gallons or litres.
+                Picker("Fuel / Energy", selection: $fuelUnit) { ForEach(fuelUnitOptions) { u in Text(u.displayName).tag(u) } }
                 // Vehicles that always take the same fuel set it once here
                 // instead of on every fill-up. Flex-fuel is excluded on purpose:
                 // choosing per fill-up is the whole point for those.
-                if fuelType == .gas || fuelType == .plugInHybrid {
+                if fuelType == .gas || fuelType.logsFuelAndCharging {
                     Picker("Fuel Grade", selection: $defaultGrade) {
                         ForEach(fuelType.availableGrades) { grade in
                             Text(grade.displayName).tag(grade as FuelGrade?)
@@ -200,9 +201,10 @@ struct AddVehicleView: View {
                         FormTextField(title: "Grade Name", placeholder: "e.g. Race Fuel", text: $customGradeLabel)
                     }
                 }
-                FormTextField(title: "Capacity (\(fuelUnit.displayName))", placeholder: "e.g., 14.5", text: $tankCapacityStr, keyboardType: .decimalPad)
-                if fuelType == .plugInHybrid {
-                    FormTextField(title: "Capacity (kWh)", placeholder: "e.g., 8.8", text: $batteryCapacityStr, keyboardType: .decimalPad)
+                FormTextField(title: "Capacity (\(fuelUnit.displayName))", placeholder: fuelUnit == .kilograms ? "e.g., 5.6" : "e.g., 14.5", text: $tankCapacityStr, keyboardType: .decimalPad)
+                if fuelType.logsFuelAndCharging {
+                    // A range extender's battery is EV-sized (i3 REx: 33 kWh), a plug-in hybrid's small.
+                    FormTextField(title: "Capacity (kWh)", placeholder: fuelType == .rangeExtender ? "e.g., 33" : "e.g., 8.8", text: $batteryCapacityStr, keyboardType: .decimalPad)
                 }
                 // Per vehicle, not automatic for every diesel: older ones have no SCR system.
                 if fuelType == .diesel {
@@ -211,11 +213,11 @@ struct AddVehicleView: View {
                         FormTextField(title: "\(AdBlueNaming.name) Tank (\(fuelUnit == .gallons ? String(localized: "gal") : String(localized: "L")))", placeholder: fuelUnit == .gallons ? "e.g., 5" : "e.g., 12", text: $adBlueCapacityStr, keyboardType: .decimalPad)
                     }
                 }
-                Picker("Efficiency", selection: $efficiencyUnit) { ForEach(EfficiencyUnit.allCases) { u in Text(u.displayName).tag(u) } }
+                Picker("Efficiency", selection: $efficiencyUnit) { ForEach(efficiencyUnitOptions) { u in Text(u.displayName).tag(u) } }
                 if serviceLoggingEnabled {
                     // Short unit so the label stays on one line next to the field.
                     let distUnitShort = odometerUnit == .miles ? String(localized: "mi") : String(localized: "km")
-                    if fuelType == .electric {
+                    if !fuelType.hasEngineOil {
                         FormTextField(title: "Inspection Every (\(distUnitShort))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
                         FormTextField(title: "Inspection Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
                     } else {
@@ -242,12 +244,16 @@ struct AddVehicleView: View {
             }
         }
         .onChange(of: fuelType) { _, newType in
-            if newType == .electric {
-                fuelUnit = .kwh
-                efficiencyUnit = odometerUnit == .miles ? .miPerKWh : .kmPerKWh
-            } else if fuelUnit == .kwh {
+            if let fixed = newType.fixedFuelUnit {
+                // EV in kWh, hydrogen in kg.
+                fuelUnit = fixed
+                efficiencyUnit = EfficiencyUnit.defaultUnit(for: fixed.energyKind, odometerUnit: odometerUnit)
+            } else if fuelUnit.energyKind != .liquidFuel {
                 fuelUnit = .gallons
-                efficiencyUnit = odometerUnit == .miles ? .mpgUS : .l100km
+                efficiencyUnit = EfficiencyUnit.defaultUnit(for: .liquidFuel, odometerUnit: odometerUnit)
+            }
+            if !efficiencyUnitOptions.contains(efficiencyUnit) {
+                efficiencyUnit = EfficiencyUnit.defaultUnit(for: fuelUnit.energyKind, odometerUnit: odometerUnit)
             }
             // Keep the grade valid for the newly chosen fuel type.
             if let grade = defaultGrade, !newType.availableGrades.contains(grade) {
@@ -258,6 +264,21 @@ struct AddVehicleView: View {
         }
     }
     
+    /// Fill-up units that fit the chosen fuel type.
+    private var fuelUnitOptions: [FuelUnit] {
+        if let fixed = fuelType.fixedFuelUnit { return [fixed] }
+        return FuelUnit.liquidUnits
+    }
+
+    /// Efficiency units that fit the chosen fuel type. A plug-in hybrid or
+    /// range extender can be measured on either its fuel or its charging.
+    private var efficiencyUnitOptions: [EfficiencyUnit] {
+        if fuelType.logsFuelAndCharging {
+            return EfficiencyUnit.options(for: .liquidFuel) + EfficiencyUnit.options(for: .electricity)
+        }
+        return EfficiencyUnit.options(for: fuelUnit.energyKind)
+    }
+
     private func saveVehicle() {
         let finalName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !finalName.isEmpty else { return }

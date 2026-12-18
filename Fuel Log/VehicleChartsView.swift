@@ -349,7 +349,7 @@ struct VehicleChartsView: View {
                 .frame(height: priceHeight)
                 .accessibilityLabel("Fuel price per unit over time")
                 .overlay(alignment: .topLeading) {
-                    Text("\(vehicle.currencyRaw)/\(vehicle.fuelUnit == .gallons ? "gal" : vehicle.fuelUnit == .liters ? "L" : "kWh")")
+                    Text("\(vehicle.currencyRaw)/\(vehicle.fuelUnit.abbreviation)")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(Color.yellow)
                         .padding([.top, .leading], 8)
@@ -452,7 +452,7 @@ struct VehicleChartsView: View {
                       value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
                       label: "Total Volume")
             StatTile(icon: "tag.fill", tint: .orange,
-                      value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit == .gallons ? "gal" : vehicle.fuelUnit == .liters ? "L" : "kWh")"),
+                      value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit.abbreviation)"),
                       label: "Avg Price")
             StatTile(icon: "point.topleft.down.curvedto.point.bottomright.up", tint: .purple,
                       value: "\(Int(totalDistance).formatted()) \(vehicle.odometerUnit.displayName.lowercased())",
@@ -753,7 +753,7 @@ struct VehicleChartsView: View {
                     .accessibilityLabel("CO₂ by month")
                 }
 
-                if insights.kWh > 0 || vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid {
+                if insights.kWh > 0 || vehicle.fuelType.canCharge {
                     Menu {
                         Button {
                             gridOverrideGrams = 0
@@ -777,7 +777,15 @@ struct VehicleChartsView: View {
                     .accessibilityHint("Changes the carbon intensity used for charging")
                 }
 
-                Text("Tailpipe CO₂ from the fuel logged, plus the grid's average for the electricity. An estimate: refining, transmission losses and building the car are not counted.")
+                // A fuel cell leaves only water, so its CO₂ is where the
+                // hydrogen was made; the tailpipe wording would be wrong.
+                Group {
+                    if insights.hydrogenKg > 0 {
+                        Text("Hydrogen leaves only water at the tailpipe; its CO₂ is from making it, about 10 kg per kg when made from natural gas, as most is today. Green hydrogen is far lower. An estimate: transport and building the car are not counted.")
+                    } else {
+                        Text("Tailpipe CO₂ from the fuel logged, plus the grid's average for the electricity. An estimate: refining, transmission losses and building the car are not counted.")
+                    }
+                }
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
             }

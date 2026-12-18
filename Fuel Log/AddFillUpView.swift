@@ -421,8 +421,12 @@ struct AddFillUpView: View {
                 Section("Cross Border") {
                     Toggle("Enable Cross Border", isOn: $isCrossBorder)
                     if isCrossBorder {
-                        Picker("Foreign Unit", selection: $foreignUnit) {
-                            ForEach(FuelUnit.allCases.filter { $0 != .kwh }) { u in Text(u.displayName).tag(u) }
+                        // Hydrogen is sold by the kilogram everywhere, so only
+                        // liquid fuel offers a foreign unit.
+                        if vehicle.fuelUnit.energyKind == .liquidFuel {
+                            Picker("Foreign Unit", selection: $foreignUnit) {
+                                ForEach(FuelUnit.liquidUnits) { u in Text(u.displayName).tag(u) }
+                            }
                         }
                         Picker("Foreign Currency", selection: $foreignCurrency) {
                             ForEach(Currency.allCases) { c in Text(c.rawValue).tag(c) }
@@ -617,7 +621,11 @@ struct AddFillUpView: View {
                         .first
                     ?? vehicle.fuelType.defaultGrade
                 if fuelGrade == .other { customGradeLabel = vehicle.customGradeLabel ?? "" }
-                foreignUnit = vehicle.fuelUnit == .gallons ? .liters : .gallons
+                switch vehicle.fuelUnit {
+                case .gallons: foreignUnit = .liters
+                case .liters: foreignUnit = .gallons
+                case .kilograms, .kwh: foreignUnit = vehicle.fuelUnit
+                }
                 foreignCurrency = vehicle.currency == .usd ? .cad : .usd
                 exchangeRateStr = "\(lastExchangeRate)"
             }

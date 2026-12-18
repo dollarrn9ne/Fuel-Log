@@ -88,7 +88,7 @@ struct QuickLogView: View {
                 )
 
                 CrownNumberField(
-                    title: unit == .kwh ? "Energy" : (unit == .liters ? "Liters" : "Gallons"),
+                    title: unit == .kwh ? "Energy" : (unit == .kilograms ? "Kilograms" : (unit == .liters ? "Liters" : "Gallons")),
                     unitLabel: unit == .kwh ? unit.displayName : "",
                     value: $volume,
                     step: 0.1,

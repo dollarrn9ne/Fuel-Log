@@ -548,7 +548,7 @@ private struct RatePlanEditor: View {
 
     /// Electric and plug-in hybrid vehicles that could be given a default plan.
     private var chargeableVehicles: [Vehicle] {
-        vehicles.filter { !$0.isArchived && ($0.fuelType == .electric || $0.fuelType == .plugInHybrid) }
+        vehicles.filter { !$0.isArchived && ($0.fuelType.canCharge) }
     }
 
     private var canSave: Bool {

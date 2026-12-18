@@ -118,7 +118,7 @@ final class ChargingSessionCoordinator {
         ChargingIntentBridge.start = { vehicleID in
             let context = try FuelLogContainer.viewContext()
             guard let vehicle = try context.fetch(Vehicle.self, predicate: NSPredicate(format: "id == %@", vehicleID as CVarArg)).first,
-                  vehicle.fuelType == .electric || vehicle.fuelType == .plugInHybrid else { return }
+                  vehicle.fuelType.canCharge else { return }
             shared.start(vehicle: vehicle, chargerType: .home, powerKW: ChargerType.home.typicalPowerKW, startSoC: nil, pricePerKWh: nil, ratePlanName: nil, donate: false)
         }
     }

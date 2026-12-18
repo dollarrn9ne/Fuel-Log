@@ -284,7 +284,7 @@ enum ChargerKind: String, AppEnum {
 struct FuelFillUpDetails {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Fill-Up"
 
-    @Property(title: "Volume", description: "Fuel added, in the vehicle's fuel unit (gallons or liters), such as 11.2.")
+    @Property(title: "Volume", description: "Fuel added, in the vehicle's fuel unit (gallons or liters, or kilograms for a hydrogen car), such as 11.2.")
     var volume: Double
 
     @Property(title: "Price per Unit", description: "Price paid per gallon or liter, in the vehicle's currency, such as 3.49. If the person gives only the total paid, divide it by the volume.")
