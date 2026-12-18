@@ -19,6 +19,10 @@ struct FuelBudgetSettingsView: View {
     /// Which field has the keyboard (vehicle + kind). Page-level so one Done
     /// button serves every section, rather than one per field.
     @FocusState private var focusedField: String?
+    /// Duo's outer display: Settings keeps its back and close buttons in a
+    /// reserved column on the right (see SettingsView.hasReservedTrailingColumn),
+    /// so Done joins them there instead of the nav bar.
+    @State private var hasReservedTrailingColumn = false
 
     var body: some View {
         Form {
@@ -33,13 +37,40 @@ struct FuelBudgetSettingsView: View {
         }
         .navigationTitle("Fuel Budget")
         .navigationBarTitleDisplayMode(.inline)
-        // The decimal pad has no Return key, so this is how the keyboard goes away.
+        // The decimal pad has no Return key, so this is how the keyboard goes
+        // away: in the top bar while a field is being edited (requested
+        // directly - the keyboard-toolbar Done floated oddly at the bottom),
+        // or in the reserved column on Duo's outer display.
         .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { focusedField = nil }
+            if focusedField != nil && !hasReservedTrailingColumn {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { focusedField = nil }
+                        .fontWeight(.semibold)
+                }
             }
         }
+        .onGeometryChange(for: Bool.self, of: { $0.safeAreaInsets.trailing > 70 }, action: { hasReservedTrailingColumn = $0 })
+        .overlay(alignment: .bottomTrailing) {
+            if hasReservedTrailingColumn && focusedField != nil {
+                columnDoneButton
+            }
+        }
+    }
+
+    /// Same glass circle as the column's close button, stacked just above it
+    /// (SettingsView.outerDisplayCloseButton: 44 pt, 18 pt from the bottom,
+    /// 26 pt from the trailing edge).
+    private var columnDoneButton: some View {
+        Button { focusedField = nil } label: {
+            Image(systemName: "checkmark").font(.title3.weight(.semibold)).foregroundStyle(.primary)
+                .frame(width: 44, height: 44)
+                .glassCircle()
+        }
+        .buttonStyle(.pressFeedback)
+        .accessibilityLabel(Text("Done"))
+        .padding(.bottom, 18 + 44 + 14)
+        .padding(.trailing, 26)
+        .ignoresSafeArea(.container, edges: [.trailing, .bottom])
     }
 }
 
