@@ -71,7 +71,7 @@ struct VehicleChartsView: View {
     var totalCost: Double { filteredFills.reduce(0) { $0 + $1.totalCost } }
     /// Fill-ups in the vehicle's own unit: for a plug-in, the petrol stops
     /// without the kWh charges, so volume and price per unit stay in one unit.
-    var fuelFills: [FillUp] { filteredFills.filter { ($0.unit == .kwh) == (vehicle.fuelUnit == .kwh) } }
+    var fuelFills: [FillUp] { filteredFills.filter { $0.unit.energyKind == vehicle.fuelUnit.energyKind } }
     var totalVolume: Double { fuelFills.reduce(0) { $0 + $1.volume } }
     var totalDistance: Double {
         let odos = filteredFills.compactMap(\.odometer)
@@ -447,7 +447,8 @@ struct VehicleChartsView: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columns), spacing: 12) {
             StatTile(icon: "dollarsign.circle.fill", tint: .green,
                       value: totalCost.formatted(.currency(code: vehicle.currencyRaw)),
-                      label: vehicle.fuelType == .electric ? LocalizedStringKey("Total Energy Cost") : LocalizedStringKey("Total Fuel Cost"))
+                      // A plug-in's total includes its charges, so it is energy, not fuel.
+                      label: vehicle.fuelType.canCharge ? LocalizedStringKey("Total Energy Cost") : LocalizedStringKey("Total Fuel Cost"))
             StatTile(icon: vehicle.fuelType == .electric ? "bolt.fill" : "fuelpump.fill", tint: .blue,
                       value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
                       label: "Total Volume")
@@ -698,7 +699,8 @@ struct VehicleChartsView: View {
                     StatTile(icon: "carbon.dioxide.cloud.fill", tint: .gray,
                              value: carbonMassText(insights.totalKg),
                              label: "Total CO₂")
-                    if let grams = insights.gramsPerDistance(distance: totalDistance) {
+                    // Per distance counts only the fuel burned inside the window.
+                    if let grams = CarbonInsights(fillUps: CarbonInsights.drivenFills(filteredFills), fuelType: vehicle.fuelType, gridGramsPerKWh: gridGrams).gramsPerDistance(distance: totalDistance) {
                         StatTile(icon: "road.lanes", tint: .teal,
                                  value: "\(Int(grams.rounded()).formatted()) g/\(distanceSuffix)",
                                  label: vehicle.odometerUnit == .miles ? LocalizedStringKey("CO₂ per Mile") : LocalizedStringKey("CO₂ per Kilometre"))
@@ -787,7 +789,7 @@ struct VehicleChartsView: View {
                     }
                 }
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary) // tertiary fell under 4.5:1 at this size
             }
             .padding()
             .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))

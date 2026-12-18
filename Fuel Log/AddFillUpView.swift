@@ -114,7 +114,18 @@ struct AddFillUpView: View {
     @State private var recentEdits: [FillUpFocus] = []
 
     var locationSuggestions: [LocationSuggestion] {
-        LocationSuggestion.ranked(saved: previousLocations, nearby: nearbyLocations, query: locationName, userLocation: locationManager.location)
+        LocationSuggestion.ranked(saved: savedLocationsForThisLog, nearby: nearbyLocations, query: locationName, userLocation: locationManager.location)
+    }
+
+    /// Saved places where this kind of energy was bought before: a charge
+    /// doesn't suggest petrol stations, a hydrogen fill doesn't suggest
+    /// chargers. Places with no fill-ups yet stay, as they always did.
+    private var savedLocationsForThisLog: [GasLocation] {
+        let kind: EnergyKind = isChargeMode ? .electricity : vehicle.fuelUnit.energyKind
+        return previousLocations.filter { location in
+            let fills = location.fillUps ?? []
+            return fills.isEmpty || fills.contains { $0.unit.energyKind == kind }
+        }
     }
 
     // MARK: Home rate plan helpers
@@ -515,7 +526,7 @@ struct AddFillUpView: View {
             Section("Notes") { TextEditor(text: $notes).frame(minHeight: 80) }
         }
         .onChange(of: ratePlanInputs) { _, _ in applyRatePlan() }
-        .navigationTitle(editingFillUp == nil ? (isChargeMode ? Text("Log Charge") : Text("Log Fuel")) : Text("Edit Log")).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(editingFillUp == nil ? (isChargeMode ? Text("Log Charge") : (vehicle.fuelType == .hydrogen ? Text("Log Hydrogen") : Text("Log Fuel"))) : Text("Edit Log")).navigationBarTitleDisplayMode(.inline)
         .toolbar { 
             ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) { 
@@ -635,7 +646,7 @@ struct AddFillUpView: View {
                     searchNearbyChargers(center: loc.coordinate)
                 } else {
                     let request = MKLocalSearch.Request()
-                    request.naturalLanguageQuery = "Gas Station"
+                    request.naturalLanguageQuery = vehicle.fuelType == .hydrogen ? "Hydrogen Station" : "Gas Station"
                     request.region = MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 5000, longitudinalMeters: 5000)
                     MKLocalSearch(request: request).start { response, _ in
                         if let items = response?.mapItems {

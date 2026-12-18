@@ -81,6 +81,21 @@ struct CarbonEstimateTests {
         #expect(insights.gramsPerDistance(distance: 0) == nil)
     }
 
+    @Test("Per distance leaves out the first fill, whose fuel was burned before the window")
+    func drivenFillsSkipFirst() throws {
+        let context = try TestStore.makeContext()
+        let vehicle = Vehicle(name: "Car", fuelUnit: .liters)
+        context.insert(vehicle)
+        vehicle.addFillUp(in: context, date: TestStore.date(2026, 12, 1), odometer: 1_000, volume: 40, price: 1.5)
+        vehicle.addFillUp(in: context, date: TestStore.date(2026, 12, 8), odometer: 1_500, volume: 30, price: 1.5)
+        let driven = CarbonInsights.drivenFills(vehicle.fillUps ?? [])
+        #expect(driven.count == 1)
+        #expect(driven.first?.odometer == 1_500)
+        let insights = CarbonInsights(fillUps: driven, fuelType: .gas, gridGramsPerKWh: 400, calendar: calendar)
+        let perDistance = try #require(insights.gramsPerDistance(distance: 500))
+        #expect(abs(perDistance - 30 * CarbonFactors.petrolKgPerLitre * 1000 / 500) < 0.001)
+    }
+
     @Test("A petrol-only car has no share to show, and an empty window is zero")
     func singleSourceAndEmpty() throws {
         let context = try TestStore.makeContext()

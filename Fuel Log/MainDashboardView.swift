@@ -2972,7 +2972,10 @@ struct DashboardSheetContent: View {
                     }
                 }
             }
-        }.padding(.bottom, 100)
+        }
+        // The scroll view already insets past the home indicator; 100 here
+        // left ~130 pt of empty sheet under the last row.
+        .padding(.bottom, 24)
     }
 
     private func logRow(index: Int, event: VehicleEvent) -> some View {

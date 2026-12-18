@@ -174,6 +174,15 @@ public struct CarbonInsights: Equatable {
         months = buckets.keys.sorted().map { MonthBucket(month: $0, fuelKg: buckets[$0]!.fuel, electricKg: buckets[$0]!.electric) }
     }
 
+    /// The fill-ups whose fuel was burned inside the odometer window: every
+    /// one but the lowest-odometer entry, whose fuel covered driving before
+    /// the window began. Use these, not all fill-ups, for a per-distance
+    /// figure, or a short window overstates it by a whole tank.
+    public static func drivenFills(_ fillUps: [FillUp]) -> [FillUp] {
+        let first = fillUps.filter { $0.odometer != nil }.min { ($0.odometer ?? 0) < ($1.odometer ?? 0) }
+        return fillUps.filter { $0 !== first }
+    }
+
     /// Grams of CO₂ per unit of distance travelled, when a distance is known.
     public func gramsPerDistance(distance: Double) -> Double? {
         guard distance > 0, totalKg > 0 else { return nil }

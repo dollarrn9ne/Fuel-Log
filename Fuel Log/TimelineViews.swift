@@ -540,10 +540,14 @@ struct FlightyStatBox: View {
         // At accessibility sizes a 0.5 scale factor cancelled the growth, so
         // the floor rises and the unit may wrap instead.
         let scale: CGFloat = dynamicTypeSize.isAccessibilitySize ? 0.8 : 0.5
+        // The value can't wrap, so it may shrink further than the unit: at
+        // accessibility sizes 0.6 of the grown font is still bigger than the
+        // default, and a four-figure total no longer truncates ("$6,04…").
+        let valueScale: CGFloat = dynamicTypeSize.isAccessibilitySize ? 0.6 : 0.5
         VStack(alignment: alignment, spacing: -2) {
             // Text styles so the stats grow with the user's text size; the
             // scale factor still lets a long value fit its column.
-            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).tracking(-0.4).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(scale)
+            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).tracking(-0.4).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(valueScale)
             if !unit.isEmpty { Text(unit).font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary).lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(scale) }
         }
         .accessibilityElement(children: .combine).frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center)).padding(.vertical, 12)
