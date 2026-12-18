@@ -92,6 +92,9 @@ private struct DemoPanel<Content: View>: View {
         content
             .padding(12)
             .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            // Content that animates in (the budget amounts) can land before
+            // the panel has grown; keep it inside the card meanwhile.
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
     }
 }
