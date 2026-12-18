@@ -1,0 +1,11 @@
+{"canvas": [2007, 2853], "slides": [
+ {"file": "01_open_map.png", "title": "Every fill-up, on the map", "subtitle": "Open it up for the big picture", "tint": "#E4EEFF"},
+ {"file": "02_book_map.png", "title": "Made for book mode", "subtitle": "The map up top, your numbers below", "tint": "#E0F2FB"},
+ {"file": "03_log.png", "title": "Your whole history", "subtitle": "Every fill-up and charge, with MPG per tank", "tint": "#FFEEDD"},
+ {"file": "04_budget.png", "title": "Stay on budget", "subtitle": "Monthly fuel and charging budgets per car", "tint": "#EFE8FF"},
+ {"file": "05_trends.png", "title": "See what it costs", "subtitle": "Price, MPG, spend and CO₂ over time", "tint": "#E3F6EA"},
+ {"file": "06_trip.png", "title": "Track road trips", "subtitle": "Every stop and what it cost, on one map", "tint": "#E0F2FB"},
+ {"file": "07_documents.png", "title": "Paperwork, sorted", "subtitle": "Insurance, registration and inspection reminders", "tint": "#FDE7EC"},
+ {"file": "08_icons.png", "title": "Make it yours", "subtitle": "Pick the app icon that suits you", "tint": "#E6F4EF"},
+ {"file": "09_about.png", "title": "No subscription, ever", "subtitle": "No ads, no tracking. Your data stays in your iCloud", "tint": "#ECEEF3"}
+]}

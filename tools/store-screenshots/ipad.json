@@ -1,0 +1,56 @@
+{
+  "canvas": [
+    2064,
+    2752
+  ],
+  "slides": [
+    {
+      "file": "01_map.png",
+      "title": "Every fill-up, on the map",
+      "subtitle": "Fuel economy and spend at a glance",
+      "tint": "#E4EEFF"
+    },
+    {
+      "file": "02_log.png",
+      "title": "Your whole history",
+      "subtitle": "Every fill-up and charge, with MPG per tank",
+      "tint": "#FFEEDD"
+    },
+    {
+      "file": "03_trends.png",
+      "title": "See what it costs",
+      "subtitle": "Price, MPG, spend and CO₂ over time",
+      "tint": "#E3F6EA"
+    },
+    {
+      "file": "04_budget.png",
+      "title": "Stay on budget",
+      "subtitle": "Monthly fuel and charging budgets per car",
+      "tint": "#EFE8FF"
+    },
+    {
+      "file": "05_trip.png",
+      "title": "Track road trips",
+      "subtitle": "Every stop and what it cost, on one map",
+      "tint": "#E0F2FB"
+    },
+    {
+      "file": "06_documents.png",
+      "title": "Paperwork, sorted",
+      "subtitle": "Insurance, registration and inspection reminders",
+      "tint": "#FDE7EC"
+    },
+    {
+      "file": "07_icons.png",
+      "title": "Make it yours",
+      "subtitle": "Pick the app icon that suits you",
+      "tint": "#E6F4EF"
+    },
+    {
+      "file": "08_about.png",
+      "title": "No subscription, ever",
+      "subtitle": "No ads, no tracking. Your data stays in your iCloud",
+      "tint": "#ECEEF3"
+    }
+  ]
+}
