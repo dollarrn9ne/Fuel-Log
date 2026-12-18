@@ -152,146 +152,209 @@ enum ReleaseNotes {
     ]
 }
 
-/// The welcome shown once after an update, and replayable from Settings.
+/// The welcome shown once after an update, and replayable from Settings:
+/// one card per feature, swiped sideways (requested directly, instead of a
+/// long list where the fixed header left room for only two or three rows).
+/// Next steps through the cards and becomes Continue on the last one; Skip
+/// closes it from anywhere. Both the first-run welcome and the Settings
+/// replay end on the rate-and-tip card (the replay used to leave it out,
+/// which hid it from anyone who missed the first run - requested directly).
 ///
-/// Three layouts, picked from the size on offer rather than the device:
-/// - compact (iPhone, Duo's outer display, an iPad sheet): header above a
-///   single column of rows, Continue pinned below;
-/// - wide and tall (iPad portrait, Duo unfolded in portrait): the same, but
-///   the rows run in two columns so they don't leave margins empty;
-/// - wide and short (iPad landscape, Duo unfolded in landscape): header and
-///   Continue in a left column, rows scrolling on the right, since there's
-///   no height to stack them.
-///
-/// On Duo's closed outer display the status cluster reserves a trailing
-/// column for the whole height, which left this screen squeezed left of
-/// centre with a blank strip down the right (seen on device). Nothing here
-/// sits beside the cluster - the icon and title are centred and the rows
-/// start well below it even with Now Playing showing - so the screen
-/// extends through that inset. Same >70pt test as the rest of the app, so
-/// a regular iPhone's landscape Dynamic Island inset leaves it alone.
+/// Everything respects the safe area, so on Duo's closed outer display the
+/// cards sit left of the status cluster's reserved column rather than
+/// under it, whatever height Now Playing gives the cluster.
 struct WhatsNewView: View {
     let note: ReleaseNote
-    /// True only for the welcome that appears by itself after an update.
-    /// It adds the rate-and-tip card under the notes; the replay from
-    /// Settings leaves it out, so nobody is asked twice.
     var showsThanks = false
     let onContinue: () -> Void
-    /// 36pt at the default text size, growing with the user's setting.
-    @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 36
+    @State private var page = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var pageCount: Int { note.items.count + (showsThanks ? 1 : 0) }
+    private var isLastPage: Bool { page >= pageCount - 1 }
 
     var body: some View {
-        GeometryReader { proxy in
-            let wide = proxy.size.width > 700
-            let short = proxy.size.width > proxy.size.height
-            Group {
-                if wide && short {
-                    sideBySide(width: proxy.size.width)
-                } else {
-                    stacked(columns: wide ? 2 : 1)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .ignoresSafeArea(.container, edges: proxy.safeAreaInsets.trailing > 70 ? .trailing : [])
+        VStack(spacing: 0) {
+            topBar
+            pager
+            PageDots(count: pageCount, current: $page)
+                .padding(.top, 14)
+                .padding(.bottom, 16)
+            nextButton
+                .centredContentColumn()
         }
+        .padding(.bottom, 12)
         .background(Color(uiColor: .systemBackground).ignoresSafeArea())
     }
 
-    /// The header stays put and only the rows scroll. Besides reading like
-    /// the system's own What's New sheets, this is what keeps the rows out
-    /// of the status cluster on Duo's outer display: with the trailing inset
-    /// released, a scrolling header let rows ride up under the cluster
-    /// (seen on the simulator), whereas a fixed header holds the scroll
-    /// region below it - and below the cluster even when Now Playing grows it.
-    private func stacked(columns: Int) -> some View {
-        VStack(spacing: 0) {
-            header
-                .padding(.top, 48)
-                .padding(.bottom, 28)
-            ScrollView {
-                Group {
-                    if columns == 1 {
-                        VStack(alignment: .leading, spacing: 28) { rows }
-                            .padding(.horizontal, 32)
-                            .centredContentColumn()
-                    } else {
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 40, alignment: .topLeading), count: columns), alignment: .leading, spacing: 28) { rows }
-                            .padding(.horizontal, 32)
-                            .centredContentColumn(maxWidth: 900)
-                    }
-                }
-                .padding(.top, 8)
-                .padding(.bottom, 24)
+    private var topBar: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("What's New")
+                    .font(.largeTitle.weight(.heavy))
+                    .fontDesign(.rounded)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Fuel Log \(note.version)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
             }
-            // The welcome slides in from the bottom edge; without an anchor
-            // the list settled scrolled to its end during that transition
-            // (seen on the simulator), so the first thing read was the last
-            // row. Anchoring keeps it at the top through any resize.
-            .defaultScrollAnchor(.top)
-            continueButton
-                .centredContentColumn()
-                .padding(.top, 8)
-        }
-        .padding(.bottom, 12)
-    }
-
-    private func sideBySide(width: CGFloat) -> some View {
-        HStack(spacing: 0) {
-            VStack(spacing: 0) {
-                Spacer()
-                header
-                Spacer()
-                continueButton
+            Spacer(minLength: 0)
+            if !isLastPage {
+                Button("Skip", action: onContinue)
+                    .font(.body.weight(.semibold))
             }
-            .frame(width: max(320, width * 0.38))
-            .padding(.bottom, 12)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 28) { rows }
-                    .padding(.horizontal, 32)
-                    .padding(.vertical, 36)
-            }
-            .defaultScrollAnchor(.top)
-            .frame(maxWidth: .infinity)
-        }
-    }
-
-    private var header: some View {
-        VStack(spacing: 0) {
-            AppLogoIcon()
-                .frame(width: 96, height: 96)
-                .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 8)
-                .padding(.bottom, 20)
-            Text("What's New")
-                .font(.system(size: titleSize, weight: .heavy, design: .rounded))
-                .multilineTextAlignment(.center)
-            Text("Fuel Log \(note.version)")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .padding(.top, 4)
-        }
-    }
-
-    @ViewBuilder
-    private var rows: some View {
-        ForEach(note.items) { item in
-            FeatureRow(icon: item.icon, color: item.color, verbatimTitle: item.title, verbatimDescription: item.detail)
-        }
-        if showsThanks {
-            ThanksCard()
-                .padding(.top, 8)
-        }
-    }
-
-    private var continueButton: some View {
-        Button(action: onContinue) {
-            Text("Continue")
-                .font(.headline.weight(.bold))
-                .foregroundColor(.white)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .padding(.horizontal, 24)
+        .padding(.top, 28)
+        .padding(.bottom, 16)
+    }
+
+    private var pager: some View {
+        TabView(selection: $page) {
+            ForEach(Array(note.items.enumerated()), id: \.element.id) { index, item in
+                WhatsNewCard(item: item, isCurrent: page == index)
+                    .tag(index)
+            }
+            if showsThanks {
+                ThanksCard(isCurrent: page == note.items.count)
+                    .tag(note.items.count)
+            }
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+    }
+
+    private var nextButton: some View {
+        Button {
+            if isLastPage {
+                onContinue()
+            } else {
+                withAnimation(reduceMotion ? nil : .snappy) { page += 1 }
+            }
+        } label: {
+            // Two Texts, not a ternary: a ternary title bypasses the String Catalog.
+            Group {
+                if isLastPage { Text("Continue") } else { Text("Next") }
+            }
+            .font(.headline.weight(.bold))
+            .foregroundColor(.white)
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.pressFeedback)
+        .padding(.horizontal, 24)
+    }
+}
+
+/// One feature: a picture area on top, then the title and the detail.
+private struct WhatsNewCard: View {
+    let item: ReleaseNoteItem
+    let isCurrent: Bool
+
+    var body: some View {
+        WhatsNewCardShell(icon: item.icon, color: item.color, isCurrent: isCurrent,
+                          title: Text(verbatim: item.title), detail: Text(verbatim: item.detail)) {
+            EmptyView()
+        }
+    }
+}
+
+/// The card every page shares: a picture area that takes whatever height
+/// the text leaves (a tall iPhone gets a big picture instead of an empty
+/// card bottom; Duo's outer display keeps room for the words), then title,
+/// detail and optional buttons. At large text sizes the card scrolls.
+private struct WhatsNewCardShell<Footer: View>: View {
+    let icon: String
+    let color: Color
+    let isCurrent: Bool
+    let title: Text
+    let detail: Text
+    @ViewBuilder let footer: Footer
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var symbolSize: CGFloat = 72
+    @ScaledMetric(relativeTo: .largeTitle) private var heroMinHeight: CGFloat = 120
+
+    var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 20) {
+                    hero
+                    VStack(spacing: 8) {
+                        title.font(.title2.weight(.bold))
+                        detail.font(.body).foregroundStyle(.secondary)
+                    }
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 6)
+                    .accessibilityElement(children: .combine)
+                    footer
+                }
+                .padding(18)
+                .padding(.bottom, 6)
+                .frame(minHeight: proxy.size.height, alignment: .top)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .softScrollEdges()
+        }
+        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .padding(.horizontal, 20)
+        .frame(maxWidth: 520)
+        .frame(maxWidth: .infinity)
+    }
+
+    /// A large symbol on a wash of the card's colour. Decorative: the title
+    /// says the same thing.
+    private var hero: some View {
+        RoundedRectangle(cornerRadius: 22, style: .continuous)
+            .fill(color.opacity(0.14))
+            .frame(minHeight: heroMinHeight, maxHeight: .infinity)
+            .overlay {
+                Image(systemName: icon)
+                    .font(.system(size: symbolSize, weight: .semibold))
+                    .foregroundStyle(color)
+                    .symbolEffect(.bounce, value: reduceMotion ? false : isCurrent)
+            }
+            .accessibilityHidden(true)
+    }
+}
+
+/// Page indicator under the cards: the current page is a short bar. Reads
+/// as "Page 2 of 12" and can be swiped up or down with VoiceOver.
+private struct PageDots: View {
+    let count: Int
+    @Binding var current: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 7) {
+            ForEach(0..<count, id: \.self) { index in
+                Capsule()
+                    .fill(index == current ? Color.primary : Color.secondary.opacity(0.35))
+                    .frame(width: index == current ? 18 : 7, height: 7)
+            }
+        }
+        .animation(reduceMotion ? nil : .snappy, value: current)
+        .accessibilityElement()
+        .accessibilityLabel(Text("Page \(current + 1) of \(count)"))
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: current = min(current + 1, count - 1)
+            case .decrement: current = max(current - 1, 0)
+            @unknown default: break
+            }
+        }
+    }
+}
+
+private extension View {
+    /// Text fades under the card's edges instead of being sliced mid-line.
+    @ViewBuilder
+    func softScrollEdges() -> some View {
+        if #available(iOS 26.0, *) {
+            scrollEdgeEffectStyle(.soft, for: .vertical)
+        } else {
+            self
+        }
     }
 }
 
@@ -302,6 +365,12 @@ struct WhatsNewHistoryView: View {
 
     var body: some View {
         Form {
+            // First, so it doesn't sit under the whole release's list.
+            if let current = ReleaseNotes.current {
+                Section {
+                    Button("Show Welcome Screen") { replaying = current }
+                }
+            }
             ForEach(ReleaseNotes.all) { note in
                 Section {
                     ForEach(note.items) { item in
@@ -318,9 +387,6 @@ struct WhatsNewHistoryView: View {
                         }
                         .padding(.vertical, 4)
                     }
-                    if note.version == ReleaseNotes.currentVersion {
-                        Button("Show Welcome Screen") { replaying = note }
-                    }
                 } header: {
                     Text("Version \(note.version)")
                 }
@@ -329,7 +395,7 @@ struct WhatsNewHistoryView: View {
         .navigationTitle("What's New")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $replaying) { note in
-            WhatsNewView(note: note) { replaying = nil }
+            WhatsNewView(note: note, showsThanks: true) { replaying = nil }
         }
     }
 }
@@ -337,6 +403,7 @@ struct WhatsNewHistoryView: View {
 /// "Enjoying Fuel Log?": a rating request and the tip menu, shown once per
 /// release at the foot of the first-run What's New.
 private struct ThanksCard: View {
+    let isCurrent: Bool
     @Environment(\.requestReview) private var requestReview
     @StateObject private var storeKit = StoreKitManager()
     @State private var showingSimulatorReviewNote = false
@@ -346,13 +413,12 @@ private struct ThanksCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Enjoying Fuel Log?")
-                .font(.headline.weight(.bold))
-            Text("A rating on the App Store helps other drivers find it, and a tip helps keep the lights on.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            HStack(spacing: 12) {
+        WhatsNewCardShell(icon: "heart.fill", color: .pink, isCurrent: isCurrent,
+                          title: Text("Enjoying Fuel Log?"),
+                          detail: Text("A rating on the App Store helps other drivers find it, and a tip helps keep the lights on.")) {
+            // Stacked, full width: side by side, "Rate Fuel Log" wrapped on
+            // Duo's outer display and the pair no longer matched.
+            VStack(spacing: 10) {
                 Button {
                     #if targetEnvironment(simulator)
                     showingSimulatorReviewNote = true
@@ -386,11 +452,9 @@ private struct ThanksCard: View {
                 .tint(.pink)
                 .disabled(storeKit.isPurchasing)
             }
-            .font(.subheadline.weight(.semibold))
+            .font(.body.weight(.semibold))
+            .controlSize(.large)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .alert("Thank you for your support!", isPresented: $storeKit.purchaseCompleted) {
             Button("OK", role: .cancel) { }
         } message: {
