@@ -65,7 +65,7 @@ def compose(raw_path, slide, canvas):
     if sh > avail:
         sh = avail; sw = int(shot.width * sh / shot.height)
     shot = shot.resize((sw, sh), Image.LANCZOS)
-    radius = int(min(sw, sh) * 0.075)
+    radius = int(min(sw, sh) * slide.get("radius", 0.075))
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw - 1, sh - 1], radius=radius, fill=255)
     x = (W - sw) // 2

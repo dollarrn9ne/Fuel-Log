@@ -8,7 +8,8 @@
    ],
    "title": "Every fill-up, on the map",
    "subtitle": "Fuel economy and spend at a glance",
-   "tint": "#E4EEFF"
+   "tint": "#E4EEFF",
+   "radius": 0.13
   },
   {
    "file": "02_closed_log.png",
@@ -18,7 +19,8 @@
    ],
    "title": "Your whole history",
    "subtitle": "Every fill-up and charge, with MPG per tank",
-   "tint": "#FFEEDD"
+   "tint": "#FFEEDD",
+   "radius": 0.13
   },
   {
    "file": "03_book_map.png",
