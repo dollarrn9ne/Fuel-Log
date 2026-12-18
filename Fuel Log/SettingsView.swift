@@ -386,9 +386,9 @@ struct SettingsView: View {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark").font(.title3).foregroundStyle(.primary)
                         .frame(width: 44, height: 44)
-                        .glassEffect(.regular, in: Circle())
+                        .glassCircle()
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.pressFeedback)
                 .accessibilityLabel("Close")
             } else {
                 Button { dismiss() } label: {
@@ -396,7 +396,7 @@ struct SettingsView: View {
                         .frame(width: 44, height: 44)
                         .background(.regularMaterial, in: Circle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.pressFeedback)
                 .accessibilityLabel("Close")
             }
         }
@@ -473,9 +473,9 @@ struct SettingsView: View {
                         Button { dismiss() } label: {
                             Image(systemName: "xmark").font(.title3).foregroundStyle(.primary)
                                 .frame(width: 44, height: 44)
-                                .glassEffect(.regular, in: Circle())
+                                .glassCircle()
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.pressFeedback)
                         .accessibilityLabel("Close")
                     } else {
                         Button { dismiss() } label: {
@@ -483,7 +483,7 @@ struct SettingsView: View {
                                 .frame(width: 44, height: 44)
                                 .background(.regularMaterial, in: Circle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.pressFeedback)
                         .accessibilityLabel("Close")
                     }
                 }

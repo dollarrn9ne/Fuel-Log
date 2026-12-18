@@ -71,6 +71,7 @@ struct EfficiencyWidgetView: View {
 
                 Text(value)
                     .font(.system(size: 32, weight: .bold, design: .rounded))
+                    .tracking(-0.6)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
 

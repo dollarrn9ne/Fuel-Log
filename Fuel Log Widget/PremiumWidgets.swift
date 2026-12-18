@@ -87,7 +87,7 @@ struct LastPriceWidgetView: View {
                     Text("Last Price").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
-                Text(price).font(.system(size: 30, weight: .bold, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1)
+                Text(price).font(.system(size: 30, weight: .bold, design: .rounded)).tracking(-0.6).minimumScaleFactor(0.5).lineLimit(1)
                 Text(perUnit).font(.caption).foregroundStyle(.secondary)
                 Text(vehicle.name).font(.caption2).foregroundStyle(.tertiary).lineLimit(1)
             }

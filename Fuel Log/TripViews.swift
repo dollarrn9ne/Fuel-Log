@@ -219,7 +219,7 @@ struct TripsListView: View {
             .foregroundStyle(.primary)
             .frame(width: Self.relocatedButtonDiameter, height: Self.relocatedButtonDiameter)
         if #available(iOS 26.0, *) {
-            icon.glassEffect(.regular, in: Circle())
+            icon.glassCircle()
         } else {
             icon.background(.regularMaterial, in: Circle())
         }
@@ -421,7 +421,7 @@ struct TripCostCalculatorView: View {
                 FormTextField(title: "Vehicle Efficiency", placeholder: "MPG/L/100km", text: $efficiencyStr, keyboardType: .decimalPad)
                 FormTextField(title: "Fuel Price", placeholder: "Per Unit", text: $priceStr, keyboardType: .decimalPad)
             }
-            Section(header: Text("Estimated Cost")) { Text(estimatedCost.formatted(.currency(code: currency))).font(.largeTitle.weight(.bold)).foregroundStyle(.blue).frame(maxWidth: .infinity, alignment: .center).padding() }
+            Section(header: Text("Estimated Cost")) { Text(estimatedCost.formatted(.currency(code: currency))).font(.largeTitle.weight(.bold)).tracking(-0.7).foregroundStyle(.blue).frame(maxWidth: .infinity, alignment: .center).padding() }
         }.navigationTitle("Cost Calculator").navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
     }
 }

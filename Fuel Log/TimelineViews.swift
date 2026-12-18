@@ -543,7 +543,7 @@ struct FlightyStatBox: View {
         VStack(alignment: alignment, spacing: -2) {
             // Text styles so the stats grow with the user's text size; the
             // scale factor still lets a long value fit its column.
-            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(scale)
+            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).tracking(-0.4).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(scale)
             if !unit.isEmpty { Text(unit).font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary).lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(scale) }
         }
         .accessibilityElement(children: .combine).frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center)).padding(.vertical, 12)

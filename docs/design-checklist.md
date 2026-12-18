@@ -144,6 +144,142 @@ iPhone Duo for the size-class gated layout.
   one shows a halo.
 - App icon: 1024 px, no transparency, no pre-rounded corners; must read at 60 px.
 
+## 9. Fluid interfaces (after Emil Kowalski's apple-design skill)
+
+Restated from the `apple-design` skill in github.com/emilkowalski/skills
+(MIT, © 2026 Emil Kowalski), itself a web translation of Apple's WWDC
+talks: *Designing Fluid Interfaces* (2018), *The Details of UI Typography*
+(2020), *Designing Audio-Haptic Experiences*, *Principles of Great Design*
+(2026). The skill targets CSS and pointer events, so it is not installed
+as a dependency; the rules that carry over to SwiftUI are kept here, with
+the numbers. Added 2026-12-17.
+
+The through-line: motion starts from the value on screen, inherits the
+finger's velocity, projects momentum forward, and can be grabbed and
+reversed at any instant. Springs give all four for free.
+
+### Response and manipulation
+
+- Feedback on touch-down, never on release: `PressFeedbackButtonStyle`
+  (scale 0.97, 100 ms ease-out; opacity only under Reduce Motion) on every
+  custom button. Native styles already do this.
+- Audit every latency on the input path: debounces, artificial timers,
+  waits for a transition to finish. Each one is a regression.
+- During a drag, slider or sheet move the UI tracks 1:1 the whole way, and
+  respects where the finger grabbed, not the element's centre.
+- Keep a short position/time history during a drag; the release velocity
+  comes from it.
+
+### Interruptibility and springs
+
+- Never lock input during a transition. A user grabs a closing sheet and
+  it follows the finger from where it is, not after it finishes closing.
+- Animate from the presentation value, never the target. Springs do this
+  by default; fixed-duration `.easeInOut` on a gesture-driven value cannot.
+- Blend velocity on reversal instead of hard-cutting it; split 2D motion
+  into independent x and y springs.
+- Think in damping ratio and response, not duration:
+
+| Interaction | Damping | Response | SwiftUI |
+|---|---|---|---|
+| Default UI (menus, reveals) | 1.0 | 0.3 to 0.4 s | `.spring(duration: 0.35, bounce: 0)` |
+| Momentum (flick, throw, drag release) | ~0.8 | 0.3 to 0.4 s | `.spring(duration: 0.4, bounce: 0.2)` |
+| Drawer / sheet | 0.8 | 0.3 s | `.spring(duration: 0.3, bounce: 0.2)` |
+
+  Bounce only when the gesture carried momentum. Overshoot on a menu that
+  merely faded in is wrong; on a card that was flicked it is right.
+- Hand the release velocity to the spring (`.spring(...)` with
+  `initialVelocity`, or `withAnimation(.interactiveSpring)` in a gesture).
+- Project momentum before choosing a target: `endpoint = position +
+  (v / 1000) * d / (1 - d)` with `d = 0.998` (UIKit's normal deceleration;
+  0.99 for snappier), then snap to the stop nearest the endpoint. Not
+  `v² / 2a`.
+- Rubber-band at boundaries, never hard-stop:
+  `(overshoot * dimension * 0.55) / (dimension + 0.55 * |overshoot|)`.
+- Gesture feel: 10 pt hysteresis before committing to a direction, cancel
+  by dragging away and back, recognise all plausible gestures from the
+  first move and drop the losers, pay the double-tap delay only where a
+  double tap exists.
+
+### Spatial consistency
+
+- Enter and exit along the same path; a panel that slides in from the
+  right leaves to the right.
+- Anchor a menu, popover or sheet to the element that opened it (scale
+  from the trigger, not the centre).
+- Intermediate frames point at the outcome; a value in flight telegraphs
+  where it lands.
+
+### Materials and depth
+
+- Translucent chrome is a floating layer with content scrolling under it,
+  not an opaque strip that consumes height.
+- Never stack a light translucent surface on another: legibility
+  collapses. Glass cards go on the map or a sheet material, never on glass.
+- Bigger surfaces read thicker (more blur, deeper shadow) than chips.
+- A modal task gets a dimming scrim and pushes the background back; a
+  parallel, non-blocking panel gets translucency and offset without one.
+- Text over material: heavier weight, a touch more tracking, no flat grey.
+  Colour belongs on a solid layer, not the translucent foreground.
+- Scroll-edge fades where content meets floating chrome, not 1 pt
+  dividers (see the dashboard sheet's melting header).
+- Glass arrives as a material: animate blur and scale together on enter
+  and exit, not opacity alone.
+
+### Feedback across senses
+
+- Causality: fire on the event that caused it (the toggle flipping, the
+  item snapping home) and match its physicality.
+- Harmony: visual, sound and haptic on the same frame.
+- Utility: success, error, commit, snap. Nothing else, or people tune it
+  all out.
+
+### Accessibility settings
+
+- Reduce Motion: cross-fade or static change instead of slide, spring or
+  parallax; drop overshoot; keep the opacity and colour changes that carry
+  meaning (`respectingReduceMotion()` at the scene root; check scroll-
+  driven effects separately, they bypass transactions).
+- Reduce Transparency (`accessibilityReduceTransparency`): raise surface
+  opacity and drop blur; `glassEffect` and materials go solid.
+- Increase Contrast (`colorSchemeContrast == .increased`): near-solid
+  surfaces with a defined contrasting border.
+- No ambient loops near 0.2 Hz (one cycle per 5 s); no full-screen moving
+  backgrounds; ease dark/light theme changes; large moving surfaces go
+  semi-transparent while they travel.
+
+### Typography
+
+- Tracking is size-specific: negative on display numbers and titles
+  (about -0.02 em, `.tracking(-0.6)` at 30 pt), near zero on body, slightly
+  positive on captions. One fixed value is wrong somewhere.
+- Leading tracks size inversely: tight on large text, looser on body.
+- Hierarchy from weight, size and leading together; emphasise with weight
+  before size.
+- System font with the text-style ramp; Dynamic Type scales the layout
+  with the text (`@ScaledMetric` for spacing that must follow).
+
+### Principles to reason with
+
+Purpose (decide what not to build), Agency (choices, easy undo, confirm
+only the irreversible), Responsibility (ask for data at the moment of
+need; anticipate misuse), Familiarity (same look, same behaviour, same
+place), Flexibility (platform, context, ability, personalisation),
+Simplicity, not minimalism (hierarchy makes the main thing obvious; the
+common path first, advanced one level down), Craft (every value
+defensible; jitter and misalignment read as carelessness), Delight (the
+result of the other seven).
+
+- Four kinds of feedback: status, completion, warning, error. Validate
+  inline, not on submit.
+- Every screen answers: where am I, where can I go, what is there, how do
+  I get out.
+- A control sits next to what it changes and is arranged like it. A label
+  that explains a control marks a weak mapping.
+- Specific labels over safe ones ("Trends", "Service Logs"), never "Home".
+- Prototype interactively, design motion with the visuals, review motion
+  frame by frame.
+
 ## Audit record
 
 ### 2026-12-10, first pass (55 Swift files: app, widget, App Clip)
@@ -180,4 +316,41 @@ the form's single-line Location field, accepted. Fixed from the pass:
   blue (poor contrast in dark). Now concrete `Color.primary`/`Color.secondary`.
 - Editing a service seeded the cost field as "110.0"; now two decimals.
 
-Still open: press states on the custom dashboard buttons.
+Press states on the custom dashboard buttons: closed in the 2026-12-17 pass.
+
+### 2026-12-17, fluid-interface pass (section 9 applied)
+
+- Press feedback: `PressFeedbackButtonStyle` (`.pressFeedback`, ViewExtensions.swift)
+  on the quick-action pills, the four header icons, the map controls and
+  scope menu, the Trends row, and the floating close buttons in Trends &
+  Charts and Settings. Scale 0.97 and a small dim, 100 ms ease-out; dim
+  only under Reduce Motion.
+- Reduce Transparency and Increase Contrast: all glass goes through
+  `GlassSurface` (`applyLiquidGlassOrBackground`, `glassCircle()`): solid
+  fill under Reduce Transparency, a 1 pt `Color.primary` 35 % border under
+  either setting (the solid fills alone let the header icons and the
+  search field vanish into the sheet). The dashboard sheet's
+  `panelBackground` goes solid under both settings: the system draws
+  clear glass as a mid grey under Increase Contrast (black text on
+  #636363, simulator 2026-12-17).
+- Tracking on display numbers: -0.4 on the dashboard stats grid (title2),
+  -0.6 on the 30 to 32 pt widget hero numbers, -0.7 on the Siri snippet
+  and the trip cost calculator total, -0.8 on the 40 pt Trends hero.
+- Translucent stacking: the dashboard sheet is clear glass over the map
+  and the cards inside it (Trends row, search, log rows) are glass too.
+  Accepted for now: the system dims behind the sheet, legibility was
+  checked on device through December, and the look is the user's
+  deliberate choice. Revisit if a lighter sheet ever reads badly.
+- Scroll-edge fades: the only floating chrome over scrolling content is
+  the dashboard sheet's melting header, which masks instead of dividing.
+  The 24 `Divider()` uses are row separators inside cards, settings lists
+  and menus, not borders under floating chrome; `VehicleChartsView` line
+  ~364 uses a literal white 10 % divider between charts (pre-existing,
+  on the `.white` count).
+- Ambient loops: none. The charging Live Activity fills a
+  `ProgressView(timerInterval:)` once; the dashboard's one-second
+  `TimelineView` only polls Duo's reserved regions and draws nothing.
+  No `repeatForever` anywhere.
+- Momentum projection, rubber-banding and velocity hand-off: the sheet
+  and the map are system controls that already do this; the app has no
+  custom drag gesture to apply them to.

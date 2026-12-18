@@ -26,19 +26,97 @@ import AppIntents
 import LocalAuthentication
 import FuelLogShared
 
-extension View {
+/// What a translucent surface falls back to when glass isn't drawn: a
+/// solid colour (cards) or the system material (round floating controls).
+enum GlassFallback {
+    case color(UIColor)
+    case material
+}
+
+/// The app's one translucent surface, so the accessibility settings the
+/// system doesn't apply to custom chrome are honoured in one place (see
+/// docs/design-checklist.md §9): Reduce Transparency swaps glass and
+/// material for a solid fill, and both it and Increase Contrast add a
+/// defined border - under Reduce Transparency the solid fills can land on
+/// a panel of the same colour (seen 2026-12-17: the header icons and the
+/// search field vanished into the sheet), so the edge carries the shape.
+struct GlassSurface<S: InsettableShape>: ViewModifier {
+    let shape: S
+    let fallback: GlassFallback
+    let useGlass: Bool
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    func body(content: Content) -> some View {
+        surface(content)
+            .overlay {
+                if contrast == .increased || reduceTransparency {
+                    shape.strokeBorder(Color.primary.opacity(0.35), lineWidth: 1)
+                }
+            }
+    }
+
     @ViewBuilder
-    func applyLiquidGlassOrBackground(cornerRadius: CGFloat, fallbackColor: UIColor = .secondarySystemGroupedBackground, useGlass: Bool = true) -> some View {
-        // Liquid Glass applies a vibrancy foreground treatment to its content, so
-        // it only stays legible over content with contrast beneath it (e.g. a map
-        // or a sheet material). On flat backgrounds the text washes out, so callers
-        // there pass `useGlass: false` to get the solid card instead.
-        if #available(iOS 26.0, *), useGlass {
-            self.glassEffect(in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    private func surface(_ content: Content) -> some View {
+        if reduceTransparency {
+            content.background(solidColor, in: shape)
+        } else if #available(iOS 26.0, *), useGlass {
+            content.glassEffect(.regular, in: shape)
         } else {
-            self.background(Color(uiColor: fallbackColor), in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            switch fallback {
+            case .color(let color): content.background(Color(uiColor: color), in: shape)
+            case .material: content.background(.regularMaterial, in: shape)
+            }
         }
     }
+
+    private var solidColor: Color {
+        switch fallback {
+        case .color(let color): return Color(uiColor: color)
+        case .material: return Color(uiColor: .secondarySystemGroupedBackground)
+        }
+    }
+}
+
+extension View {
+    /// A card: Liquid Glass where available, else a solid rounded fill.
+    /// Liquid Glass applies a vibrancy foreground treatment to its content, so
+    /// it only stays legible over content with contrast beneath it (e.g. a map
+    /// or a sheet material). On flat backgrounds the text washes out, so callers
+    /// there pass `useGlass: false` to get the solid card instead.
+    func applyLiquidGlassOrBackground(cornerRadius: CGFloat, fallbackColor: UIColor = .secondarySystemGroupedBackground, useGlass: Bool = true) -> some View {
+        modifier(GlassSurface(shape: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous), fallback: .color(fallbackColor), useGlass: useGlass))
+    }
+
+    /// The round face of a floating control (map buttons, quick icons,
+    /// close buttons): glass where available, the system material before
+    /// that. Size the content first; the circle takes the content's frame.
+    func glassCircle() -> some View {
+        modifier(GlassSurface(shape: Circle(), fallback: .material, useGlass: true))
+    }
+}
+
+// MARK: - Press feedback
+
+/// Touch-down feedback for the custom buttons (pills, round glass
+/// controls, card rows): the label scales to 0.97 and dims a little the
+/// instant it is pressed, 100 ms ease-out, and comes back the same way on
+/// release (docs/design-checklist.md §9). Opacity only under Reduce
+/// Motion. Unlike the default style it adds no tint, so `.plain` call
+/// sites move over without their foreground colours changing.
+struct PressFeedbackButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
+            .opacity(configuration.isPressed ? 0.82 : 1)
+            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+    }
+}
+
+extension ButtonStyle where Self == PressFeedbackButtonStyle {
+    static var pressFeedback: PressFeedbackButtonStyle { PressFeedbackButtonStyle() }
 }
 
 extension View {

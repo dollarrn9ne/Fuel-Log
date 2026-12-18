@@ -112,6 +112,8 @@ enum MapPinScope: String, CaseIterable, Identifiable {
 struct MainDashboardView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
     @Environment(\.managedObjectContext) private var modelContext
     @ObservedObject var vehicle: Vehicle
     let allVehicles: [Vehicle]
@@ -350,12 +352,13 @@ struct MainDashboardView: View {
     private func mapControlButton(systemImage: String, accessibilityLabel: LocalizedStringKey? = nil, action: @escaping () -> Void) -> some View {
         if #available(iOS 26.0, *) {
             Button(action: action) { mapControlLabel(systemImage: systemImage) }
-                .buttonStyle(.plain)
+                .buttonStyle(.pressFeedback)
                 .hoverEffect(.highlight)
                 .modifier(OptionalAccessibilityLabel(label: accessibilityLabel))
         } else {
             Button(action: action) { mapControlLabel(systemImage: systemImage) }
                 .frame(width: Self.mapControlButtonDiameter, height: Self.mapControlButtonDiameter)
+                .buttonStyle(.pressFeedback)
                 .hoverEffect(.highlight)
                 .modifier(OptionalAccessibilityLabel(label: accessibilityLabel))
         }
@@ -367,7 +370,7 @@ struct MainDashboardView: View {
         if #available(iOS 26.0, *) {
             Image(systemName: systemImage).font(.title3).foregroundColor(.primary)
                 .frame(width: Self.mapControlButtonDiameter, height: Self.mapControlButtonDiameter)
-                .glassEffect(.regular, in: Circle())
+                .glassCircle()
         } else {
             Image(systemName: systemImage).font(.title3).foregroundColor(.primary).padding(12).background(.regularMaterial).clipShape(Circle()).shadow(radius: 2)
         }
@@ -429,7 +432,7 @@ struct MainDashboardView: View {
         } primaryAction: {
             recenterMap(proxy)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressFeedback)
         .menuIndicator(.hidden)
         .frame(width: Self.mapControlButtonDiameter, height: Self.mapControlButtonDiameter)
         .hoverEffect(.highlight)
@@ -1405,7 +1408,13 @@ struct MainDashboardView: View {
     ///   colour, it just blurs enough to stay legible over dense map detail.
     @ViewBuilder
     private func panelBackground(in shape: some Shape, frosted: Bool = false) -> some View {
-        if #available(iOS 26.0, *) {
+        if reduceTransparency || colorSchemeContrast == .increased {
+            // Reduce Transparency: a solid panel, with the map only around
+            // it. Increase Contrast takes the same path because the system
+            // renders clear glass as a mid grey under it (seen 2026-12-17:
+            // black text on #636363 in light mode).
+            Color(uiColor: colorScheme == .dark ? .systemBackground : .systemGroupedBackground).clipShape(shape)
+        } else if #available(iOS 26.0, *) {
             // Identical code for every call site (the inner side panel and
             // the outer display's bottomPanel both land here) - requested
             // directly, after three attempts at a dark-mode-specific
@@ -2006,6 +2015,7 @@ struct DashboardSheetContent: View {
                             .applyLiquidGlassOrBackground(cornerRadius: 16)
                             .hoverEffect(.highlight)
                         }
+                        .buttonStyle(.pressFeedback)
                         .padding(.horizontal, 24)
                         .padding(.bottom, 24)
                     }
@@ -2646,14 +2656,14 @@ struct DashboardSheetContent: View {
             Button(action: action) {
                 label()
                     .frame(width: 44, height: 44)
-                    .glassEffect(.regular, in: Circle())
+                    .glassCircle()
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.pressFeedback)
             .hoverEffect(.highlight)
         } else {
             Button(action: action) { label() }
                 .frame(width: 44, height: 44)
-                .buttonStyle(.plain)
+                .buttonStyle(.pressFeedback)
                 .hoverEffect(.highlight)
         }
     }
@@ -2768,7 +2778,9 @@ struct DashboardSheetContent: View {
                         .background(Color.accessibleOrange, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .foregroundColor(.white)
                         .hoverEffect(.highlight)
-                }.accessibilityIdentifier("QuickAddService")
+                }
+                .buttonStyle(.pressFeedback)
+                .accessibilityIdentifier("QuickAddService")
                 .disabled(!sharing.canEdit(vehicle))
             }
         }
@@ -2795,6 +2807,7 @@ struct DashboardSheetContent: View {
             } label: {
                 fuelPillLabel
             }
+            .buttonStyle(.pressFeedback)
             .accessibilityIdentifier("QuickAddFuel")
         } else {
             Button {
@@ -2806,6 +2819,7 @@ struct DashboardSheetContent: View {
             } label: {
                 fuelPillLabel
             }
+            .buttonStyle(.pressFeedback)
             .accessibilityIdentifier("QuickAddFuel")
         }
     }

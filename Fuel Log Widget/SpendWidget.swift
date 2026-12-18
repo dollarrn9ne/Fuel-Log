@@ -91,6 +91,7 @@ struct SpendWidgetView: View {
 
                 Text(spend)
                     .font(.system(size: 30, weight: .bold, design: .rounded))
+                    .tracking(-0.6)
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
 

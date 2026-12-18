@@ -86,7 +86,7 @@ struct OdometerWidgetView: View {
                     Text("Odometer").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
-                Text(odo).font(.system(size: 30, weight: .bold, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1)
+                Text(odo).font(.system(size: 30, weight: .bold, design: .rounded)).tracking(-0.6).minimumScaleFactor(0.5).lineLimit(1)
                 Text(unit).font(.caption).foregroundStyle(.secondary)
                 if let date = vehicle.lastFillUpDate {
                     Text("Filled \(WidgetFormatting.daysAgoText(date).lowercased())").font(.caption2).foregroundStyle(.tertiary).lineLimit(1)

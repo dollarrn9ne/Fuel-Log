@@ -28,6 +28,7 @@ struct FuelSpendSnippetView: View {
             }
             Text(summary.totalCost.formatted(.currency(code: currencyCode)))
                 .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                .tracking(-0.7)
             ForEach(budgets, id: \.kind) { budget in
                 let tint = FuelBudgetCard.tint(for: budget.level)
                 if budgets.count > 1 {

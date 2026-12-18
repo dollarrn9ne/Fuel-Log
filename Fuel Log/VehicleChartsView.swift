@@ -276,12 +276,12 @@ struct VehicleChartsView: View {
                 .foregroundStyle(.primary)
                 .frame(width: 44, height: 44)
             if #available(iOS 26.0, *) {
-                icon.glassEffect(.regular, in: Circle())
+                icon.glassCircle()
             } else {
                 icon.background(.regularMaterial, in: Circle())
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressFeedback)
         .accessibilityLabel("Close")
         // Same offsets as Settings' outer-display close button
         // (`SettingsView.outerDisplayCloseButton`), so both sit at the same height.
@@ -425,6 +425,7 @@ struct VehicleChartsView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(String(format: "%.2f", eff))
                         .font(.system(size: heroValueSize, weight: .bold, design: .rounded))
+                        .tracking(-0.8)
                         .monospacedDigit()
                     Text(vehicle.efficiencyUnit.rawValue)
                         .font(.subheadline.weight(.semibold))
