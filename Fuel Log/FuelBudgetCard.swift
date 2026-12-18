@@ -21,11 +21,18 @@ struct FuelBudgetCard: View {
     /// nothing to the pill's resting height (on the Duo a taller card pushed
     /// the pill up over the map's controls). Tapping shows the amounts.
     @State private var isExpanded = false
+    /// Reports how much taller the card is while expanded (0 when collapsed),
+    /// so the dashboard can keep its pill stops at the collapsed layout and
+    /// expanding never re-detents the pill or re-fits the map.
+    var onExpandedExtraHeight: ((CGFloat) -> Void)? = nil
+    @State private var collapsedHeight: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let progresses = vehicle.budgetProgresses()
-        if !progresses.isEmpty {
+        if progresses.isEmpty {
+            Color.clear.frame(height: 0).onAppear { onExpandedExtraHeight?(0) }
+        } else {
             // The whole card is the toggle. Collapsed it shows only the bars;
             // expanded the detail rows replace them (each has its own bar), so
             // no bar is drawn twice. The chevron trails the last bar either way.
@@ -45,6 +52,14 @@ struct FuelBudgetCard: View {
                 .padding(.vertical, 12)
                 .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                 .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                    if isExpanded {
+                        onExpandedExtraHeight?(max(0, height - collapsedHeight))
+                    } else {
+                        collapsedHeight = height
+                        onExpandedExtraHeight?(0)
+                    }
+                }
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)

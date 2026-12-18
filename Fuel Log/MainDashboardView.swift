@@ -1739,6 +1739,9 @@ struct DashboardSheetContent: View {
     /// `restingPillHeight` when the parent is using it (fuel-only mode).
     @State private var measuredSmallStop: CGFloat?
     @State private var measuredFirstRowBottom: CGFloat?
+    /// Extra height of the budget card while expanded (FuelBudgetCard), taken
+    /// back out of the measured stops so expanding it doesn't move the pill.
+    @State private var budgetExpandedExtra: CGFloat = 0
     /// The sheet adds this much below the height a `.height` stop asks for (the
     /// home-indicator area), and the scroll view bleeds into it - so a stop sized
     /// to end below some content has to ask for that much less.
@@ -2067,7 +2070,7 @@ struct DashboardSheetContent: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { measuredSafeBottom = $0 }
-        .onChange(of: StopMeasurements(header: measuredHeaderHeight, logTabs: smallStopBottom, firstRow: measuredFirstRowBottom, search: measuredSearchBottom, safeBottom: measuredSafeBottom), initial: true) { _, m in
+        .onChange(of: StopMeasurements(header: measuredHeaderHeight, logTabs: smallStopBottom.map { $0 - (iconRowIsRelocated ? 0 : budgetExpandedExtra) }, firstRow: measuredFirstRowBottom.map { $0 - budgetExpandedExtra }, search: measuredSearchBottom.map { $0 - budgetExpandedExtra }, safeBottom: measuredSafeBottom), initial: true) { _, m in
             guard m.header > 0 else { return }
             // Visible sheet heights (content bottom + margin); the parent subtracts the inset.
             measuredSmallStop = m.logTabs.map { m.header + $0 + Self.stopMargin }
@@ -2240,7 +2243,9 @@ struct DashboardSheetContent: View {
 
     @ViewBuilder private var budgetCard: some View {
         if selectedLogTab != .service, vehicle.hasBudget, showsBudgetOnDashboard {
-            FuelBudgetCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
+            FuelBudgetCard(vehicle: vehicle) { budgetExpandedExtra = $0 }
+                .padding(.horizontal, 24).padding(.bottom, 16)
+                .onDisappear { budgetExpandedExtra = 0 }
         }
     }
 
