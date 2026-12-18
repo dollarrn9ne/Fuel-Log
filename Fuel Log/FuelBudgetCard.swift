@@ -13,46 +13,75 @@ import FuelLogShared
 
 struct FuelBudgetCard: View {
     @ObservedObject var vehicle: Vehicle
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// Icon column width; scales with text so the wide banknote glyph keeps clear of the title.
+    @ScaledMetric(relativeTo: .caption) private var iconWidth: CGFloat = 20
 
     var body: some View {
         let progresses = vehicle.budgetProgresses()
         if !progresses.isEmpty {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
                 ForEach(progresses, id: \.kind) { progress in
                     row(progress)
                 }
             }
-            .padding()
-            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
     }
 
+    /// Compact row: title, spend and what's left on one line with a thin bar
+    /// under it. When the line doesn't fit (long translations, large text) the
+    /// spend drops to a second line instead of wrapping each piece.
     private func row(_ progress: BudgetProgress) -> some View {
         let code = vehicle.currencyRaw
         let tint = Self.tint(for: progress.level)
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Image(systemName: Self.icon(for: progress.kind))
-                    .foregroundStyle(tint)
-                    .font(.title3)
-                    // Fixed width so the fuel and charging rows' text lines up
-                    // even though the banknote and bolt glyphs differ in width.
-                    .frame(width: 28)
-                    .accessibilityHidden(true)
+        let icon = Image(systemName: Self.icon(for: progress.kind))
+            .foregroundStyle(tint)
+            .frame(width: iconWidth)
+            .accessibilityHidden(true)
+        let title = Self.title(for: progress.kind)
+            .font(.caption.weight(.heavy))
+            .foregroundStyle(.secondary)
+        let summary = Text(progress.summaryText(currencyCode: code))
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .monospacedDigit()
+        let status = Text(progress.statusText(currencyCode: code))
+            .font(.caption.weight(.bold))
+            .foregroundStyle(tint)
+            .monospacedDigit()
+        return VStack(alignment: .leading, spacing: 6) {
+            if dynamicTypeSize.isAccessibilitySize {
+                // Accessibility sizes: one piece per line so nothing breaks mid-word.
                 VStack(alignment: .leading, spacing: 2) {
-                    Self.title(for: progress.kind)
-                        .font(.subheadline.weight(.heavy))
-                        .foregroundStyle(.secondary)
-                    Text(progress.summaryText(currencyCode: code))
-                        .font(.subheadline.weight(.semibold))
-                        .monospacedDigit()
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        icon.font(.caption)
+                        title
+                    }
+                    summary
+                    status
                 }
-                Spacer(minLength: 8)
-                Text(progress.statusText(currencyCode: code))
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(tint)
-                    .monospacedDigit()
-                    .multilineTextAlignment(.trailing)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        icon.font(.caption)
+                        title.lineLimit(1)
+                        Spacer(minLength: 8)
+                        summary.lineLimit(1)
+                        status.lineLimit(1)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            icon.font(.caption)
+                            title
+                            Spacer(minLength: 8)
+                            status.multilineTextAlignment(.trailing)
+                        }
+                        summary.padding(.leading, iconWidth + 8)
+                    }
+                }
             }
             BudgetBar(fraction: progress.fraction, tint: tint)
         }
@@ -95,10 +124,10 @@ struct BudgetBar: View {
                 Capsule().fill(Color.primary.opacity(0.12))
                 Capsule()
                     .fill(tint)
-                    .frame(width: max(fraction > 0 ? 6 : 0, proxy.size.width * min(1, max(0, fraction))))
+                    .frame(width: max(fraction > 0 ? 4 : 0, proxy.size.width * min(1, max(0, fraction))))
             }
         }
-        .frame(height: 6)
+        .frame(height: 4)
         .accessibilityHidden(true)
     }
 }
