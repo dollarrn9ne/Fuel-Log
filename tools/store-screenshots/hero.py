@@ -76,7 +76,7 @@ def brand(bg, icon, cx, cy, size):
     bg.paste(ic, (x, y), m)
     d.text((cx - tw / 2, y + size + gap), name, font=f, fill=(22, 24, 29))
 
-def compose(W, H, safe, duo, phones, icon, grow=1.0):
+def compose(W, H, safe, duo, phones, icon, grow=1.0, rtl=False):
     bg = gradient(W, H, (226, 236, 255), (236, 246, 250), (240, 232, 255))
     sx, sy, sw, shh = safe
     cx, cy = sx + sw / 2, sy + shh / 2
@@ -97,11 +97,13 @@ def compose(W, H, safe, duo, phones, icon, grow=1.0):
     place(bg, phones[3], cx + outer, cy + ph_h * 0.06, ph_w, 0.12, 0.35)
     place(bg, phones[1], cx - inner, cy + ph_h * 0.02, ph_w, 0.12, 0.45)
     place(bg, phones[2], cx + inner, cy + ph_h * 0.02, ph_w, 0.12, 0.45)
-    duo_cx = sx + sw - duo_w / 2
+    # Right-to-left (Arabic): brand on the right, Duo on the left.
+    duo_cx = sx + duo_w / 2 if rtl else sx + sw - duo_w / 2
     duo_cy = cy if duo_h <= shh else sy - shh * 0.03 + duo_h / 2
     place(bg, duo, duo_cx, duo_cy, duo_w, 0.05, 0.7)
     icon_size = int(min(brand_w * 0.62, shh * 0.52))
-    brand(bg, icon, sx + (sw - duo_w) / 2, cy, icon_size)
+    brand_cx = sx + sw - (sw - duo_w) / 2 if rtl else sx + (sw - duo_w) / 2
+    brand(bg, icon, brand_cx, cy, icon_size)
     return bg
 
 def main():
@@ -112,8 +114,9 @@ def main():
     phones = [Image.open(os.path.join(ip_dir, f)).convert("RGB")
               for f in ("01_map.png", "03_trends.png", "02_log.png", "05_budget.png")]
     # Safe areas from Apple's creative assets specifications.
-    compose(3840, 1646, (1097, 493, 1646, 661), duo, phones, icon, grow=1.25).save(os.path.join(out, "header_3840x1646.png"), optimize=True)
-    compose(3840, 2560, (836, 765, 2168, 1030), duo, phones, icon).save(os.path.join(out, "search_results_3840x2560.png"), optimize=True)
+    for rtl, suffix in ((False, ""), (True, "_arabic_rtl")):
+        compose(3840, 1646, (1097, 493, 1646, 661), duo, phones, icon, grow=1.25, rtl=rtl).save(os.path.join(out, f"header_3840x1646{suffix}.png"), optimize=True)
+        compose(3840, 2560, (836, 765, 2168, 1030), duo, phones, icon, rtl=rtl).save(os.path.join(out, f"search_results_3840x2560{suffix}.png"), optimize=True)
 
 if __name__ == "__main__":
     main()
