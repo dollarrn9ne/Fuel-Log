@@ -2795,17 +2795,14 @@ struct DashboardSheetContent: View {
     @ViewBuilder private var fuelQuickAction: some View {
         if vehicle.fuelType.logsFuelAndCharging {
             Menu {
-                Button {
-                    fillUpEntryMode = .fuel
-                    showingAddFillUp = true
-                } label: {
-                    Label("Log Fuel", systemImage: "fuelpump.fill")
-                }
-                Button {
-                    fillUpEntryMode = .charge
-                    showingAddFillUp = true
-                } label: {
-                    Label("Log Charge", systemImage: "bolt.car.fill")
+                // A range extender runs on its battery first, so charging leads;
+                // a plug-in hybrid is a petrol car first.
+                if vehicle.fuelType == .rangeExtender {
+                    logChargeButton
+                    logFuelButton
+                } else {
+                    logFuelButton
+                    logChargeButton
                 }
             } label: {
                 fuelPillLabel
@@ -2827,6 +2824,24 @@ struct DashboardSheetContent: View {
         }
     }
 
+    private var logFuelButton: some View {
+        Button {
+            fillUpEntryMode = .fuel
+            showingAddFillUp = true
+        } label: {
+            Label("Log Fuel", systemImage: "fuelpump.fill")
+        }
+    }
+
+    private var logChargeButton: some View {
+        Button {
+            fillUpEntryMode = .charge
+            showingAddFillUp = true
+        } label: {
+            Label("Log Charge", systemImage: "bolt.car.fill")
+        }
+    }
+
     private var fuelPillColor: Color {
         switch vehicle.fuelType {
         case .electric: return .red
@@ -2839,11 +2854,12 @@ struct DashboardSheetContent: View {
     private var fuelPillLabel: some View {
         Label {
             if vehicle.fuelType == .electric { Text("Charge") }
+            else if vehicle.fuelType == .rangeExtender { Text("Charge / Fuel") }
             else if vehicle.fuelType.logsFuelAndCharging { Text("Fuel / Charge") }
             else if vehicle.fuelType == .hydrogen { Text("Hydrogen") }
             else { Text("Fuel") }
         } icon: {
-            Image(systemName: vehicle.fuelType == .electric ? "bolt.car.fill" : "fuelpump.fill")
+            Image(systemName: vehicle.fuelType == .electric || vehicle.fuelType == .rangeExtender ? "bolt.car.fill" : "fuelpump.fill")
         }
             .font(.headline.weight(.bold))
             .frame(maxWidth: .infinity)

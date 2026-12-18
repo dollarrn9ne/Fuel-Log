@@ -76,6 +76,10 @@ Apple Watch
 • Log a fill-up, a charge or a service from the watch, with the station picked from where you are.
 • Complications for every watch face.
 
+New vehicle types
+• Hydrogen fuel-cell cars, logged in kilograms, with mi/kg, km/kg or kg/100 km and a CO₂ estimate counted where the hydrogen is made.
+• Range extenders like the BMW i3 REx: charges come first, petrol when the generator runs, and charging and fuel economy never mix.
+
 Budgets, documents and CO₂
 • A monthly budget per vehicle, separately for fuel and for charging, on the dashboard, in a widget and on the watch, with optional alerts at 90 % and when you go over.
 • Insurance, registration and inspection documents with their expiry dates and a photo of each; Fuel Log reminds you before one lapses.

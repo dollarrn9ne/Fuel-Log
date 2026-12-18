@@ -201,11 +201,10 @@ struct AddVehicleView: View {
                         FormTextField(title: "Grade Name", placeholder: "e.g. Race Fuel", text: $customGradeLabel)
                     }
                 }
+                // A range extender is battery first, so its battery leads.
+                if fuelType == .rangeExtender { batteryCapacityField }
                 FormTextField(title: "Capacity (\(fuelUnit.displayName))", placeholder: fuelUnit == .kilograms ? "e.g., 5.6" : "e.g., 14.5", text: $tankCapacityStr, keyboardType: .decimalPad)
-                if fuelType.logsFuelAndCharging {
-                    // A range extender's battery is EV-sized (i3 REx: 33 kWh), a plug-in hybrid's small.
-                    FormTextField(title: "Capacity (kWh)", placeholder: fuelType == .rangeExtender ? "e.g., 33" : "e.g., 8.8", text: $batteryCapacityStr, keyboardType: .decimalPad)
-                }
+                if fuelType == .plugInHybrid { batteryCapacityField }
                 // Per vehicle, not automatic for every diesel: older ones have no SCR system.
                 if fuelType == .diesel {
                     Toggle("Uses \(AdBlueNaming.name)", isOn: $usesAdBlue)
@@ -252,7 +251,11 @@ struct AddVehicleView: View {
                 fuelUnit = .gallons
                 efficiencyUnit = EfficiencyUnit.defaultUnit(for: .liquidFuel, odometerUnit: odometerUnit)
             }
-            if !efficiencyUnitOptions.contains(efficiencyUnit) {
+            if newType == .rangeExtender && editingVehicle?.fuelType != .rangeExtender {
+                // Measured on its battery by default; MPG stays one tap away.
+                // Not when loading a saved range extender: keep its chosen unit.
+                efficiencyUnit = EfficiencyUnit.defaultUnit(for: .electricity, odometerUnit: odometerUnit)
+            } else if !efficiencyUnitOptions.contains(efficiencyUnit) {
                 efficiencyUnit = EfficiencyUnit.defaultUnit(for: fuelUnit.energyKind, odometerUnit: odometerUnit)
             }
             // Keep the grade valid for the newly chosen fuel type.
@@ -264,6 +267,11 @@ struct AddVehicleView: View {
         }
     }
     
+    /// A range extender's battery is EV-sized (i3 REx: 33 kWh), a plug-in hybrid's small.
+    private var batteryCapacityField: some View {
+        FormTextField(title: "Capacity (kWh)", placeholder: fuelType == .rangeExtender ? "e.g., 33" : "e.g., 8.8", text: $batteryCapacityStr, keyboardType: .decimalPad)
+    }
+
     /// Fill-up units that fit the chosen fuel type.
     private var fuelUnitOptions: [FuelUnit] {
         if let fixed = fuelType.fixedFuelUnit { return [fixed] }
@@ -273,6 +281,9 @@ struct AddVehicleView: View {
     /// Efficiency units that fit the chosen fuel type. A plug-in hybrid or
     /// range extender can be measured on either its fuel or its charging.
     private var efficiencyUnitOptions: [EfficiencyUnit] {
+        if fuelType == .rangeExtender {
+            return EfficiencyUnit.options(for: .electricity) + EfficiencyUnit.options(for: .liquidFuel)
+        }
         if fuelType.logsFuelAndCharging {
             return EfficiencyUnit.options(for: .liquidFuel) + EfficiencyUnit.options(for: .electricity)
         }
