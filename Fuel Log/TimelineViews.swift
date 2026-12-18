@@ -449,7 +449,7 @@ struct FlightyStatsGrid: View {
                 let isFuelStat = selectedTab != .service
                 if isFuelStat { FlightyStatBox(value: vehicle.averageEfficiency != nil ? String(format: "%.1f", vehicle.averageEfficiency!) : "-", unit: vehicle.efficiencyUnit.rawValue, alignment: .center) }
                 
-                FlightyStatBox(value: (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost) > 0 ? (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost).formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: isFuelStat ? (vehicle.fuelType == .electric ? String(localized: "total energy cost") : String(localized: "total fuel cost")) : String(localized: "total service cost"), alignment: selectedTab == .service ? .center : .trailing)
+                FlightyStatBox(value: (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost) > 0 ? (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost).formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: isFuelStat ? (vehicle.fuelType.canCharge ? String(localized: "total energy cost") : String(localized: "total fuel cost")) : String(localized: "total service cost"), alignment: selectedTab == .service ? .center : .trailing)
             }
             if !serviceLoggingEnabled && selectedTab != .service { fuelOnlyStats }
         }
@@ -486,7 +486,7 @@ struct CompactStatsLine: View {
         let isFuelStat = selectedTab != .service
         let cost = isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost
         let costText = cost > 0 ? cost.formatted(.currency(code: vehicle.currencyRaw)) : "-"
-        let costCaption = isFuelStat ? (vehicle.fuelType == .electric ? String(localized: "total energy cost") : String(localized: "total fuel cost")) : String(localized: "total service cost")
+        let costCaption = isFuelStat ? (vehicle.fuelType.canCharge ? String(localized: "total energy cost") : String(localized: "total fuel cost")) : String(localized: "total service cost")
         HStack(spacing: 10) {
             stat(distance.value, caption: distance.unit)
             if isFuelStat {
