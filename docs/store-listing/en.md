@@ -81,7 +81,7 @@ New vehicle types
 • Range extenders like the BMW i3 REx: charges come first, petrol when the generator runs, and charging and fuel economy never mix.
 
 Budgets, documents and CO₂
-• A monthly budget per vehicle, separately for fuel and for charging, on the dashboard, in a widget and on the watch, with optional alerts at 90 % and when you go over.
+• A monthly budget per vehicle, separately for fuel and for charging: slim bars on the dashboard that open to the amounts with a tap (or hide them in Settings › Appearance), a widget and the watch, with optional alerts at 90 % and when you go over.
 • Insurance, registration and inspection documents with their expiry dates and a photo of each; Fuel Log reminds you before one lapses.
 • Trends & Charts estimates the CO₂ behind your fuel and charging, month by month, with a grid intensity you can set for your region.
 
@@ -94,6 +94,7 @@ Map
 • Pick a pin style: circles, markers or the classic iOS pins, with red for fuel, green for charging and orange for service.
 
 Also
+• Your theme, map style, alerts and other preferences carry over to your other devices through iCloud, and come back with a local backup.
 • Report a Problem in About sends the developer an email with the app and device details, and attaches the latest crash report when there is one.
 • Four new languages: Arabic, Swahili, Afrikaans and Amharic, plus a native-speaker review of all the others.
 • Plug-in hybrids: Trends & Charts no longer adds kWh to gallons in Total Volume and Avg Price.

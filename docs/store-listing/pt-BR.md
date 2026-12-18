@@ -72,7 +72,7 @@ Novos tipos de veículo
 • Extensores de autonomia como o BMW i3 REx: as recargas vêm primeiro, a gasolina entra quando o gerador funciona, e recarga e consumo nunca se misturam.
 
 Orçamentos, documentos e CO₂
-• Um orçamento mensal por veículo, separado para combustível e para recarga, no painel, em um widget e no relógio, com alertas opcionais aos 90% e quando você ultrapassar o valor.
+• Um orçamento mensal por veículo, separado para combustível e para recarga: barras finas no painel que mostram os valores com um toque (ou oculte-as em Ajustes › Aparência), um widget e o relógio, com alertas opcionais aos 90% e quando você ultrapassar o valor.
 • Documentos de seguro, licenciamento e inspeção com as datas de vencimento e uma foto de cada um; o Fuel Log avisa você antes que algum deles vença.
 • Tendências e gráficos estima o CO₂ do seu combustível e das suas recargas, mês a mês, com uma intensidade de carbono da rede que você pode ajustar para sua região.
 
@@ -85,6 +85,7 @@ Mapa
 • Escolha um estilo de pino: círculos, marcadores ou os pinos clássicos do iOS, com vermelho para combustível, verde para recarga e laranja para serviço.
 
 Também
+• O tema, o estilo do mapa, os alertas e outras preferências passam para seus outros dispositivos pelo iCloud e voltam com um backup local.
 • Relatar um problema, em Sobre, envia ao desenvolvedor um e-mail com os detalhes do app e do aparelho e anexa o relatório de falha mais recente, quando houver.
 • Quatro novos idiomas: árabe, suaíli, africâner e amárico, além de uma revisão por falantes nativos de todos os outros.
 • Híbridos plug-in: Tendências e gráficos não soma mais kWh a galões em Volume total e Preço médio.

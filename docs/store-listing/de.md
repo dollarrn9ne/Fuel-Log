@@ -72,7 +72,7 @@ Neue Fahrzeugtypen
 • Reichweitenverlängerer wie der BMW i3 REx: Laden kommt zuerst, Benzin nur, wenn der Generator läuft, und Laden und Verbrauch werden nie vermischt.
 
 Budgets, Dokumente und CO₂
-• Ein Monatsbudget pro Fahrzeug, getrennt für Kraftstoff und fürs Laden, im Dashboard, in einem Widget und auf der Uhr, mit optionalen Hinweisen bei 90 % und bei Überschreitung.
+• Ein Monatsbudget pro Fahrzeug, getrennt für Kraftstoff und fürs Laden: schmale Balken im Dashboard, die sich per Tipp zu den Beträgen öffnen (oder in „Einstellungen“ › „Erscheinungsbild“ ausgeblendet werden), ein Widget und die Uhr, mit optionalen Hinweisen bei 90 % und bei Überschreitung.
 • Versicherungs-, Zulassungs- und Inspektionsdokumente mit Ablaufdatum und je einem Foto; Fuel Log erinnert Sie, bevor eines davon abläuft.
 • „Trends und Diagramme“ schätzt den CO₂-Ausstoß hinter Ihrem Tanken und Laden, Monat für Monat, mit einer CO₂-Intensität des Stromnetzes, die Sie für Ihre Region festlegen können.
 
@@ -85,6 +85,7 @@ Karte
 • Wählen Sie einen Markierungsstil: Kreise, Marker oder die klassischen iOS-Stecknadeln, mit Rot für Tanken, Grün für Laden und Orange für Service.
 
 Außerdem
+• Ihr Design, der Kartenstil, Hinweise und weitere Einstellungen werden über iCloud auf Ihre anderen Geräte übertragen und kehren mit einem lokalen Backup zurück.
 • „Problem melden“ unter „Über Fuel Log“ sendet dem Entwickler eine E-Mail mit App- und Gerätedaten und hängt den neuesten Absturzbericht an, falls vorhanden.
 • Vier neue Sprachen: Arabisch, Swahili, Afrikaans und Amharisch, dazu eine Prüfung aller anderen durch Muttersprachler.
 • Plug-in-Hybride: „Trends und Diagramme“ addiert kWh nicht mehr zu Gallonen bei „Gesamtmenge“ und „Ø Preis“.

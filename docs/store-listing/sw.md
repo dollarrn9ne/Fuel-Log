@@ -72,7 +72,7 @@ Aina mpya za magari
 • Virefusha masafa kama BMW i3 REx: kuchaji kunatangulia, petroli jenereta inapofanya kazi, na kuchaji na matumizi ya mafuta havichanganyiki kamwe.
 
 Bajeti, hati na CO₂
-• Bajeti ya kila mwezi kwa kila gari, tofauti kwa mafuta na kwa kuchaji, kwenye dashibodi, kwenye wijeti na kwenye saa, pamoja na arifa za hiari ifikapo 90% na unapovuka.
+• Bajeti ya kila mwezi kwa kila gari, tofauti kwa mafuta na kwa kuchaji: pau nyembamba kwenye dashibodi zinazofunguka hadi kwenye kiasi kwa mguso mmoja (au zifiche kwenye Mipangilio › Mwonekano), wijeti na saa, pamoja na arifa za hiari ifikapo 90% na unapovuka.
 • Hati za bima, usajili na ukaguzi pamoja na tarehe zake za kuisha muda na picha ya kila moja; Fuel Log hukukumbusha kabla ya hati kuisha muda.
 • Mienendo na Chati hukadiria CO₂ inayotokana na mafuta na kuchaji kwako, mwezi baada ya mwezi, kwa Kiwango cha Kaboni cha Gridi unachoweza kukiweka kwa eneo lako.
 
@@ -85,6 +85,7 @@ Ramani
 • Chagua mtindo wa pini: duara, alama au pini za kawaida za iOS, nyekundu kwa mafuta, kijani kwa kuchaji na rangi ya machungwa kwa huduma.
 
 Pia
+• Mandhari yako, mtindo wa ramani, arifa na mapendeleo mengine huhamia kwenye vifaa vyako vingine kupitia iCloud, na hurudi na nakala rudufu ya ndani.
 • Ripoti Tatizo katika Kuhusu humtumia msanidi barua pepe yenye maelezo ya programu na kifaa, na huambatisha ripoti ya hivi karibuni ya hitilafu ikiwepo.
 • Lugha nne mpya: Kiarabu, Kiswahili, Kiafrikaans na Kiamhari, pamoja na ukaguzi wa wazungumzaji asilia wa zote nyingine.
 • Mseto wa plug-in: Mienendo na Chati haiongezi tena kWh kwenye galoni katika Jumla ya Ujazo na Bei ya Wastani.

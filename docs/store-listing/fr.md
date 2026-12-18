@@ -74,7 +74,7 @@ Nouveaux types de véhicules
 • Les prolongateurs d’autonomie comme la BMW i3 REx : la recharge d’abord, l’essence quand le générateur tourne, et la recharge et la consommation ne se mélangent jamais.
 
 Budgets, documents et CO₂
-• Un budget mensuel par véhicule, séparément pour le carburant et pour la recharge, sur le tableau de bord, dans un widget et sur la montre, avec des alertes facultatives à 90 % et en cas de dépassement.
+• Un budget mensuel par véhicule, séparément pour le carburant et pour la recharge : de fines barres sur le tableau de bord qui révèlent les montants d’un toucher (ou masquez-les dans Réglages › Apparence), un widget et la montre, avec des alertes facultatives à 90 % et en cas de dépassement.
 • Vos documents d’assurance, d’immatriculation et d’inspection avec leurs dates d’expiration et une photo de chacun ; Fuel Log vous prévient avant qu’un document n’expire.
 • Tendances et graphiques estime le CO₂ lié à votre carburant et à vos recharges, mois par mois, avec une intensité carbone du réseau que vous pouvez régler selon votre région.
 
@@ -87,6 +87,7 @@ Carte
 • Choisissez un style d’épingle : cercles, repères ou épingles iOS classiques, avec le rouge pour le carburant, le vert pour la recharge et l’orange pour l’entretien.
 
 Et aussi
+• Votre thème, le style de carte, les alertes et vos autres préférences passent sur vos autres appareils via iCloud, et reviennent avec une sauvegarde locale.
 • Signaler un problème, dans À propos, envoie au développeur un e-mail avec les informations sur l’app et l’appareil, et joint le dernier rapport de plantage s’il y en a un.
 • Quatre nouvelles langues : arabe, swahili, afrikaans et amharique, ainsi qu’une relecture par des locuteurs natifs de toutes les autres.
 • Hybrides rechargeables : Tendances et graphiques n’additionne plus les kWh aux gallons dans Volume total et Prix moyen.

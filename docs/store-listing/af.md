@@ -72,7 +72,7 @@ Nuwe voertuigtipes
 • Reikwydteverlengers soos die BMW i3 REx: laai kom eerste, petrol wanneer die kragopwekker loop, en laai en brandstofverbruik word nooit gemeng nie.
 
 Begrotings, dokumente en CO₂
-• ’n Maandelikse begroting per voertuig, afsonderlik vir brandstof en vir laai, op die paneelbord, in ’n legstuk en op die horlosie, met opsionele kennisgewings by 90 % en wanneer jy oorgaan.
+• ’n Maandelikse begroting per voertuig, afsonderlik vir brandstof en vir laai: dun balkies op die paneelbord wat met ’n tik oopmaak na die bedrae (of versteek dit in Instellings › Voorkoms), ’n legstuk en die horlosie, met opsionele kennisgewings by 90 % en wanneer jy oorgaan.
 • Versekering-, registrasie- en inspeksiedokumente met hul vervaldatums en ’n foto van elk; Fuel Log herinner jou voordat een verval.
 • Neigings en grafieke skat die CO₂ agter jou brandstof en laai, maand vir maand, met ’n kragnet-intensiteit wat jy vir jou streek kan stel.
 
@@ -85,6 +85,7 @@ Kaart
 • Kies ’n spelde-styl: sirkels, merkers of die klassieke iOS-spelde, met rooi vir brandstof, groen vir laai en oranje vir diens.
 
 Ook
+• Jou tema, kaartstyl, kennisgewings en ander voorkeure gaan deur iCloud oor na jou ander toestelle, en kom terug met ’n plaaslike rugsteun.
 • Rapporteer ’n probleem in Oor stuur die ontwikkelaar ’n e-pos met die toep- en toestelbesonderhede, en heg die nuutste ongelukverslag aan wanneer daar een is.
 • Vier nuwe tale: Arabies, Swahili, Afrikaans en Amhaars, plus ’n hersiening deur moedertaalsprekers van al die ander.
 • Plug-in-hibriede: Neigings en grafieke tel nie meer kWh by gelling by Totale volume en Gem. prys nie.
