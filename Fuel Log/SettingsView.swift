@@ -744,11 +744,11 @@ struct SettingsView: View {
                             UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
                         }
                     }
-                if smartRemindersEnabled {
-                    Text("We remind you when your next service is due; whichever comes first: distance (e.g., 5,000 mi) or time (e.g., 6 months). For diesels that track AdBlue / DEF, we also remind you when it should be running low. Documents (Settings > Documents) remind you before they expire and on the day. All predictions run privately, on-device.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+                // Shown whether or not the toggle is on, so the person can
+                // read what they would be turning on.
+                Text("Fuel Log reminds you when your next service is due; whichever comes first: distance (e.g., 5,000 mi) or time (e.g., 6 months). For diesels that track AdBlue / DEF, Fuel Log also reminds you when it should be running low. Documents (Settings > Documents) remind you before they expire and on the day. All predictions run privately, on-device.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 Toggle("Budget Alerts", isOn: $budgetAlertsEnabled)
                     .onChange(of: budgetAlertsEnabled) { _, isEnabled in
                         guard isEnabled else { return }

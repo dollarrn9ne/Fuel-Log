@@ -2044,7 +2044,10 @@ struct DashboardSheetContent: View {
             }
             // The content melts away under the strip instead of being
             // clipped by it; an identity mask (all black) when not melting.
-            .mask { meltMask }
+            // The mask ignores the bottom safe area so the content keeps
+            // bleeding under the home indicator the way it did before the
+            // mask existed (a mask sized to the safe frame cut it off there).
+            .mask(alignment: .top) { meltMask.ignoresSafeArea(edges: .bottom) }
             .overlay(alignment: .top) {
                 // Not built while the sheet rests, so nothing of it sits in
                 // the accessibility tree at the small and middle stops; built
