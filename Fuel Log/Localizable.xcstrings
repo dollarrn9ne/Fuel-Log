@@ -17850,70 +17850,6 @@
         }
       }
     },
-    "BY MONTH (kg CO₂)" : {
-      "localizations" : {
-        "af" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "PER MAAND (kg CO₂)"
-          }
-        },
-        "am" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "በወር (kg CO₂)"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "حسب الشهر (kg CO₂)"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "NACH MONAT (kg CO₂)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "POR MES (kg CO₂)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "PAR MOIS (kg de CO₂)"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "POR MÊS (kg de CO₂)"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "ПО МЕСЯЦАМ (kg CO₂)"
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "KWA MWEZI (kg CO₂)"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "ЗА МІСЯЦЯМИ (кг CO₂)"
-          }
-        }
-      }
-    },
     "Cancel" : {
       "localizations" : {
         "af" : {
@@ -42988,6 +42924,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "кг"
+          }
+        }
+      }
+    },
+    "kg CO₂" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg CO₂"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg CO₂"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg CO₂"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg CO₂"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg CO₂"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg de CO₂"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg de CO₂"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg CO₂"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kg CO₂"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "кг CO₂"
           }
         }
       }

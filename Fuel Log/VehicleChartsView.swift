@@ -821,7 +821,7 @@ struct VehicleChartsView: View {
 
                 if insights.months.count > 1 {
                     Divider()
-                    Text("BY MONTH (kg CO₂)")
+                    Text("kg CO₂")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.secondary)
                     Chart(insights.months) { bucket in
