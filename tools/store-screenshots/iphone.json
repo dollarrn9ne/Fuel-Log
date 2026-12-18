@@ -1,0 +1,6 @@
+{"slides": [
+ {"file": "01_map.png", "title": "Every fill-up, on the map", "subtitle": "Fuel economy and spend at a glance", "tint": "#E4EEFF"},
+ {"file": "02_log.png", "title": "Your whole history", "subtitle": "Fill-ups, charges and services in one place", "tint": "#FFEEDD"},
+ {"file": "03_trends.png", "title": "See what it costs", "subtitle": "Price, MPG and spend over time", "tint": "#E3F6EA"},
+ {"file": "05_budget.png", "title": "Stay on budget", "subtitle": "Monthly fuel and charging budgets per car", "tint": "#EFE8FF"}
+]}

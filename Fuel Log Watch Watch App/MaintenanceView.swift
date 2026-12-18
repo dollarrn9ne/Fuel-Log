@@ -240,7 +240,7 @@ private struct LogServiceView: View {
 #Preview("Service") {
     let context = WatchDemoData.makeContext()
     let request = NSFetchRequest<Vehicle>(entityName: "Vehicle")
-    request.predicate = NSPredicate(format: "name == %@", "Prius Prime 2.0")
+    request.predicate = NSPredicate(format: "name == %@", "Fuel Log")
     let vehicle = (try? context.fetch(request))?.first ?? Vehicle(name: "Preview")
     return NavigationStack { MaintenanceView(vehicle: vehicle) }
         .environment(\.managedObjectContext, context)

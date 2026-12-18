@@ -29,7 +29,7 @@ enum WatchDemoData {
         context.insert(chevron)
         context.insert(costco)
 
-        let prius = Vehicle(name: "Prius Prime 2.0", make: "Toyota", model: "Prius Prime", fuelType: .plugInHybrid)
+        let prius = Vehicle(name: "Fuel Log", make: "Toyota", model: "Prius Prime", fuelType: .plugInHybrid)
         context.insert(prius)
         for (index, odometer) in [41_200.0, 41_560, 41_930, 42_300].enumerated() {
             let date = calendar.date(byAdding: .day, value: -9 * (3 - index) - 1, to: .now) ?? .now
