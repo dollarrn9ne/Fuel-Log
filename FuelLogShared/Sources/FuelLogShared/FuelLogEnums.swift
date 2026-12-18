@@ -36,7 +36,14 @@ public enum FuelType: String, Codable, CaseIterable, Identifiable {
     case diesel = "Diesel"
     case flexFuel = "Flex-Fuel (E85)"
     case plugInHybrid = "Plug-In Hybrid (PHEV)"
+    /// Extended-range EV (BMW i3 REx, Chevy Volt, Mazda MX-30 R-EV): drives on
+    /// the battery first, and a petrol generator takes over when it runs low.
+    /// Logs charges and fill-ups on the one vehicle, like a plug-in hybrid.
+    case rangeExtender = "Range Extender (EREV)"
     case electric = "Electric (EV)"
+    /// Fuel-cell EV (Toyota Mirai, Hyundai Nexo): fills with hydrogen, sold
+    /// by the kilogram, and has no engine oil and no plug.
+    case hydrogen = "Hydrogen (FCEV)"
     public var id: String { rawValue }
 
     /// What to show on screen; the raw value stays as stored.
@@ -46,27 +53,58 @@ public enum FuelType: String, Codable, CaseIterable, Identifiable {
         case .diesel: return String(localized: "Diesel", bundle: sharedLocalizationBundle)
         case .flexFuel: return String(localized: "Flex-Fuel (E85)", bundle: sharedLocalizationBundle)
         case .plugInHybrid: return String(localized: "Plug-In Hybrid (PHEV)", bundle: sharedLocalizationBundle)
+        case .rangeExtender: return String(localized: "Range Extender (EREV)", bundle: sharedLocalizationBundle)
         case .electric: return String(localized: "Electric (EV)", bundle: sharedLocalizationBundle)
+        case .hydrogen: return String(localized: "Hydrogen (FCEV)", bundle: sharedLocalizationBundle)
+        }
+    }
+
+    /// Takes a plug, so charging sessions can be logged.
+    public var canCharge: Bool {
+        switch self {
+        case .electric, .plugInHybrid, .rangeExtender: return true
+        case .gas, .diesel, .flexFuel, .hydrogen: return false
+        }
+    }
+
+    /// Logs both fill-ups and charges on the one vehicle ("Fuel / Charge").
+    public var logsFuelAndCharging: Bool { self == .plugInHybrid || self == .rangeExtender }
+
+    /// Has a combustion engine, so an oil change is its primary service.
+    public var hasEngineOil: Bool {
+        switch self {
+        case .gas, .diesel, .flexFuel, .plugInHybrid, .rangeExtender: return true
+        case .electric, .hydrogen: return false
+        }
+    }
+
+    /// The fill-up unit a vehicle of this type starts with: kWh for an EV,
+    /// kilograms for hydrogen, otherwise nil (gallons or litres by region).
+    public var fixedFuelUnit: FuelUnit? {
+        switch self {
+        case .electric: return .kwh
+        case .hydrogen: return .kilograms
+        case .gas, .diesel, .flexFuel, .plugInHybrid, .rangeExtender: return nil
         }
     }
 
     /// Grades that make sense to offer for this vehicle at the pump.
     public var availableGrades: [FuelGrade] {
         switch self {
-        case .gas, .plugInHybrid: return [.regular, .midgrade, .premium, .other]
+        case .gas, .plugInHybrid, .rangeExtender: return [.regular, .midgrade, .premium, .other]
         case .flexFuel: return [.e85, .regular, .midgrade, .premium, .other]
         case .diesel: return [.diesel, .premiumDiesel, .other]
-        case .electric: return []
+        case .electric, .hydrogen: return []
         }
     }
 
     /// The grade preselected for a new fill-up.
     public var defaultGrade: FuelGrade? {
         switch self {
-        case .gas, .plugInHybrid: return .regular
+        case .gas, .plugInHybrid, .rangeExtender: return .regular
         case .flexFuel: return .e85
         case .diesel: return .diesel
-        case .electric: return nil
+        case .electric, .hydrogen: return nil
         }
     }
 }
@@ -102,10 +140,21 @@ public enum FuelGrade: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// What a fill-up or an efficiency figure measures. Efficiency is only ever
+/// computed from fill-ups of the same kind as the vehicle's efficiency unit,
+/// so a plug-in's charges never mix into its MPG.
+public enum EnergyKind: Sendable {
+    case liquidFuel
+    case electricity
+    case hydrogen
+}
+
 public enum FuelUnit: String, Codable, CaseIterable, Identifiable {
     case gallons = "Gallons"
     case liters = "Liters"
     case kwh = "kWh"
+    /// Hydrogen, which is sold by the kilogram.
+    case kilograms = "kg"
     public var id: String { rawValue }
 
     /// What to show on screen; the raw value stays as stored.
@@ -114,8 +163,30 @@ public enum FuelUnit: String, Codable, CaseIterable, Identifiable {
         case .gallons: return String(localized: "Gallons", bundle: sharedLocalizationBundle)
         case .liters: return String(localized: "Liters", bundle: sharedLocalizationBundle)
         case .kwh: return String(localized: "kWh", bundle: sharedLocalizationBundle)
+        case .kilograms: return String(localized: "Kilograms", bundle: sharedLocalizationBundle)
         }
     }
+
+    /// Short label after a quantity or in a price ("/gal", "12.4 kg").
+    public var abbreviation: String {
+        switch self {
+        case .gallons: return String(localized: "gal", bundle: sharedLocalizationBundle)
+        case .liters: return String(localized: "L", bundle: sharedLocalizationBundle)
+        case .kwh: return String(localized: "kWh", bundle: sharedLocalizationBundle)
+        case .kilograms: return String(localized: "kg", bundle: sharedLocalizationBundle)
+        }
+    }
+
+    public var energyKind: EnergyKind {
+        switch self {
+        case .gallons, .liters: return .liquidFuel
+        case .kwh: return .electricity
+        case .kilograms: return .hydrogen
+        }
+    }
+
+    /// The units a pump can sell liquid fuel in (the cross-border choices).
+    public static var liquidUnits: [FuelUnit] { [.gallons, .liters] }
 }
 
 /// Where an EV charging session happened. Each behaves differently for cost:
@@ -173,6 +244,9 @@ public enum EfficiencyUnit: String, Codable, CaseIterable, Identifiable {
     case kmPerLitre = "km/L"
     case miPerKWh = "mi/kWh"
     case kmPerKWh = "km/kWh"
+    case miPerKg = "mi/kg"
+    case kmPerKg = "km/kg"
+    case kg100km = "kg/100 km"
     public var id: String { rawValue }
 
     /// What to show on screen; the raw value stays as stored.
@@ -184,6 +258,35 @@ public enum EfficiencyUnit: String, Codable, CaseIterable, Identifiable {
         case .kmPerLitre: return String(localized: "km/L", bundle: sharedLocalizationBundle)
         case .miPerKWh: return String(localized: "mi/kWh", bundle: sharedLocalizationBundle)
         case .kmPerKWh: return String(localized: "km/kWh", bundle: sharedLocalizationBundle)
+        case .miPerKg: return String(localized: "mi/kg", bundle: sharedLocalizationBundle)
+        case .kmPerKg: return String(localized: "km/kg", bundle: sharedLocalizationBundle)
+        case .kg100km: return String(localized: "kg/100 km", bundle: sharedLocalizationBundle)
+        }
+    }
+
+    /// Which fill-ups this unit is measured from.
+    public var energyKind: EnergyKind {
+        switch self {
+        case .mpgUS, .mpgUK, .l100km, .kmPerLitre: return .liquidFuel
+        case .miPerKWh, .kmPerKWh: return .electricity
+        case .miPerKg, .kmPerKg, .kg100km: return .hydrogen
+        }
+    }
+
+    /// Consumption units (L/100 km, kg/100 km), where a smaller figure is better.
+    public var lowerIsBetter: Bool { self == .l100km || self == .kg100km }
+
+    /// The units that make sense for a kind of fill-up, for the vehicle form.
+    public static func options(for kind: EnergyKind) -> [EfficiencyUnit] {
+        allCases.filter { $0.energyKind == kind }
+    }
+
+    /// The usual unit for a kind of fill-up and odometer.
+    public static func defaultUnit(for kind: EnergyKind, odometerUnit: OdometerUnit) -> EfficiencyUnit {
+        switch kind {
+        case .liquidFuel: return odometerUnit == .miles ? .mpgUS : .l100km
+        case .electricity: return odometerUnit == .miles ? .miPerKWh : .kmPerKWh
+        case .hydrogen: return odometerUnit == .miles ? .miPerKg : .kmPerKg
         }
     }
 }

@@ -22,8 +22,8 @@ public enum BudgetKind: String, Codable, CaseIterable, Sendable {
     public static func kinds(for fuelType: FuelType) -> [BudgetKind] {
         switch fuelType {
         case .electric: return [.charging]
-        case .plugInHybrid: return [.fuel, .charging]
-        case .gas, .diesel, .flexFuel: return [.fuel]
+        case .plugInHybrid, .rangeExtender: return [.fuel, .charging]
+        case .gas, .diesel, .flexFuel, .hydrogen: return [.fuel]
         }
     }
 

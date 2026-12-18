@@ -9,8 +9,9 @@
 //
 //  All figures are estimates and are labelled that way in the UI. Fuel is
 //  tank-to-wheel (what leaves the exhaust), electricity is the grid's average
-//  generation intensity. Neither includes refining, transmission losses or
-//  making the car.
+//  generation intensity. Hydrogen leaves only water at the tailpipe, so like
+//  electricity it is counted where it is made: today mostly from natural gas.
+//  None includes refining, transmission losses or making the car.
 //
 
 import Foundation
@@ -22,6 +23,11 @@ public enum CarbonFactors {
     public static let petrolKgPerLitre = 2.348
     public static let dieselKgPerLitre = 2.689
     public static let e85KgPerLitre = 1.636
+    /// CO₂ per kilogram of hydrogen at the pump, from production. Most
+    /// hydrogen sold today is made from natural gas by steam reforming, at
+    /// roughly 10 kg CO₂ per kg; green hydrogen from renewables is far lower,
+    /// so this is an upper-end average, not a figure for a given station.
+    public static let hydrogenKgPerKg = 10.0
 
     public static let litresPerUSGallon = 3.78541
     public static let kmPerMile = 1.609344
@@ -37,18 +43,20 @@ public enum CarbonFactors {
             switch fuelType {
             case .diesel: return dieselKgPerLitre
             case .flexFuel: return e85KgPerLitre
-            case .gas, .plugInHybrid, .electric: return petrolKgPerLitre
+            case .gas, .plugInHybrid, .rangeExtender, .electric, .hydrogen: return petrolKgPerLitre
             }
         }
     }
 
-    /// Kilograms of CO₂ for a volume of fuel in the given unit.
+    /// Kilograms of CO₂ for a volume of fuel in the given unit (kilograms for
+    /// hydrogen). Charging is counted from the grid instead, so kWh is zero here.
     public static func kg(volume: Double, unit: FuelUnit, grade: FuelGrade?, fuelType: FuelType) -> Double {
         let litres: Double
         switch unit {
         case .liters: litres = volume
         case .gallons: litres = volume * litresPerUSGallon
         case .kwh: return 0
+        case .kilograms: return volume * hydrogenKgPerKg
         }
         return litres * kgPerLitre(grade: grade, fuelType: fuelType)
     }
@@ -115,6 +123,8 @@ public struct CarbonInsights: Equatable {
     public let fuelKg: Double
     public let electricKg: Double
     public let fuelLitres: Double
+    /// Hydrogen filled, in kilograms. Its CO₂ is part of `fuelKg`.
+    public let hydrogenKg: Double
     public let kWh: Double
     /// Fuel stops and charges that contributed.
     public let entries: Int
@@ -129,7 +139,7 @@ public struct CarbonInsights: Equatable {
     }
 
     public init(fillUps: [FillUp], fuelType: FuelType, gridGramsPerKWh: Int, calendar: Calendar = .current) {
-        var fuel = 0.0, electric = 0.0, litres = 0.0, energy = 0.0, count = 0
+        var fuel = 0.0, electric = 0.0, litres = 0.0, hydrogen = 0.0, energy = 0.0, count = 0
         var buckets: [Date: (fuel: Double, electric: Double)] = [:]
         for fill in fillUps where fill.volume > 0 {
             let kg: Double
@@ -140,7 +150,12 @@ public struct CarbonInsights: Equatable {
             } else {
                 kg = CarbonFactors.kg(volume: fill.volume, unit: fill.unit, grade: fill.effectiveGrade, fuelType: fuelType)
                 fuel += kg
-                litres += fill.unit == .gallons ? fill.volume * CarbonFactors.litresPerUSGallon : fill.volume
+                switch fill.unit {
+                case .gallons: litres += fill.volume * CarbonFactors.litresPerUSGallon
+                case .liters: litres += fill.volume
+                case .kilograms: hydrogen += fill.volume
+                case .kwh: break
+                }
             }
             count += 1
             let components = calendar.dateComponents([.year, .month], from: fill.date)
@@ -152,6 +167,7 @@ public struct CarbonInsights: Equatable {
         fuelKg = fuel
         electricKg = electric
         fuelLitres = litres
+        hydrogenKg = hydrogen
         kWh = energy
         entries = count
         self.gridGramsPerKWh = gridGramsPerKWh

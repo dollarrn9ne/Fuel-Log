@@ -80,6 +80,9 @@ enum WidgetFormatting {
         case .kmPerLitre: return "km/L"
         case .miPerKWh: return "mi/kWh"
         case .kmPerKWh: return "km/kWh"
+        case .miPerKg: return "mi/kg"
+        case .kmPerKg: return "km/kg"
+        case .kg100km: return "kg/100 km"
         }
     }
 

@@ -841,7 +841,7 @@ struct VehicleChartsView: View {
         // than distance per volume, so the cost math inverts.
         let perDistance: Double
         switch vehicle.efficiencyUnit {
-        case .l100km:
+        case .l100km, .kg100km:
             perDistance = price * entry.efficiency / 100
         default:
             perDistance = price / entry.efficiency

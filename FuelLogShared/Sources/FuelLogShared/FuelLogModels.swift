@@ -25,6 +25,12 @@ public enum EfficiencyConverter {
             return volume > 0 ? miles / volume : 0
         case .kmPerKWh:
             return volume > 0 ? km / volume : 0
+        case .miPerKg:
+            return volume > 0 ? miles / volume : 0
+        case .kmPerKg:
+            return volume > 0 ? km / volume : 0
+        case .kg100km:
+            return km > 0 ? (volume / km) * 100 : 0
         }
     }
 }
@@ -217,7 +223,7 @@ public class Vehicle: NSManagedObject {
     public func averageEfficiency(forGradeNamed name: String?) -> Double? {
         let sorted = (fillUps ?? []).sorted { $0.date < $1.date }
         guard sorted.count >= 2 else { return nil }
-        let electricEfficiency = efficiencyUnit == .miPerKWh || efficiencyUnit == .kmPerKWh
+        let measuredKind = efficiencyUnit.energyKind
         var dist: Double = 0, vol: Double = 0
         // Roll partial fill-ups into the next full-tank segment: a full tank
         // "closes" a measurement window, and the fuel used to cover the distance
@@ -228,7 +234,7 @@ public class Vehicle: NSManagedObject {
         var segmentMatchesGrade = true
         for fill in sorted {
             // Only mix fill-ups whose energy type matches the efficiency unit.
-            if (fill.unit == .kwh) != electricEfficiency { continue }
+            if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if let name, fill.effectiveGradeName != name { segmentMatchesGrade = false }
@@ -263,12 +269,12 @@ public class Vehicle: NSManagedObject {
     /// doesn't match the efficiency unit (a plug-in's charges) get no entry.
     public func segmentEfficiencies() -> [UUID: Double] {
         let sorted = (fillUps ?? []).sorted { $0.date < $1.date }
-        let electricEfficiency = efficiencyUnit == .miPerKWh || efficiencyUnit == .kmPerKWh
+        let measuredKind = efficiencyUnit.energyKind
         var result: [UUID: Double] = [:]
         var lastFullOdo: Double? = nil
         var volumeSinceLastFull: Double = 0
         for fill in sorted {
-            if (fill.unit == .kwh) != electricEfficiency { continue }
+            if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if fill.isFullTank {
@@ -379,7 +385,7 @@ public class Vehicle: NSManagedObject {
     /// The services that reset the maintenance clock: oil changes, or any
     /// service at all for an EV (no oil to change).
     public var maintenanceResettingServices: [ServiceRecord] {
-        fuelType == .electric ? (services ?? []) : (services ?? []).filter { $0.type == .oilChange }
+        !fuelType.hasEngineOil ? (services ?? []) : (services ?? []).filter { $0.type == .oilChange }
     }
 
     /// Where the maintenance interval is measured from - shared by the
@@ -414,8 +420,8 @@ public class Vehicle: NSManagedObject {
     public var primaryMaintenanceSchedule: MaintenanceSchedule {
         MaintenanceSchedule(
             id: MaintenanceSchedule.primaryID,
-            name: fuelType == .electric ? String(localized: "Inspection", bundle: sharedLocalizationBundle) : String(localized: "Oil Change", bundle: sharedLocalizationBundle),
-            serviceType: fuelType == .electric ? .general : .oilChange,
+            name: !fuelType.hasEngineOil ? String(localized: "Inspection", bundle: sharedLocalizationBundle) : String(localized: "Oil Change", bundle: sharedLocalizationBundle),
+            serviceType: !fuelType.hasEngineOil ? .general : .oilChange,
             distanceInterval: maintenanceInterval > 0 ? maintenanceInterval : nil,
             monthInterval: maintenanceIntervalMonths > 0 ? Int(maintenanceIntervalMonths) : nil
         )
@@ -698,8 +704,8 @@ public class FillUp: NSManagedObject {
     /// existed count toward the right grade without rewriting stored data, and
     /// keeps following the vehicle if its default is changed later.
     public var effectiveGrade: FuelGrade? {
-        // Charging has no fuel grade.
-        guard unit != .kwh else { return nil }
+        // Charging and hydrogen have no fuel grade.
+        guard unit.energyKind == .liquidFuel else { return nil }
         return fuelGrade ?? vehicle?.defaultFuelGrade
     }
 

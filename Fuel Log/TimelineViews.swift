@@ -634,6 +634,9 @@ struct TimelineRow: View {
             case .kmPerLitre: unitString = "km/L"
             case .miPerKWh: unitString = "mi/kWh"
             case .kmPerKWh: unitString = "km/kWh"
+            case .miPerKg: unitString = "mi/kg"
+            case .kmPerKg: unitString = "km/kg"
+            case .kg100km: unitString = "kg/100km"
             }
             
             return String(format: "%.1f %@", val, unitString)
