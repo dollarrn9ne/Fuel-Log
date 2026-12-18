@@ -17,18 +17,58 @@ struct FuelBudgetCard: View {
     /// Icon column width; scales with text so the wide banknote glyph keeps clear of the title.
     @ScaledMetric(relativeTo: .caption) private var iconWidth: CGFloat = 20
 
+    /// Collapsed by default: one slim row of bars, so the card adds almost
+    /// nothing to the pill's resting height (on the Duo a taller card pushed
+    /// the pill up over the map's controls). Tapping shows the amounts.
+    @State private var isExpanded = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         let progresses = vehicle.budgetProgresses()
         if !progresses.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
-                ForEach(progresses, id: \.kind) { progress in
-                    row(progress)
+                Button {
+                    withAnimation(reduceMotion ? nil : .snappy) { isExpanded.toggle() }
+                } label: {
+                    collapsedBars(progresses)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Budgets"))
+                .accessibilityValue(Text(progresses.map { $0.statusText(currencyCode: vehicle.currencyRaw) }.joined(separator: ", ")))
+                .accessibilityHint(isExpanded ? Text("Hides the amounts") : Text("Shows the amounts"))
+                if isExpanded {
+                    ForEach(progresses, id: \.kind) { progress in
+                        row(progress)
+                    }
+                    .transition(.opacity)
                 }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
+    }
+
+    /// One bar per budget side by side, each led by its icon, plus a chevron.
+    private func collapsedBars(_ progresses: [BudgetProgress]) -> some View {
+        HStack(spacing: 12) {
+            ForEach(progresses, id: \.kind) { progress in
+                let tint = Self.tint(for: progress.level)
+                HStack(spacing: 8) {
+                    Image(systemName: Self.icon(for: progress.kind))
+                        .font(.caption)
+                        .foregroundStyle(tint)
+                        .frame(width: iconWidth)
+                    BudgetBar(fraction: progress.fraction, tint: tint)
+                }
+            }
+            Image(systemName: "chevron.down")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.secondary)
+                .rotationEffect(.degrees(isExpanded ? 180 : 0))
+        }
+        .frame(minHeight: 20)
+        .contentShape(Rectangle())
     }
 
     /// Compact row: title, spend and what's left on one line with a thin bar

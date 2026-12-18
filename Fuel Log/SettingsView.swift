@@ -35,6 +35,7 @@ struct SettingsView: View {
     @AppStorage(MapPinScope.storageKey) private var mapPinScopeRaw: String = MapPinScope.all.rawValue
     @AppStorage(MapPinStyle.storageKey) private var mapPinStyleRaw: String = MapPinStyle.circles.rawValue
     @AppStorage("mapGroupsNearbyStops") private var mapGroupsNearbyStops = true
+    @AppStorage("showsBudgetOnDashboard") private var showsBudgetOnDashboard = true
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
     @AppStorage(PriceEntry.centsKey) private var priceEntryInCents: Bool = false
@@ -605,6 +606,8 @@ struct SettingsView: View {
             }
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.displayName).tag(theme) } }
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.displayName).tag($0) } }
+            Toggle("Budget on Dashboard", isOn: $showsBudgetOnDashboard)
+            Text("Shows your budget bars on the main card when a budget is set. Tap the bars to see the amounts.").font(.caption).foregroundStyle(.secondary)
             Picker("Map Pins", selection: $mapPinStyleRaw) { ForEach(MapPinStyle.allCases) { Text($0.title).tag($0.rawValue) } }
             Picker("Map Shows", selection: $mapPinScopeRaw) { ForEach(MapPinScope.allCases) { Text($0.title).tag($0.rawValue) } }
             Text("Pressing and holding the map's recenter control also changes how many stops it shows.").font(.caption).foregroundStyle(.secondary)

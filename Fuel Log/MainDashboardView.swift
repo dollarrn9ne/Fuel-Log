@@ -1708,6 +1708,8 @@ struct DashboardSheetContent: View {
     @Binding var selectedLogTab: LogTabChoice
     /// See `ServiceLogging`.
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
+    /// Settings > Appearance > Budget on Dashboard.
+    @AppStorage("showsBudgetOnDashboard") private var showsBudgetOnDashboard = true
     @Binding var sheetDetent: PresentationDetent
     /// Regular iPhone only: reports the sheet height that ends just below the
     /// Fuel Logs / Service Logs control (small stop) and just below the newest
@@ -1969,7 +1971,7 @@ struct DashboardSheetContent: View {
                     // Paperwork about to run out, or already gone (Settings > Documents).
                     DocumentAlertCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
                     // Fuel budget belongs with the fuel figures, so it hides on the service tab.
-                    if selectedLogTab != .service, vehicle.hasBudget {
+                    if selectedLogTab != .service, vehicle.hasBudget, showsBudgetOnDashboard {
                         FuelBudgetCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
                     }
                     // Above View Trends & Charts (requested directly), so the
