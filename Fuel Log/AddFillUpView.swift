@@ -447,7 +447,7 @@ struct AddFillUpView: View {
                 }
             }
             
-            let detailsTitle: LocalizedStringKey = isChargeMode ? "Charge Details" : "Fuel Details"
+            let detailsTitle: LocalizedStringKey = isChargeMode ? "Charge Details" : (vehicle.fuelType == .hydrogen ? "Hydrogen Details" : "Fuel Details")
             Section(detailsTitle) {
                 let currentUnit = isChargeMode ? FuelUnit.kwh : (isCrossBorder ? foreignUnit : vehicle.fuelUnit)
                 let currentCurrency = isCrossBorder ? foreignCurrency : vehicle.currency
