@@ -67,6 +67,10 @@ Apple Watch
 • Rekodi kujaza mafuta, kuchaji au huduma kutoka kwenye saa, huku kituo kikichaguliwa kulingana na ulipo.
 • Complication kwa kila sura ya saa.
 
+Aina mpya za magari
+• Magari ya hidrojeni ya seli za mafuta, yanayorekodiwa kwa kilogramu, kwa mi/kg, km/kg au kg/100 km na makadirio ya CO₂ yanayohesabiwa hidrojeni inapozalishwa.
+• Virefusha masafa kama BMW i3 REx: kuchaji kunatangulia, petroli jenereta inapofanya kazi, na kuchaji na matumizi ya mafuta havichanganyiki kamwe.
+
 Bajeti, hati na CO₂
 • Bajeti ya kila mwezi kwa kila gari, tofauti kwa mafuta na kwa kuchaji, kwenye dashibodi, kwenye wijeti na kwenye saa, pamoja na arifa za hiari ifikapo 90% na unapovuka.
 • Hati za bima, usajili na ukaguzi pamoja na tarehe zake za kuisha muda na picha ya kila moja; Fuel Log hukukumbusha kabla ya hati kuisha muda.

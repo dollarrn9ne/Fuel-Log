@@ -69,6 +69,10 @@ Apple Watch
 • Enregistrez un plein, une recharge ou un entretien depuis la montre, avec la station choisie selon l’endroit où vous êtes.
 • Des complications pour tous les cadrans.
 
+Nouveaux types de véhicules
+• Les voitures à pile à combustible hydrogène, enregistrées en kilogrammes, avec mi/kg, km/kg ou kg/100 km et une estimation du CO₂ comptée là où l’hydrogène est produit.
+• Les prolongateurs d’autonomie comme la BMW i3 REx : la recharge d’abord, l’essence quand le générateur tourne, et la recharge et la consommation ne se mélangent jamais.
+
 Budgets, documents et CO₂
 • Un budget mensuel par véhicule, séparément pour le carburant et pour la recharge, sur le tableau de bord, dans un widget et sur la montre, avec des alertes facultatives à 90 % et en cas de dépassement.
 • Vos documents d’assurance, d’immatriculation et d’inspection avec leurs dates d’expiration et une photo de chacun ; Fuel Log vous prévient avant qu’un document n’expire.

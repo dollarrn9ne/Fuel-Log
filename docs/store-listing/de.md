@@ -67,6 +67,10 @@ Apple Watch
 • Erfassen Sie einen Tankstopp, einen Ladevorgang oder einen Service auf der Uhr, wobei die Tankstelle anhand Ihres Standorts ausgewählt wird.
 • Komplikationen für jedes Zifferblatt.
 
+Neue Fahrzeugtypen
+• Wasserstoff-Brennstoffzellenfahrzeuge, erfasst in Kilogramm, mit mi/kg, km/kg oder kg/100 km und einer CO₂-Schätzung, die dort zählt, wo der Wasserstoff erzeugt wird.
+• Reichweitenverlängerer wie der BMW i3 REx: Laden kommt zuerst, Benzin nur, wenn der Generator läuft, und Laden und Verbrauch werden nie vermischt.
+
 Budgets, Dokumente und CO₂
 • Ein Monatsbudget pro Fahrzeug, getrennt für Kraftstoff und fürs Laden, im Dashboard, in einem Widget und auf der Uhr, mit optionalen Hinweisen bei 90 % und bei Überschreitung.
 • Versicherungs-, Zulassungs- und Inspektionsdokumente mit Ablaufdatum und je einem Foto; Fuel Log erinnert Sie, bevor eines davon abläuft.

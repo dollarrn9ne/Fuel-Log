@@ -5770,19 +5770,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "С увеличенным запасом хода (EREV)"
+            "value" : "Электромобиль с генератором (EREV)"
           }
         },
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Kirefusha Masafa (EREV)"
+            "value" : "Kirefusha cha Masafa (EREV)"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Із подовжувачем запасу ходу (EREV)"
+            "value" : "Електромобіль із подовжувачем ходу (EREV)"
           }
         }
       }

@@ -67,6 +67,10 @@ Apple Watch
 • Registra un repostaje, una carga o un servicio desde el reloj, con la gasolinera elegida según dónde estés.
 • Complicaciones para cualquier esfera.
 
+Nuevos tipos de vehículo
+• Coches de hidrógeno de pila de combustible, registrados en kilogramos, con mi/kg, km/kg o kg/100 km y una estimación de CO₂ contada en el lugar donde se produce el hidrógeno.
+• Extensores de autonomía como el BMW i3 REx: primero va la carga, gasolina cuando funciona el generador, y la carga y el consumo nunca se mezclan.
+
 Presupuestos, documentos y CO₂
 • Un presupuesto mensual por vehículo, por separado para combustible y para carga, en el panel, en un widget y en el reloj, con avisos opcionales al llegar al 90 % y al superarlo.
 • Documentos del seguro, el registro del vehículo y la inspección con sus fechas de caducidad y una foto de cada uno; Fuel Log te avisa antes de que caduque alguno.

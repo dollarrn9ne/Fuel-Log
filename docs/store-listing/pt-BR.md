@@ -67,6 +67,10 @@ Apple Watch
 • Registre um abastecimento, uma recarga ou um serviço pelo relógio, com o posto escolhido de acordo com onde você está.
 • Complicações para todos os mostradores.
 
+Novos tipos de veículo
+• Carros a hidrogênio com célula de combustível, registrados em quilogramas, com mi/kg, km/kg ou kg/100 km e uma estimativa de CO₂ contada onde o hidrogênio é produzido.
+• Extensores de autonomia como o BMW i3 REx: as recargas vêm primeiro, a gasolina entra quando o gerador funciona, e recarga e consumo nunca se misturam.
+
 Orçamentos, documentos e CO₂
 • Um orçamento mensal por veículo, separado para combustível e para recarga, no painel, em um widget e no relógio, com alertas opcionais aos 90% e quando você ultrapassar o valor.
 • Documentos de seguro, licenciamento e inspeção com as datas de vencimento e uma foto de cada um; o Fuel Log avisa você antes que algum deles vença.

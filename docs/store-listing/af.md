@@ -67,6 +67,10 @@ Apple Watch
 • Teken ’n vulbeurt, ’n laaisessie of ’n diens vanaf die horlosie aan, met die stasie gekies volgens waar jy is.
 • Komplikasies vir elke horlosiewyserplaat.
 
+Nuwe voertuigtipes
+• Waterstofbrandstofselmotors, aangeteken in kilogram, met mi/kg, km/kg of kg/100 km en ’n CO₂-skatting wat getel word waar die waterstof gemaak word.
+• Reikwydteverlengers soos die BMW i3 REx: laai kom eerste, petrol wanneer die kragopwekker loop, en laai en brandstofverbruik word nooit gemeng nie.
+
 Begrotings, dokumente en CO₂
 • ’n Maandelikse begroting per voertuig, afsonderlik vir brandstof en vir laai, op die paneelbord, in ’n legstuk en op die horlosie, met opsionele kennisgewings by 90 % en wanneer jy oorgaan.
 • Versekering-, registrasie- en inspeksiedokumente met hul vervaldatums en ’n foto van elk; Fuel Log herinner jou voordat een verval.
