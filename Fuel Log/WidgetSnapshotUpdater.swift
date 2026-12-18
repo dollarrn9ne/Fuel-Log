@@ -126,7 +126,8 @@ enum WidgetSnapshotUpdater {
             monthlyChargingBudget: v.budgetKinds.contains(.charging) ? v.monthlyChargingBudget : nil,
             thisMonthFuelSpend: thisMonthFuelSpend,
             thisMonthChargingSpend: thisMonthChargingSpend,
-            canCharge: v.fuelType.canCharge
+            canCharge: v.fuelType.canCharge,
+            spendMonthStart: monthInterval.start
         )
     }
 }

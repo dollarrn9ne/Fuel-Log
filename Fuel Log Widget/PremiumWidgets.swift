@@ -23,7 +23,7 @@ struct LastPriceProvider: AppIntentTimelineProvider {
     }
     func timeline(for configuration: VehicleSelectionIntent, in context: Context) async -> Timeline<VehicleStatEntry> {
         let refresh = Calendar.current.date(byAdding: .hour, value: 3, to: Date()) ?? Date().addingTimeInterval(3 * 3600)
-        return Timeline(entries: [VehicleStatEntry(date: Date(), vehicle: selectedVehicle(from: configuration, fallback: WidgetSnapshotStore.load()))], policy: .after(refresh))
+        return Timeline(entries: [VehicleStatEntry(date: Date(), vehicle: selectedVehicle(from: configuration, fallback: WidgetSnapshotStore.load()))], policy: .after(WidgetRefresh.capped(refresh)))
     }
 }
 
@@ -112,10 +112,10 @@ struct LastPriceWidgetView: View {
                 Divider()
                 VStack(alignment: .leading, spacing: 6) {
                     Text("This Year").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                    ytdRow(label: "Fuel", value: vehicle.thisYearFuelSpend, raw: vehicle.currencyRaw, color: .blue)
-                    ytdRow(label: "Service", value: vehicle.thisYearServiceSpend, raw: vehicle.currencyRaw, color: .orange)
+                    ytdRow(label: "Fuel", value: vehicle.yearFuelSpend(), raw: vehicle.currencyRaw, color: .blue)
+                    ytdRow(label: "Service", value: vehicle.yearServiceSpend(), raw: vehicle.currencyRaw, color: .orange)
                     Divider()
-                    ytdRow(label: "Total", value: vehicle.thisYearFuelSpend + vehicle.thisYearServiceSpend, raw: vehicle.currencyRaw, color: .primary, bold: true)
+                    ytdRow(label: "Total", value: vehicle.yearFuelSpend() + vehicle.yearServiceSpend(), raw: vehicle.currencyRaw, color: .primary, bold: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }

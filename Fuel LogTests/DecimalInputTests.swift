@@ -34,4 +34,17 @@ struct DecimalInputTests {
         #expect(Double("2²".decimalNormalized) == nil)
         #expect(Double("½".decimalNormalized) == nil)
     }
+
+    @Test("Odometer readings treat a three-digit group as thousands")
+    func odometerGrouping() {
+        #expect(Double("42,300".odometerNormalized) == 42300)
+        #expect(Double("42.300".odometerNormalized) == 42300)
+        #expect(Double("1,234,567".odometerNormalized) == 1234567)
+        #expect(Double("42,300.5".odometerNormalized) == 42300.5)
+        #expect(Double("42 300".odometerNormalized) == 42300)
+        #expect(Double("42,3".odometerNormalized) == 42.3)
+        #expect(Double("42.3".odometerNormalized) == 42.3)
+        #expect(Double("42300".odometerNormalized) == 42300)
+        #expect(Double("٤٢٬٣٠٠".odometerNormalized) == 42300)
+    }
 }

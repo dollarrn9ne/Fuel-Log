@@ -21,7 +21,7 @@ struct SpendProvider: AppIntentTimelineProvider {
     func timeline(for configuration: VehicleSelectionIntent, in context: Context) async -> Timeline<SpendEntry> {
         let entry = makeEntry(for: configuration)
         let refresh = Calendar.current.date(byAdding: .hour, value: 3, to: Date()) ?? Date().addingTimeInterval(3 * 3600)
-        return Timeline(entries: [entry], policy: .after(refresh))
+        return Timeline(entries: [entry], policy: .after(WidgetRefresh.capped(refresh)))
     }
 
     private func makeEntry(for configuration: VehicleSelectionIntent) -> SpendEntry {
@@ -36,12 +36,12 @@ struct SpendWidgetView: View {
 
     private var spendText: String? {
         guard let v = entry.vehicle else { return nil }
-        return WidgetFormatting.currency(v.thisMonthSpend, raw: v.currencyRaw)
+        return WidgetFormatting.currency(v.monthSpend(now: entry.date), raw: v.currencyRaw)
     }
 
     /// The vehicle's budgets (fuel, charging, or both for a plug-in),
     /// measured against the calendar at render time.
-    private var budgets: [BudgetProgress] { entry.vehicle?.budgetProgresses() ?? [] }
+    private var budgets: [BudgetProgress] { entry.vehicle?.budgetProgresses(now: entry.date) ?? [] }
 
     /// "Fuel" / "Charging", only needed when both budgets are shown.
     private static func kindLabel(_ kind: BudgetKind) -> Text {

@@ -18,8 +18,10 @@ struct SnapshotEntry: TimelineEntry {
     var relevance: TimelineEntryRelevance? = nil
 }
 
-/// One entry from the latest snapshot. The app reloads the timelines after
-/// every change; the hourly refresh only catches a new month starting.
+/// One entry from the latest snapshot, read as of the entry's date (see
+/// `WatchComplicationSnapshot.current(at:)`). The app reloads the timelines
+/// after every change; the hourly refresh catches a new month starting or a
+/// dated service coming due while the app isn't running.
 struct SnapshotProvider: TimelineProvider {
     /// Which complication this provider feeds. Only the Service one reports
     /// Smart Stack relevance, so a due service doesn't float all three up.
@@ -30,11 +32,11 @@ struct SnapshotProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (SnapshotEntry) -> Void) {
-        completion(SnapshotEntry(date: .now, snapshot: context.isPreview ? (WatchComplicationSnapshot.load() ?? .sample) : WatchComplicationSnapshot.load()))
+        completion(SnapshotEntry(date: .now, snapshot: context.isPreview ? (WatchComplicationSnapshot.load() ?? .sample) : WatchComplicationSnapshot.load()?.current()))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SnapshotEntry>) -> Void) {
-        let snapshot = WatchComplicationSnapshot.load()
+        let snapshot = WatchComplicationSnapshot.load()?.current()
         var entry = SnapshotEntry(date: .now, snapshot: snapshot)
         if reportsServiceRelevance, let snapshot {
             if snapshot.serviceIsDue {
@@ -43,13 +45,13 @@ struct SnapshotProvider: TimelineProvider {
                 entry.relevance = TimelineEntryRelevance(score: 40, duration: 24 * 3600)
             }
         }
-        completion(Timeline(entries: [entry], policy: .after(.now.addingTimeInterval(3600))))
+        completion(Timeline(entries: [entry], policy: .after(WidgetRefresh.capped(.now.addingTimeInterval(3600)))))
     }
 
     /// Contextual clues for the watch Smart Stack: a due service is relevant
     /// now, a dated one on its day.
     func relevance() async -> WidgetRelevance<Void> {
-        guard reportsServiceRelevance, let snapshot = WatchComplicationSnapshot.load() else { return WidgetRelevance([]) }
+        guard reportsServiceRelevance, let snapshot = WatchComplicationSnapshot.load()?.current() else { return WidgetRelevance([]) }
         let now = Date()
         if snapshot.serviceIsDue {
             return WidgetRelevance([WidgetRelevanceAttribute(context: .date(range: now...now.addingTimeInterval(7 * 24 * 3600), kind: .scheduled))])

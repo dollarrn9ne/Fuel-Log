@@ -60,6 +60,11 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
     /// True for EVs and plug-in hybrids, the vehicles the Charging widget
     /// serves. Optional for the same decode reason; nil falls back to isElectric.
     public var canCharge: Bool?
+    /// Start of the month the spend figures above cover. The snapshot is only
+    /// rewritten when the app runs, so after the 1st a widget would otherwise
+    /// show last month's spend as this month's. Optional for the same decode
+    /// reason; nil (older snapshots) trusts the figures as before.
+    public var spendMonthStart: Date?
 
     public init(
         id: UUID,
@@ -88,7 +93,8 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
         monthlyChargingBudget: Double? = nil,
         thisMonthFuelSpend: Double? = nil,
         thisMonthChargingSpend: Double? = nil,
-        canCharge: Bool? = nil
+        canCharge: Bool? = nil,
+        spendMonthStart: Date? = nil
     ) {
         self.id = id
         self.name = name
@@ -117,19 +123,51 @@ public struct FuelLogWidgetVehicle: Codable, Hashable, Identifiable, Sendable {
         self.thisMonthFuelSpend = thisMonthFuelSpend
         self.thisMonthChargingSpend = thisMonthChargingSpend
         self.canCharge = canCharge
+        self.spendMonthStart = spendMonthStart
     }
+
+    /// True while `now` is still in the month the spend figures were written
+    /// for (always true for snapshots without a month stamp).
+    public func spendIsCurrentMonth(now: Date = .now, calendar: Calendar = .current) -> Bool {
+        guard let spendMonthStart else { return true }
+        return calendar.isDate(spendMonthStart, equalTo: now, toGranularity: .month) || spendMonthStart > now
+    }
+
+    /// True while `now` is still in the year the year-to-date figures cover.
+    public func spendIsCurrentYear(now: Date = .now, calendar: Calendar = .current) -> Bool {
+        guard let spendMonthStart else { return true }
+        return calendar.isDate(spendMonthStart, equalTo: now, toGranularity: .year) || spendMonthStart > now
+    }
+
+    /// This month's total spend as of `now`: 0 once a new month has started,
+    /// since nothing logged since then is in this snapshot.
+    public func monthSpend(now: Date = .now) -> Double { spendIsCurrentMonth(now: now) ? thisMonthSpend : 0 }
+    public func yearFuelSpend(now: Date = .now) -> Double { spendIsCurrentYear(now: now) ? thisYearFuelSpend : 0 }
+    public func yearServiceSpend(now: Date = .now) -> Double { spendIsCurrentYear(now: now) ? thisYearServiceSpend : 0 }
 
     /// The budgets this snapshot can show, fuel first, measured against the
     /// calendar at render time (the snapshot can be hours old).
     public func budgetProgresses(now: Date = .now) -> [BudgetProgress] {
         let elapsed = BudgetProgress.monthElapsed(now: now)
+        let current = spendIsCurrentMonth(now: now)
         var result: [BudgetProgress] = []
         if !isElectric, let target = monthlyBudget, target > 0 {
-            result.append(BudgetProgress(kind: .fuel, budget: target, spent: thisMonthFuelSpend ?? thisMonthSpend, monthElapsed: elapsed))
+            result.append(BudgetProgress(kind: .fuel, budget: target, spent: current ? (thisMonthFuelSpend ?? thisMonthSpend) : 0, monthElapsed: elapsed))
         }
         if let target = monthlyChargingBudget, target > 0 {
-            result.append(BudgetProgress(kind: .charging, budget: target, spent: thisMonthChargingSpend ?? 0, monthElapsed: elapsed))
+            result.append(BudgetProgress(kind: .charging, budget: target, spent: current ? (thisMonthChargingSpend ?? 0) : 0, monthElapsed: elapsed))
         }
         return result
+    }
+}
+
+// MARK: - Refresh timing
+
+public enum WidgetRefresh {
+    /// `date`, or the start of the next month if that comes first, so a widget
+    /// showing month or year totals redraws right as they roll over.
+    public static func capped(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> Date {
+        guard let month = calendar.dateInterval(of: .month, for: now) else { return date }
+        return min(date, month.end)
     }
 }

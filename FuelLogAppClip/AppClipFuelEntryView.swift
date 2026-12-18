@@ -394,7 +394,7 @@ struct AppClipFuelEntryView: View {
 
         guard vol > 0 else { return nil }
 
-        let odo = Double(odometerStr.decimalNormalized)
+        let odo = Double(odometerStr.odometerNormalized)
         let finalNotes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
         let station = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
         return (vol, ppu, odo, finalNotes, station)

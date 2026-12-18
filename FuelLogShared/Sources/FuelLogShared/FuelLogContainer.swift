@@ -43,6 +43,22 @@ public enum FuelLogContainer {
             //    restored from the cloud. Otherwise keep the local store intact.
             guard mode == .cloud else { return .failure(error) }
 
+            // Only the shared store (cars other people share with this user)
+            // failed: it is a local copy of their iCloud data, so rebuild just
+            // that file and leave the user's own store alone. This needs
+            // neither the once-per-install flag nor an iCloud check, since
+            // nothing of the user's own is at stake.
+            if let loadError = error as? FuelLogPersistence.StoreLoadError, loadError.onlySharedStoreFailed {
+                print("🔄 Only the shared store failed; rebuilding it and keeping the private store.")
+                removeStoreFiles(at: FuelLogPersistence.sharedStoreURL)
+                do {
+                    return .success(try FuelLogPersistence(mode: mode))
+                } catch {
+                    print("❌ Shared store still failing. Error details: \(error)")
+                    return .failure(error)
+                }
+            }
+
             guard !hasAttemptedWipe() else {
                 print("⚠️ Self-heal skipped: a wipe was already attempted on this install.")
                 return .failure(error)

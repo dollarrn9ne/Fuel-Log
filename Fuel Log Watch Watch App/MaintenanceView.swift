@@ -168,7 +168,7 @@ private struct LogServiceView: View {
     }
 
     private var odometer: Double? {
-        Double(odometerText.decimalNormalized.filter { !$0.isWhitespace })
+        Double(odometerText.odometerNormalized)
     }
 
     /// The service that resets this schedule: the main one is an oil change,

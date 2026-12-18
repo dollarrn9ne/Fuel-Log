@@ -65,9 +65,27 @@ struct ChargingProvider: AppIntentTimelineProvider {
         return WidgetRelevance([WidgetRelevanceAttribute(configuration: configuration, context: .date(from: session.startDate, to: max(end, Date().addingTimeInterval(15 * 60))))])
     }
 
+    /// The car an unconfigured Charging widget shows: the one charging (or
+    /// waiting to be logged) first, then the dashboard's car if it can charge,
+    /// then the first car that can. Following the dashboard alone showed
+    /// "choose a plug-in vehicle" while another car was charging.
+    static func defaultVehicle(in snapshot: FuelLogWidgetSnapshot?) -> FuelLogWidgetVehicle? {
+        guard let snapshot else { return nil }
+        let vehicles = snapshot.vehicles
+        func canCharge(_ v: FuelLogWidgetVehicle) -> Bool { v.canCharge ?? v.isElectric }
+        for sessionVehicleID in [ChargingSessionStore.loadActive()?.vehicleID, ChargingSessionStore.loadPending()?.vehicleID].compactMap({ $0 }) {
+            if let match = vehicles.first(where: { $0.id == sessionVehicleID }) { return match }
+        }
+        let dashboard = snapshot.lastSelectedVehicleID.flatMap { id in vehicles.first { $0.id == id } }
+        if let dashboard, canCharge(dashboard) { return dashboard }
+        return vehicles.first(where: canCharge) ?? dashboard ?? vehicles.first
+    }
+
     private func makeEntry(for configuration: VehicleSelectionIntent) -> ChargingEntry {
         let snapshot = WidgetSnapshotStore.load()
-        let vehicle = selectedVehicle(from: configuration, fallback: snapshot)
+        let vehicle = configuration.vehicle == nil
+            ? Self.defaultVehicle(in: snapshot)
+            : selectedVehicle(from: configuration, fallback: snapshot)
         let active = ChargingSessionStore.loadActive().flatMap { $0.vehicleID == vehicle?.id ? $0 : nil }
         let pending = ChargingSessionStore.loadPending().flatMap { $0.vehicleID == vehicle?.id ? $0 : nil }
         return ChargingEntry(date: Date(), vehicle: vehicle, active: active, pending: pending, hasAnyVehicle: (snapshot?.vehicles.isEmpty == false))

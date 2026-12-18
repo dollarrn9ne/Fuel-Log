@@ -71,7 +71,7 @@ struct QuickLogView: View {
         (vehicle.fillUps ?? []).compactMap(\.odometer).max()
     }
     private var enteredOdometer: Double? {
-        Double(odometerText.decimalNormalized.filter { !$0.isWhitespace })
+        Double(odometerText.odometerNormalized)
     }
 
     var body: some View {

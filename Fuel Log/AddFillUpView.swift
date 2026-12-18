@@ -833,7 +833,7 @@ struct AddFillUpView: View {
             finalPPU = nativePPU
         }
         
-        let odo = Double(odometerStr.decimalNormalized), finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let odo = Double(odometerStr.odometerNormalized), finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalNotes = isCrossBorder ? (notes + appendedNotes) : notes
         let finalReceiptData = scannedImage?.jpegData(compressionQuality: 0.7)
         

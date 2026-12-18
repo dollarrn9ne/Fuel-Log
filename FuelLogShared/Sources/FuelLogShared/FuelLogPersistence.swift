@@ -43,6 +43,20 @@ public final class FuelLogPersistence {
         return url
     }
 
+    /// A store failed to load. Says which, so the self-heal can tell the
+    /// shared store (a local copy of other people's shared data, safe to
+    /// re-download) from the user's own private store.
+    public struct StoreLoadError: LocalizedError {
+        public let failedStoreURLs: [URL]
+        public let underlying: Error
+        public var errorDescription: String? { underlying.localizedDescription }
+
+        /// True when only the shared store failed and the private one loaded.
+        public var onlySharedStoreFailed: Bool {
+            !failedStoreURLs.isEmpty && failedStoreURLs.allSatisfy { $0.standardizedFileURL == FuelLogPersistence.sharedStoreURL.standardizedFileURL }
+        }
+    }
+
     public let container: NSPersistentCloudKitContainer
     public let mode: Mode
     public private(set) var privateStore: NSPersistentStore?
@@ -90,10 +104,14 @@ public final class FuelLogPersistence {
         container.persistentStoreDescriptions = descriptions
 
         var loadError: Error?
+        var failedURLs: [URL] = []
         container.loadPersistentStores { description, error in
-            if let error { loadError = error }
+            if let error {
+                loadError = error
+                if let url = description.url { failedURLs.append(url) }
+            }
         }
-        if let loadError { throw loadError }
+        if let loadError { throw StoreLoadError(failedStoreURLs: failedURLs, underlying: loadError) }
 
         for store in container.persistentStoreCoordinator.persistentStores {
             if store.url == Self.sharedStoreURL { sharedStore = store } else { privateStore = store }

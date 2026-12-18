@@ -34,4 +34,20 @@ public extension String {
         }
         return String(scalars)
     }
+
+    /// Odometer text made readable by `Double(_:)`: `decimalNormalized`, minus
+    /// spaces, and a separator followed by exactly three digits read as a
+    /// thousands separator ("42,300" or "42.300" is 42300). Odometers never
+    /// show three decimal places, and reading it as a decimal saved 42.3 for a
+    /// 42,300 reading. "42,3" and "42.3" still mean 42.3.
+    var odometerNormalized: String {
+        let text = decimalNormalized.filter { !$0.isWhitespace }
+        guard text.range(of: #"^[0-9]{1,3}(\.[0-9]{3})+(\.[0-9]{1,2})?$"#, options: .regularExpression) != nil else {
+            return text
+        }
+        var parts = text.split(separator: ".").map(String.init)
+        var decimals: String?
+        if let last = parts.last, last.count < 3 { decimals = parts.removeLast() }
+        return parts.joined() + (decimals.map { "." + $0 } ?? "")
+    }
 }

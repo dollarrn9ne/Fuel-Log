@@ -24,6 +24,10 @@ final class SharedActivityNotifier {
 
     private static let tokenKey = "sharedActivityHistoryToken"
     private nonisolated static let importAuthorPrefix = "NSCloudKitMirroringDelegate"
+    /// How old a synced log may be and still count as new activity.
+    private nonisolated static let recentWindow: TimeInterval = 2 * 24 * 60 * 60
+    /// How far back a log's own date may be (a receipt logged a few days late still counts).
+    private nonisolated static let recentLogDateWindow: TimeInterval = 7 * 24 * 60 * 60
 
     private var observer: NSObjectProtocol?
     private var pending: Task<Void, Never>?
@@ -90,12 +94,22 @@ final class SharedActivityNotifier {
             guard let object = try? viewContext.existingObject(with: id) else { continue }
             let vehicle: Vehicle?
             let isFillUp: Bool
-            if let fillUp = object as? FillUp { vehicle = fillUp.vehicle; isFillUp = true }
-            else if let service = object as? ServiceRecord { vehicle = service.vehicle; isFillUp = false }
+            let logDate: Date
+            if let fillUp = object as? FillUp { vehicle = fillUp.vehicle; isFillUp = true; logDate = fillUp.date }
+            else if let service = object as? ServiceRecord { vehicle = service.vehicle; isFillUp = false; logDate = service.date }
             else { continue }
             guard let vehicle, let share = sharing.share(for: vehicle) else { continue }
-            guard let creator = container.record(for: id)?.creatorUserRecordID,
+            guard let record = container.record(for: id),
+                  let creator = record.creatorUserRecordID,
                   creator.recordName != CKCurrentUserDefaultName else { continue }
+            // Only logs added recently, for a recent date. Accepting a share, a
+            // new device or a reinstall imports the vehicle's whole history in
+            // one go, and that is not "someone just logged a fill-up". The log's
+            // own date matters too: sharing a car recreates its records in the
+            // share's zone, so their creation dates are all new.
+            let now = Date.now
+            guard (record.creationDate ?? logDate) > now.addingTimeInterval(-Self.recentWindow),
+                  logDate > now.addingTimeInterval(-Self.recentLogDateWindow) else { continue }
             var batch = batches[vehicle.objectID] ?? Batch(vehicle: vehicle)
             if isFillUp { batch.fillUps += 1 } else { batch.services += 1 }
             if batch.author == nil { batch.author = sharing.participantName(withUserRecordID: creator, in: share) }

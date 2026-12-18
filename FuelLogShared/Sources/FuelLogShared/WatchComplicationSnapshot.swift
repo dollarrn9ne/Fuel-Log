@@ -47,6 +47,20 @@ public struct WatchComplicationSnapshot: Codable, Equatable, Sendable {
         if let data = try? JSONEncoder().encode(snapshot) { defaults?.set(data, forKey: key) }
     }
 
+    /// The snapshot as it reads at `date`. It is only rewritten when the watch
+    /// app runs, so a spend total written in an earlier month is last month's
+    /// and reads 0, and a dated service whose day has come reads as due.
+    public func current(at date: Date = .now, calendar: Calendar = .current) -> WatchComplicationSnapshot {
+        var copy = self
+        if updated < date, !calendar.isDate(updated, equalTo: date, toGranularity: .month) {
+            copy.monthSpend = 0
+        }
+        if let due = serviceDueDate, due <= date {
+            copy.serviceIsDue = true
+        }
+        return copy
+    }
+
     /// The short label a circular complication fits: "OIL", "TIRE".
     public var serviceShortName: String? {
         guard let first = serviceName?.split(separator: " ").first else { return nil }

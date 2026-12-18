@@ -381,7 +381,7 @@ struct AddTripView: View {
     }
     
     private func saveTrip() {
-        let startOdo = Double(startOdoStr.decimalNormalized), endOdo = Double(endOdoStr.decimalNormalized)
+        let startOdo = Double(startOdoStr.odometerNormalized), endOdo = Double(endOdoStr.odometerNormalized)
         if let t = editingTrip { t.name = name; t.startDate = startDate; t.endDate = endDate; t.startOdometer = startOdo; t.endOdometer = endOdo; t.vehicle = selectedVehicle; t.category = selectedCategory } else {
             let newTrip = Trip(name: name, startDate: startDate, endDate: endDate, startOdometer: startOdo, endOdometer: endOdo, category: selectedCategory, vehicle: selectedVehicle)
             modelContext.insert(newTrip)

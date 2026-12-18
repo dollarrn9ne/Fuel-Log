@@ -61,9 +61,11 @@ final class WatchLocationProvider {
         }
         self.task = task
         // Stop waiting after the timeout; whatever reading arrived is kept.
-        Task { [weak self] in
+        // Cancels this request only: cancelling `self.task` hit whatever
+        // request was current by then, cutting a newer one short.
+        Task {
             try? await Task.sleep(for: Self.timeout)
-            self?.task?.cancel()
+            task.cancel()
         }
     }
 
