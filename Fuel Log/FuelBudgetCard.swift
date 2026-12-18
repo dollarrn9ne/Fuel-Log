@@ -26,27 +26,41 @@ struct FuelBudgetCard: View {
     var body: some View {
         let progresses = vehicle.budgetProgresses()
         if !progresses.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                Button {
-                    withAnimation(reduceMotion ? nil : .snappy) { isExpanded.toggle() }
-                } label: {
-                    collapsedBars(progresses)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Budgets"))
-                .accessibilityValue(Text(progresses.map { $0.statusText(currencyCode: vehicle.currencyRaw) }.joined(separator: ", ")))
-                .accessibilityHint(isExpanded ? Text("Hides the amounts") : Text("Shows the amounts"))
-                if isExpanded {
-                    ForEach(progresses, id: \.kind) { progress in
-                        row(progress)
+            // The whole card is the toggle. Collapsed it shows only the bars;
+            // expanded the detail rows replace them (each has its own bar), so
+            // no bar is drawn twice. The chevron trails the last bar either way.
+            Button {
+                withAnimation(reduceMotion ? nil : .snappy) { isExpanded.toggle() }
+            } label: {
+                VStack(alignment: .leading, spacing: 12) {
+                    if isExpanded {
+                        ForEach(Array(progresses.enumerated()), id: \.element.kind) { index, progress in
+                            row(progress, showsChevron: index == progresses.count - 1)
+                        }
+                    } else {
+                        collapsedBars(progresses)
                     }
-                    .transition(.opacity)
                 }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Budgets"))
+            .accessibilityValue(Text(progresses.map { $0.statusText(currencyCode: vehicle.currencyRaw) }.joined(separator: ", ")))
+            .accessibilityHint(isExpanded ? Text("Hides the amounts") : Text("Shows the amounts"))
+            .accessibilityAddTraits(.isButton)
         }
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.down")
+            .font(.caption.weight(.bold))
+            .foregroundStyle(.secondary)
+            .rotationEffect(.degrees(isExpanded ? 180 : 0))
+            .accessibilityHidden(true)
     }
 
     /// One bar per budget side by side, each led by its icon, plus a chevron.
@@ -62,10 +76,7 @@ struct FuelBudgetCard: View {
                     BudgetBar(fraction: progress.fraction, tint: tint)
                 }
             }
-            Image(systemName: "chevron.down")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(.secondary)
-                .rotationEffect(.degrees(isExpanded ? 180 : 0))
+            chevron
         }
         .frame(minHeight: 20)
         .contentShape(Rectangle())
@@ -74,7 +85,7 @@ struct FuelBudgetCard: View {
     /// Compact row: title, spend and what's left on one line with a thin bar
     /// under it. When the line doesn't fit (long translations, large text) the
     /// spend drops to a second line instead of wrapping each piece.
-    private func row(_ progress: BudgetProgress) -> some View {
+    private func row(_ progress: BudgetProgress, showsChevron: Bool = false) -> some View {
         let code = vehicle.currencyRaw
         let tint = Self.tint(for: progress.level)
         let icon = Image(systemName: Self.icon(for: progress.kind))
@@ -123,9 +134,11 @@ struct FuelBudgetCard: View {
                     }
                 }
             }
-            BudgetBar(fraction: progress.fraction, tint: tint)
+            HStack(spacing: 12) {
+                BudgetBar(fraction: progress.fraction, tint: tint)
+                if showsChevron { chevron }
+            }
         }
-        .accessibilityElement(children: .combine)
     }
 
     static func tint(for level: BudgetProgress.Level) -> Color {

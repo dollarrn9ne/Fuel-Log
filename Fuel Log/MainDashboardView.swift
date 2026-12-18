@@ -1971,9 +1971,8 @@ struct DashboardSheetContent: View {
                     // Paperwork about to run out, or already gone (Settings > Documents).
                     DocumentAlertCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
                     // Fuel budget belongs with the fuel figures, so it hides on the service tab.
-                    if selectedLogTab != .service, vehicle.hasBudget, showsBudgetOnDashboard {
-                        FuelBudgetCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
-                    }
+                    // On the Duo's outer display it goes below the log tabs instead (see below).
+                    if !iconRowIsRelocated { budgetCard }
                     // Above View Trends & Charts (requested directly), so the
                     // pill's small stop - measured at this control's bottom edge -
                     // ends here and Trends waits below the fold. With service
@@ -1995,6 +1994,11 @@ struct DashboardSheetContent: View {
                             .padding(.horizontal, 24)
                             .padding(.bottom, 16)
                     }
+                    // Duo outer display: the pill's small stop is measured at the
+                    // log tabs, so a budget card above them raised the resting pill
+                    // over the map's controls, and expanding it re-measured the stop
+                    // (pill jump + map re-fit). Below the tabs it changes neither.
+                    if iconRowIsRelocated { budgetCard }
 
                     if !(vehicle.fillUps?.isEmpty ?? true) || !(vehicle.services?.isEmpty ?? true) {
                         Button {
@@ -2233,6 +2237,12 @@ struct DashboardSheetContent: View {
     /// a vertical column fits in the header's own corner regardless of how
     /// tall the sheet is.
     private var iconRowIsRelocated: Bool { clusterWidth > 0 }
+
+    @ViewBuilder private var budgetCard: some View {
+        if selectedLogTab != .service, vehicle.hasBudget, showsBudgetOnDashboard {
+            FuelBudgetCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
+        }
+    }
 
     // MARK: Melting header
 
