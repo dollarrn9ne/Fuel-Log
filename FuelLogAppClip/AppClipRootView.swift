@@ -155,7 +155,7 @@ struct AppClipPrefill {
             return (trimmed?.isEmpty == false) ? trimmed : nil
         }
         func number(_ name: String) -> Double? {
-            value(name).flatMap { Double($0.replacingOccurrences(of: ",", with: ".")) }
+            value(name).flatMap { Double($0.decimalNormalized) }
         }
 
         vehicleToken = value("vehicle")

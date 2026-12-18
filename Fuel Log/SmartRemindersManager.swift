@@ -10,6 +10,19 @@ final class SmartRemindersManager: Sendable {
         }
     }
     
+    /// Clears every pending reminder of a vehicle that is being deleted: its
+    /// service, AdBlue and document reminders can't be refreshed once the
+    /// vehicle is gone, so they would otherwise still fire.
+    func removeReminders(forVehicleID id: UUID) {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ["maint_\(id.uuidString)", "adblue_\(id.uuidString)"])
+        let documentPrefix = "doc_\(id.uuidString)_"
+        center.getPendingNotificationRequests { requests in
+            let stale = requests.map(\.identifier).filter { $0.hasPrefix(documentPrefix) }
+            if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
+        }
+    }
+
     func updateReminders(for vehicle: Vehicle) {
         let center = UNUserNotificationCenter.current()
         let identifier = "maint_\(vehicle.id.uuidString)"

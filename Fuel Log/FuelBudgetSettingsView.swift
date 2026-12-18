@@ -194,7 +194,7 @@ private struct BudgetField: View {
     private func commit() {
         guard let context = vehicle.managedObjectContext else { return }
         // Blank or zero clears the budget.
-        let parsed: Double? = Double(text.replacingOccurrences(of: ",", with: ".").filter { !$0.isWhitespace })
+        let parsed: Double? = Double(text.decimalNormalized.filter { !$0.isWhitespace })
             .flatMap { $0 > 0 ? $0 : nil }
         guard parsed != vehicle.monthlyBudget(for: kind) else { return }
         vehicle.setMonthlyBudget(parsed, for: kind)

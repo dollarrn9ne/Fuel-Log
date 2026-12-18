@@ -65,6 +65,10 @@ struct MaintenanceSchedulesView: View {
             try context.save()
         } catch {
             context.rollback()
+            return
+        }
+        if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
+            SmartRemindersManager.shared.updateReminders(for: vehicle)
         }
     }
 }

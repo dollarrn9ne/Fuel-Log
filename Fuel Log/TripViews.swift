@@ -381,7 +381,7 @@ struct AddTripView: View {
     }
     
     private func saveTrip() {
-        let startOdo = Double(startOdoStr.replacingOccurrences(of: ",", with: ".")), endOdo = Double(endOdoStr.replacingOccurrences(of: ",", with: "."))
+        let startOdo = Double(startOdoStr.decimalNormalized), endOdo = Double(endOdoStr.decimalNormalized)
         if let t = editingTrip { t.name = name; t.startDate = startDate; t.endDate = endDate; t.startOdometer = startOdo; t.endOdometer = endOdo; t.vehicle = selectedVehicle; t.category = selectedCategory } else {
             let newTrip = Trip(name: name, startDate: startDate, endDate: endDate, startOdometer: startOdo, endOdometer: endOdo, category: selectedCategory, vehicle: selectedVehicle)
             modelContext.insert(newTrip)
@@ -409,7 +409,7 @@ struct TripCostCalculatorView: View {
     @State private var priceStr = ""
     
     var estimatedCost: Double {
-        let dist = Double(distanceStr.replacingOccurrences(of: ",", with: ".")) ?? 0, eff = Double(efficiencyStr.replacingOccurrences(of: ",", with: ".")) ?? 0, price = Double(priceStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let dist = Double(distanceStr.decimalNormalized) ?? 0, eff = Double(efficiencyStr.decimalNormalized) ?? 0, price = Double(priceStr.decimalNormalized) ?? 0
         guard eff > 0 else { return 0 }
         return (dist / eff) * price
     }

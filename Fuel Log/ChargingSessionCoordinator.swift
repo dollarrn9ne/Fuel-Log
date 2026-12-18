@@ -116,6 +116,11 @@ final class ChargingSessionCoordinator {
     static func installWidgetBridge() {
         ChargingIntentBridge.stop = { shared.finish(keepActivityVisible: true, donate: false) != nil }
         ChargingIntentBridge.start = { vehicleID in
+            // A widget tap must not end a session that is already running
+            // (another car's, or this one's when a lagging widget still shows
+            // Start): start() would finish it and queue a charge nobody meant
+            // to stop. Stopping stays an explicit action.
+            guard shared.activeSession == nil else { return }
             let context = try FuelLogContainer.viewContext()
             guard let vehicle = try context.fetch(Vehicle.self, predicate: NSPredicate(format: "id == %@", vehicleID as CVarArg)).first,
                   vehicle.fuelType.canCharge else { return }
@@ -225,9 +230,9 @@ struct StartChargingView: View {
 
     private var plan: RatePlan? { RatePlan.bestMatch(in: RatePlanStore.load(), on: .now, vehicleID: vehicle.id) }
     private var usesPlan: Bool { chargerType == .home && plan != nil && usePlanRate }
-    private var powerKW: Double? { Double(powerText.replacingOccurrences(of: ",", with: ".")).flatMap { $0 > 0 ? $0 : nil } }
-    private var startSoC: Double? { Double(startSoCText.replacingOccurrences(of: ",", with: ".")).flatMap { (0...100).contains($0) ? $0 : nil } }
-    private var price: Double? { Double(priceText.replacingOccurrences(of: ",", with: ".")) }
+    private var powerKW: Double? { Double(powerText.decimalNormalized).flatMap { $0 > 0 ? $0 : nil } }
+    private var startSoC: Double? { Double(startSoCText.decimalNormalized).flatMap { (0...100).contains($0) ? $0 : nil } }
+    private var price: Double? { Double(priceText.decimalNormalized) }
     private var capacity: Double? { vehicle.batteryCapacity ?? (vehicle.fuelType == .electric ? vehicle.tankCapacity : nil) }
 
     /// Preview of when the battery would be full, from the fields as typed.

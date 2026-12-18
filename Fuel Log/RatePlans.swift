@@ -512,7 +512,7 @@ private struct RatePlanEditor: View {
     }
 
     private func number(_ text: String) -> Double {
-        max(0, Double(text.replacingOccurrences(of: ",", with: ".")) ?? 0)
+        max(0, Double(text.decimalNormalized) ?? 0)
     }
 
     private func date(forMinute minute: Int) -> Date {

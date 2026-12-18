@@ -146,7 +146,7 @@ struct AppClipFuelEntryView: View {
 
     private var sessionFeeValue: Double {
         guard sessionFeeApplies else { return 0 }
-        return max(0, Double(sessionFeeStr.replacingOccurrences(of: ",", with: ".")) ?? 0)
+        return max(0, Double(sessionFeeStr.decimalNormalized) ?? 0)
     }
 
     private var durationMinutesValue: Int? {
@@ -156,7 +156,7 @@ struct AppClipFuelEntryView: View {
 
     /// Battery percentages, clamped to a real 0-100 range.
     private func parsedSoC(_ text: String) -> Double? {
-        guard let value = Double(text.replacingOccurrences(of: ",", with: ".")) else { return nil }
+        guard let value = Double(text.decimalNormalized) else { return nil }
         return min(max(value, 0), 100)
     }
 
@@ -165,7 +165,7 @@ struct AppClipFuelEntryView: View {
     /// for the user's own vehicles: a shared vehicle has no history here.
     private var smallFullTankWarning: String? {
         guard case .local(let vehicle) = mode, !isElectric, isFullTank,
-              let vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")),
+              let vol = Double(volumeStr.decimalNormalized),
               vehicle.isSuspiciouslySmallFullTank(volume: vol),
               let usual = vehicle.usualFullTankVolume() else { return nil }
         return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), vol, vehicle.fuelUnit.rawValue.lowercased(), usual)
@@ -319,7 +319,7 @@ struct AppClipFuelEntryView: View {
                                 .keyboardType(.decimalPad)
                         }
                     }
-                    if let vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")),
+                    if let vol = Double(volumeStr.decimalNormalized),
                        let minutes = durationMinutesValue,
                        let kw = FillUp.averageChargingKW(kWh: vol, minutes: minutes) {
                         LabeledContent("Average Speed", value: String(format: "%.1f kW", kw))
@@ -364,9 +364,9 @@ struct AppClipFuelEntryView: View {
     }
 
     private func recalculate() {
-        let vol = Double(volumeStr.replacingOccurrences(of: ",", with: "."))
-        let ppu = Double(pricePerUnitStr.replacingOccurrences(of: ",", with: "."))
-        let total = Double(totalCostStr.replacingOccurrences(of: ",", with: "."))
+        let vol = Double(volumeStr.decimalNormalized)
+        let ppu = Double(pricePerUnitStr.decimalNormalized)
+        let total = Double(totalCostStr.decimalNormalized)
 
         guard let v = vol, let p = ppu, let t = total else { return }
 
@@ -381,9 +381,9 @@ struct AppClipFuelEntryView: View {
     /// The user-entered values, normalized (deriving volume or price from the
     /// total when one is omitted). Returns nil when there isn't enough to log.
     private func normalizedValues() -> (volume: Double, pricePerUnit: Double, odometer: Double?, notes: String, station: String)? {
-        var vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")) ?? 0
-        var ppu = Double(pricePerUnitStr.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let tc = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        var vol = Double(volumeStr.decimalNormalized) ?? 0
+        var ppu = Double(pricePerUnitStr.decimalNormalized) ?? 0
+        let tc = Double(totalCostStr.decimalNormalized) ?? 0
 
         // Total is all-in; the price per unit excludes any session fee.
         let net = max(0, tc - sessionFeeValue)
@@ -394,7 +394,7 @@ struct AppClipFuelEntryView: View {
 
         guard vol > 0 else { return nil }
 
-        let odo = Double(odometerStr.replacingOccurrences(of: ",", with: "."))
+        let odo = Double(odometerStr.decimalNormalized)
         let finalNotes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
         let station = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
         return (vol, ppu, odo, finalNotes, station)

@@ -57,7 +57,7 @@ struct AddFillUpView: View {
     /// The price field as a per-unit price in currency units (dollars), or nil
     /// if it isn't a number.
     private var typedPricePerUnit: Double? {
-        Double(pricePerUnitStr.replacingOccurrences(of: ",", with: ".")).map { $0 / priceScale }
+        Double(pricePerUnitStr.decimalNormalized).map { $0 / priceScale }
     }
     /// A per-unit price in currency units, formatted for the price field.
     private func priceFieldText(_ perUnit: Double) -> String { formatNumber(perUnit * priceScale) }
@@ -139,7 +139,7 @@ struct AddFillUpView: View {
     }
 
     private var typedVolume: Double? {
-        guard let value = Double(volumeStr.replacingOccurrences(of: ",", with: ".")), value > 0 else { return nil }
+        guard let value = Double(volumeStr.decimalNormalized), value > 0 else { return nil }
         return value
     }
 
@@ -257,7 +257,7 @@ struct AddFillUpView: View {
 
     private var sessionFeeValue: Double {
         guard sessionFeeApplies else { return 0 }
-        return max(0, Double(sessionFeeStr.replacingOccurrences(of: ",", with: ".")) ?? 0)
+        return max(0, Double(sessionFeeStr.decimalNormalized) ?? 0)
     }
 
     private var durationMinutesValue: Int? {
@@ -269,7 +269,7 @@ struct AddFillUpView: View {
 
     /// Battery percentages, clamped to a real 0-100 range.
     private func parsedSoC(_ text: String) -> Double? {
-        guard let value = Double(text.replacingOccurrences(of: ",", with: ".")) else { return nil }
+        guard let value = Double(text.decimalNormalized) else { return nil }
         return min(max(value, 0), 100)
     }
     private var startSoCValue: Double? { parsedSoC(startSoCStr) }
@@ -297,9 +297,9 @@ struct AddFillUpView: View {
     /// from the foreign unit for a cross-border fill, and derived from total /
     /// price when volume itself wasn't typed (matching `saveFillUp`).
     private var enteredVolumeInVehicleUnit: Double? {
-        let typed = Double(volumeStr.replacingOccurrences(of: ",", with: "."))
+        let typed = Double(volumeStr.decimalNormalized)
         let derived: Double? = {
-            guard let total = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")),
+            guard let total = Double(totalCostStr.decimalNormalized),
                   let price = typedPricePerUnit, price > 0 else { return nil }
             return max(0, total - sessionFeeValue) / price
         }()
@@ -688,9 +688,9 @@ struct AddFillUpView: View {
     }
 
     private func recalculateFields() {
-        let volStr = volumeStr.replacingOccurrences(of: ",", with: ".")
-        let pStr = pricePerUnitStr.replacingOccurrences(of: ",", with: ".")
-        let tStr = totalCostStr.replacingOccurrences(of: ",", with: ".")
+        let volStr = volumeStr.decimalNormalized
+        let pStr = pricePerUnitStr.decimalNormalized
+        let tStr = totalCostStr.decimalNormalized
         
         let vol = Double(volStr)
         let price = Double(pStr).map { $0 / priceScale }
@@ -754,9 +754,9 @@ struct AddFillUpView: View {
             }
             return
         }
-        let vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let vol = Double(volumeStr.decimalNormalized) ?? 0
         let price = typedPricePerUnit ?? 0
-        let total = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let total = Double(totalCostStr.decimalNormalized) ?? 0
 
         guard vol > 0 || price > 0 || total > 0 else { return }
 
@@ -771,9 +771,9 @@ struct AddFillUpView: View {
     }
 
     private func endLiveActivity() {
-        let vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let vol = Double(volumeStr.decimalNormalized) ?? 0
         let price = typedPricePerUnit ?? 0
-        let total = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let total = Double(totalCostStr.decimalNormalized) ?? 0
         FuelFillUpActivityManager.end(liveActivity, volume: vol, pricePerUnit: price, totalCost: total)
         liveActivity = nil
     }
@@ -787,10 +787,10 @@ struct AddFillUpView: View {
     }
     
     private func saveFillUp() {
-        var vol = Double(volumeStr.replacingOccurrences(of: ",", with: ".")) ?? 0
+        var vol = Double(volumeStr.decimalNormalized) ?? 0
         var ppu = typedPricePerUnit ?? 0
-        var tc = Double(totalCostStr.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let exRate = Double(exchangeRateStr.replacingOccurrences(of: ",", with: ".")) ?? 1.0
+        var tc = Double(totalCostStr.decimalNormalized) ?? 0
+        let exRate = Double(exchangeRateStr.decimalNormalized) ?? 1.0
         
         // Derive the missing value if the user didn't enter all three.
         // The Total Cost field is the all-in amount paid, so any session fee
@@ -833,7 +833,7 @@ struct AddFillUpView: View {
             finalPPU = nativePPU
         }
         
-        let odo = Double(odometerStr.replacingOccurrences(of: ",", with: ".")), finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let odo = Double(odometerStr.decimalNormalized), finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalNotes = isCrossBorder ? (notes + appendedNotes) : notes
         let finalReceiptData = scannedImage?.jpegData(compressionQuality: 0.7)
         

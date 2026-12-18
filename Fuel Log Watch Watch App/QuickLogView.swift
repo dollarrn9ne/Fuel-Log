@@ -71,7 +71,7 @@ struct QuickLogView: View {
         (vehicle.fillUps ?? []).compactMap(\.odometer).max()
     }
     private var enteredOdometer: Double? {
-        Double(odometerText.replacingOccurrences(of: ",", with: ".").filter { !$0.isWhitespace })
+        Double(odometerText.decimalNormalized.filter { !$0.isWhitespace })
     }
 
     var body: some View {
@@ -82,7 +82,9 @@ struct QuickLogView: View {
                     unitLabel: unit == .kwh ? "/kWh" : "",
                     value: $pricePerUnit,
                     step: 0.01,
-                    range: 0...50,
+                    // Wide enough for yen and rupee prices (hydrogen in Japan
+                    // is around ¥2,000/kg); the crown clamps to this range.
+                    range: 0...5_000,
                     fractionDigits: 2,
                     focusesOnAppear: true
                 )

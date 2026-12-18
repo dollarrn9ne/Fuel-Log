@@ -120,8 +120,10 @@ enum WidgetSnapshotUpdater {
             thisYearFuelSpend: thisYearFuelSpend,
             thisYearServiceSpend: thisYearServiceSpend,
             recentEfficiencyPoints: recentEfficiencyPoints,
-            monthlyBudget: v.monthlyBudget,
-            monthlyChargingBudget: v.monthlyChargingBudget,
+            // Only the budgets the app shows for this fuel type: a stored
+            // charging budget outlives a switch from plug-in to petrol.
+            monthlyBudget: v.budgetKinds.contains(.fuel) ? v.monthlyBudget : nil,
+            monthlyChargingBudget: v.budgetKinds.contains(.charging) ? v.monthlyChargingBudget : nil,
             thisMonthFuelSpend: thisMonthFuelSpend,
             thisMonthChargingSpend: thisMonthChargingSpend,
             canCharge: v.fuelType.canCharge

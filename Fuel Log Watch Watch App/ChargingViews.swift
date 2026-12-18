@@ -71,7 +71,7 @@ struct StartChargingView: View {
                 if hasBattery {
                     CrownNumberField(title: "Battery Now", unitLabel: "%", value: $batteryLevel, step: 1, range: 0...99, fractionDigits: 0, focusesOnAppear: true)
                 }
-                CrownNumberField(title: "Price", unitLabel: "/kWh", value: $pricePerKWh, step: 0.01, range: 0...5, fractionDigits: 2)
+                CrownNumberField(title: "Price", unitLabel: "/kWh", value: $pricePerKWh, step: 0.01, range: 0...500, fractionDigits: 2)
 
                 if !hasBattery {
                     Text("Add the battery size on iPhone to see the charge level and when it'll be full.")

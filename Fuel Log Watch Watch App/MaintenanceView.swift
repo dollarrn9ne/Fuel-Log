@@ -168,7 +168,7 @@ private struct LogServiceView: View {
     }
 
     private var odometer: Double? {
-        Double(odometerText.replacingOccurrences(of: ",", with: ".").filter { !$0.isWhitespace })
+        Double(odometerText.decimalNormalized.filter { !$0.isWhitespace })
     }
 
     /// The service that resets this schedule: the main one is an oil change,
@@ -187,7 +187,7 @@ private struct LogServiceView: View {
                 }
                 .padding(.horizontal, 4)
 
-                CrownNumberField(title: "Cost", unitLabel: vehicle.currencyRaw, value: $cost, step: 1, range: 0...5_000, fractionDigits: 0, focusesOnAppear: true)
+                CrownNumberField(title: "Cost", unitLabel: vehicle.currencyRaw, value: $cost, step: 1, range: 0...1_000_000, fractionDigits: 0, focusesOnAppear: true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Odometer")

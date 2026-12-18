@@ -153,6 +153,7 @@ struct BackupTrip: Codable {
 enum BackupError: LocalizedError {
     case unsupportedFormat
     case invalidData
+    case sharedVehicles
 
     var errorDescription: String? {
         switch self {
@@ -160,6 +161,8 @@ enum BackupError: LocalizedError {
             return String(localized: "This backup file is not supported by this version of Fuel Log.")
         case .invalidData:
             return String(localized: "The backup file could not be read. It may be corrupted.")
+        case .sharedVehicles:
+            return String(localized: "Restoring a backup replaces every vehicle, including the ones shared with your family, which would remove them for everyone. Stop sharing them first, then restore.")
         }
     }
 }
@@ -276,6 +279,13 @@ enum FullBackup {
     @discardableResult
     static func restore(from data: Data, context: NSManagedObjectContext) throws -> Int {
         let envelope = try decodeEnvelope(from: data)
+        // The rebuild below deletes in every store and re-inserts privately, so
+        // a shared vehicle would vanish from its share for the whole family
+        // (or, for a participant, the owner's car would be deleted). Refuse
+        // while anything is shared, using fresh share state rather than the
+        // debounced cache.
+        FamilySharing.shared.refresh()
+        guard FamilySharing.shared.shareByVehicleID.isEmpty else { throw BackupError.sharedVehicles }
         let safetyCopy = try? exportData(context: context)
         // Never overwrite an existing snapshot. If one is already on disk then an
         // earlier restore failed and this call is most likely the recovery

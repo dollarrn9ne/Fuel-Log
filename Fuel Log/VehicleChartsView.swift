@@ -89,12 +89,14 @@ struct VehicleChartsView: View {
         // any measured distance, which is why a plain (maxOdo-minOdo)/totalVolume
         // under-reports economy.
         let sorted = filteredFills.sorted { $0.date < $1.date }
-        let electricEfficiency = vehicle.efficiencyUnit == .miPerKWh || vehicle.efficiencyUnit == .kmPerKWh
+        // Same rule as the model: only fills of the kind the unit measures
+        // (a hydrogen unit must not pick up old litre or gallon fills).
+        let measuredKind = vehicle.efficiencyUnit.energyKind
         var dist: Double = 0, vol: Double = 0
         var lastFullOdo: Double? = nil
         var volumeSinceLastFull: Double = 0
         for fill in sorted {
-            if (fill.unit == .kwh) != electricEfficiency { continue }
+            if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if fill.isFullTank {

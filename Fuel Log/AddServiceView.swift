@@ -55,7 +55,7 @@ struct AddServiceView: View {
     }
 
     private var volumeValue: Double? {
-        guard let value = Double(volumeStr.replacingOccurrences(of: ",", with: ".")), value > 0 else { return nil }
+        guard let value = Double(volumeStr.decimalNormalized), value > 0 else { return nil }
         return value
     }
 
@@ -228,7 +228,7 @@ struct AddServiceView: View {
     }
 
     private func saveService() {
-        let odo = Double(odometerStr.replacingOccurrences(of: ",", with: ".")) ?? 0, cost = Double(costStr.replacingOccurrences(of: ",", with: ".")) ?? 0, finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let odo = Double(odometerStr.decimalNormalized) ?? 0, cost = Double(costStr.decimalNormalized) ?? 0, finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalReceiptData = scannedImage?.jpegData(compressionQuality: 0.7)
         
         if let s = editingService {

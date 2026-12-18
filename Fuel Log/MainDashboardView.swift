@@ -3020,8 +3020,10 @@ struct DashboardSheetContent: View {
     }
 
     private func deleteVehicle() {
+        let vehicleID = vehicle.id
         modelContext.delete(vehicle)
         try? modelContext.save()
+        SmartRemindersManager.shared.removeReminders(forVehicleID: vehicleID)
     }
 
     private func deleteEvent(_ event: VehicleEvent) {

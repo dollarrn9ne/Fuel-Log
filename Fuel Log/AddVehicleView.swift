@@ -243,7 +243,13 @@ struct AddVehicleView: View {
             }
         }
         .onChange(of: fuelType) { _, newType in
-            if let fixed = newType.fixedFuelUnit {
+            if let saved = editingVehicle, newType == saved.fuelType {
+                // Loading the saved type (onAppear fires this) or switching
+                // back to it: keep the units the vehicle was saved with, so
+                // opening Edit on a hydrogen or EV car never resets them.
+                fuelUnit = saved.fuelUnit
+                efficiencyUnit = saved.efficiencyUnit
+            } else if let fixed = newType.fixedFuelUnit {
                 // EV in kWh, hydrogen in kg.
                 fuelUnit = fixed
                 efficiencyUnit = EfficiencyUnit.defaultUnit(for: fixed.energyKind, odometerUnit: odometerUnit)
@@ -293,11 +299,11 @@ struct AddVehicleView: View {
     private func saveVehicle() {
         let finalName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !finalName.isEmpty else { return }
-        let parsedCapacity = Double(tankCapacityStr.replacingOccurrences(of: ",", with: "."))
-        let parsedBatteryCapacity = Double(batteryCapacityStr.replacingOccurrences(of: ",", with: "."))
+        let parsedCapacity = Double(tankCapacityStr.decimalNormalized)
+        let parsedBatteryCapacity = Double(batteryCapacityStr.decimalNormalized)
         // Only a diesel with the switch on keeps AdBlue settings.
         let finalUsesAdBlue = fuelType == .diesel && usesAdBlue
-        let parsedAdBlueCapacity: Double? = finalUsesAdBlue ? Double(adBlueCapacityStr.replacingOccurrences(of: ",", with: ".")) : nil
+        let parsedAdBlueCapacity: Double? = finalUsesAdBlue ? Double(adBlueCapacityStr.decimalNormalized) : nil
         let trimmedVIN = vin.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         let finalVIN: String? = trimmedVIN.isEmpty ? nil : trimmedVIN
         // Only meaningful alongside the "Other" grade.
