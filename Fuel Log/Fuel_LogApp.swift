@@ -718,11 +718,17 @@ struct Fuel_LogApp: App {
                         // other devices (iCloud key-value store).
                         await RatePlanStore.keepInSyncWithICloud()
                     }
+                    .task {
+                        // Personal preferences follow the person between devices
+                        // through the same iCloud key-value store.
+                        await SettingsSync.keepInSyncWithICloud(context: persistence.viewContext)
+                    }
                     .onChange(of: scenePhase) { _, phase in
                         if phase == .active {
                             SharedLoggingImporter.shared.noteUserAttention()
                             Task { await SharedLoggingImporter.shared.importNow() }
                             RatePlanStore.pullFromCloud()
+                            NSUbiquitousKeyValueStore.default.synchronize()
                         }
                     }
             case .failure(let error):

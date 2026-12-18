@@ -33,6 +33,9 @@ struct BackupEnvelope: Codable {
     /// Home charging rate plans. Optional so older backups still decode, and a
     /// restore from one leaves the plans on the device alone.
     var ratePlans: [RatePlan]?
+    /// Synced preferences (see SettingsSync). Optional so older backups still
+    /// decode, and a restore from one leaves this device's settings alone.
+    var settings: [String: SyncedSettingValue]?
 }
 
 struct BackupVehicle: Codable {
@@ -231,7 +234,8 @@ enum FullBackup {
             },
             gasLocations: gasLocations.map { BackupGasLocation(id: $0.id, name: $0.name, latitude: $0.latitude, longitude: $0.longitude) },
             tripCategories: categories.map { BackupTripCategory(id: $0.id, name: $0.name) },
-            ratePlans: RatePlanStore.load()
+            ratePlans: RatePlanStore.load(),
+            settings: SettingsSync.backupSnapshot()
         )
         return try encoder.encode(envelope)
     }
@@ -295,6 +299,7 @@ enum FullBackup {
         }
 
         if let url = safetyCopyURL { try? FileManager.default.removeItem(at: url) }
+        if let settings = envelope.settings { SettingsSync.restore(settings) }
         return envelope.vehicles.count
     }
 
