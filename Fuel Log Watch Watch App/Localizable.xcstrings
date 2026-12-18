@@ -866,7 +866,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Бюджет зарядки: %@"
+            "value" : "Бюджет на заряджання: %@"
           }
         }
       }

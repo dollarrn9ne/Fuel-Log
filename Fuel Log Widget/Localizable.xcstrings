@@ -1056,7 +1056,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Füge ein Plug-in-Fahrzeug hinzu, um das Laden zu sehen."
+            "value" : "Fügen Sie ein Plug-in-Fahrzeug hinzu, um das Laden zu sehen."
           }
         },
         "es" : {
@@ -1442,7 +1442,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Ladung zu erfassen"
+            "value" : "Ladevorgang bereit zum Erfassen"
           }
         },
         "es" : {
@@ -1770,7 +1770,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Wähle ein Plug-in-Fahrzeug, um dieses Widget zu nutzen."
+            "value" : "Wählen Sie ein Plug-in-Fahrzeug, um dieses Widget zu nutzen."
           }
         },
         "es" : {
@@ -3502,7 +3502,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "تسجيل خدمة"
+            "value" : "تسجيل صيانة"
           }
         },
         "de" : {
@@ -3532,7 +3532,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Записать сервис"
+            "value" : "Записать обслуживание"
           }
         },
         "sw" : {
@@ -3544,7 +3544,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Додати сервіс"
+            "value" : "Додати обслуговування"
           }
         }
       }
@@ -4490,7 +4490,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Não carregando"
+            "value" : "Sem recarga"
           }
         },
         "ru" : {
@@ -5508,7 +5508,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Starte oder beende einen Ladevorgang zuhause und verfolge die Live-Schätzung."
+            "value" : "Starten oder beenden Sie einen Ladevorgang zuhause und verfolgen Sie die Live-Schätzung."
           }
         },
         "es" : {

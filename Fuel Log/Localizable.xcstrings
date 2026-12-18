@@ -1842,68 +1842,358 @@
       "localizations" : {
         "af" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%1$@ vir %2$@ verval op %3$@, oor %4$lld dae."
+            "state" : "needs_review",
+            "value" : "%1$@ vir %2$@ verval op %3$@, oor %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg dag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg dae"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የ%2$@ %1$@ በ%3$@ ያበቃል፣ በ%4$lld ቀናት ውስጥ።"
+            "value" : "የ%2$@ %1$@ በ%3$@ ያበቃል፣ %#@days@ ውስጥ።"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "በ%arg ቀን"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "በ%arg ቀናት"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ar" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "انتهاء صلاحية %1$@ لـ %2$@ في %3$@ (الأيام المتبقية: %4$lld)."
+            "state" : "needs_review",
+            "value" : "انتهاء صلاحية %1$@ لـ %2$@ في %3$@، أي بعد %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg أيام"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يومًا"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يوم واحد"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يومين"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%1$@ für %2$@ läuft am %3$@ ab, in %4$lld Tagen."
+            "value" : "%1$@ für %2$@ läuft am %3$@ ab, in %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg Tag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg Tagen"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ for %2$@ expires on %3$@, in %4$lld days."
+            "state" : "machine_translated",
+            "value" : "%1$@ for %2$@ expires on %3$@, in %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%1$@ de %2$@ caduca el %3$@, dentro de %4$lld días."
+            "value" : "%1$@ de %2$@ caduca el %3$@, dentro de %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg día"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg días"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%1$@ pour %2$@ expire le %3$@, dans %4$lld jours."
+            "value" : "%1$@ pour %2$@ expire le %3$@, dans %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg jour"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg jours"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%1$@ (%2$@) vence em %3$@, daqui a %4$lld dias."
+            "value" : "%1$@ (%2$@) vence em %3$@, daqui a %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg dia"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg dias"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%1$@ для %2$@: срок истекает %3$@, через %4$lld дней."
+            "value" : "%1$@ для %2$@: срок истекает %3$@, через %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg дня"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg дней"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg день"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg дня"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "sw" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%1$@ ya %2$@ inaisha muda tarehe %3$@, baada ya siku %4$lld."
+            "state" : "needs_review",
+            "value" : "%1$@ ya %2$@ inaisha muda tarehe %3$@, %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "baada ya siku %arg"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "baada ya siku %arg"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%1$@ для %2$@ закінчується %3$@, через %4$lld днів."
+            "value" : "%1$@ для %2$@ закінчується %3$@, через %#@days@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg дні"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg днів"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg день"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg дня"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -18141,7 +18431,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заряд / пальне"
+            "value" : "Заряджання / пальне"
           }
         }
       }
@@ -19874,7 +20164,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Escolha quantas paradas o mapa mostra e um estilo de pino: círculos, marcadores ou os alfinetes clássicos, com vermelho para combustível, verde para recarga e laranja para serviço."
+            "value" : "Escolha quantas paradas o mapa mostra e um estilo de pino: círculos, marcadores ou os pinos clássicos, com vermelho para combustível, verde para recarga e laranja para serviço."
           }
         },
         "ru" : {
@@ -24315,7 +24605,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Dokumentskandering vereis 'n fisiese toestel met 'n kamera. Dit is nie in die Simulator beskikbaar nie."
+            "value" : "Dokumentskandering vereis ’n fisiese toestel met ’n kamera. Dit is nie in die Simulator beskikbaar nie."
           }
         },
         "am" : {
@@ -25499,7 +25789,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "z. B. 5,6"
+            "value" : "z. B. 5,6"
           }
         },
         "es" : {
@@ -25947,7 +26237,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "z. B. 33"
+            "value" : "z. B. 33"
           }
         },
         "es" : {
@@ -30589,7 +30879,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Verval op %@"
+            "value" : "Het verval op %@"
           }
         },
         "am" : {
@@ -34097,7 +34387,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Getankte Menge, in der Kraftstoffeinheit des Fahrzeugs (Gallonen oder Liter, bei einem Wasserstoffauto Kilogramm), z. B. 11,2."
+            "value" : "Getankte Menge, in der Kraftstoffeinheit des Fahrzeugs (Gallonen oder Liter, bei einem Wasserstoffauto Kilogramm), z. B. 11,2."
           }
         },
         "es" : {
@@ -34485,7 +34775,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "تُحتسب عمليات تعبئة الوقود ضمن ميزانية الوقود، وعمليات الشحن ضمن ميزانية الشحن. لا تشمل الميزانية الخدمات. يمكنك ترك الحقل فارغًا لعدم تحديد ميزانية."
+            "value" : "تُحتسب عمليات تعبئة الوقود ضمن ميزانية الوقود، وعمليات الشحن ضمن ميزانية الشحن. لا تشمل الميزانية الصيانة. يمكنك ترك الحقل فارغًا لعدم تحديد ميزانية."
           }
         },
         "de" : {
@@ -35277,7 +35567,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log te avisa cuando toca el próximo servicio, según lo que ocurra primero: la distancia (p. ej., 5,000 mi) o el tiempo (p. ej., 6 meses). En los diésel que llevan control de AdBlue / DEF, Fuel Log también te avisa cuando debería estar por acabarse. Los documentos (Ajustes > Documentos) te avisan antes de que caduquen y el mismo día. Todas las predicciones se ejecutan de forma privada, en el dispositivo."
+            "value" : "Fuel Log te avisa cuando toca el próximo servicio, según lo que ocurra primero: la distancia (p. ej., 5000 mi) o el tiempo (p. ej., 6 meses). En los diésel que llevan control de AdBlue / DEF, Fuel Log también te avisa cuando debería estar por acabarse. Los documentos (Ajustes > Documentos) te avisan antes de que caduquen y el mismo día. Todas las predicciones se ejecutan de forma privada, en el dispositivo."
           }
         },
         "fr" : {
@@ -38753,7 +39043,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Het 'n foto"
+            "value" : "Het ’n foto"
           }
         },
         "am" : {
@@ -40363,13 +40653,77 @@
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Hidrojeni & Virefusha vya Masafa"
+            "value" : "Hidrojeni na Virefusha vya Masafa"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Водень і подовжувачі ходу"
+          }
+        }
+      }
+    },
+    "Hydrogen Details" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Waterstofbesonderhede"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የሃይድሮጅን ዝርዝሮች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تفاصيل الهيدروجين"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wasserstoffdetails"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Detalles del hidrógeno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Détails de l’hydrogène"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Detalhes do hidrogênio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сведения о водороде"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maelezo ya Hidrojeni"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Подробиці водню"
           }
         }
       }
@@ -73118,7 +73472,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Це перевищує місячний бюджет на заряджання в %2$@ на %1$@."
+            "value" : "Це на %1$@ більше за місячний бюджет на заряджання (%2$@)."
           }
         }
       }
@@ -73328,7 +73682,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Отже, залишається %1$@ із місячного бюджету на заряджання в %2$@."
+            "value" : "Отже, залишається %1$@ місячного бюджету на заряджання (%2$@)."
           }
         }
       }
@@ -73868,7 +74222,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Die paneelbord merk 'n dokument sodra dit binne sy herinneringsvenster val, en Onderhoudsherinneringe stel jou in kennis wanneer die venster oopgaan en weer op die dag waarop dit verval."
+            "value" : "Die paneelbord merk ’n dokument sodra dit binne sy herinneringsvenster val, en Onderhoudsherinneringe stel jou in kennis wanneer die venster oopgaan en weer op die dag waarop dit verval."
           }
         },
         "am" : {
@@ -78388,6 +78742,72 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Total Energy" : {
+      "comment" : "Label for the total energy consumed by the vehicle.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Totale energie"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ጠቅላላ ኃይል"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إجمالي الطاقة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gesamtenergie"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Energía total"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Énergie totale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Energia total"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всего энергии"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jumla ya Nishati"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Загальна енергія"
           }
         }
       }
