@@ -23,6 +23,12 @@ struct FuelBudgetSettingsView: View {
     /// reserved column on the right (see SettingsView.hasReservedTrailingColumn),
     /// so Done joins them there instead of the nav bar.
     @State private var hasReservedTrailingColumn = false
+    /// Bottom of the outer display's status cluster (174 pt idle, taller
+    /// under Now Playing). The system pins Back 5 pt below it (38 pt tall,
+    /// measured on the 27.3 Duo simulator), and the checkmark sits 14 pt
+    /// under Back.
+    @State private var clusterBottom: CGFloat = 174
+    private var columnDoneTop: CGFloat { clusterBottom + 5 + 38 + 14 }
 
     var body: some View {
         Form {
@@ -50,16 +56,40 @@ struct FuelBudgetSettingsView: View {
             }
         }
         .onGeometryChange(for: Bool.self, of: { $0.safeAreaInsets.trailing > 70 }, action: { hasReservedTrailingColumn = $0 })
-        .overlay(alignment: .bottomTrailing) {
+        .overlay(alignment: .topTrailing) {
             if hasReservedTrailingColumn && focusedField != nil {
                 columnDoneButton
             }
         }
+        .background {
+            if hasReservedTrailingColumn && focusedField != nil { clusterObserver }
+        }
     }
 
-    /// Same glass circle as the column's close button, stacked just above it
-    /// (SettingsView.outerDisplayCloseButton: 44 pt, 18 pt from the bottom,
-    /// 26 pt from the trailing edge).
+    /// Same polling read as MainDashboardView.trailingClusterObserver: reserved
+    /// regions publish no change, so re-read once a second while the
+    /// checkmark is showing, ignoring the safe area so the region intersects.
+    @ViewBuilder
+    private var clusterObserver: some View {
+        if #available(iOS 27.1, *) {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                GeometryReader { p in
+                    let bottom = p.reservedRegions(kind: .occlusion).filter(\.isActive).map(\.frame.maxY).max() ?? 0
+                    Color.clear.onChange(of: context.date, initial: true) { _, _ in
+                        guard bottom > 0, bottom != clusterBottom else { return }
+                        withAnimation(.easeInOut(duration: 0.3)) { clusterBottom = bottom }
+                    }
+                }
+            }
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+        }
+    }
+
+    /// Same glass circle as the column's close button, but placed just under
+    /// the column's back button at the top (requested directly - above the X
+    /// read as part of closing). `columnDoneTop` is measured from the screen
+    /// top on the 27.3 Duo simulator.
     private var columnDoneButton: some View {
         Button { focusedField = nil } label: {
             Image(systemName: "checkmark").font(.title3.weight(.semibold)).foregroundStyle(.primary)
@@ -68,9 +98,12 @@ struct FuelBudgetSettingsView: View {
         }
         .buttonStyle(.pressFeedback)
         .accessibilityLabel(Text("Done"))
-        .padding(.bottom, 18 + 44 + 14)
+        // Shown only while a field is focused, it picked up the Selected
+        // trait (VoiceOver read "Selected, Done"); it's a plain action.
+        .accessibilityRemoveTraits(.isSelected)
+        .padding(.top, columnDoneTop)
         .padding(.trailing, 26)
-        .ignoresSafeArea(.container, edges: [.trailing, .bottom])
+        .ignoresSafeArea(.container, edges: [.top, .trailing])
     }
 }
 
