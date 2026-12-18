@@ -1,6 +1,6 @@
 ## Name
 
-Fuel Log
+Fuel Log: Mileage Tracker
 
 ## Subtitle
 

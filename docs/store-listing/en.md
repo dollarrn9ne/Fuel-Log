@@ -9,7 +9,7 @@ AdBlue, App Clip) stay as written.
 
 ## Name (30)
 
-Fuel Log
+Fuel Log: Mileage Tracker
 
 ## Subtitle (30)
 
