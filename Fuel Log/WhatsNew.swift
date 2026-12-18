@@ -17,6 +17,8 @@ struct ReleaseNoteItem: Identifiable {
     let color: Color
     let title: String
     let detail: String
+    /// A live mini-demo for the What's New card; the icon is used when nil.
+    var demo: WhatsNewDemo? = nil
     var id: String { title }
 }
 
@@ -46,17 +48,17 @@ enum ReleaseNotes {
     /// Newest first.
     static let all: [ReleaseNote] = [
         ReleaseNote(version: "2027.1.1", year: 2027, month: 1, day: 1, items: [
-            ReleaseNoteItem(icon: "person.2.fill", color: .blue, title: String(localized: "Family Sharing"), detail: String(localized: "Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live, and nothing leaves iCloud. Start from Settings › Shared Vehicles, and get a notification when they log something.")),
-            ReleaseNoteItem(icon: "applewatch", color: .teal, title: String(localized: "Apple Watch"), detail: String(localized: "Your fuel economy, this month's spend, the next service and a running charge, on your wrist. Log a fill-up, a charge or a service from the watch, with the station picked from where you are, and add complications to any watch face.")),
-            ReleaseNoteItem(icon: "chart.pie.fill", color: .green, title: String(localized: "Fuel & Charging Budgets"), detail: String(localized: "Set a monthly budget per vehicle, separately for fuel and for charging. Slim bars on the dashboard open to the amounts with a tap, and the widget and watch show it too. Optional alerts at 90 % and when you go over.")),
-            ReleaseNoteItem(icon: "h.circle.fill", color: .indigo, title: String(localized: "Hydrogen & Range Extenders"), detail: String(localized: "Add a hydrogen fuel-cell car, logged in kilograms with mi/kg, km/kg or kg/100 km, or a range extender like the BMW i3 REx that charges first and takes petrol when its generator runs. Charging and fuel economy never mix.")),
-            ReleaseNoteItem(icon: "doc.text.fill", color: .orange, title: String(localized: "Document Reminders"), detail: String(localized: "Keep insurance, registration and inspection documents with their expiry dates and a photo of each. Fuel Log reminds you before one lapses.")),
-            ReleaseNoteItem(icon: "icloud.fill", color: .cyan, title: String(localized: "Settings Follow You"), detail: String(localized: "Your theme, map style, alerts and other preferences carry over to your other devices through iCloud, and come back with a local backup.")),
-            ReleaseNoteItem(icon: "hand.tap.fill", color: .indigo, title: String(localized: "Interactive Widgets"), detail: String(localized: "Start or stop a charge and log a service straight from the widgets, without opening the app.")),
-            ReleaseNoteItem(icon: "leaf.fill", color: .mint, title: String(localized: "CO₂ Estimate"), detail: String(localized: "Trends & Charts estimates the CO₂ behind your fuel and charging, month by month, with a grid intensity you can set for your region.")),
+            ReleaseNoteItem(icon: "person.2.fill", color: .blue, title: String(localized: "Family Sharing"), detail: String(localized: "Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live, and nothing leaves iCloud. Start from Settings › Shared Vehicles, and get a notification when they log something."), demo: .familySharing),
+            ReleaseNoteItem(icon: "applewatch", color: .teal, title: String(localized: "Apple Watch"), detail: String(localized: "Your fuel economy, this month's spend, the next service and a running charge, on your wrist. Log a fill-up, a charge or a service from the watch, with the station picked from where you are, and add complications to any watch face."), demo: .watch),
+            ReleaseNoteItem(icon: "chart.pie.fill", color: .green, title: String(localized: "Fuel & Charging Budgets"), detail: String(localized: "Set a monthly budget per vehicle, separately for fuel and for charging. Slim bars on the dashboard open to the amounts with a tap, and the widget and watch show it too. Optional alerts at 90 % and when you go over."), demo: .budgets),
+            ReleaseNoteItem(icon: "h.circle.fill", color: .indigo, title: String(localized: "Hydrogen & Range Extenders"), detail: String(localized: "Add a hydrogen fuel-cell car, logged in kilograms with mi/kg, km/kg or kg/100 km, or a range extender like the BMW i3 REx that charges first and takes petrol when its generator runs. Charging and fuel economy never mix."), demo: .hydrogen),
+            ReleaseNoteItem(icon: "doc.text.fill", color: .orange, title: String(localized: "Document Reminders"), detail: String(localized: "Keep insurance, registration and inspection documents with their expiry dates and a photo of each. Fuel Log reminds you before one lapses."), demo: .documents),
+            ReleaseNoteItem(icon: "icloud.fill", color: .cyan, title: String(localized: "Settings Follow You"), detail: String(localized: "Your theme, map style, alerts and other preferences carry over to your other devices through iCloud, and come back with a local backup."), demo: .settingsSync),
+            ReleaseNoteItem(icon: "hand.tap.fill", color: .indigo, title: String(localized: "Interactive Widgets"), detail: String(localized: "Start or stop a charge and log a service straight from the widgets, without opening the app."), demo: .interactiveWidgets),
+            ReleaseNoteItem(icon: "leaf.fill", color: .mint, title: String(localized: "CO₂ Estimate"), detail: String(localized: "Trends & Charts estimates the CO₂ behind your fuel and charging, month by month, with a grid intensity you can set for your region."), demo: .carbon),
             ReleaseNoteItem(icon: "sparkles", color: .purple, title: String(localized: "Siri Suggestions"), detail: String(localized: "Siri learns when you open a vehicle or start a charge and can suggest it next time, and the Maintenance and Charging widgets move up the Smart Stack when they matter.")),
-            ReleaseNoteItem(icon: "mappin.and.ellipse", color: .pink, title: String(localized: "Map Pins & Stops"), detail: String(localized: "Choose how many stops the map shows and a pin style: circles, markers or the classic pins, with red for fuel, green for charging and orange for service.")),
-            ReleaseNoteItem(icon: "globe", color: .cyan, title: String(localized: "Four New Languages"), detail: String(localized: "Fuel Log now also speaks Arabic, Swahili, Afrikaans and Amharic, and every other language had a native-speaker review.")),
+            ReleaseNoteItem(icon: "mappin.and.ellipse", color: .pink, title: String(localized: "Map Pins & Stops"), detail: String(localized: "Choose how many stops the map shows and a pin style: circles, markers or the classic pins, with red for fuel, green for charging and orange for service."), demo: .mapPins),
+            ReleaseNoteItem(icon: "globe", color: .cyan, title: String(localized: "Four New Languages"), detail: String(localized: "Fuel Log now also speaks Arabic, Swahili, Afrikaans and Amharic, and every other language had a native-speaker review."), demo: .languages),
             ReleaseNoteItem(icon: "envelope.fill", color: .gray, title: String(localized: "Report a Problem"), detail: String(localized: "Report a Problem in About sends the developer an email with the app and device details, and attaches the latest crash report when there is one.")),
         ]),
         ReleaseNote(version: "2026.12.24", year: 2026, month: 12, day: 6, items: [
@@ -252,7 +254,7 @@ private struct WhatsNewCard: View {
     let isCurrent: Bool
 
     var body: some View {
-        WhatsNewCardShell(icon: item.icon, color: item.color, isCurrent: isCurrent,
+        WhatsNewCardShell(icon: item.icon, color: item.color, demo: item.demo, isCurrent: isCurrent,
                           title: Text(verbatim: item.title), detail: Text(verbatim: item.detail)) {
             EmptyView()
         }
@@ -266,6 +268,7 @@ private struct WhatsNewCard: View {
 private struct WhatsNewCardShell<Footer: View>: View {
     let icon: String
     let color: Color
+    var demo: WhatsNewDemo? = nil
     let isCurrent: Bool
     let title: Text
     let detail: Text
@@ -309,10 +312,14 @@ private struct WhatsNewCardShell<Footer: View>: View {
             .fill(color.opacity(0.14))
             .frame(minHeight: heroMinHeight, maxHeight: .infinity)
             .overlay {
-                Image(systemName: icon)
-                    .font(.system(size: symbolSize, weight: .semibold))
-                    .foregroundStyle(color)
-                    .symbolEffect(.bounce, value: reduceMotion ? false : isCurrent)
+                if let demo {
+                    WhatsNewDemoView(demo: demo, color: color, isCurrent: isCurrent)
+                } else {
+                    Image(systemName: icon)
+                        .font(.system(size: symbolSize, weight: .semibold))
+                        .foregroundStyle(color)
+                        .symbolEffect(.bounce, value: reduceMotion ? false : isCurrent)
+                }
             }
             .accessibilityHidden(true)
     }
