@@ -407,6 +407,7 @@ struct FlightyStatsGrid: View {
     /// See `ServiceLogging`: with the service row gone there's room for a
     /// second stats row (`fuelOnlyStats`) - the rest of the same user request.
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// The caption names which figure it is, so the two modes can't be
     /// confused at a glance - "miles tracked" vs "odometer miles".
@@ -441,19 +442,65 @@ struct FlightyStatsGrid: View {
     private var lastFillUp: FillUp? { (vehicle.fillUps ?? []).max { $0.date < $1.date } }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 12) {
-                let distance = distanceStat(distanceStatMode)
-                FlightyStatBox(value: distance.value, unit: distance.unit, alignment: selectedTab == .service ? .center : .leading)
-                
-                let isFuelStat = selectedTab != .service
-                if isFuelStat { FlightyStatBox(value: vehicle.averageEfficiency != nil ? String(format: "%.1f", vehicle.averageEfficiency!) : "-", unit: vehicle.efficiencyUnit.rawValue, alignment: .center) }
-                
-                let cost = isFuelStat ? vehicle.headlineCost : vehicle.totalServiceCost
-                FlightyStatBox(value: cost > 0 ? cost.formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: isFuelStat ? Self.fuelCostCaption(for: vehicle) : String(localized: "total service cost"), alignment: selectedTab == .service ? .center : .trailing)
+        if dynamicTypeSize.isAccessibilitySize {
+            accessibilityStats
+        } else {
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    let distance = distanceStat(distanceStatMode)
+                    FlightyStatBox(value: distance.value, unit: distance.unit, alignment: selectedTab == .service ? .center : .leading)
+
+                    let isFuelStat = selectedTab != .service
+                    if isFuelStat { FlightyStatBox(value: efficiencyValue, unit: vehicle.efficiencyUnit.rawValue, alignment: .center) }
+
+                    FlightyStatBox(value: costValue, unit: costCaption, alignment: selectedTab == .service ? .center : .trailing)
+                }
+                if !serviceLoggingEnabled && selectedTab != .service { fuelOnlyStats }
             }
-            if !serviceLoggingEnabled && selectedTab != .service { fuelOnlyStats }
         }
+    }
+
+    private var efficiencyValue: String {
+        vehicle.averageEfficiency.map { String(format: "%.1f", $0) } ?? "-"
+    }
+
+    private var costValue: String {
+        let cost = selectedTab != .service ? vehicle.headlineCost : vehicle.totalServiceCost
+        return cost > 0 ? cost.formatted(.currency(code: vehicle.currencyRaw)) : "-"
+    }
+
+    private var costCaption: String {
+        selectedTab != .service ? Self.fuelCostCaption(for: vehicle) : String(localized: "total service cost")
+    }
+
+    /// Accessibility text sizes: three columns can't hold the grown figures
+    /// ("$6,0…"), so each stat gets its own full-width line, value then
+    /// caption. Default sizes keep the three-column grid unchanged.
+    private var accessibilityStats: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            let distance = distanceStat(distanceStatMode)
+            accessibilityStatLine(distance.value, distance.unit)
+            if selectedTab != .service {
+                accessibilityStatLine(efficiencyValue, vehicle.efficiencyUnit.rawValue)
+            }
+            accessibilityStatLine(costValue, costCaption)
+            if !serviceLoggingEnabled && selectedTab != .service {
+                let other = distanceStat(distanceStatMode == .tracked ? .odometer : .tracked)
+                accessibilityStatLine(other.value, other.unit)
+                accessibilityStatLine(lastFillUpEfficiency.map { String(format: "%.1f", $0) } ?? "-", String(localized: "last \(vehicle.efficiencyUnit.rawValue)"))
+                accessibilityStatLine(lastFillUp.map { $0.totalCost.formatted(.currency(code: vehicle.currencyRaw)) } ?? "-", String(localized: "last fill-up cost"))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 8)
+    }
+
+    private func accessibilityStatLine(_ value: String, _ caption: String) -> some View {
+        VStack(alignment: .leading, spacing: -2) {
+            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).tracking(-0.4).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+            Text(caption).font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     /// "total energy cost" when the figure is charging (an EV, or a plug-in
