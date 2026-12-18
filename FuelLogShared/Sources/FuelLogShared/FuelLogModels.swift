@@ -372,6 +372,29 @@ public class Vehicle: NSManagedObject {
 
     public var totalCost: Double { totalFuelCost + totalServiceCost }
     public var totalFuelCost: Double { (fillUps ?? []).map(\.totalCost).reduce(0, +) }
+
+    /// What was spent on one kind of energy: a plug-in's fuel without its
+    /// charges, or its charges without the fuel.
+    public func totalCost(of kind: EnergyKind) -> Double {
+        (fillUps ?? []).filter { $0.unit.energyKind == kind }.map(\.totalCost).reduce(0, +)
+    }
+
+    /// The kind of energy the dashboard's single cost figure should total:
+    /// the one its efficiency measures, unless nothing of that kind has been
+    /// logged yet, then whichever kind has. Only differs from "everything"
+    /// for vehicles that log both fuel and charging.
+    public var headlineCostKind: EnergyKind {
+        let logged = Set((fillUps ?? []).map(\.unit.energyKind))
+        let measured = efficiencyUnit.energyKind
+        if logged.contains(measured) || logged.isEmpty { return measured }
+        return logged.contains(fuelUnit.energyKind) ? fuelUnit.energyKind : .electricity
+    }
+
+    /// The dashboard's cost figure: every fill-up for single-energy vehicles,
+    /// only `headlineCostKind` for plug-ins and range extenders.
+    public var headlineCost: Double {
+        fuelType.logsFuelAndCharging ? totalCost(of: headlineCostKind) : totalFuelCost
+    }
     public var totalServiceCost: Double { (services ?? []).map(\.cost).reduce(0, +) }
 
     public var totalDistanceLogged: Double {

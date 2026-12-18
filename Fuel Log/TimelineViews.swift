@@ -449,10 +449,18 @@ struct FlightyStatsGrid: View {
                 let isFuelStat = selectedTab != .service
                 if isFuelStat { FlightyStatBox(value: vehicle.averageEfficiency != nil ? String(format: "%.1f", vehicle.averageEfficiency!) : "-", unit: vehicle.efficiencyUnit.rawValue, alignment: .center) }
                 
-                FlightyStatBox(value: (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost) > 0 ? (isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost).formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: isFuelStat ? (vehicle.fuelType.canCharge ? String(localized: "total energy cost") : String(localized: "total fuel cost")) : String(localized: "total service cost"), alignment: selectedTab == .service ? .center : .trailing)
+                let cost = isFuelStat ? vehicle.headlineCost : vehicle.totalServiceCost
+                FlightyStatBox(value: cost > 0 ? cost.formatted(.currency(code: vehicle.currencyRaw)) : "-", unit: isFuelStat ? Self.fuelCostCaption(for: vehicle) : String(localized: "total service cost"), alignment: selectedTab == .service ? .center : .trailing)
             }
             if !serviceLoggingEnabled && selectedTab != .service { fuelOnlyStats }
         }
+    }
+
+    /// "total energy cost" when the figure is charging (an EV, or a plug-in
+    /// whose efficiency is per kWh), otherwise "total fuel cost".
+    static func fuelCostCaption(for vehicle: Vehicle) -> String {
+        let charging = vehicle.fuelType == .electric || (vehicle.fuelType.logsFuelAndCharging && vehicle.headlineCostKind == .electricity)
+        return charging ? String(localized: "total energy cost") : String(localized: "total fuel cost")
     }
 
     /// Second row for fuel-only use: whichever distance figure the first
@@ -484,9 +492,9 @@ struct CompactStatsLine: View {
     var body: some View {
         let distance = FlightyStatsGrid.distanceStat(for: vehicle, mode: distanceStatMode)
         let isFuelStat = selectedTab != .service
-        let cost = isFuelStat ? vehicle.totalFuelCost : vehicle.totalServiceCost
+        let cost = isFuelStat ? vehicle.headlineCost : vehicle.totalServiceCost
         let costText = cost > 0 ? cost.formatted(.currency(code: vehicle.currencyRaw)) : "-"
-        let costCaption = isFuelStat ? (vehicle.fuelType.canCharge ? String(localized: "total energy cost") : String(localized: "total fuel cost")) : String(localized: "total service cost")
+        let costCaption = isFuelStat ? FlightyStatsGrid.fuelCostCaption(for: vehicle) : String(localized: "total service cost")
         HStack(spacing: 10) {
             stat(distance.value, caption: distance.unit)
             if isFuelStat {

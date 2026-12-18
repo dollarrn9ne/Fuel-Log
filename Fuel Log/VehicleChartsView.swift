@@ -445,16 +445,27 @@ struct VehicleChartsView: View {
     /// stretching into wide, mostly-empty bars.
     private func statsTileGrid(columns: Int) -> some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columns), spacing: 12) {
-            StatTile(icon: "dollarsign.circle.fill", tint: .green,
-                      value: totalCost.formatted(.currency(code: vehicle.currencyRaw)),
-                      // A plug-in's total includes its charges, so it is energy, not fuel.
-                      label: vehicle.fuelType.canCharge ? LocalizedStringKey("Total Energy Cost") : LocalizedStringKey("Total Fuel Cost"))
-            StatTile(icon: vehicle.fuelType == .electric ? "bolt.fill" : "fuelpump.fill", tint: .blue,
-                      value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
-                      label: "Total Volume")
-            StatTile(icon: "tag.fill", tint: .orange,
-                      value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit.abbreviation)"),
-                      label: "Avg Price")
+            if vehicle.fuelType.logsFuelAndCharging {
+                // Fuel and charging kept apart, each only once it has been
+                // logged; a range extender is battery first, so charging leads.
+                if vehicle.fuelType == .rangeExtender {
+                    chargingTiles
+                    fuelTiles
+                } else {
+                    fuelTiles
+                    chargingTiles
+                }
+            } else {
+                StatTile(icon: "dollarsign.circle.fill", tint: .green,
+                          value: totalCost.formatted(.currency(code: vehicle.currencyRaw)),
+                          label: vehicle.fuelType == .electric ? LocalizedStringKey("Total Energy Cost") : LocalizedStringKey("Total Fuel Cost"))
+                StatTile(icon: vehicle.fuelType == .electric ? "bolt.fill" : "fuelpump.fill", tint: .blue,
+                          value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
+                          label: "Total Volume")
+                StatTile(icon: "tag.fill", tint: .orange,
+                          value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit.abbreviation)"),
+                          label: "Avg Price")
+            }
             StatTile(icon: "point.topleft.down.curvedto.point.bottomright.up", tint: .purple,
                       value: "\(Int(totalDistance).formatted()) \(vehicle.odometerUnit.displayName.lowercased())",
                       label: "Total Distance")
@@ -464,6 +475,36 @@ struct VehicleChartsView: View {
             StatTile(icon: "creditcard.fill", tint: .pink,
                       value: String(localized: "\(costPerDay.formatted(.currency(code: vehicle.currencyRaw)))/day"),
                       label: "Cost / Day")
+        }
+    }
+
+    /// A plug-in's or range extender's fuel: cost, volume and price per unit,
+    /// from the fuel fill-ups alone. Nothing until one has been logged.
+    @ViewBuilder private var fuelTiles: some View {
+        if !fuelFills.isEmpty {
+            StatTile(icon: "dollarsign.circle.fill", tint: .green,
+                      value: fuelFills.reduce(0) { $0 + $1.totalCost }.formatted(.currency(code: vehicle.currencyRaw)),
+                      label: "Total Fuel Cost")
+            StatTile(icon: "fuelpump.fill", tint: .blue,
+                      value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
+                      label: "Total Volume")
+            StatTile(icon: "tag.fill", tint: .orange,
+                      value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit.abbreviation)"),
+                      label: "Avg Price")
+        }
+    }
+
+    /// The same vehicle's charging: cost and kWh. Nothing until a charge has
+    /// been logged.
+    @ViewBuilder private var chargingTiles: some View {
+        let charges = filteredFills.filter { $0.unit == .kwh }
+        if !charges.isEmpty {
+            StatTile(icon: "bolt.circle.fill", tint: .mint,
+                      value: charges.reduce(0) { $0 + $1.totalCost }.formatted(.currency(code: vehicle.currencyRaw)),
+                      label: "Total Energy Cost")
+            StatTile(icon: "bolt.fill", tint: .cyan,
+                      value: "\(Int(charges.reduce(0) { $0 + $1.volume })) kWh",
+                      label: "Total Energy")
         }
     }
 

@@ -67,6 +67,27 @@ struct HydrogenAndRangeExtenderTests {
         #expect(abs(miPerKWh - 120.0 / 33.0) < 0.001)
     }
 
+    @Test("The dashboard cost totals the energy its efficiency measures, else what was logged")
+    func headlineCostSplitsFuelAndCharging() throws {
+        let context = try TestStore.makeContext()
+        let i3 = Vehicle(name: "i3 REx", fuelType: .rangeExtender, fuelUnit: .gallons, efficiencyUnit: .miPerKWh)
+        context.insert(i3)
+        // Only fuel so far: a charge-measured car still shows its fuel cost.
+        i3.addFillUp(in: context, date: TestStore.date(2026, 5, 1), odometer: 2_000, volume: 2, price: 4)
+        #expect(i3.headlineCostKind == .liquidFuel)
+        #expect(abs(i3.headlineCost - 8) < 0.001)
+        // Once charged, it shows charging only.
+        _ = FillUp(date: TestStore.date(2026, 5, 3), odometer: 2_080, volume: 30, pricePerUnit: 0.2, unit: .kwh, vehicle: i3)
+        #expect(i3.headlineCostKind == .electricity)
+        #expect(abs(i3.headlineCost - 6) < 0.001)
+        #expect(abs(i3.totalCost(of: .liquidFuel) - 8) < 0.001)
+        // A petrol car is unaffected.
+        let car = Vehicle(name: "Car")
+        context.insert(car)
+        car.addFillUp(in: context, date: TestStore.date(2026, 5, 1), odometer: 100, volume: 10, price: 3)
+        #expect(abs(car.headlineCost - car.totalFuelCost) < 0.001)
+    }
+
     @Test("Type helpers: who charges, who has oil, which unit is fixed")
     func typeHelpers() {
         #expect(FuelType.rangeExtender.canCharge)
