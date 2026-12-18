@@ -53,19 +53,32 @@ struct QuickLogView: View {
             .sorted { $0.date > $1.date }
         let usualVolume = isCharge ? nil : vehicle.usualFullTankVolume()
         _volume = State(initialValue: Self.rounded(usualVolume ?? previous.first?.volume ?? (isCharge ? 30 : 10), step: 0.1))
-        _pricePerUnit = State(initialValue: Self.rounded(previous.first?.pricePerUnit ?? (isCharge ? 0.15 : 3.50), step: 0.01))
+        let priceStep = Self.priceDigits(for: vehicle.currencyRaw).step
+        _pricePerUnit = State(initialValue: Self.rounded(previous.first?.pricePerUnit ?? (isCharge ? 0.15 : 3.50), step: priceStep))
         if isCharge, let lastType = previous.first?.chargerType {
             _chargerType = State(initialValue: lastType)
         }
         if let session {
             let estimate = session.estimate()
             if let kWh = estimate.kWh, kWh > 0 { _volume = State(initialValue: Self.rounded(kWh, step: 0.1)) }
-            if let price = session.pricePerKWh { _pricePerUnit = State(initialValue: Self.rounded(price, step: 0.01)) }
+            if let price = session.pricePerKWh { _pricePerUnit = State(initialValue: Self.rounded(price, step: priceStep)) }
             if let type = session.chargerType { _chargerType = State(initialValue: type) }
         }
     }
 
     private var unit: FuelUnit { mode == .charge ? .kwh : vehicle.fuelUnit }
+    private var priceDigits: (step: Double, fractionDigits: Int) { Self.priceDigits(for: vehicle.currencyRaw) }
+
+    /// One crown click moves the price by the currency's smallest unit:
+    /// 0.01 for dollars and euros, 1 for yen or won, which have no minor
+    /// unit (0.01 steps made a ¥170 price take thousands of clicks).
+    static func priceDigits(for currencyCode: String) -> (step: Double, fractionDigits: Int) {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = currencyCode
+        let digits = min(max(formatter.maximumFractionDigits, 0), 3)
+        return (pow(10, -Double(digits)), digits)
+    }
     private var total: Double { volume * pricePerUnit }
     private var lastOdometer: Double? {
         (vehicle.fillUps ?? []).compactMap(\.odometer).max()
@@ -81,11 +94,11 @@ struct QuickLogView: View {
                     title: "Price",
                     unitLabel: unit == .kwh ? "/kWh" : "",
                     value: $pricePerUnit,
-                    step: 0.01,
+                    step: priceDigits.step,
                     // Wide enough for yen and rupee prices (hydrogen in Japan
                     // is around ¥2,000/kg); the crown clamps to this range.
                     range: 0...5_000,
-                    fractionDigits: 2,
+                    fractionDigits: priceDigits.fractionDigits,
                     focusesOnAppear: true
                 )
 

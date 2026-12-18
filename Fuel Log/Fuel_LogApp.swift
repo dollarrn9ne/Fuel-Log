@@ -443,6 +443,10 @@ final class SharedLoggingImporter {
         // the same forecourt instead of adding a duplicate (same rule as the
         // Log Fuel form).
         var stations = (try? context.fetch(GasLocation.self)) ?? []
+        // Load the share zones now: at launch the map can still be empty, and
+        // an empty map lets a shared car's fill-up pick a station from the
+        // owner's private zone, which CloudKit refuses to mirror.
+        FamilySharing.shared.refresh()
 
         var imported = Set(sharedDefaults?.stringArray(forKey: importedIDsKey) ?? [])
         let undeletable = undeletableRecordNames
@@ -450,6 +454,8 @@ final class SharedLoggingImporter {
         var importedVehicleNames: [String] = []
         var queued: [(vehicle: String, by: String?)] = []
         var changedStore = false
+        // Applied this run, so a failed save can undo exactly these.
+        var appliedSubmissions: [(recordID: CKRecord.ID, submissionID: String)] = []
 
         for (recordID, record) in fetched {
             guard let payload = FuelSubmissionPayload(record: record) else {
@@ -484,12 +490,27 @@ final class SharedLoggingImporter {
                 imported.insert(payload.clientSubmissionID)
                 recordsToDelete.append(recordID)
                 importedVehicleNames.append(vehicle.name)
+                appliedSubmissions.append((recordID, payload.clientSubmissionID))
             }
         }
 
         if changedStore {
-            try? context.save()
-            WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
+            do {
+                try context.save()
+                WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
+            } catch {
+                // Nothing was stored: undo the inserts and leave these
+                // submissions (and their CloudKit records) for the next check.
+                sharedImportLog.error("importNow: save failed, rolling back \(appliedSubmissions.count) submission(s): \(error.localizedDescription, privacy: .public)")
+                context.rollback()
+                let failedIDs = Set(appliedSubmissions.map(\.submissionID))
+                let failedRecords = Set(appliedSubmissions.map(\.recordID))
+                imported.subtract(failedIDs)
+                recordsToDelete.removeAll { failedRecords.contains($0) }
+                importedVehicleNames.removeAll()
+                if firstFailure == nil { firstFailure = Self.describe(error) }
+                record(.failed(Self.describe(error)))
+            }
         }
         if !importedVehicleNames.isEmpty || !recordsToDelete.isEmpty {
             sharedDefaults?.set(Array(imported), forKey: importedIDsKey)
@@ -601,8 +622,17 @@ final class SharedLoggingImporter {
         var applied = false
         if let vehicle = ((try? context.fetch(Vehicle.self)) ?? []).first(where: { $0.id == item.payload.vehicleID }) {
             var stations = (try? context.fetch(GasLocation.self)) ?? []
+            FamilySharing.shared.refresh()
             apply(item.payload, to: vehicle, in: context, stations: &stations)
-            try? context.save()
+            do {
+                try context.save()
+            } catch {
+                // Keep it waiting for review instead of losing it.
+                sharedImportLog.error("accept: save failed, keeping \(item.id, privacy: .public) pending: \(error.localizedDescription, privacy: .public)")
+                context.rollback()
+                record(.failed(Self.describe(error)))
+                return false
+            }
             WidgetSnapshotUpdater.update(from: context, lastSelectedVehicleID: UserDefaults.standard.string(forKey: "lastSelectedVehicleID") ?? "")
             applied = true
         }
