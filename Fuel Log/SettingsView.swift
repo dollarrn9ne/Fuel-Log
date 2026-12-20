@@ -604,6 +604,8 @@ struct SettingsView: View {
                     Text(AppIconState.shared.current.title).foregroundStyle(.secondary)
                 }
             }
+            // The Mac keeps one Dock icon; alternate icons are iPhone/iPad only.
+            .iPhoneOnly()
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.displayName).tag(theme) } }
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.displayName).tag($0) } }
             Toggle("Budget on Dashboard", isOn: $showsBudgetOnDashboard)

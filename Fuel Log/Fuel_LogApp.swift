@@ -743,6 +743,16 @@ struct Fuel_LogApp: App {
                             try? await Task.sleep(for: SharedLoggingImporter.shared.pollInterval)
                         }
                     }
+                    #if targetEnvironment(macCatalyst)
+                    .task {
+                        // Smallest Mac window that still fits the floating
+                        // card over a usable map; below it the card overlaps
+                        // the map controls.
+                        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                            scene.sizeRestrictions?.minimumSize = CGSize(width: 720, height: 560)
+                        }
+                    }
+                    #endif
                     .task {
                         // Keeps home charging rate plans in step with the user's
                         // other devices (iCloud key-value store).

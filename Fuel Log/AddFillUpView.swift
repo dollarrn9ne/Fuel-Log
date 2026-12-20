@@ -380,6 +380,13 @@ struct AddFillUpView: View {
                                 Text("Choose Receipt Photo")
                                     .fontWeight(.semibold)
                                 Spacer()
+                                #if targetEnvironment(macCatalyst)
+                                // The scan button that shows this on iPhone is
+                                // hidden on the Mac, so the picker carries it.
+                                if isParsingReceipt {
+                                    ProgressView()
+                                }
+                                #endif
                             }
                             .padding(.vertical, 6)
                             .contentShape(Rectangle())
