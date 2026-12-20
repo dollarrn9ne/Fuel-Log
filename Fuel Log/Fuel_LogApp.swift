@@ -789,28 +789,18 @@ struct Fuel_LogApp: App {
         // through QuickActionManager, the same bus the Home Screen quick actions
         // already use, so ContentView needs no changes to handle them.
         .commands {
-            CommandGroup(after: .newItem) {
-                Button("Log Fuel…") { QuickActionManager.shared.requestFromMenu(.addFuel) }
-                    .keyboardShortcut("n", modifiers: .command)
-                if serviceLoggingEnabled {
-                    Button("Log Service…") { QuickActionManager.shared.requestFromMenu(.addService) }
-                        .keyboardShortcut("n", modifiers: [.command, .shift])
-                }
-                Divider()
-                Button("New Vehicle…") { QuickActionManager.shared.requestFromMenu(.addVehicle) }
-                    .keyboardShortcut("n", modifiers: [.command, .option])
-                Divider()
-                Button("Export Backup…") { MenuCommandBus.shared.send(.exportBackup) }
-                    .keyboardShortcut("s", modifiers: .command)
-                Button("Export Vehicle Data (CSV)…") { MenuCommandBus.shared.send(.exportCSV) }
-                Button("Import Vehicle Data (CSV)…") { MenuCommandBus.shared.send(.importCSV) }
-                    .keyboardShortcut("o", modifiers: .command)
-                Divider()
-                Button("Tax Report…") { MenuCommandBus.shared.send(.taxReport) }
-                if serviceLoggingEnabled {
-                    Button("Service Report…") { MenuCommandBus.shared.send(.serviceReport) }
-                }
+            // On the Mac, ⌘N belongs to the File menu's first item. SwiftUI's
+            // own "New Window" also claims it, and a duplicate shortcut crashes
+            // the Mac menu bar at launch, so the Mac replaces that group.
+            #if targetEnvironment(macCatalyst)
+            CommandGroup(replacing: .newItem) { fileMenuItems }
+            CommandGroup(replacing: .appSettings) {
+                Button("Settings…") { MenuCommandBus.shared.send(.showSettings) }
+                    .keyboardShortcut(",", modifiers: .command)
             }
+            #else
+            CommandGroup(after: .newItem) { fileMenuItems }
+            #endif
             // Populates View, which the system otherwise renders as the rather
             // unfinished-looking "No Menu Items".
             CommandGroup(after: .toolbar) {
@@ -834,9 +824,37 @@ struct Fuel_LogApp: App {
                     .keyboardShortcut("]", modifiers: .command)
                 Button("Previous Vehicle") { MenuCommandBus.shared.send(.previousVehicle) }
                     .keyboardShortcut("[", modifiers: .command)
+                #if !targetEnvironment(macCatalyst)
                 Divider()
                 Button("Settings…") { MenuCommandBus.shared.send(.showSettings) }
+                #endif
             }
+        }
+    }
+
+    /// File menu items, shared by the iPad (after the system's new-item
+    /// group) and the Mac (in place of it).
+    @ViewBuilder
+    private var fileMenuItems: some View {
+        Button("Log Fuel…") { QuickActionManager.shared.requestFromMenu(.addFuel) }
+            .keyboardShortcut("n", modifiers: .command)
+        if serviceLoggingEnabled {
+            Button("Log Service…") { QuickActionManager.shared.requestFromMenu(.addService) }
+                .keyboardShortcut("n", modifiers: [.command, .shift])
+        }
+        Divider()
+        Button("New Vehicle…") { QuickActionManager.shared.requestFromMenu(.addVehicle) }
+            .keyboardShortcut("n", modifiers: [.command, .option])
+        Divider()
+        Button("Export Backup…") { MenuCommandBus.shared.send(.exportBackup) }
+            .keyboardShortcut("s", modifiers: .command)
+        Button("Export Vehicle Data (CSV)…") { MenuCommandBus.shared.send(.exportCSV) }
+        Button("Import Vehicle Data (CSV)…") { MenuCommandBus.shared.send(.importCSV) }
+            .keyboardShortcut("o", modifiers: .command)
+        Divider()
+        Button("Tax Report…") { MenuCommandBus.shared.send(.taxReport) }
+        if serviceLoggingEnabled {
+            Button("Service Report…") { MenuCommandBus.shared.send(.serviceReport) }
         }
     }
 }
