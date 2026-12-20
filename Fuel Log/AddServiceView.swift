@@ -105,7 +105,8 @@ struct AddServiceView: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        Divider()
+                        .iPhoneOnly()
+                        Divider().iPhoneOnly()
                         PhotosPicker(selection: $receiptPickerItem, matching: .images, photoLibrary: .shared()) {
                             HStack {
                                 Image(systemName: "photo.on.rectangle")

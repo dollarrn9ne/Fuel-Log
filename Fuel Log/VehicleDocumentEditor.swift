@@ -177,7 +177,8 @@ struct VehicleDocumentEditor: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    Divider()
+                    .iPhoneOnly()
+                    Divider().iPhoneOnly()
                     PhotosPicker(selection: $photoPickerItem, matching: .images, photoLibrary: .shared()) {
                         HStack {
                             Image(systemName: "photo.on.rectangle").font(.title2)

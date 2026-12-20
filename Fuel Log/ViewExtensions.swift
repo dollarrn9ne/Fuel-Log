@@ -268,3 +268,17 @@ enum Haptics {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
     }
 }
+
+extension View {
+    /// Removes a view in the Mac (Mac Catalyst) build, for controls that need
+    /// iPhone or iPad hardware, like the document camera. The Mac keeps the
+    /// photo picker and drag-and-drop paths next to them.
+    @ViewBuilder
+    func iPhoneOnly() -> some View {
+        #if targetEnvironment(macCatalyst)
+        EmptyView()
+        #else
+        self
+        #endif
+    }
+}

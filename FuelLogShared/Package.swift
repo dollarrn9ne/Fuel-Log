@@ -7,6 +7,7 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [
         .iOS(.v17),
+        .macCatalyst(.v17),
         .watchOS(.v10)
     ],
     products: [
