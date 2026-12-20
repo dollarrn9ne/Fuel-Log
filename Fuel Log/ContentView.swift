@@ -237,6 +237,15 @@ struct ContentView: View {
         }
         .onOpenURL { url in
             guard url.scheme == "fuellog" else { return }
+            #if DEBUG
+            // Debug builds only: `open fuellog://debug/<command>` drives the
+            // app on the Mac, where UI scripting needs a permission developer
+            // tools can't get. Commands are the menu-bar ones plus skipWelcome.
+            if url.host == "debug" {
+                handleDebugURL(url)
+                return
+            }
+            #endif
             // Widgets name the vehicle they show (?vehicle=<id>); switch to it
             // first so the action below lands on that vehicle's dashboard.
             if let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "vehicle" })?.value,
@@ -255,6 +264,33 @@ struct ContentView: View {
         }
     }
     
+    #if DEBUG
+    private func handleDebugURL(_ url: URL) {
+        let name = url.lastPathComponent
+        let commands: [String: MenuCommandBus.Command] = [
+            "showFuelLogs": .showFuelLogs, "showServiceLogs": .showServiceLogs,
+            "toggleSatellite": .toggleSatellite, "showCharts": .showCharts,
+            "showTrips": .showTrips, "showSettings": .showSettings,
+            "showArchivedVehicles": .showArchivedVehicles,
+            "nextVehicle": .nextVehicle, "previousVehicle": .previousVehicle,
+            "taxReport": .taxReport, "serviceReport": .serviceReport,
+        ]
+        if name == "skipWelcome" {
+            hasSeenSplash = true
+            lastSeenWhatsNewVersion = ReleaseNotes.currentVersion
+            showingWhatsNew = false
+        } else if name == "addFuel" {
+            quickActionManager.action = .addFuel
+        } else if name == "addService" {
+            quickActionManager.action = .addService
+        } else if name == "addVehicle" {
+            quickActionManager.action = .addVehicle
+        } else if let command = commands[name] {
+            menuCommands.send(command)
+        }
+    }
+    #endif
+
     /// Only handles the empty-garage case, where this view's own
     /// showingAddVehicle-driven sheet is the sole presentation active and
     /// safe to trigger. Once a vehicle exists, MainDashboardView is what's on

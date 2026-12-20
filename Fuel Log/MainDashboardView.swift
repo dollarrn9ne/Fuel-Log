@@ -794,6 +794,10 @@ struct MainDashboardView: View {
     /// and so never actually cleared 867, silently keeping the old
     /// `.bottomPanel` behaviour despite looking correct on paper.
     private static let duoSidePanelMinimumWidth: CGFloat = 840
+    /// Mac windows are landscape and usually wider than they are tall, and a
+    /// docked panel beside the map is what a Mac sidebar app looks like; the
+    /// default 1024 pt window should get it rather than iPad's floating card.
+    private static let macSidePanelMinimumWidth: CGFloat = 900
     /// Extra shrink required to give the side panel up once it's shown, so a
     /// window parked on the threshold doesn't flicker between layouts.
     private static let layoutSwitchHysteresis: CGFloat = 60
@@ -823,7 +827,7 @@ struct MainDashboardView: View {
     /// Aspect flipped a near-square window on a tiny drag, and near-square is
     /// exactly where windows get parked.
     private func layout(_ proxy: GeometryProxy) -> DashboardLayout {
-        guard UIDevice.current.userInterfaceIdiom == .pad || horizontalSizeClass == .regular else { return .bottomSheet }
+        guard Self.isPadOrMac || horizontalSizeClass == .regular else { return .bottomSheet }
         // Whenever Duo doesn't have room for the side panel, it should fall
         // back to looking like its own outer/closed display (the sheet),
         // never iPad's floating card - requested directly, after a fully
@@ -843,9 +847,11 @@ struct MainDashboardView: View {
         // near-square drag - real portrait/landscape aspects aren't
         // anywhere near that boundary.
         guard proxy.size.width > proxy.size.height else { return fallback }
-        let minimumSidePanelWidth = UIDevice.current.userInterfaceIdiom == .pad
-            ? Self.sidePanelMinimumWidth
-            : Self.duoSidePanelMinimumWidth
+        let minimumSidePanelWidth = UIDevice.current.userInterfaceIdiom == .mac
+            ? Self.macSidePanelMinimumWidth
+            : Self.isPadOrMac
+                ? Self.sidePanelMinimumWidth
+                : Self.duoSidePanelMinimumWidth
         let threshold = layoutMode == .sidePanel
             ? minimumSidePanelWidth - Self.layoutSwitchHysteresis
             : minimumSidePanelWidth
@@ -888,6 +894,14 @@ struct MainDashboardView: View {
     /// on every gesture update, and re-framing the camera that often made the
     /// whole screen jitter.
     private static let panelWidth: CGFloat = 420
+
+    /// iPad, or the Mac build (Mac Catalyst reports the `.mac` idiom). The
+    /// Mac window takes iPad's layouts - side panel, floating card - never
+    /// the phone/Duo ones, so every former `== .pad` check goes through this.
+    private static var isPadOrMac: Bool {
+        let idiom = UIDevice.current.userInterfaceIdiom
+        return idiom == .pad || idiom == .mac
+    }
     /// Same idea, but narrower for Duo's unfolded inner display specifically -
     /// at the iPad width, the panel's own leading edge landed ~28pt past the
     /// physical hinge, into the left half of the unfolded display (confirmed
@@ -918,7 +932,7 @@ struct MainDashboardView: View {
     /// Which of the two width constants above applies, based on idiom - see
     /// `duoPanelWidth`'s own comment for why Duo needs a narrower one.
     private func panelWidth(_ proxy: GeometryProxy) -> CGFloat {
-        UIDevice.current.userInterfaceIdiom == .pad ? Self.panelWidth : Self.duoPanelWidth
+        Self.isPadOrMac ? Self.panelWidth : Self.duoPanelWidth
     }
 
     var body: some View {
@@ -1206,7 +1220,7 @@ struct MainDashboardView: View {
     /// The width of a sheet docked to the map's side (left of the panel or hinge)
     /// in the side-panel layouts, with a small gap kept clear of the panel.
     private func leadingSheetWidth(_ proxy: GeometryProxy) -> CGFloat {
-        let inset = UIDevice.current.userInterfaceIdiom == .pad ? Self.padSheetEdgeInset : 0
+        let inset = Self.isPadOrMac ? Self.padSheetEdgeInset : 0
         return max(panelLeadingEdge(proxy) - Self.duoSheetHingeMargin - inset, 0)
     }
 
