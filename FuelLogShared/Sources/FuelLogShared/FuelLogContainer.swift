@@ -20,6 +20,9 @@ public enum FuelLogContainer {
         cacheLock.lock()
         defer { cacheLock.unlock() }
         if let cached { return .success(cached) }
+        // Mac development builds never mirror to iCloud (see
+        // `FuelLogPersistence.isMacDevelopmentBuild`).
+        let mode: FuelLogPersistence.Mode = (mode == .cloud && FuelLogPersistence.isMacDevelopmentBuild) ? .localOnly : mode
         let result = open(mode: mode)
         if case .success(let persistence) = result { cached = persistence }
         return result

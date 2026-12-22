@@ -25,10 +25,24 @@ public final class FuelLogPersistence {
 
     public static let appGroupIdentifier = "group.com.motosung.fuellog"
 
+    /// Development builds on the Mac never sync. On 2026-12-19 a Mac debug run
+    /// signed without a pinned CloudKit environment mirrored into the
+    /// developer's real iCloud data and duplicated a vehicle. These builds now
+    /// keep everything on the Mac, in their own store file, so nothing written
+    /// while developing can be uploaded later by a build that does sync.
+    /// App Store Mac builds are unaffected.
+    public static var isMacDevelopmentBuild: Bool {
+        #if DEBUG && targetEnvironment(macCatalyst)
+        true
+        #else
+        false
+        #endif
+    }
+
     /// Where SwiftData put the store: with one app group in the entitlements it
     /// chose that group's `Library/Application Support/default.store`.
     public static var privateStoreURL: URL {
-        applicationSupportURL.appendingPathComponent("default.store")
+        applicationSupportURL.appendingPathComponent(isMacDevelopmentBuild ? "mac-development.store" : "default.store")
     }
 
     public static var sharedStoreURL: URL {
