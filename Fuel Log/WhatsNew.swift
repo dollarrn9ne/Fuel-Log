@@ -159,213 +159,771 @@ enum ReleaseNotes {
 }
 
 /// The welcome shown once after an update, and replayable from Settings:
-/// one card per feature, swiped sideways (requested directly, instead of a
-/// long list where the fixed header left room for only two or three rows).
-/// Next steps through the cards and becomes Continue on the last one; Skip
-/// closes it from anywhere. Both the first-run welcome and the Settings
-/// replay end on the rate-and-tip card (the replay used to leave it out,
-/// which hid it from anyone who missed the first run - requested directly).
+/// a road trip. One vertical scene - a sunset, a road coming over the hill
+/// and a small car that drives down it as the person scrolls, stopping at
+/// each feature when its card is centred. The road ends at the app icon.
 ///
-/// Everything respects the safe area, so on Duo's closed outer display the
-/// cards sit left of the status cluster's reserved column rather than
-/// under it, whatever height Now Playing gives the cluster.
+/// The cards and road sit in a column inside the side safe areas, so on
+/// Duo's closed outer display nothing lands under the status cluster.
 struct WhatsNewView: View {
     let note: ReleaseNote
     var showsThanks = false
     let onContinue: () -> Void
-    @State private var page = 0
+
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 48
 
-    private var pageCount: Int { note.items.count + (showsThanks ? 1 : 0) }
-    private var isLastPage: Bool { page >= pageCount - 1 }
+    /// Measured card frames in scene coordinates; the last one is the end card.
+    @State private var frames: [Int: CGRect] = [:]
+    @State private var geometry: WhatsNewGeometry?
+    @State private var follower = WhatsNewFollower()
+    @State private var position = ScrollPosition(edge: .top)
+    /// The stop the scroll last settled on; a swipe moves at most one away.
+    @State private var anchor = 0
+    @State private var isScrolling = false
+    @State private var openRow: String?
 
-    var body: some View {
-        VStack(spacing: 0) {
-            topBar
-            pager
-            PageDots(count: pageCount, current: $page)
-                .padding(.top, 14)
-                .padding(.bottom, 16)
-            nextButton
-                .centredContentColumn()
-        }
-        .padding(.bottom, 12)
-        .background(Color(uiColor: .systemBackground).ignoresSafeArea())
+    private static let space = "whatsNewScene"
+
+    /// Items that get their own stop. A release that marks none uses its first five.
+    private var stops: [ReleaseNoteItem] {
+        let marked = note.items.filter(\.isStop)
+        return marked.isEmpty ? Array(note.items.prefix(5)) : marked
     }
 
-    private var topBar: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("What's New")
-                    .font(.largeTitle.weight(.heavy))
-                    .fontDesign(.rounded)
-                    .accessibilityAddTraits(.isHeader)
-                Text("Fuel Log \(note.version)")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 0)
-            if !isLastPage {
-                Button("Skip", action: onContinue)
-                    .font(.body.weight(.semibold))
-            }
-        }
-        .padding(.horizontal, 24)
-        .padding(.top, 28)
-        .padding(.bottom, 16)
+    private var others: [ReleaseNoteItem] {
+        let stopIDs = Set(stops.map(\.id))
+        return note.items.filter { !stopIDs.contains($0.id) }
     }
 
-    private var pager: some View {
-        TabView(selection: $page) {
-            ForEach(Array(note.items.enumerated()), id: \.element.id) { index, item in
-                WhatsNewCard(item: item, isCurrent: page == index)
-                    .tag(index)
-            }
-            if showsThanks {
-                ThanksCard(isCurrent: page == note.items.count)
-                    .tag(note.items.count)
-            }
-        }
-        .tabViewStyle(.page(indexDisplayMode: .never))
-    }
+    /// Stop cards in order: the features, then the "Also in this update" list.
+    private var cardCount: Int { stops.count + (others.isEmpty ? 0 : 1) }
 
-    private var nextButton: some View {
-        Button {
-            if isLastPage {
-                onContinue()
-            } else {
-                withAnimation(reduceMotion ? nil : .snappy) { page += 1 }
-            }
-        } label: {
-            // Two Texts, not a ternary: a ternary title bypasses the String Catalog.
-            Group {
-                if isLastPage { Text("Continue") } else { Text("Next") }
-            }
-            .font(.headline.weight(.bold))
-            .foregroundColor(.white)
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        }
-        .buttonStyle(.pressFeedback)
-        .padding(.horizontal, 24)
-    }
-}
-
-/// One feature: a picture area on top, then the title and the detail.
-private struct WhatsNewCard: View {
-    let item: ReleaseNoteItem
-    let isCurrent: Bool
-
-    var body: some View {
-        WhatsNewCardShell(icon: item.icon, color: item.color, demo: item.demo, isCurrent: isCurrent,
-                          title: Text(verbatim: item.title), detail: Text(verbatim: item.detail)) {
-            EmptyView()
-        }
-    }
-}
-
-/// The card every page shares: a picture area that takes whatever height
-/// the text leaves (a tall iPhone gets a big picture instead of an empty
-/// card bottom; Duo's outer display keeps room for the words), then title,
-/// detail and optional buttons. At large text sizes the card scrolls.
-private struct WhatsNewCardShell<Footer: View>: View {
-    let icon: String
-    let color: Color
-    var demo: WhatsNewDemo? = nil
-    let isCurrent: Bool
-    let title: Text
-    let detail: Text
-    @ViewBuilder let footer: Footer
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @ScaledMetric(relativeTo: .largeTitle) private var symbolSize: CGFloat = 72
-    @ScaledMetric(relativeTo: .largeTitle) private var heroMinHeight: CGFloat = 120
+    private var palette: WhatsNewPalette { WhatsNewPalette(isDark: colorScheme == .dark) }
 
     var body: some View {
         GeometryReader { proxy in
-            ScrollView {
-                VStack(spacing: 20) {
-                    hero
-                    VStack(spacing: 8) {
-                        title.font(.title2.weight(.bold))
-                        detail.font(.body).foregroundStyle(.secondary)
-                    }
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 6)
-                    .accessibilityElement(children: .combine)
-                    footer
-                }
-                .padding(18)
-                .padding(.bottom, 6)
-                .frame(minHeight: proxy.size.height, alignment: .top)
+            let insets = proxy.safeAreaInsets
+            let fullWidth = proxy.size.width
+            let available = max(0, fullWidth - insets.leading - insets.trailing)
+            let columnWidth = min(460, available)
+            let columnX = insets.leading + (available - columnWidth) / 2
+            let topShift = max(0, insets.top - 52)
+
+            ZStack(alignment: .bottom) {
+                scroller(fullWidth: fullWidth, columnX: columnX, columnWidth: columnWidth,
+                         viewport: proxy.size.height, topShift: topShift,
+                         header: CGRect(x: insets.leading, y: 0, width: available, height: 0))
+                continueBar(bottomInset: insets.bottom, columnWidth: min(available, 520))
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .softScrollEdges()
+            .background {
+                VStack(spacing: 0) {
+                    palette.skyTop
+                    palette.land
+                }
+            }
         }
-        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .ignoresSafeArea()
+    }
+
+    // MARK: Scrolling scene
+
+    private func scroller(fullWidth: CGFloat, columnX: CGFloat, columnWidth: CGFloat, viewport: CGFloat, topShift: CGFloat, header: CGRect) -> some View {
+        let offsets = geometry.map { scrollOffsets($0, topShift: topShift, viewport: viewport) } ?? []
+        let tooTall = frames.values.contains { $0.height > viewport - 70 }
+        return ScrollView {
+            ZStack(alignment: .topLeading) {
+                if let geometry {
+                    WhatsNewStaticScene(geometry: geometry, palette: palette)
+                        .equatable()
+                }
+                columnContent
+                    .frame(width: columnWidth)
+                    .offset(x: columnX)
+                    .environment(\.layoutDirection, layoutDirection)
+                headerText
+                    .frame(width: header.width)
+                    .offset(x: header.minX)
+                if let geometry {
+                    WhatsNewMovingLayer(geometry: geometry, follower: follower, topShift: topShift,
+                                        pins: pinStyles, reduceMotion: reduceMotion)
+                }
+            }
+            // The road and map never mirror; the cards' own text does (see above).
+            .environment(\.layoutDirection, .leftToRight)
+            .frame(width: fullWidth, alignment: .topLeading)
+            .coordinateSpace(.named(Self.space))
+            .padding(.top, topShift)
+        }
+        .scrollIndicators(.hidden)
+        .scrollPosition($position)
+        .scrollTargetBehavior(WhatsNewSnap(stops: offsets, anchor: anchor, enabled: !tooTall && !offsets.isEmpty))
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, offset in
+            follower.follow(offset, immediately: reduceMotion)
+        }
+        .onScrollPhaseChange { _, phase, context in
+            isScrolling = phase != .idle
+            if phase == .idle, !offsets.isEmpty {
+                let y = context.geometry.contentOffset.y
+                anchor = offsets.indices.min { abs(offsets[$0] - y) < abs(offsets[$1] - y) } ?? anchor
+            }
+        }
+        .onChange(of: LayoutKey(frames: frames, width: fullWidth, column: columnWidth, viewport: viewport)) { _, key in
+            rebuild(key: key, columnX: columnX, topShift: topShift)
+        }
+        .onAppear {
+            follower.configure(topShift: topShift)
+            rebuild(key: LayoutKey(frames: frames, width: fullWidth, column: columnWidth, viewport: viewport), columnX: columnX, topShift: topShift)
+        }
+    }
+
+    private var headerText: some View {
+        VStack(spacing: 4) {
+            Text("What's New")
+                .font(.system(size: titleSize, weight: .black, design: .rounded))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.7)
+                .accessibilityAddTraits(.isHeader)
+            Text("Fuel Log \(note.version)")
+                .font(.callout.weight(.semibold))
+                .foregroundStyle(.white)
+        }
+        .shadow(color: .black.opacity(0.25), radius: 6, y: 2)
+        .padding(.top, 56)
         .padding(.horizontal, 20)
-        .frame(maxWidth: 520)
-        .frame(maxWidth: .infinity)
     }
 
-    /// A large symbol on a wash of the card's colour. Decorative: the title
-    /// says the same thing.
-    private var hero: some View {
-        RoundedRectangle(cornerRadius: 22, style: .continuous)
-            .fill(color.opacity(0.14))
-            .frame(minHeight: heroMinHeight, maxHeight: .infinity)
-            .overlay {
-                if let demo {
-                    WhatsNewDemoView(demo: demo, color: color, isCurrent: isCurrent)
+    /// Header space, the stop cards 88 apart, then the end card 194 below
+    /// the last stop to leave room for the road's final bend.
+    private var columnContent: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Color.clear.frame(height: 508)
+            ForEach(Array(stops.enumerated()), id: \.element.id) { index, item in
+                WhatsNewStopCard(item: item, arrived: follower.arrivedStop > index, reduceMotion: reduceMotion, palette: palette)
+                    .measured(index, in: Self.space, into: $frames)
+                    .padding(.leading, 72)
+                    .padding(.trailing, 20)
+                    .padding(.top, index == 0 ? 0 : 88)
+            }
+            if !others.isEmpty {
+                WhatsNewAlsoCard(items: others, openRow: $openRow, reduceMotion: reduceMotion, palette: palette)
+                    .measured(stops.count, in: Self.space, into: $frames)
+                    .padding(.leading, 72)
+                    .padding(.trailing, 20)
+                    .padding(.top, 88)
+            }
+            Group {
+                if showsThanks {
+                    ThanksCard(palette: palette)
                 } else {
-                    Image(systemName: icon)
-                        .font(.system(size: symbolSize, weight: .semibold))
-                        .foregroundStyle(color)
-                        .symbolEffect(.bounce, value: reduceMotion ? false : isCurrent)
+                    WhatsNewEndCard(version: note.version)
                 }
             }
-            .accessibilityHidden(true)
+            .measured(cardCount, in: Self.space, into: $frames)
+            .padding(.horizontal, 20)
+            .padding(.top, 194)
+            Color.clear.frame(height: 118)
+        }
+    }
+
+    private var pinStyles: [WhatsNewMovingLayer.PinStyle] {
+        stops.map { .init(symbol: $0.icon, color: $0.color) }
+            + (others.isEmpty ? [] : [.init(symbol: "plus", color: Color(whatsNewHex: 0x636368))])
+    }
+
+    // MARK: Continue
+
+    private func continueBar(bottomInset: CGFloat, columnWidth: CGFloat) -> some View {
+        Button(action: onContinue) {
+            Text("Continue")
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .modifier(WhatsNewContinueSurface(reduceTransparency: reduceTransparency))
+        .frame(maxWidth: columnWidth)
+        .padding(.horizontal, 24)
+        .padding(.bottom, max(bottomInset, 12) + 4)
+        .frame(maxWidth: .infinity)
+        // Content fades into the land behind the button, so no sliver of
+        // text shows below it.
+        .background(alignment: .bottom) {
+            LinearGradient(stops: [.init(color: palette.land.opacity(0), location: 0),
+                                   .init(color: palette.land.opacity(0.92), location: 0.55),
+                                   .init(color: palette.land, location: 1)],
+                           startPoint: .top, endPoint: .bottom)
+                .frame(height: 150 + bottomInset)
+                .allowsHitTesting(false)
+        }
+    }
+
+    // MARK: Geometry
+
+    struct LayoutKey: Equatable {
+        let frames: [Int: CGRect]
+        let width, column, viewport: CGFloat
+    }
+
+    /// Scroll offsets for each stop, in the scroll view's own coordinates
+    /// (the scene starts `topShift` down).
+    private func scrollOffsets(_ geometry: WhatsNewGeometry, topShift: CGFloat, viewport: CGFloat) -> [CGFloat] {
+        let limit = max(0, geometry.height + topShift - viewport)
+        return geometry.road.scrollStops.enumerated().map { index, stop in
+            index == 0 ? 0 : min(limit, stop + topShift)
+        }
+    }
+
+    private func rebuild(key: LayoutKey, columnX: CGFloat, topShift: CGFloat) {
+        guard key.column > 0, (0...cardCount).allSatisfy({ key.frames[$0] != nil }) else { return }
+        let cards = (0..<cardCount).compactMap { key.frames[$0] }.map { WhatsNewRoad.Card(top: $0.minY, height: $0.height) }
+        guard let endFrame = key.frames[cardCount] else { return }
+        let end = WhatsNewRoad.Card(top: endFrame.minY, height: endFrame.height)
+        let height = endFrame.maxY + 118
+        let hadGeometry = geometry != nil
+        let road = WhatsNewRoad(width: key.column, height: height, viewport: key.viewport, cards: cards, end: end)
+        let map = WhatsNewRoad(width: key.width, height: height, viewport: key.viewport, cards: cards, end: end)
+        let built = WhatsNewGeometry(road: road, map: map, columnX: columnX, fullWidth: key.width, height: height,
+                                     cardMids: cards.map(\.mid), version: (geometry?.version ?? 0) + 1)
+        geometry = built
+        follower.configure(road: road, topShift: topShift)
+
+        // A card changed height (a list row opened): keep the car at its stop.
+        if hadGeometry, !isScrolling {
+            let offsets = scrollOffsets(built, topShift: topShift, viewport: key.viewport)
+            if offsets.indices.contains(anchor) {
+                position.scrollTo(y: offsets[anchor])
+                follower.follow(offsets[anchor], immediately: true)
+            }
+        }
     }
 }
 
-/// Page indicator under the cards: the current page is a short bar. Reads
-/// as "Page 2 of 12" and can be swiped up or down with VoiceOver.
-private struct PageDots: View {
-    let count: Int
-    @Binding var current: Int
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        HStack(spacing: 7) {
-            ForEach(0..<count, id: \.self) { index in
-                Capsule()
-                    .fill(index == current ? Color.primary : Color.secondary.opacity(0.35))
-                    .frame(width: index == current ? 18 : 7, height: 7)
-            }
-        }
-        .animation(reduceMotion ? nil : .snappy, value: current)
-        .accessibilityElement()
-        .accessibilityLabel(Text("Page \(current + 1) of \(count)"))
-        .accessibilityAdjustableAction { direction in
-            switch direction {
-            case .increment: current = min(current + 1, count - 1)
-            case .decrement: current = max(current - 1, 0)
-            @unknown default: break
-            }
-        }
-    }
-}
+// MARK: - Measuring
 
 private extension View {
-    /// Text fades under the card's edges instead of being sliced mid-line.
-    @ViewBuilder
-    func softScrollEdges() -> some View {
-        if #available(iOS 26.0, *) {
-            scrollEdgeEffectStyle(.soft, for: .vertical)
-        } else {
-            self
+    func measured(_ index: Int, in space: String, into frames: Binding<[Int: CGRect]>) -> some View {
+        onGeometryChange(for: CGRect.self) { $0.frame(in: .named(space)) } action: { frame in
+            frames.wrappedValue[index] = frame
         }
+    }
+}
+
+// MARK: - Snapping
+
+/// Each swipe moves one stop at most, however fast, and settles exactly on it.
+private struct WhatsNewSnap: ScrollTargetBehavior {
+    let stops: [CGFloat]
+    let anchor: Int
+    let enabled: Bool
+
+    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        guard enabled, !stops.isEmpty else { return }
+        let from = min(max(anchor, 0), stops.count - 1)
+        let natural = target.rect.minY
+        var next = from
+        if natural > stops[from] + 2 { next = min(from + 1, stops.count - 1) }
+        else if natural < stops[from] - 2 { next = max(from - 1, 0) }
+        target.rect.origin.y = stops[next]
+    }
+}
+
+// MARK: - Following the scroll
+
+/// The car's smoothed scroll offset. Only `moving` and `arrivedStop` are
+/// observed, so the rest of the screen doesn't re-render every frame.
+@Observable @MainActor
+final class WhatsNewFollower {
+    /// True while the smoothed offset is catching up; drives the frame updates.
+    private(set) var moving = false
+    /// Stops the car has reached (1 = the first feature). Changes rarely.
+    private(set) var arrivedStop = 0
+
+    @ObservationIgnored private(set) var smoothed: CGFloat = 0
+    @ObservationIgnored private var target: CGFloat = 0
+    @ObservationIgnored private var lastTime: Date?
+    @ObservationIgnored private var road: WhatsNewRoad?
+    @ObservationIgnored private(set) var topShift: CGFloat = 0
+
+    func configure(topShift: CGFloat) { self.topShift = topShift }
+
+    func configure(road: WhatsNewRoad, topShift: CGFloat) {
+        self.road = road
+        self.topShift = topShift
+        updateArrived()
+    }
+
+    func follow(_ offset: CGFloat, immediately: Bool) {
+        target = offset
+        if immediately {
+            smoothed = offset
+            lastTime = nil
+            moving = false
+            updateArrived()
+        } else if abs(target - smoothed) > 0.4 {
+            moving = true
+        }
+    }
+
+    /// Moves the smoothed offset toward the target by 1 - e^(-dt / 0.13).
+    /// Called from the frame timeline; settling is published on the next turn
+    /// of the run loop, never during the view update.
+    func advance(to now: Date) -> CGFloat {
+        let dt = lastTime.map { min(0.1, max(0, now.timeIntervalSince($0))) } ?? (1.0 / 60)
+        lastTime = now
+        smoothed += (target - smoothed) * (1 - exp(-CGFloat(dt) / 0.130))
+        if abs(target - smoothed) < 0.4 {
+            smoothed = target
+            lastTime = nil
+            Task { @MainActor in
+                if abs(self.target - self.smoothed) < 0.4 { self.moving = false }
+                self.updateArrived()
+            }
+        } else {
+            let before = arrivedStop
+            if stopsReached() != before { Task { @MainActor in self.updateArrived() } }
+        }
+        return smoothed
+    }
+
+    /// Road-space offset (the scene starts `topShift` down the scroll content).
+    var roadOffset: CGFloat { smoothed - topShift }
+
+    private func stopsReached() -> Int {
+        guard let road else { return 0 }
+        let y = road.carY(at: roadOffset)
+        return road.carStops.dropFirst().filter { y >= $0 - 8 }.count
+    }
+
+    private func updateArrived() {
+        let reached = stopsReached()
+        if reached != arrivedStop { arrivedStop = reached }
+    }
+}
+
+// MARK: - Car, pins and gold dashes
+
+/// Everything that changes per frame: the gold dashes behind the car, the
+/// pins and the car itself.
+private struct WhatsNewMovingLayer: View {
+    struct PinStyle { let symbol: String; let color: Color }
+
+    let geometry: WhatsNewGeometry
+    let follower: WhatsNewFollower
+    let topShift: CGFloat
+    let pins: [PinStyle]
+    let reduceMotion: Bool
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: nil, paused: !follower.moving)) { timeline in
+            let smoothed = follower.moving ? follower.advance(to: timeline.date) : follower.smoothed
+            frame(offset: smoothed - topShift)
+        }
+        .frame(width: geometry.fullWidth, height: geometry.height, alignment: .topLeading)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func frame(offset: CGFloat) -> some View {
+        let road = geometry.road
+        let carY = road.carY(at: offset)
+        let fraction = road.fraction(offset)
+        let spot = road.spot(atY: carY)
+        let angle = Angle(radians: atan2(spot.tangent.dy, spot.tangent.dx)) - .degrees(90)
+        return ZStack(alignment: .topLeading) {
+            WhatsNewGoldDashes(geometry: geometry, carY: carY)
+            ForEach(Array(pins.enumerated()), id: \.offset) { index, pin in
+                if geometry.cardMids.indices.contains(index), road.carStops.indices.contains(index + 1) {
+                    let stopY = road.carStops[index + 1]
+                    let passed = min(1, max(0, (carY - stopY) / 34))
+                    WhatsNewPin(symbol: pin.symbol, color: pin.color, reached: carY >= stopY - 8, scale: 1 - 0.62 * passed)
+                        .position(x: geometry.columnX + WhatsNewRoad.laneX, y: geometry.cardMids[index] + 14 + 18)
+                }
+            }
+            WhatsNewCar(fraction: fraction)
+                .rotationEffect(angle)
+                .scaleEffect(max(0.05, spot.width / WhatsNewRoad.roadWidth))
+                .position(x: geometry.columnX + spot.x, y: spot.y)
+        }
+        .frame(width: geometry.fullWidth, height: geometry.height, alignment: .topLeading)
+    }
+}
+
+// MARK: - Cards
+
+/// Liquid Glass on iOS 26 and later, the regular material before, solid
+/// under Reduce Transparency (all handled by `GlassSurface`).
+private extension View {
+    func whatsNewCard() -> some View {
+        modifier(GlassSurface(shape: RoundedRectangle(cornerRadius: 36, style: .continuous), fallback: .material, useGlass: true))
+    }
+}
+
+private struct WhatsNewContinueSurface: ViewModifier {
+    let reduceTransparency: Bool
+    private let blue = Color(whatsNewHex: 0x0062D6)
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *), !reduceTransparency {
+            content.glassEffect(.regular.tint(blue).interactive(), in: Capsule())
+        } else {
+            content.background(blue, in: Capsule())
+        }
+    }
+}
+
+/// Plain fill for panels and buttons inside a card (never glass on glass).
+private struct InnerPanel: ViewModifier {
+    let palette: WhatsNewPalette
+    var radius: CGFloat = 18
+    func body(content: Content) -> some View {
+        content.background(palette.innerPanel, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+    }
+}
+
+/// One feature: its demo, then the title and the short summary.
+private struct WhatsNewStopCard: View {
+    let item: ReleaseNoteItem
+    let arrived: Bool
+    let reduceMotion: Bool
+    let palette: WhatsNewPalette
+    @ScaledMetric(relativeTo: .largeTitle) private var symbolSize: CGFloat = 72
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            demo
+                .frame(maxWidth: .infinity)
+                .accessibilityHidden(item.demo == nil)
+            Text(verbatim: item.title)
+                .font(.title2.weight(.bold))
+                .accessibilityAddTraits(.isHeader)
+                .padding(.top, 16)
+            Text(verbatim: item.summary ?? item.detail)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .padding(.top, 5)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .whatsNewCard()
+    }
+
+    @ViewBuilder
+    private var demo: some View {
+        switch item.demo {
+        case .familySharing: FamilyDemo(arrived: arrived, reduceMotion: reduceMotion, palette: palette)
+        case .watch: WatchFaceDemo(arrived: arrived, reduceMotion: reduceMotion)
+        case .budgets: BudgetBarsDemo(reduceMotion: reduceMotion, palette: palette)
+        case .hydrogen: HydrogenUnitsDemo(palette: palette)
+        case .documents: DocumentsListDemo(palette: palette)
+        default:
+            Image(systemName: item.icon)
+                .font(.system(size: symbolSize, weight: .semibold))
+                .foregroundStyle(item.color)
+                .frame(minHeight: 120)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+/// Sample money in the person's own currency.
+private func whatsNewMoney(_ amount: Double) -> String {
+    amount.formatted(.currency(code: Locale.current.currency?.identifier ?? "USD").precision(.fractionLength(0)))
+}
+
+private struct FamilyDemo: View {
+    let arrived: Bool
+    let reduceMotion: Bool
+    let palette: WhatsNewPalette
+    @State private var sends = 0
+    @State private var showing = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            ZStack(alignment: .top) {
+                if showing {
+                    HStack(spacing: 10) {
+                        Image(AppIconState.shared.current.previewAssetName)
+                            .resizable()
+                            .frame(width: 34, height: 34)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("Sam logged a fill-up").font(.subheadline.weight(.semibold))
+                            Text("Family car, 11.2 gal at Costco").font(.footnote).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(12)
+                    .modifier(InnerPanel(palette: palette))
+                    .id(sends)
+                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                }
+            }
+            .frame(minHeight: 64, alignment: .top)
+            .clipped()
+            Spacer(minLength: 0)
+            HStack(spacing: 8) {
+                person("You", Color(whatsNewHex: 0x0068D6))
+                person("Sam", Color(whatsNewHex: 0x1D7F3A))
+                Spacer(minLength: 8)
+                Button {
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { showing = false }
+                    sends += 1
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3).delay(0.15)) { showing = true }
+                } label: {
+                    Text("Log as Sam")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 16)
+                        .frame(minHeight: 44)
+                        .modifier(InnerPanel(palette: palette, radius: 22))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .frame(minHeight: 212)
+        .onChange(of: arrived, initial: true) { _, now in
+            if now, !showing { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { showing = true } }
+        }
+    }
+
+    private func person(_ name: LocalizedStringKey, _ color: Color) -> some View {
+        Text(name)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .frame(width: 48, height: 48)
+            .background(color, in: Circle())
+    }
+}
+
+private struct WatchFaceDemo: View {
+    let arrived: Bool
+    let reduceMotion: Bool
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 40, style: .continuous)
+                .fill(.black)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 40, style: .continuous)
+                        .strokeBorder(Color(white: 0.28), lineWidth: 5)
+                }
+                .overlay(alignment: .trailing) {
+                    Capsule().fill(Color(white: 0.3)).frame(width: 6, height: 30).offset(x: 6, y: -24)
+                }
+            VStack(spacing: 10) {
+                ZStack {
+                    Circle().stroke(Color(whatsNewHex: 0x40C8E0, opacity: 0.2), lineWidth: 11)
+                    Circle()
+                        .trim(from: 0, to: arrived ? 0.72 : 0)
+                        .stroke(Color(whatsNewHex: 0x40C8E0), style: StrokeStyle(lineWidth: 11, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.6), value: arrived)
+                    VStack(spacing: 0) {
+                        Text(53.5, format: .number.precision(.fractionLength(1)))
+                            .font(.system(size: 28, weight: .bold, design: .rounded))
+                        Text("MPG").font(.caption2.weight(.semibold))
+                    }
+                    .foregroundStyle(.white)
+                }
+                .frame(width: 112, height: 112)
+                Text("\(whatsNewMoney(142)) this month")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+            }
+            .padding(.vertical, 18)
+        }
+        .frame(width: 176, height: 210)
+        .frame(minHeight: 220)
+        .environment(\.colorScheme, .dark)
+    }
+}
+
+private struct BudgetBarsDemo: View {
+    let reduceMotion: Bool
+    let palette: WhatsNewPalette
+    @State private var open = true
+
+    var body: some View {
+        Button {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { open.toggle() }
+        } label: {
+            VStack(spacing: 16) {
+                bar(spent: 186, of: 300, color: .green, fuel: true)
+                bar(spent: 54, of: 60, color: .orange, fuel: false)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, minHeight: 176)
+            .modifier(InnerPanel(palette: palette))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func bar(spent: Double, of budget: Double, color: Color, fuel: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if open {
+                HStack {
+                    Group {
+                        if fuel { Text("\(whatsNewMoney(spent)) fuel") } else { Text("\(whatsNewMoney(spent)) charging") }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    Spacer()
+                    Text("of \(whatsNewMoney(budget))").font(.subheadline).foregroundStyle(.secondary)
+                }
+                .transition(.opacity)
+            }
+            GeometryReader { proxy in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.secondary.opacity(0.25))
+                    Capsule().fill(color).frame(width: proxy.size.width * spent / budget)
+                }
+            }
+            .frame(height: 8)
+        }
+    }
+}
+
+private struct HydrogenUnitsDemo: View {
+    let palette: WhatsNewPalette
+    @State private var unit = 0
+
+    private var value: Double { [62.0, 99.8, 1.0][unit] }
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Text(value, format: .number.precision(.fractionLength(1)))
+                .font(.system(size: 52, weight: .bold, design: .rounded))
+                .contentTransition(.numericText(value: value))
+            Picker("Unit", selection: $unit) {
+                Text(verbatim: "mi/kg").tag(0)
+                Text(verbatim: "km/kg").tag(1)
+                Text(verbatim: "kg/100 km").tag(2)
+            }
+            .pickerStyle(.segmented)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, minHeight: 176)
+        .modifier(InnerPanel(palette: palette))
+    }
+}
+
+private struct DocumentsListDemo: View {
+    let palette: WhatsNewPalette
+
+    var body: some View {
+        VStack(spacing: 0) {
+            row(Text("Insurance"), Text("Expires in 14 days"), urgent: true)
+            Divider()
+            row(Text("Registration"), Text("Expires in 5 months"), urgent: false)
+            Divider()
+            row(Text("Inspection"), Text("Expires in 9 months"), urgent: false)
+        }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, minHeight: 176)
+        .modifier(InnerPanel(palette: palette))
+    }
+
+    private func row(_ title: Text, _ expiry: Text, urgent: Bool) -> some View {
+        HStack {
+            title.font(.subheadline.weight(.semibold))
+            Spacer(minLength: 8)
+            expiry.font(.footnote).foregroundStyle(urgent ? Color.orange : .secondary)
+        }
+        .frame(minHeight: 52)
+    }
+}
+
+/// Every item that isn't a stop: title and chevron, opening to its detail.
+/// One row open at a time.
+private struct WhatsNewAlsoCard: View {
+    let items: [ReleaseNoteItem]
+    @Binding var openRow: String?
+    let reduceMotion: Bool
+    let palette: WhatsNewPalette
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Also in this update")
+                .font(.title2.weight(.bold))
+                .accessibilityAddTraits(.isHeader)
+                .padding(.bottom, 6)
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                if index > 0 { Divider() }
+                row(item)
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .whatsNewCard()
+    }
+
+    private func row(_ item: ReleaseNoteItem) -> some View {
+        let isOpen = openRow == item.id
+        return VStack(alignment: .leading, spacing: 6) {
+            Button {
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { openRow = isOpen ? nil : item.id }
+            } label: {
+                HStack {
+                    Text(verbatim: item.title).font(.body.weight(.semibold))
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.down")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 45)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(isOpen ? Text("Expanded") : Text("Collapsed"))
+            if isOpen {
+                Text(verbatim: item.detail)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 10)
+                    .transition(.opacity)
+            }
+        }
+    }
+}
+
+/// The road's end when there's no thank-you card: the icon and the version.
+private struct WhatsNewEndCard: View {
+    let version: String
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Text("Fuel Log \(version)")
+                .font(.headline)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 42 + 16)
+        .padding(.bottom, 24)
+        .padding(.horizontal, 20)
+        .whatsNewCard()
+        .overlay(alignment: .top) { WhatsNewIcon().offset(y: -42) }
+        .padding(.top, 42)
+    }
+}
+
+/// The selected app icon, 84 pt with its own corner radius.
+private struct WhatsNewIcon: View {
+    var body: some View {
+        Image(AppIconState.shared.current.previewAssetName)
+            .resizable()
+            .frame(width: 84, height: 84)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .shadow(color: .black.opacity(0.25), radius: 8, y: 4)
+            .accessibilityHidden(true)
     }
 }
 
@@ -411,10 +969,10 @@ struct WhatsNewHistoryView: View {
     }
 }
 
-/// "Enjoying Fuel Log?": a rating request and the tip menu, shown once per
-/// release at the foot of the first-run What's New.
+/// "Enjoying Fuel Log?": a rating request and the tip menu, where the road
+/// ends at the app icon.
 private struct ThanksCard: View {
-    let isCurrent: Bool
+    let palette: WhatsNewPalette
     @Environment(\.requestReview) private var requestReview
     @StateObject private var storeKit = StoreKitManager()
     @State private var showingSimulatorReviewNote = false
@@ -424,48 +982,28 @@ private struct ThanksCard: View {
     }
 
     var body: some View {
-        WhatsNewCardShell(icon: "heart.fill", color: .pink, isCurrent: isCurrent,
-                          title: Text("Enjoying Fuel Log?"),
-                          detail: Text("A rating on the App Store helps other drivers find it, and a tip helps keep the lights on.")) {
-            // Stacked, full width: side by side, "Rate Fuel Log" wrapped on
-            // Duo's outer display and the pair no longer matched.
-            VStack(spacing: 10) {
-                Button {
-                    #if targetEnvironment(simulator)
-                    showingSimulatorReviewNote = true
-                    #else
-                    requestReview()
-                    #endif
-                } label: {
-                    Label("Rate Fuel Log", systemImage: "star.fill")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-
-                Menu {
-                    ForEach(SupportTier.allCases) { tier in
-                        Button(storeKit.displayPrice(for: tier)) {
-                            Task { await storeKit.purchase(tier) }
-                        }
-                    }
-                } label: {
-                    // Two Labels, not a ternary: a ternary title bypasses the String Catalog.
-                    Group {
-                        if storeKit.hasPurchasedSupport {
-                            Label("Tip Again", systemImage: "heart.fill")
-                        } else {
-                            Label("Leave a Tip", systemImage: "heart.fill")
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .tint(.pink)
-                .disabled(storeKit.isPurchasing)
+        VStack(spacing: 6) {
+            Text("Enjoying Fuel Log?")
+                .font(.title2.weight(.bold))
+                .accessibilityAddTraits(.isHeader)
+            Text("A rating on the App Store helps other drivers find it, and a tip helps keep the lights on.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            // Side by side, stacked when they don't fit.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { rateButton; tipMenu }
+                VStack(spacing: 10) { rateButton; tipMenu }
             }
-            .font(.body.weight(.semibold))
-            .controlSize(.large)
+            .padding(.top, 14)
         }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.top, 42 + 14)
+        .padding([.horizontal, .bottom], 20)
+        .frame(maxWidth: .infinity)
+        .whatsNewCard()
+        .overlay(alignment: .top) { WhatsNewIcon().offset(y: -42) }
+        .padding(.top, 42)
         .alert("Thank you for your support!", isPresented: $storeKit.purchaseCompleted) {
             Button("OK", role: .cancel) { }
         } message: {
@@ -481,5 +1019,48 @@ private struct ThanksCard: View {
         } message: {
             Text("The App Store rating prompt doesn't appear in the Simulator. Run Fuel Log on a real iPhone to rate and review.")
         }
+    }
+
+    private var rateButton: some View {
+        Button {
+            #if targetEnvironment(simulator)
+            showingSimulatorReviewNote = true
+            #else
+            requestReview()
+            #endif
+        } label: {
+            pill(Text("Rate Fuel Log"))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var tipMenu: some View {
+        Menu {
+            ForEach(SupportTier.allCases) { tier in
+                Button(storeKit.displayPrice(for: tier)) {
+                    Task { await storeKit.purchase(tier) }
+                }
+            }
+        } label: {
+            // Two Texts, not a ternary: a ternary title bypasses the String Catalog.
+            Group {
+                if storeKit.hasPurchasedSupport {
+                    pill(Text("Tip Again"))
+                } else {
+                    pill(Text("Leave a Tip"))
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(storeKit.isPurchasing)
+    }
+
+    private func pill(_ title: Text) -> some View {
+        title
+            .font(.body.weight(.semibold))
+            .lineLimit(2)
+            .padding(.horizontal, 18)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .modifier(InnerPanel(palette: palette, radius: 25))
     }
 }
