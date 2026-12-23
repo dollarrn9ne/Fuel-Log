@@ -248,7 +248,6 @@ struct WhatsNewView: View {
                 columnContent
                     .frame(width: columnWidth)
                     .offset(x: columnX)
-                    .environment(\.layoutDirection, layoutDirection)
                 headerText
                     .frame(width: header.width)
                     .offset(x: header.minX)
@@ -257,7 +256,9 @@ struct WhatsNewView: View {
                                         pins: pinStyles, reduceMotion: reduceMotion)
                 }
             }
-            // The road and map never mirror; the cards' own text does (see above).
+            // The road and map never mirror, and neither does where the cards
+            // sit beside the road; only each card's own content does (the cards
+            // take the real layout direction in `columnContent`).
             .environment(\.layoutDirection, .leftToRight)
             .frame(width: fullWidth, alignment: .topLeading)
             .coordinateSpace(.named(Self.space))
@@ -312,6 +313,7 @@ struct WhatsNewView: View {
             Color.clear.frame(height: 508)
             ForEach(Array(stops.enumerated()), id: \.element.id) { index, item in
                 WhatsNewStopCard(item: item, arrived: follower.arrivedStop > index, reduceMotion: reduceMotion, palette: palette)
+                    .environment(\.layoutDirection, layoutDirection)
                     .measured(index, in: Self.space, into: $frames)
                     .padding(.leading, 72)
                     .padding(.trailing, 20)
@@ -319,6 +321,7 @@ struct WhatsNewView: View {
             }
             if !others.isEmpty {
                 WhatsNewAlsoCard(items: others, openRow: $openRow, reduceMotion: reduceMotion, palette: palette, willToggle: holdCurrentStop)
+                    .environment(\.layoutDirection, layoutDirection)
                     .measured(stops.count, in: Self.space, into: $frames)
                     .padding(.leading, 72)
                     .padding(.trailing, 20)
@@ -331,6 +334,7 @@ struct WhatsNewView: View {
                     WhatsNewEndCard(version: note.version)
                 }
             }
+            .environment(\.layoutDirection, layoutDirection)
             .measured(cardCount, in: Self.space, into: $frames)
             .padding(.horizontal, 20)
             .padding(.top, 194 - 42)
@@ -774,6 +778,8 @@ private struct WatchFaceDemo: View {
         .frame(width: 176, height: 210)
         .frame(minHeight: 220)
         .environment(\.colorScheme, .dark)
+        // A watch is an object, not text: the crown stays on its right side.
+        .environment(\.layoutDirection, .leftToRight)
     }
 }
 
