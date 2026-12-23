@@ -1980,8 +1980,12 @@ struct DashboardSheetContent: View {
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredStatsGridBottom = $0 }
                         .padding(.bottom, 24)
                     quickActionButtons
-                    if !importer.pending.isEmpty {
-                        BorrowerReviewBanner(count: importer.pending.count, firstName: importer.pending.first?.payload.loggedBy) { showingPendingReview = true }
+                    // Only this vehicle's borrower fill-ups: shown on every
+                    // vehicle, the banner read as if each one had a share link
+                    // (reported with a RAV4 fill-up showing on the Prius).
+                    let pendingForVehicle = importer.pending.filter { $0.payload.vehicleID == vehicle.id }
+                    if !pendingForVehicle.isEmpty {
+                        BorrowerReviewBanner(count: pendingForVehicle.count, firstName: pendingForVehicle.first?.payload.loggedBy) { showingPendingReview = true }
                             .padding(.horizontal, 24).padding(.bottom, 16)
                     }
                     if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
