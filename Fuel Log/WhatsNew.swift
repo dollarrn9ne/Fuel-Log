@@ -292,8 +292,8 @@ struct WhatsNewView: View {
             Text("What's New")
                 .font(.system(size: titleSize, weight: .black, design: .rounded))
                 .foregroundStyle(.white)
-                .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .accessibilityAddTraits(.isHeader)
             Text("Fuel Log \(note.version)")
                 .font(.callout.weight(.semibold))
@@ -693,10 +693,21 @@ private struct FamilyDemo: View {
             .frame(minHeight: 64, alignment: .top)
             .clipped()
             Spacer(minLength: 0)
-            HStack(spacing: 8) {
-                person("You", Color(whatsNewHex: 0x0068D6))
-                person("Sam", Color(whatsNewHex: 0x1D7F3A))
-                Spacer(minLength: 8)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { people; Spacer(minLength: 8); logButton }
+                VStack(alignment: .leading, spacing: 10) { HStack(spacing: 8) { people }; logButton }
+            }
+        }
+        .frame(minHeight: 212)
+    }
+
+    @ViewBuilder
+    private var people: some View {
+        person("You", Color(whatsNewHex: 0x0068D6))
+        person("Sam", Color(whatsNewHex: 0x1D7F3A))
+    }
+
+    private var logButton: some View {
                 Button {
                     withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { showing = false }
                     sends += 1
@@ -704,14 +715,12 @@ private struct FamilyDemo: View {
                 } label: {
                     Text("Log as Sam")
                         .font(.subheadline.weight(.semibold))
+                        .fixedSize()
                         .padding(.horizontal, 16)
                         .frame(minHeight: 44)
                         .modifier(InnerPanel(palette: palette, radius: 22))
                 }
                 .buttonStyle(.plain)
-            }
-        }
-        .frame(minHeight: 212)
     }
 
     private func person(_ name: LocalizedStringKey, _ color: Color) -> some View {
@@ -886,6 +895,7 @@ private struct WhatsNewAlsoCard: View {
                 row(item)
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .whatsNewCard()
