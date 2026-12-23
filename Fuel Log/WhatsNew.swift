@@ -189,6 +189,7 @@ struct WhatsNewView: View {
     /// settles; without it the nearest stop can flip mid-animation (the last
     /// two stops are close together) and the scroll jumps.
     @State private var pinnedStop: Int?
+    @State private var unpinTask: Task<Void, Never>?
 
     private static let space = "whatsNewScene"
 
@@ -264,7 +265,7 @@ struct WhatsNewView: View {
         }
         .scrollIndicators(.hidden)
         .scrollPosition($position)
-        .scrollTargetBehavior(WhatsNewSnap(stops: offsets, anchor: anchor, enabled: !tooTall && !offsets.isEmpty))
+        .scrollTargetBehavior(WhatsNewSnap(stops: offsets, anchor: anchor, enabled: !tooTall && !offsets.isEmpty && pinnedStop == nil))
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, offset in
             follower.follow(offset, immediately: reduceMotion)
         }
@@ -275,13 +276,6 @@ struct WhatsNewView: View {
                 let current = scrollOffsets(geometry, topShift: topShift, viewport: viewport)
                 let y = context.geometry.contentOffset.y
                 anchor = current.indices.min { abs(current[$0] - y) < abs(current[$1] - y) } ?? anchor
-            }
-        }
-        .onChange(of: openRow) {
-            pinnedStop = anchor
-            Task { @MainActor in
-                try? await Task.sleep(for: .milliseconds(700))
-                pinnedStop = nil
             }
         }
         .onChange(of: LayoutKey(frames: frames, width: fullWidth, column: columnWidth, viewport: viewport)) { _, key in
@@ -305,6 +299,7 @@ struct WhatsNewView: View {
                 .font(.callout.weight(.semibold))
                 .foregroundStyle(.white)
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .shadow(color: .black.opacity(0.25), radius: 6, y: 2)
         .padding(.top, 56)
         .padding(.horizontal, 20)
@@ -323,7 +318,7 @@ struct WhatsNewView: View {
                     .padding(.top, index == 0 ? 0 : 88)
             }
             if !others.isEmpty {
-                WhatsNewAlsoCard(items: others, openRow: $openRow, reduceMotion: reduceMotion, palette: palette)
+                WhatsNewAlsoCard(items: others, openRow: $openRow, reduceMotion: reduceMotion, palette: palette, willToggle: holdCurrentStop)
                     .measured(stops.count, in: Self.space, into: $frames)
                     .padding(.leading, 72)
                     .padding(.trailing, 20)
@@ -374,6 +369,19 @@ struct WhatsNewView: View {
                 palette.land.frame(height: buttonZone)
             }
             .allowsHitTesting(false)
+        }
+    }
+
+    /// Called just before a list row opens or closes. Holds the current stop
+    /// and switches snapping off until the layout has settled: the snapping
+    /// behaviour would otherwise read the small correction that keeps the car
+    /// at its stop as a swipe past it, and carry on to the next stop.
+    private func holdCurrentStop() {
+        pinnedStop = anchor
+        unpinTask?.cancel()
+        unpinTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(700))
+            if !Task.isCancelled { pinnedStop = nil }
         }
     }
 
@@ -659,6 +667,7 @@ private struct FamilyDemo: View {
     let palette: WhatsNewPalette
     @State private var sends = 0
     @State private var showing = true
+    @ScaledMetric(relativeTo: .subheadline) private var avatarSize: CGFloat = 48
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -711,7 +720,7 @@ private struct FamilyDemo: View {
             .foregroundStyle(.white)
             .lineLimit(1)
             .minimumScaleFactor(0.6)
-            .frame(width: 48, height: 48)
+            .frame(width: min(avatarSize, 84), height: min(avatarSize, 84))
             .background(color, in: Circle())
     }
 }
@@ -807,13 +816,16 @@ private struct BudgetBarsDemo: View {
 private struct HydrogenUnitsDemo: View {
     let palette: WhatsNewPalette
     @State private var unit = 0
+    @ScaledMetric(relativeTo: .largeTitle) private var figureSize: CGFloat = 52
 
     private var value: Double { [62.0, 99.8, 1.0][unit] }
 
     var body: some View {
         VStack(spacing: 14) {
             Text(value, format: .number.precision(.fractionLength(1)))
-                .font(.system(size: 52, weight: .bold, design: .rounded))
+                .font(.system(size: figureSize, weight: .bold, design: .rounded))
+                .minimumScaleFactor(0.5)
+                .lineLimit(1)
                 .contentTransition(.numericText(value: value))
             Picker("Unit", selection: $unit) {
                 Text(verbatim: "mi/kg").tag(0)
@@ -861,6 +873,7 @@ private struct WhatsNewAlsoCard: View {
     @Binding var openRow: String?
     let reduceMotion: Bool
     let palette: WhatsNewPalette
+    let willToggle: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -882,10 +895,14 @@ private struct WhatsNewAlsoCard: View {
         let isOpen = openRow == item.id
         return VStack(alignment: .leading, spacing: 6) {
             Button {
+                willToggle()
                 withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { openRow = isOpen ? nil : item.id }
             } label: {
                 HStack {
-                    Text(verbatim: item.title).font(.body.weight(.semibold))
+                    Text(verbatim: item.title)
+                        .font(.body.weight(.semibold))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 8)
                     Image(systemName: "chevron.down")
                         .font(.footnote.weight(.semibold))
