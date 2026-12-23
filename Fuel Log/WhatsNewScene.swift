@@ -164,16 +164,16 @@ struct WhatsNewStaticScene: View, Equatable {
             // 3. Hills, crossing the sun between y 270 and 360.
             let k = W / 440
             let back = Path { p in
-                p.move(to: CGPoint(x: 0, y: 318))
-                p.addCurve(to: CGPoint(x: 230 * k, y: 282), control1: CGPoint(x: 70 * k, y: 290), control2: CGPoint(x: 150 * k, y: 270))
-                p.addCurve(to: CGPoint(x: W, y: 300), control1: CGPoint(x: 310 * k, y: 294), control2: CGPoint(x: 380 * k, y: 276))
+                p.move(to: CGPoint(x: 0, y: 344))
+                p.addCurve(to: CGPoint(x: 230 * k, y: 334), control1: CGPoint(x: 70 * k, y: 330), control2: CGPoint(x: 150 * k, y: 326))
+                p.addCurve(to: CGPoint(x: W, y: 338), control1: CGPoint(x: 310 * k, y: 342), control2: CGPoint(x: 380 * k, y: 326))
                 p.addLine(to: CGPoint(x: W, y: 460)); p.addLine(to: CGPoint(x: 0, y: 460)); p.closeSubpath()
             }
             context.fill(back, with: .color(palette.hillBack))
             let front = Path { p in
-                p.move(to: CGPoint(x: 0, y: 336))
-                p.addCurve(to: CGPoint(x: 170 * k, y: 312), control1: CGPoint(x: 60 * k, y: 318), control2: CGPoint(x: 110 * k, y: 300))
-                p.addCurve(to: CGPoint(x: W, y: 330), control1: CGPoint(x: 260 * k, y: 330), control2: CGPoint(x: 360 * k, y: 300))
+                p.move(to: CGPoint(x: 0, y: 362))
+                p.addCurve(to: CGPoint(x: 170 * k, y: 346), control1: CGPoint(x: 60 * k, y: 350), control2: CGPoint(x: 110 * k, y: 340))
+                p.addCurve(to: CGPoint(x: W, y: 352), control1: CGPoint(x: 260 * k, y: 356), control2: CGPoint(x: 360 * k, y: 338))
                 p.addLine(to: CGPoint(x: W, y: 460)); p.addLine(to: CGPoint(x: 0, y: 460)); p.closeSubpath()
             }
             context.fill(front, with: .color(palette.hillFront))

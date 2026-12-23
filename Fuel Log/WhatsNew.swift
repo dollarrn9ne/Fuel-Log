@@ -185,6 +185,10 @@ struct WhatsNewView: View {
     @State private var anchor = 0
     @State private var isScrolling = false
     @State private var openRow: String?
+    /// The stop to hold while a list row opens or closes and the layout
+    /// settles; without it the nearest stop can flip mid-animation (the last
+    /// two stops are close together) and the scroll jumps.
+    @State private var pinnedStop: Int?
 
     private static let space = "whatsNewScene"
 
@@ -266,9 +270,18 @@ struct WhatsNewView: View {
         }
         .onScrollPhaseChange { _, phase, context in
             isScrolling = phase != .idle
-            if phase == .idle, !offsets.isEmpty {
+            if phase == .idle, pinnedStop == nil, let geometry {
+                // Fresh offsets: the ones captured by this closure can be a layout behind.
+                let current = scrollOffsets(geometry, topShift: topShift, viewport: viewport)
                 let y = context.geometry.contentOffset.y
-                anchor = offsets.indices.min { abs(offsets[$0] - y) < abs(offsets[$1] - y) } ?? anchor
+                anchor = current.indices.min { abs(current[$0] - y) < abs(current[$1] - y) } ?? anchor
+            }
+        }
+        .onChange(of: openRow) {
+            pinnedStop = anchor
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(700))
+                pinnedStop = nil
             }
         }
         .onChange(of: LayoutKey(frames: frames, width: fullWidth, column: columnWidth, viewport: viewport)) { _, key in
@@ -325,7 +338,7 @@ struct WhatsNewView: View {
             }
             .measured(cardCount, in: Self.space, into: $frames)
             .padding(.horizontal, 20)
-            .padding(.top, 194)
+            .padding(.top, 194 - 42)
             Color.clear.frame(height: 118)
         }
     }
@@ -354,12 +367,13 @@ struct WhatsNewView: View {
         // Content fades into the land behind the button, so no sliver of
         // text shows below it.
         .background(alignment: .bottom) {
-            LinearGradient(stops: [.init(color: palette.land.opacity(0), location: 0),
-                                   .init(color: palette.land.opacity(0.92), location: 0.55),
-                                   .init(color: palette.land, location: 1)],
-                           startPoint: .top, endPoint: .bottom)
-                .frame(height: 150 + bottomInset)
-                .allowsHitTesting(false)
+            let buttonZone = 54 + max(bottomInset, 12) + 4
+            VStack(spacing: 0) {
+                LinearGradient(colors: [palette.land.opacity(0), palette.land], startPoint: .top, endPoint: .bottom)
+                    .frame(height: max(40, 150 - 54))
+                palette.land.frame(height: buttonZone)
+            }
+            .allowsHitTesting(false)
         }
     }
 
@@ -394,11 +408,13 @@ struct WhatsNewView: View {
         follower.configure(road: road, topShift: topShift)
 
         // A card changed height (a list row opened): keep the car at its stop.
-        if hadGeometry, !isScrolling {
+        if hadGeometry, let stop = pinnedStop ?? (isScrolling ? nil : anchor) {
             let offsets = scrollOffsets(built, topShift: topShift, viewport: key.viewport)
-            if offsets.indices.contains(anchor) {
-                position.scrollTo(y: offsets[anchor])
-                follower.follow(offsets[anchor], immediately: true)
+            if offsets.indices.contains(stop) {
+                var transaction = Transaction()
+                transaction.disablesAnimations = true
+                withTransaction(transaction) { position.scrollTo(y: offsets[stop]) }
+                follower.follow(offsets[stop], immediately: true)
             }
         }
     }
@@ -605,7 +621,7 @@ private struct WhatsNewStopCard: View {
                 .padding(.top, 16)
             Text(verbatim: item.summary ?? item.detail)
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary.opacity(0.8))
                 .padding(.top, 5)
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -642,7 +658,7 @@ private struct FamilyDemo: View {
     let reduceMotion: Bool
     let palette: WhatsNewPalette
     @State private var sends = 0
-    @State private var showing = false
+    @State private var showing = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -687,9 +703,6 @@ private struct FamilyDemo: View {
             }
         }
         .frame(minHeight: 212)
-        .onChange(of: arrived, initial: true) { _, now in
-            if now, !showing { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { showing = true } }
-        }
     }
 
     private func person(_ name: LocalizedStringKey, _ color: Color) -> some View {
@@ -764,6 +777,7 @@ private struct BudgetBarsDemo: View {
             .modifier(InnerPanel(palette: palette))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text("Fuel & Charging Budgets"))
     }
 
     private func bar(spent: Double, of budget: Double, color: Color, fuel: Bool) -> some View {
@@ -887,7 +901,7 @@ private struct WhatsNewAlsoCard: View {
             if isOpen {
                 Text(verbatim: item.detail)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.primary.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 10)
                     .transition(.opacity)
@@ -988,7 +1002,7 @@ private struct ThanksCard: View {
                 .accessibilityAddTraits(.isHeader)
             Text("A rating on the App Store helps other drivers find it, and a tip helps keep the lights on.")
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary.opacity(0.8))
             // Side by side, stacked when they don't fit.
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) { rateButton; tipMenu }
