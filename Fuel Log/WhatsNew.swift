@@ -665,6 +665,18 @@ private func whatsNewMoney(_ amount: Double) -> String {
     amount.formatted(.currency(code: Locale.current.currency?.identifier ?? "USD").precision(.fractionLength(0)))
 }
 
+/// Sample figures follow the region: gallons and MPG where those are used,
+/// litres and L/100km elsewhere, in the reader's own digits.
+private var whatsNewUsesUSUnits: Bool { Locale.current.measurementSystem == .us }
+
+private var whatsNewSampleVolume: String {
+    let volume = whatsNewUsesUSUnits
+        ? Measurement(value: 11.2, unit: UnitVolume.gallons)
+        : Measurement(value: 42.4, unit: UnitVolume.liters)
+    return volume.formatted(.measurement(width: .abbreviated, usage: .asProvided,
+                                         numberFormatStyle: .number.precision(.fractionLength(1))))
+}
+
 private struct FamilyDemo: View {
     let arrived: Bool
     let reduceMotion: Bool
@@ -684,7 +696,7 @@ private struct FamilyDemo: View {
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         VStack(alignment: .leading, spacing: 1) {
                             Text("Sam logged a fill-up").font(.subheadline.weight(.semibold))
-                            Text("Family car, 11.2 gal at Costco").font(.footnote).foregroundStyle(.secondary)
+                            Text("Family car, \(whatsNewSampleVolume) at Costco").font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer(minLength: 0)
                     }
@@ -762,9 +774,13 @@ private struct WatchFaceDemo: View {
                         .rotationEffect(.degrees(-90))
                         .animation(reduceMotion ? nil : .easeOut(duration: 0.6), value: arrived)
                     VStack(spacing: 0) {
-                        Text(53.5, format: .number.precision(.fractionLength(1)))
+                        Text(whatsNewUsesUSUnits ? 53.5 : 4.4, format: .number.precision(.fractionLength(1)))
                             .font(.system(size: 28, weight: .bold, design: .rounded))
-                        Text("MPG").font(.caption2.weight(.semibold))
+                        if whatsNewUsesUSUnits {
+                            Text("MPG").font(.caption2.weight(.semibold))
+                        } else {
+                            Text("L/100km").font(.caption2.weight(.semibold))
+                        }
                     }
                     .foregroundStyle(.white)
                 }
@@ -860,24 +876,33 @@ private struct DocumentsListDemo: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            row(Text("Insurance"), Text("Expires in 14 days"), urgent: true)
+            // The same wording the real documents list uses: a countdown when
+            // one is close, the date while there is time.
+            row(Text("Insurance"), Text("Expires in \(14) days"), urgent: true)
             Divider()
-            row(Text("Registration"), Text("Expires in 5 months"), urgent: false)
+            row(Text("Registration"), Text("Expires \(Self.sampleDate(months: 5))"), urgent: false)
             Divider()
-            row(Text("Inspection"), Text("Expires in 9 months"), urgent: false)
+            row(Text("Inspection"), Text("Expires \(Self.sampleDate(months: 9))"), urgent: false)
         }
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 176)
         .modifier(InnerPanel(palette: palette))
     }
 
+    private static func sampleDate(months: Int) -> String {
+        let date = Calendar.current.date(byAdding: .month, value: months, to: .now) ?? .now
+        return date.formatted(date: .abbreviated, time: .omitted)
+    }
+
+    /// Expiry under the name, as in the real list, so every row has the same
+    /// shape however long the language makes the line.
     private func row(_ title: Text, _ expiry: Text, urgent: Bool) -> some View {
-        HStack {
+        VStack(alignment: .leading, spacing: 2) {
             title.font(.subheadline.weight(.semibold))
-            Spacer(minLength: 8)
             expiry.font(.footnote).foregroundStyle(urgent ? Color.orange : .secondary)
         }
-        .frame(minHeight: 52)
+        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .padding(.vertical, 4)
     }
 }
 
