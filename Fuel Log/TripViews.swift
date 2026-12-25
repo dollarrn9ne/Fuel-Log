@@ -177,6 +177,11 @@ struct TripsListView: View {
                     }
                 case nil:
                     ContentUnavailableView("Select a Trip", systemImage: "map", description: Text("Choose a trip from the list, or use the calculator above it."))
+                    // The Mac names the window after the detail column; with
+                    // nothing selected that fell back to the app's name.
+                    #if targetEnvironment(macCatalyst)
+                        .navigationTitle("Trips")
+                    #endif
                 }
             }
         }
@@ -266,8 +271,17 @@ struct TripRow: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack { Text(trip.name).font(.headline.weight(.bold)); Spacer(); if let v = trip.vehicle { Text(v.name).font(.caption.weight(.heavy)).padding(.horizontal, 8).padding(.vertical, 4).background(Color.blue.opacity(0.2), in: Capsule()) }; if let cat = trip.category { Text(cat.name).font(.caption.weight(.heavy)).padding(.horizontal, 8).padding(.vertical, 4).background(Color.secondary.opacity(0.2), in: Capsule()) } }
             HStack { Image(systemName: "clock").accessibilityHidden(true); if trip.startDate == .distantPast { Text("All Time") } else { Text(trip.startDate, style: .date); Text("-"); if trip.endDate == .distantFuture { Text("Present") } else { Text(trip.endDate, style: .date) } } }.font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
-            if let dist = trip.distance, dist > 0 { HStack { Image(systemName: "point.topleft.down.curvedto.point.bottomright.up").accessibilityHidden(true); Text("\(Int(dist).formatted()) distance").monospacedDigit() }.font(.caption.weight(.heavy)) }
+            if let dist = trip.distance, dist > 0 { HStack { Image(systemName: "point.topleft.down.curvedto.point.bottomright.up").accessibilityHidden(true); distanceText(dist).monospacedDigit() }.font(.caption.weight(.heavy)) }
         }.padding(.vertical, 4)
+    }
+
+    /// The trip's length in its vehicle's unit ("250 miles"). A trip with no
+    /// vehicle has no unit to name, so it keeps the generic wording.
+    private func distanceText(_ dist: Double) -> Text {
+        if let unit = trip.vehicle?.odometerUnit.displayName.lowercased() {
+            return Text(verbatim: "\(Int(dist).formatted()) \(unit)")
+        }
+        return Text("\(Int(dist).formatted()) distance")
     }
 }
 
