@@ -375,7 +375,8 @@ struct ContentView: View {
     /// development builds keep their data in a local-only store, so nothing
     /// renamed here can reach iCloud.
     /// - `-ScreenshotNames`: the car shows as "Fuel Log" and station names
-    ///   drop their bracketed cross streets, as in the iPhone and iPad sets.
+    ///   drop their bracketed cross streets, as in the iPhone and iPad sets;
+    ///   that car also gets a sample budget and documents if it has none.
     /// - `-DebugWindowSize 1440x900`: sizes the window, in points.
     private func stageMacScreenshotsIfNeeded() {
         guard FuelLogPersistence.isMacDevelopmentBuild else { return }
@@ -386,6 +387,19 @@ struct ContentView: View {
             for location in (try? modelContext.fetch(GasLocation.self)) ?? [] {
                 if let bracket = location.name.range(of: " (") {
                     location.name = String(location.name[..<bracket.lowerBound])
+                }
+            }
+            // The listing's budget and paperwork slides need a budget and a
+            // few documents; the restored backup has neither.
+            if let car = ((try? modelContext.fetch(Vehicle.self)) ?? []).first(where: { $0.name == "Fuel Log" }) {
+                if car.monthlyBudget == nil { car.monthlyBudget = 300 }
+                if car.monthlyChargingBudget == nil { car.monthlyChargingBudget = 30 }
+                if (car.documents ?? []).isEmpty {
+                    let samples: [(DocumentKind, Int)] = [(.registration, 368), (.inspection, 733), (.roadTax, 382), (.warranty, 748), (.emissions, 417), (.other, 444), (.insurance, 457)]
+                    for (kind, days) in samples {
+                        let expiry = Calendar.current.date(byAdding: .day, value: days, to: .now) ?? .now
+                        modelContext.insert(VehicleDocument(kind: kind, expiryDate: expiry, vehicle: car), alongside: car)
+                    }
                 }
             }
             try? modelContext.save()

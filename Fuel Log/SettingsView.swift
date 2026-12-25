@@ -97,6 +97,9 @@ struct SettingsView: View {
     @State private var unlockMethodName = String(localized: "Biometrics")
     /// Sidebar selection on iPad. Unused on iPhone, which shows every section.
     @State private var selectedSection: SettingsSection? = .appearance
+    #if DEBUG && targetEnvironment(macCatalyst)
+    @State private var didApplyDebugSection = false
+    #endif
     
     /// Settings categories, shown as the iPad sidebar.
     private enum SettingsSection: String, CaseIterable, Identifiable {
@@ -416,6 +419,17 @@ struct SettingsView: View {
     /// form scaled up from the phone.
     private var padLayout: some View {
         NavigationSplitView {
+            #if DEBUG && targetEnvironment(macCatalyst)
+            // Mac store screenshots: `-DebugSettingsSection documents` opens
+            // that page, since nothing can click the sidebar for the capture.
+            let _ = DispatchQueue.main.async {
+                if let raw = UserDefaults.standard.string(forKey: "DebugSettingsSection"),
+                   let section = SettingsSection(rawValue: raw), !didApplyDebugSection {
+                    didApplyDebugSection = true
+                    selectedSection = section
+                }
+            }
+            #endif
             List(SettingsSection.visibleCases, selection: $selectedSection) { section in
                 Label(section.title, systemImage: section.icon)
                     // listItemTint rather than foregroundStyle on the image: the
