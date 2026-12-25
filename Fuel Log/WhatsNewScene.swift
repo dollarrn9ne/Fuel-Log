@@ -40,6 +40,8 @@ struct WhatsNewPalette: Equatable {
     var sunBottom: Color { pick(0xEC5530, 0xFFB45E) }
     var sunStripes: Color { pick(0x4D134F, 0xF2AD70) }
     var sunGlow: Color { isDark ? Color(whatsNewHex: 0xFF7A3C, opacity: 0.5) : Color(whatsNewHex: 0xFFF0CF, opacity: 0.6) }
+    /// The fuel pump silhouette from the app icon.
+    var pump: Color { pick(0x140A14, 0x26303F) }
     var hillBack: Color { pick(0x35104C, 0x7FA9C9) }
     var hillFront: Color { pick(0x220C3F, 0x6F9F92) }
     var land: Color { pick(0x160B2E, 0xE9ECDC) }
@@ -128,6 +130,26 @@ struct WhatsNewStaticScene: View, Equatable {
         .accessibilityHidden(true)
     }
 
+    /// The pump's body with its window cut out (even-odd), so the sun shows
+    /// through it as it does in the icon. Proportions follow the icon: the
+    /// body is about 0.7 of the sun's radius wide.
+    private static func pumpBody(centreX x: CGFloat) -> Path {
+        var path = Path(roundedRect: CGRect(x: x - 37, y: 232, width: 74, height: 124), cornerRadius: 9, style: .continuous)
+        path.addRoundedRect(in: CGRect(x: x - 27, y: 242, width: 54, height: 36), cornerSize: CGSize(width: 6, height: 6), style: .continuous)
+        return path
+    }
+
+    /// The hose and nozzle on the pump's right side.
+    private static func pumpHose(centreX x: CGFloat) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: x + 37, y: 268))
+            p.addLine(to: CGPoint(x: x + 50, y: 268))
+            p.addQuadCurve(to: CGPoint(x: x + 62, y: 282), control: CGPoint(x: x + 62, y: 268))
+            p.addLine(to: CGPoint(x: x + 62, y: 314))
+            p.addQuadCurve(to: CGPoint(x: x + 51, y: 326), control: CGPoint(x: x + 62, y: 326))
+        }
+    }
+
     private static func draw(in context: inout GraphicsContext, geometry: WhatsNewGeometry, palette: WhatsNewPalette, visible: ClosedRange<CGFloat>) {
         let W = geometry.fullWidth
         let sunCentre = CGPoint(x: W / 2, y: 272)
@@ -177,6 +199,13 @@ struct WhatsNewStaticScene: View, Equatable {
                 p.addLine(to: CGPoint(x: W, y: 460)); p.addLine(to: CGPoint(x: 0, y: 460)); p.closeSubpath()
             }
             context.fill(front, with: .color(palette.hillFront))
+
+            // 3b. The fuel pump from the app icon, standing in front of the
+            // sun where the road comes over the crest. The land drawn next
+            // covers its foot, so it stands on the horizon.
+            context.fill(Self.pumpBody(centreX: sunCentre.x), with: .color(palette.pump), style: FillStyle(eoFill: true))
+            context.stroke(Self.pumpHose(centreX: sunCentre.x), with: .color(palette.pump),
+                           style: StrokeStyle(lineWidth: 7, lineCap: .round, lineJoin: .round))
         }
 
         // 4. Land. Everything below is clipped to it, which is what makes
