@@ -137,99 +137,113 @@ struct AddVehicleView: View {
     /// The stored values are untouched either way.
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
 
+    @State private var showingMoreDetails = false
+
+    private var isNameEmpty: Bool { name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
     var body: some View {
         Form {
-            VStack {
-                let currentPhotoData = photoData
-                PhotosPicker(selection: $selectedPhotoItem, matching: .images, photoLibrary: .shared()) {
-                    if let photoData = currentPhotoData, let uiImage = UIImage(data: photoData) {
-                        Image(uiImage: uiImage)
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 90, height: 120)
-                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    } else {
-                        VStack(spacing: 8) {
-                            Image(systemName: "person.crop.rectangle.badge.plus")
-                                .font(.title)
-                            Text("Passport Photo")
-                                .font(.caption.weight(.bold))
-                        }
-                        .foregroundColor(.secondary)
-                        .frame(width: 90, height: 120)
-                        .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    }
-                }
-                .onChange(of: selectedPhotoItem) { _, newItem in
-                    Task {
-                        if let data = try? await newItem?.loadTransferable(type: Data.self) {
-                            await MainActor.run { photoData = data }
-                        }
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets())
-            .padding(.vertical, 8)
-            
-            Section("Basic Information") {
-                FormTextField(title: "VIN", placeholder: "17 characters (optional)", text: $vin)
-                    .textInputAutocapitalization(.characters)
-                    .autocorrectionDisabled()
+            // The few things worth asking up front. Only the name is needed.
+            Section {
                 FormTextField(title: "Name", placeholder: "e.g., My Daily", text: $name)
                 FormTextField(title: "Make", placeholder: "e.g., Honda", text: $make)
                 FormTextField(title: "Model", placeholder: "e.g., Civic", text: $model)
                 FormTextField(title: "Year", placeholder: "e.g., 2018", text: $yearStr, keyboardType: .numberPad)
                 Picker("Fuel Type", selection: $fuelType) { ForEach(FuelType.allCases) { t in Text(t.displayName).tag(t) } }
+            } header: {
+                Text("Vehicle")
+            } footer: {
+                if isNameEmpty { Text("Give the vehicle a name to save it.") }
             }
-            Section("Settings & Units") {
+            Section("Units") {
                 Picker("Currency", selection: $currency) { ForEach(Currency.allCases) { c in Text(c.rawValue).tag(c) } }
                 Picker("Distance", selection: $odometerUnit) { ForEach(OdometerUnit.allCases) { u in Text(u.displayName).tag(u) } }
                 // EVs and hydrogen cars have one unit; liquid fuel is gallons or litres.
                 Picker("Fuel / Energy", selection: $fuelUnit) { ForEach(fuelUnitOptions) { u in Text(u.displayName).tag(u) } }
-                // Vehicles that always take the same fuel set it once here
-                // instead of on every fill-up. Flex-fuel is excluded on purpose:
-                // choosing per fill-up is the whole point for those.
-                if fuelType == .gas || fuelType.logsFuelAndCharging {
-                    Picker("Fuel Grade", selection: $defaultGrade) {
-                        ForEach(fuelType.availableGrades) { grade in
-                            Text(grade.displayName).tag(grade as FuelGrade?)
+                Picker("Efficiency", selection: $efficiencyUnit) { ForEach(efficiencyUnitOptions) { u in Text(u.displayName).tag(u) } }
+            }
+            // Everything that can wait: closed for a new vehicle, open when
+            // editing one so nothing already filled in is hidden.
+            Section {
+                DisclosureGroup("More Details", isExpanded: $showingMoreDetails) {
+                    FormTextField(title: "VIN", placeholder: "17 characters (optional)", text: $vin)
+                        .textInputAutocapitalization(.characters)
+                        .autocorrectionDisabled()
+                    // Vehicles that always take the same fuel set it once here
+                    // instead of on every fill-up. Flex-fuel is excluded on purpose:
+                    // choosing per fill-up is the whole point for those.
+                    if fuelType == .gas || fuelType.logsFuelAndCharging {
+                        Picker("Fuel Grade", selection: $defaultGrade) {
+                            ForEach(fuelType.availableGrades) { grade in
+                                Text(grade.displayName).tag(grade as FuelGrade?)
+                            }
+                        }
+                        if defaultGrade == .other {
+                            FormTextField(title: "Grade Name", placeholder: "e.g. Race Fuel", text: $customGradeLabel)
                         }
                     }
-                    if defaultGrade == .other {
-                        FormTextField(title: "Grade Name", placeholder: "e.g. Race Fuel", text: $customGradeLabel)
+                    // A range extender is battery first, so its battery leads.
+                    if fuelType == .rangeExtender { batteryCapacityField }
+                    FormTextField(title: "Capacity (\(fuelUnit.displayName))", placeholder: fuelUnit == .kilograms ? "e.g., 5.6" : "e.g., 14.5", text: $tankCapacityStr, keyboardType: .decimalPad)
+                    if fuelType == .plugInHybrid { batteryCapacityField }
+                    // Per vehicle, not automatic for every diesel: older ones have no SCR system.
+                    if fuelType == .diesel {
+                        Toggle("Uses \(AdBlueNaming.name)", isOn: $usesAdBlue)
+                        if usesAdBlue {
+                            FormTextField(title: "\(AdBlueNaming.name) Tank (\(fuelUnit == .gallons ? String(localized: "gal") : String(localized: "L")))", placeholder: fuelUnit == .gallons ? "e.g., 5" : "e.g., 12", text: $adBlueCapacityStr, keyboardType: .decimalPad)
+                        }
                     }
-                }
-                // A range extender is battery first, so its battery leads.
-                if fuelType == .rangeExtender { batteryCapacityField }
-                FormTextField(title: "Capacity (\(fuelUnit.displayName))", placeholder: fuelUnit == .kilograms ? "e.g., 5.6" : "e.g., 14.5", text: $tankCapacityStr, keyboardType: .decimalPad)
-                if fuelType == .plugInHybrid { batteryCapacityField }
-                // Per vehicle, not automatic for every diesel: older ones have no SCR system.
-                if fuelType == .diesel {
-                    Toggle("Uses \(AdBlueNaming.name)", isOn: $usesAdBlue)
-                    if usesAdBlue {
-                        FormTextField(title: "\(AdBlueNaming.name) Tank (\(fuelUnit == .gallons ? String(localized: "gal") : String(localized: "L")))", placeholder: fuelUnit == .gallons ? "e.g., 5" : "e.g., 12", text: $adBlueCapacityStr, keyboardType: .decimalPad)
+                    if serviceLoggingEnabled {
+                        // Short unit so the label stays on one line next to the field.
+                        let distUnitShort = odometerUnit == .miles ? String(localized: "mi") : String(localized: "km")
+                        if !fuelType.hasEngineOil {
+                            FormTextField(title: "Inspection Every (\(distUnitShort))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
+                            FormTextField(title: "Inspection Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                        } else {
+                            FormTextField(title: "Oil Change Every (\(distUnitShort))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
+                            FormTextField(title: "Oil Change Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                        }
                     }
-                }
-                Picker("Efficiency", selection: $efficiencyUnit) { ForEach(efficiencyUnitOptions) { u in Text(u.displayName).tag(u) } }
-                if serviceLoggingEnabled {
-                    // Short unit so the label stays on one line next to the field.
-                    let distUnitShort = odometerUnit == .miles ? String(localized: "mi") : String(localized: "km")
-                    if !fuelType.hasEngineOil {
-                        FormTextField(title: "Inspection Every (\(distUnitShort))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
-                        FormTextField(title: "Inspection Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
-                    } else {
-                        FormTextField(title: "Oil Change Every (\(distUnitShort))", placeholder: "e.g., 5000", text: $maintenanceIntervalStr, keyboardType: .numberPad)
-                        FormTextField(title: "Oil Change Every (months)", placeholder: "e.g., 6", text: $maintenanceIntervalMonthsStr, keyboardType: .numberPad)
+                    VStack {
+                        let currentPhotoData = photoData
+                        PhotosPicker(selection: $selectedPhotoItem, matching: .images, photoLibrary: .shared()) {
+                            if let photoData = currentPhotoData, let uiImage = UIImage(data: photoData) {
+                                Image(uiImage: uiImage)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 90, height: 120)
+                                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            } else {
+                                VStack(spacing: 8) {
+                                    Image(systemName: "photo.badge.plus")
+                                        .font(.title)
+                                    Text("Vehicle Photo")
+                                        .font(.caption.weight(.bold))
+                                        .multilineTextAlignment(.center)
+                                }
+                                .foregroundColor(.secondary)
+                                .frame(width: 90, height: 120)
+                                .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            }
+                        }
+                        .onChange(of: selectedPhotoItem) { _, newItem in
+                            Task {
+                                if let data = try? await newItem?.loadTransferable(type: Data.self) {
+                                    await MainActor.run { photoData = data }
+                                }
+                            }
+                        }
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
                 }
             }
         }
         .navigationTitle(editingVehicle == nil ? Text("Add Vehicle") : Text("Edit Vehicle")).navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveVehicle() }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) } }
+        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveVehicle() }.disabled(isNameEmpty) } }
         .onAppear {
             if let v = editingVehicle {
+                showingMoreDetails = true
                 name = v.name; make = v.make; model = v.model; vin = v.vin ?? ""
                 if let y = v.year { yearStr = "\(y)" };
                 fuelType = v.fuelType; odometerUnit = v.odometerUnit; fuelUnit = v.fuelUnit; efficiencyUnit = v.efficiencyUnit; currency = v.currency; maintenanceIntervalStr = "\(Int(v.maintenanceInterval))"; maintenanceIntervalMonthsStr = "\(Int(v.maintenanceIntervalMonths))"
