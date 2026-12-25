@@ -11,7 +11,7 @@
 		7737FFBA301FD8560063C009 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77CC000A3015000000649401 /* FuelLogShared */; };
 		77909FF73058C81E0095D51C /* FuelLogAppClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 77CC00013015000000649401 /* FuelLogAppClip.app */; platformFilter = ios; };
 		77A1D00000000000000000AB /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77A1D00000000000000000AA /* FuelLogShared */; };
-		77A1D00000000000000000AC /* Fuel Log Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77A1D00000000000000000A4 /* Fuel Log Widget.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		77A1D00000000000000000AC /* Fuel Log Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77A1D00000000000000000A4 /* Fuel Log Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		77CECC4730CE2B8800729F4D /* Fuel Log Watch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 77CECC4630CE2B8800729F4D /* Fuel Log Watch Watch App.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		77CECCA030CE2B8800729F4D /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77CECCA130CE2B8800729F4D /* FuelLogShared */; };
 		77CECF6330CE360800729F4D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 77FBACFE2F705C6200B2CD00 /* WidgetKit.framework */; };
@@ -631,7 +631,6 @@
 /* Begin PBXTargetDependency section */
 		77A1D00000000000000000AE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			platformFilter = ios;
 			target = 77A1D00000000000000000A0 /* Fuel Log Widget */;
 			targetProxy = 77A1D00000000000000000AD /* PBXContainerItemProxy */;
 		};
@@ -901,14 +900,17 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Fuel Log Widget/Fuel Log Widget.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Fuel Log Widget/Fuel Log Widget-Mac.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Fuel Log Widget/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Fuel Log Widget";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -919,11 +921,12 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Debug;
 		};
@@ -933,14 +936,17 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Fuel Log Widget/Fuel Log Widget.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Fuel Log Widget/Fuel Log Widget-Mac.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Fuel Log Widget/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Fuel Log Widget";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -951,11 +957,12 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,6";
 			};
 			name = Release;
 		};
