@@ -41,7 +41,7 @@ struct WhatsNewPalette: Equatable {
     var sunStripes: Color { pick(0x4D134F, 0xF2AD70) }
     var sunGlow: Color { isDark ? Color(whatsNewHex: 0xFF7A3C, opacity: 0.5) : Color(whatsNewHex: 0xFFF0CF, opacity: 0.6) }
     /// The fuel pump silhouette from the app icon.
-    var pump: Color { pick(0x140A14, 0x26303F) }
+    var pump: Color { pick(0x0C0810, 0x1B2330) }
     var hillBack: Color { pick(0x35104C, 0x7FA9C9) }
     var hillFront: Color { pick(0x220C3F, 0x6F9F92) }
     var land: Color { pick(0x160B2E, 0xE9ECDC) }
@@ -130,24 +130,33 @@ struct WhatsNewStaticScene: View, Equatable {
         .accessibilityHidden(true)
     }
 
-    /// The pump's body with its window cut out (even-odd), so the sun shows
-    /// through it as it does in the icon. Proportions follow the icon: the
-    /// body is about 0.7 of the sun's radius wide.
-    private static func pumpBody(centreX x: CGFloat) -> Path {
-        var path = Path(roundedRect: CGRect(x: x - 37, y: 232, width: 74, height: 124), cornerRadius: 9, style: .continuous)
-        path.addRoundedRect(in: CGRect(x: x - 27, y: 242, width: 54, height: 36), cornerSize: CGSize(width: 6, height: 6), style: .continuous)
-        return path
-    }
+    /// The icon's fuel pump: `body` is the cabinet with its window (fill
+    /// even-odd), `rest` the base plate and the hose. Coordinates are
+    /// measured on the 1024 px icon artwork (a 4x crop starting at 170,130
+    /// in 512 units) and scaled so the pump keeps the icon's size relative
+    /// to the sun, with the cabinet centred on it and the base on the horizon.
+    private static func pump(centreX: CGFloat) -> (body: Path, rest: Path) {
+        var body = Path(roundedRect: CGRect(x: 120, y: 95, width: 452, height: 683), cornerRadius: 40, style: .continuous)
+        body.addRoundedRect(in: CGRect(x: 187, y: 157, width: 323, height: 201), cornerSize: CGSize(width: 20, height: 20), style: .continuous)
 
-    /// The hose and nozzle on the pump's right side.
-    private static func pumpHose(centreX x: CGFloat) -> Path {
-        Path { p in
-            p.move(to: CGPoint(x: x + 37, y: 268))
-            p.addLine(to: CGPoint(x: x + 50, y: 268))
-            p.addQuadCurve(to: CGPoint(x: x + 62, y: 282), control: CGPoint(x: x + 62, y: 268))
-            p.addLine(to: CGPoint(x: x + 62, y: 314))
-            p.addQuadCurve(to: CGPoint(x: x + 51, y: 326), control: CGPoint(x: x + 62, y: 326))
-        }
+        var rest = Path(roundedRect: CGRect(x: 78, y: 765, width: 544, height: 35), cornerRadius: 16, style: .continuous)
+        // The hose: a thick arm out of the cabinet's right side that turns
+        // down and ends rounded, leaving a slot between it and the cabinet.
+        rest.move(to: CGPoint(x: 566, y: 268))
+        rest.addCurve(to: CGPoint(x: 770, y: 470), control1: CGPoint(x: 684, y: 268), control2: CGPoint(x: 770, y: 344))
+        rest.addLine(to: CGPoint(x: 770, y: 566))
+        rest.addCurve(to: CGPoint(x: 725, y: 668), control1: CGPoint(x: 770, y: 626), control2: CGPoint(x: 756, y: 668))
+        rest.addCurve(to: CGPoint(x: 680, y: 622), control1: CGPoint(x: 699, y: 668), control2: CGPoint(x: 680, y: 650))
+        rest.addLine(to: CGPoint(x: 680, y: 470))
+        rest.addCurve(to: CGPoint(x: 620, y: 405), control1: CGPoint(x: 680, y: 430), control2: CGPoint(x: 656, y: 405))
+        rest.addLine(to: CGPoint(x: 566, y: 405))
+        rest.closeSubpath()
+        // The nozzle's shoulder, the small bump on the bend.
+        rest.addRoundedRect(in: CGRect(x: 688, y: 330, width: 52, height: 44), cornerSize: CGSize(width: 14, height: 14), style: .continuous)
+
+        let scale: CGFloat = (108.0 / 162.0) / 4
+        let transform = CGAffineTransform(translationX: centreX - 346 * scale, y: 339 - 800 * scale).scaledBy(x: scale, y: scale)
+        return (body.applying(transform), rest.applying(transform))
     }
 
     private static func draw(in context: inout GraphicsContext, geometry: WhatsNewGeometry, palette: WhatsNewPalette, visible: ClosedRange<CGFloat>) {
@@ -201,11 +210,11 @@ struct WhatsNewStaticScene: View, Equatable {
             context.fill(front, with: .color(palette.hillFront))
 
             // 3b. The fuel pump from the app icon, standing in front of the
-            // sun where the road comes over the crest. The land drawn next
-            // covers its foot, so it stands on the horizon.
-            context.fill(Self.pumpBody(centreX: sunCentre.x), with: .color(palette.pump), style: FillStyle(eoFill: true))
-            context.stroke(Self.pumpHose(centreX: sunCentre.x), with: .color(palette.pump),
-                           style: StrokeStyle(lineWidth: 7, lineCap: .round, lineJoin: .round))
+            // sun on the horizon, traced from the icon artwork. The window
+            // is cut out (even-odd), so the sun shows through it.
+            let pump = Self.pump(centreX: sunCentre.x)
+            context.fill(pump.body, with: .color(palette.pump), style: FillStyle(eoFill: true))
+            context.fill(pump.rest, with: .color(palette.pump))
         }
 
         // 4. Land. Everything below is clipped to it, which is what makes
