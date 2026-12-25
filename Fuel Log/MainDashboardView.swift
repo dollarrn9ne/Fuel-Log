@@ -2683,6 +2683,7 @@ struct DashboardSheetContent: View {
             // system menu rows and may ignore this; if the menu still renders in
             // the default face, that's the platform's call, not a missing setting.
             .fontDesign(.rounded)
+            .macPlainMenuButton()
             .accessibilityLabel(Text(vehicle.name))
             .accessibilityHint(Text("Switch or manage vehicles"))
     }

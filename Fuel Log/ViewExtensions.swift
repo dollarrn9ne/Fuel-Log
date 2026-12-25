@@ -282,6 +282,19 @@ extension View {
         #endif
     }
 
+    /// Mac build only: draws a `Menu` with its own SwiftUI label instead of
+    /// the Mac's bordered pop-up button. The pop-up button sizes itself to
+    /// its full title and never shrinks, so a long vehicle name pushed the
+    /// dashboard header wider than the side panel and off the window.
+    @ViewBuilder
+    func macPlainMenuButton() -> some View {
+        #if targetEnvironment(macCatalyst)
+        buttonStyle(.plain)
+        #else
+        self
+        #endif
+    }
+
     /// Mac build only: a context menu carrying a row's swipe actions. Swiping
     /// a row needs a trackpad or a finger, so with a mouse these actions would
     /// be out of reach; a secondary click (or touch and hold on a touch
