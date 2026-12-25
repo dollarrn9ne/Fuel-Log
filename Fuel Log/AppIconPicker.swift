@@ -43,7 +43,7 @@ struct AppIconOption: Identifiable, Hashable {
 
     /// Designs in the order the picker shows them; anything else follows
     /// alphabetically.
-    static let familyOrder = ["Original", "Pin", "Pump", "Charger", "Counter", "Meter", "Receipt", "Price"]
+    static let familyOrder = ["Original", "Counter", "Meter", "Receipt", "Price", "Pin", "Pump", "Charger"]
 
     /// The family name as shown to the person. `family` itself stays the
     /// untranslated asset-name key.
