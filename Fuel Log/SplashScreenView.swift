@@ -52,7 +52,7 @@ struct SplashScreenView: View {
     var body: some View {
         ZStack {
             if currentStep == 0 {
-                welcomeView
+                WelcomeRoadView { currentStep = 1 }
                     .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
             } else {
                 locationView
@@ -61,39 +61,6 @@ struct SplashScreenView: View {
         }
         .animation(.spring(response: 0.6, dampingFraction: 0.9), value: currentStep)
         .background(Color(uiColor: .systemBackground).ignoresSafeArea())
-    }
-    
-    private var welcomeView: some View {
-        VStack {
-            Spacer()
-            AppLogoIcon()
-                .frame(width: 120, height: 120)
-                .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 8)
-                .padding(.bottom, 24)
-            Text("Welcome to\nFuel Log")
-                .font(.system(size: titleSize, weight: .heavy, design: .rounded))
-                .multilineTextAlignment(.center)
-                .padding(.bottom, 48)
-            VStack(alignment: .leading, spacing: 32) {
-                FeatureRow(icon: "fuelpump.fill", color: .blue, title: "Track Fuel & Efficiency", description: "Easily log your fill-ups and monitor your vehicle's fuel efficiency over time.")
-                FeatureRow(icon: "wrench.and.screwdriver.fill", color: .orange, title: "Maintenance Logs", description: "Keep a detailed history of services.")
-                FeatureRow(icon: "map.fill", color: .green, title: "Trip Tracking", description: "Record trips, categorize them, and calculate expected costs on the go.")
-            }.padding(.horizontal, 32).centredContentColumn()
-            Spacer()
-            Button {
-                currentStep = 1
-            } label: {
-                Text("Continue")
-                    .font(.headline.weight(.bold))
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            }
-            .padding(.horizontal, 24)
-            .centredContentColumn()
-            .padding(.bottom, 40)
-        }
     }
     
     private var locationView: some View {

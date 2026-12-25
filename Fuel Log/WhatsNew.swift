@@ -592,7 +592,8 @@ private extension View {
     }
 }
 
-private struct WhatsNewContinueSurface: ViewModifier {
+/// Also used by the first-launch welcome (`WelcomeRoadView`).
+struct WhatsNewContinueSurface: ViewModifier {
     let reduceTransparency: Bool
     private let blue = Color(whatsNewHex: 0x0062D6)
 
