@@ -142,6 +142,13 @@ def main():
     for name, text in files.items():
         with open(os.path.join(assets, name), "w") as f: f.write(text)
     print("pump box in source:", pump_png(source, os.path.join(assets, "0-pump.png")))
+    # The in-app road scene draws the same pump (WhatsNewScene.drawPump), which
+    # hard-codes this crop's size and the cabinet's offset: update both if they change.
+    layer = Image.open(os.path.join(assets, "0-pump.png")); box = layer.getbbox()
+    scene = os.path.join(os.path.dirname(os.path.abspath(out)), "Assets.xcassets", "ScenePump.imageset", "pump.png")
+    if os.path.isdir(os.path.dirname(scene)):
+        layer.crop(box).save(scene)
+        print("scene pump: %dx%d, cabinet centre %d px from the left" % (box[2] - box[0], box[3] - box[1], 512 - box[0]))
 
     off = {"shadow": {"kind": "none", "opacity": 0}, "translucency": {"enabled": False, "value": 0}}
     doc = {

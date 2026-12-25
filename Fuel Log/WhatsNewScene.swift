@@ -130,33 +130,17 @@ struct WhatsNewStaticScene: View, Equatable {
         .accessibilityHidden(true)
     }
 
-    /// The icon's fuel pump: `body` is the cabinet with its window (fill
-    /// even-odd), `rest` the base plate and the hose. Coordinates are
-    /// measured on the 1024 px icon artwork (a 4x crop starting at 170,130
-    /// in 512 units) and scaled so the pump keeps the icon's size relative
-    /// to the sun, with the cabinet centred on it and the base on the horizon.
-    private static func pump(centreX: CGFloat) -> (body: Path, rest: Path) {
-        var body = Path(roundedRect: CGRect(x: 120, y: 95, width: 452, height: 683), cornerRadius: 40, style: .continuous)
-        body.addRoundedRect(in: CGRect(x: 187, y: 157, width: 323, height: 201), cornerSize: CGSize(width: 20, height: 20), style: .continuous)
-
-        var rest = Path(roundedRect: CGRect(x: 78, y: 765, width: 544, height: 35), cornerRadius: 16, style: .continuous)
-        // The hose: a thick arm out of the cabinet's right side that turns
-        // down and ends rounded, leaving a slot between it and the cabinet.
-        rest.move(to: CGPoint(x: 566, y: 268))
-        rest.addCurve(to: CGPoint(x: 770, y: 470), control1: CGPoint(x: 684, y: 268), control2: CGPoint(x: 770, y: 344))
-        rest.addLine(to: CGPoint(x: 770, y: 566))
-        rest.addCurve(to: CGPoint(x: 725, y: 668), control1: CGPoint(x: 770, y: 626), control2: CGPoint(x: 756, y: 668))
-        rest.addCurve(to: CGPoint(x: 680, y: 622), control1: CGPoint(x: 699, y: 668), control2: CGPoint(x: 680, y: 650))
-        rest.addLine(to: CGPoint(x: 680, y: 470))
-        rest.addCurve(to: CGPoint(x: 620, y: 405), control1: CGPoint(x: 680, y: 430), control2: CGPoint(x: 656, y: 405))
-        rest.addLine(to: CGPoint(x: 566, y: 405))
-        rest.closeSubpath()
-        // The nozzle's shoulder, the small bump on the bend.
-        rest.addRoundedRect(in: CGRect(x: 688, y: 330, width: 52, height: 44), cornerSize: CGSize(width: 14, height: 14), style: .continuous)
-
-        let scale: CGFloat = (108.0 / 162.0) / 4
-        let transform = CGAffineTransform(translationX: centreX - 346 * scale, y: 339 - 800 * scale).scaledBy(x: scale, y: scale)
-        return (body.applying(transform), rest.applying(transform))
+    /// The app icon's fuel pump, drawn from the same artwork as the icon's
+    /// pump layer ("ScenePump", a template image cut out by
+    /// tools/make_icon_v3.py). One icon pixel is a third of a point here, so
+    /// the pump keeps the icon's size relative to the sun (324 px there, 108
+    /// here), with the cabinet centred on it and the foot on the horizon.
+    private static func drawPump(in context: inout GraphicsContext, centreX: CGFloat, color: Color) {
+        var pump = context.resolve(Image("ScenePump"))
+        pump.shading = .color(color)
+        let size = CGSize(width: 351.0 / 3, height: 360.0 / 3)
+        // 136 px: from the artwork's left edge to the cabinet's centre line.
+        context.draw(pump, in: CGRect(x: centreX - 136.0 / 3, y: 339 - size.height, width: size.width, height: size.height))
     }
 
     private static func draw(in context: inout GraphicsContext, geometry: WhatsNewGeometry, palette: WhatsNewPalette, visible: ClosedRange<CGFloat>) {
@@ -212,9 +196,7 @@ struct WhatsNewStaticScene: View, Equatable {
             // 3b. The fuel pump from the app icon, standing in front of the
             // sun on the horizon, traced from the icon artwork. The window
             // is cut out (even-odd), so the sun shows through it.
-            let pump = Self.pump(centreX: sunCentre.x)
-            context.fill(pump.body, with: .color(palette.pump), style: FillStyle(eoFill: true))
-            context.fill(pump.rest, with: .color(palette.pump))
+            Self.drawPump(in: &context, centreX: sunCentre.x, color: palette.pump)
         }
 
         // 4. Land. Everything below is clipped to it, which is what makes
