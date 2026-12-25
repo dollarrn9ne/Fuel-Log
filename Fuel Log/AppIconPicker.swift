@@ -3,7 +3,8 @@
 //  Fuel Log
 //
 //  Settings > Appearance > App Icon: lets the user pick one of the app's
-//  alternate icons, grouped by design (Pin, Pump, Charger) with a tile per
+//  alternate icons, grouped by design (Pin, Pump, Charger and the flat
+//  Counter, Meter, Receipt and Price sets) with a tile per
 //  colour. Each colour is a single icon whose Dark, Clear and Tinted looks
 //  follow the Home Screen appearance - the icon set carries the light and
 //  dark artwork plus the design's shared greyscale for tinting.
@@ -42,7 +43,7 @@ struct AppIconOption: Identifiable, Hashable {
 
     /// Designs in the order the picker shows them; anything else follows
     /// alphabetically.
-    static let familyOrder = ["Original", "Pin", "Pump", "Charger"]
+    static let familyOrder = ["Original", "Pin", "Pump", "Charger", "Counter", "Meter", "Receipt", "Price"]
 
     /// The family name as shown to the person. `family` itself stays the
     /// untranslated asset-name key.
@@ -52,6 +53,10 @@ struct AppIconOption: Identifiable, Hashable {
         case "Pin": return String(localized: "Pin")
         case "Pump": return String(localized: "Pump")
         case "Charger": return String(localized: "Charger")
+        case "Counter": return String(localized: "Counter", comment: "App icon design: a fuel pump's price counter")
+        case "Meter": return String(localized: "Meter", comment: "App icon design: a fuel pump's price meter with large digits")
+        case "Receipt": return String(localized: "Receipt", comment: "App icon design: a fuel receipt")
+        case "Price": return String(localized: "Price", comment: "App icon design: a fuel receipt showing the price")
         default: return family
         }
     }
