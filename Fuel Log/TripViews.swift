@@ -117,7 +117,8 @@ struct TripsListView: View {
                     Section("Trip Log") {
                         ForEach(trips) { trip in
                             NavigationLink(destination: TripDetailView(trip: trip)) { TripRow(trip: trip) }
-                            .swipeActions(edge: .leading) { Button { tripToEdit = trip } label: { Label("Edit", systemImage: "pencil") } }.listRowBackground(Color(uiColor: .secondarySystemGroupedBackground))
+                            .swipeActions(edge: .leading) { Button { tripToEdit = trip } label: { Label("Edit", systemImage: "pencil") } }
+                            .macContextMenu { tripMenu(trip) }.listRowBackground(Color(uiColor: .secondarySystemGroupedBackground))
                         }.onDelete(perform: deleteTrips)
                     }
                 }
@@ -148,6 +149,7 @@ struct TripsListView: View {
                         TripRow(trip: trip)
                             .tag(TripDestination.trip(trip.id))
                             .swipeActions(edge: .leading) { Button { tripToEdit = trip } label: { Label("Edit", systemImage: "pencil") } }
+                            .macContextMenu { tripMenu(trip) }
                     }.onDelete(perform: deleteTrips)
                 }
             }
@@ -237,6 +239,15 @@ struct TripsListView: View {
             Button { showingAdd = true } label: { Image(systemName: "plus.circle.fill").font(.title2) }
                 .accessibilityLabel("Add Trip")
         }
+    }
+
+    /// The trip row's swipe actions as menu items, for the Mac's context menu.
+    @ViewBuilder
+    private func tripMenu(_ trip: Trip) -> some View {
+        Button { tripToEdit = trip } label: { Label("Edit", systemImage: "pencil") }
+        Button(role: .destructive) {
+            if let index = trips.firstIndex(where: { $0.id == trip.id }) { deleteTrips(at: IndexSet(integer: index)) }
+        } label: { Label("Delete", systemImage: "trash") }
     }
 
     private func deleteTrips(at offsets: IndexSet) {

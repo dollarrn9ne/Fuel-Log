@@ -39,6 +39,10 @@ struct PendingSubmissionsView: View {
                                 }
                                 .tint(.green)
                             }
+                            .macContextMenu {
+                                Button { importer.accept(item) } label: { Label("Accept", systemImage: "checkmark") }
+                                Button(role: .destructive) { importer.discard(item) } label: { Label("Discard", systemImage: "trash") }
+                            }
                     }
                 }
             }

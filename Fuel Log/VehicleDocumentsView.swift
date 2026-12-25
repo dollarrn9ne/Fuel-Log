@@ -69,6 +69,9 @@ private struct VehicleDocumentsSection: View {
                 }
                 .foregroundStyle(.primary)
                 .accessibilityHint("Edits this document")
+                .macContextMenu {
+                    Button(role: .destructive) { VehicleDocumentEditor.delete([document], from: vehicle) } label: { Label("Delete", systemImage: "trash") }
+                }
             }
             .onDelete { offsets in
                 VehicleDocumentEditor.delete(offsets.map { documents[$0] }, from: vehicle)

@@ -100,6 +100,11 @@ private struct VehicleSchedulesSection: View {
                 }
                 .foregroundStyle(.primary)
                 .accessibilityHint("Edits this schedule")
+                .macContextMenu {
+                    Button(role: .destructive) {
+                        MaintenanceSchedulesView.write(extras.filter { $0.id != schedule.id }, to: vehicle)
+                    } label: { Label("Delete", systemImage: "trash") }
+                }
             }
             .onDelete { offsets in
                 var remaining = extras

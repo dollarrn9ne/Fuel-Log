@@ -38,6 +38,7 @@ struct ArchivedVehiclesView: View {
             List(vehicles.filter { $0.isArchived }) { vehicle in
                 NavigationLink(destination: ArchivedVehicleDetailView(vehicle: vehicle)) { Text(vehicle.name).font(.headline) }
                 .swipeActions(edge: .trailing) { Button("Unarchive") { vehicle.isArchived = false; try? modelContext.save() }.tint(.blue) }
+                .macContextMenu { Button("Unarchive") { vehicle.isArchived = false; try? modelContext.save() } }
             }
             .navigationTitle("Archived Vehicles").toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             .overlay { if vehicles.filter({ $0.isArchived }).isEmpty { ContentUnavailableView("No Archived Vehicles", systemImage: "archivebox") } }

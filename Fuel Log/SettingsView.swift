@@ -1132,6 +1132,10 @@ struct SharedLinksView: View {
                                 }
                                 .tint(.blue)
                             }
+                            .macContextMenu {
+                                Button { reshare(token) } label: { Label("Link", systemImage: "square.and.arrow.up") }
+                                Button(role: .destructive) { revoke(token) } label: { Label("Revoke", systemImage: "xmark.circle") }
+                            }
                         }
                         Text("Revoking stops importing fill-ups from that link and turns off its notifications. Swipe left on a link to revoke or re-share it.")
                             .font(.caption)

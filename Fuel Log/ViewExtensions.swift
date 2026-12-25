@@ -281,4 +281,18 @@ extension View {
         self
         #endif
     }
+
+    /// Mac build only: a context menu carrying a row's swipe actions. Swiping
+    /// a row needs a trackpad or a finger, so with a mouse these actions would
+    /// be out of reach; a secondary click (or touch and hold on a touch
+    /// display) opens the menu instead. iPhone and iPad keep their swipes and
+    /// are left unchanged.
+    @ViewBuilder
+    func macContextMenu<MenuItems: View>(@ViewBuilder _ menuItems: () -> MenuItems) -> some View {
+        #if targetEnvironment(macCatalyst)
+        contextMenu(menuItems: menuItems)
+        #else
+        self
+        #endif
+    }
 }

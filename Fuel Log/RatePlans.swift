@@ -436,6 +436,9 @@ struct RatePlansView: View {
                             }
                         }
                     }
+                    .macContextMenu {
+                        Button(role: .destructive) { RatePlanStore.delete(ids: [plan.id]) } label: { Label("Delete", systemImage: "trash") }
+                    }
                 }
                 .onDelete { offsets in
                     RatePlanStore.delete(ids: Set(offsets.map { plans[$0].id }))
@@ -592,6 +595,13 @@ private struct RatePlanEditor: View {
                                 .keyboardType(.decimalPad)
                                 .multilineTextAlignment(.trailing)
                                 .frame(maxWidth: 70)
+                        }
+                        .macContextMenu {
+                            Button(role: .destructive) {
+                                guard tierRows.count > 1 else { return }
+                                tierRows.removeAll { $0.id == row.id }
+                            } label: { Label("Delete", systemImage: "trash") }
+                            .disabled(tierRows.count <= 1)
                         }
                     }
                     .onDelete { offsets in

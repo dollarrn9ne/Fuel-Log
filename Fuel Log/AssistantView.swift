@@ -186,6 +186,9 @@ struct ConversationHistoryView: View {
                                     .foregroundStyle(.secondary)
                             }
                         }
+                        .macContextMenu {
+                            Button(role: .destructive) { assistant.delete(conversation) } label: { Label("Delete", systemImage: "trash") }
+                        }
                     }
                     .onDelete { offsets in
                         for conversation in offsets.map({ assistant.conversations[$0] }) { assistant.delete(conversation) }
