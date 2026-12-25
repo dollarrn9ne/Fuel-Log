@@ -131,6 +131,9 @@ struct PendingSubmissionRow: View {
 struct BorrowerReviewBanner: View {
     let count: Int
     let firstName: String?
+    /// The vehicles the fill-ups are for. The banner shows on every vehicle's
+    /// dashboard, so it says which one it is about.
+    var vehicleNames: [String] = []
     let action: () -> Void
 
     var body: some View {
@@ -148,11 +151,28 @@ struct BorrowerReviewBanner: View {
             .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(count) borrower fill-ups to review"))
+        .accessibilityValue(Text(subtitle))
+        .accessibilityAddTraits(.isButton)
     }
 
     private var subtitle: String {
-        if count == 1, let firstName, !firstName.isEmpty { return String(localized: "\(firstName) logged a fill-up. Tap to accept or discard it.") }
-        return count == 1 ? String(localized: "A borrower logged a fill-up. Tap to accept or discard it.") : String(localized: "Tap to accept or discard them.")
+        let named = firstName.flatMap { $0.isEmpty ? nil : $0 }
+        switch (count, vehicleNames.count) {
+        case (1, 1):
+            let vehicle = vehicleNames[0]
+            if let named { return String(localized: "\(named) logged a fill-up for \(vehicle). Tap to accept or discard it.") }
+            return String(localized: "A borrower logged a fill-up for \(vehicle). Tap to accept or discard it.")
+        case (1, _):
+            if let named { return String(localized: "\(named) logged a fill-up. Tap to accept or discard it.") }
+            return String(localized: "A borrower logged a fill-up. Tap to accept or discard it.")
+        case (_, 1):
+            return String(localized: "For \(vehicleNames[0]). Tap to accept or discard them.")
+        case (_, 2...):
+            return String(localized: "For more than one vehicle. Tap to accept or discard them.")
+        default:
+            return String(localized: "Tap to accept or discard them.")
+        }
     }
 }

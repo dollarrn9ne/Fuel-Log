@@ -9,10 +9,10 @@
 /* Begin PBXBuildFile section */
 		7737FFB9301FD8560063C009 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 770A3EC83014356E009C9ABC /* FuelLogShared */; };
 		7737FFBA301FD8560063C009 /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77CC000A3015000000649401 /* FuelLogShared */; };
-		77909FF73058C81E0095D51C /* FuelLogAppClip.app in Embed App Clips */ = {isa = PBXBuildFile; platformFilter = ios; fileRef = 77CC00013015000000649401 /* FuelLogAppClip.app */; };
+		77909FF73058C81E0095D51C /* FuelLogAppClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 77CC00013015000000649401 /* FuelLogAppClip.app */; platformFilter = ios; };
 		77A1D00000000000000000AB /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77A1D00000000000000000AA /* FuelLogShared */; };
-		77A1D00000000000000000AC /* Fuel Log Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; platformFilter = ios; fileRef = 77A1D00000000000000000A4 /* Fuel Log Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		77CECC4730CE2B8800729F4D /* Fuel Log Watch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; platformFilter = ios; fileRef = 77CECC4630CE2B8800729F4D /* Fuel Log Watch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		77A1D00000000000000000AC /* Fuel Log Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77A1D00000000000000000A4 /* Fuel Log Widget.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		77CECC4730CE2B8800729F4D /* Fuel Log Watch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 77CECC4630CE2B8800729F4D /* Fuel Log Watch Watch App.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		77CECCA030CE2B8800729F4D /* FuelLogShared in Frameworks */ = {isa = PBXBuildFile; productRef = 77CECCA130CE2B8800729F4D /* FuelLogShared */; };
 		77CECF6330CE360800729F4D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 77FBACFE2F705C6200B2CD00 /* WidgetKit.framework */; };
 		77CECF6430CE360800729F4D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 77FBAD002F705C6200B2CD00 /* SwiftUI.framework */; };
@@ -667,10 +667,10 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "Fuel Log/Fuel Log.entitlements";
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Fuel Log/Fuel Log-MacDebug.entitlements";
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = 6LB8V99SS9;
 				ENABLE_PREVIEWS = YES;
@@ -722,10 +722,10 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "Fuel Log/Fuel Log.entitlements";
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Fuel Log/Fuel Log-Mac.entitlements";
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = 6LB8V99SS9;
 				ENABLE_PREVIEWS = YES;

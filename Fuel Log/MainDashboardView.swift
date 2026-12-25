@@ -1871,6 +1871,16 @@ struct DashboardSheetContent: View {
     @State private var vehicleShareItem: VehicleShareItem?
     /// Borrower fill-ups awaiting review (see BorrowerReviewBanner).
     @State private var showingPendingReview = false
+    /// Names of the vehicles the waiting borrower fill-ups are for, one per
+    /// vehicle, in the order they arrived. A fill-up whose vehicle can't be
+    /// found (archived or deleted) adds no name.
+    private var pendingVehicleNames: [String] {
+        var seen = Set<UUID>()
+        return importer.pending.compactMap { item in
+            guard seen.insert(item.payload.vehicleID).inserted else { return nil }
+            return allVehicles.first { $0.id == item.payload.vehicleID }?.name
+        }
+    }
     @State private var showingStartCharging = false
     private var sharing: FamilySharing { FamilySharing.shared }
     /// The ended charging session being logged; drives an item sheet so the
@@ -1980,12 +1990,14 @@ struct DashboardSheetContent: View {
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredStatsGridBottom = $0 }
                         .padding(.bottom, 24)
                     quickActionButtons
-                    // Only this vehicle's borrower fill-ups: shown on every
-                    // vehicle, the banner read as if each one had a share link
+                    // Borrower fill-ups show on every vehicle so none is missed,
+                    // and the banner names the vehicle they are for: without
+                    // the name it read as if each vehicle had a share link
                     // (reported with a RAV4 fill-up showing on the Prius).
-                    let pendingForVehicle = importer.pending.filter { $0.payload.vehicleID == vehicle.id }
-                    if !pendingForVehicle.isEmpty {
-                        BorrowerReviewBanner(count: pendingForVehicle.count, firstName: pendingForVehicle.first?.payload.loggedBy) { showingPendingReview = true }
+                    if !importer.pending.isEmpty {
+                        BorrowerReviewBanner(count: importer.pending.count,
+                                             firstName: importer.pending.first?.payload.loggedBy,
+                                             vehicleNames: pendingVehicleNames) { showingPendingReview = true }
                             .padding(.horizontal, 24).padding(.bottom, 16)
                     }
                     if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
