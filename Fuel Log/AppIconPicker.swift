@@ -34,10 +34,11 @@ struct AppIconOption: Identifiable, Hashable {
 
     var id: String { alternateName ?? "primary" }
 
-    /// The built-in icon: the second version of the original artwork, shown
-    /// under the "Original" heading next to V1 (an alternate, since the
-    /// primary can only be one set).
-    static let primary = AppIconOption(alternateName: nil, family: "Original", title: "V2")
+    /// The built-in icon: the third version of the original artwork (the
+    /// layered `AppIcon.icon` Icon Composer file), shown under the "Original"
+    /// heading next to V1 and V2 (alternates, since the primary can only be
+    /// one icon).
+    static let primary = AppIconOption(alternateName: nil, family: "Original", title: "V3")
 
     /// Designs in the order the picker shows them; anything else follows
     /// alphabetically.

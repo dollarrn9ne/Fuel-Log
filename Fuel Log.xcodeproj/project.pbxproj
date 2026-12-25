@@ -132,6 +132,7 @@
 		77909FF93058CC820095D51C /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				AppIcon.icon,
 				Assets.xcassets,
 				Resources/InfoPlist.xcstrings,
 				Resources/Localizable.xcstrings,
