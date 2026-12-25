@@ -2,9 +2,10 @@
 //  WelcomeRoadView.swift
 //  Fuel Log
 //
-//  The first page a new user sees: the What's New road scene (sky, sun,
-//  hills, map and road), with what the app does as pins along the road.
-//  The car comes over the hill once and drives past them.
+//  The pages a new user sees first: the What's New road scene (sky, sun,
+//  hills, map and road), with a short list as pins along the road. The
+//  car comes over the hill once and drives past them. `SplashScreenView`
+//  shows it twice: what the app does, then why it asks for location.
 //
 //  The scene is the same drawing What's New uses (`WhatsNewStaticScene`),
 //  shown at three-quarter size so the list starts higher on the page.
@@ -12,8 +13,8 @@
 
 import SwiftUI
 
-/// One thing the app does, shown as a pin on the road with a card beside it.
-private struct WelcomeFeature: Identifiable {
+/// One point on a welcome page, shown as a pin on the road with a card beside it.
+struct WelcomeFeature: Identifiable {
     let id: Int
     let symbol: String
     let color: Color
@@ -22,6 +23,15 @@ private struct WelcomeFeature: Identifiable {
 }
 
 struct WelcomeRoadView: View {
+    let title: LocalizedStringKey
+    let features: [WelcomeFeature]
+    /// Small print under the cards.
+    var footnote: LocalizedStringKey?
+    /// A quieter second button under Continue.
+    var secondaryTitle: LocalizedStringKey?
+    var onSecondary: () -> Void = {}
+    /// Both buttons stop responding (a system prompt is on screen).
+    var isBusy = false
     let onContinue: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -50,27 +60,6 @@ struct WelcomeRoadView: View {
     /// Where the first card starts, in the drawing's units: the road has
     /// reached its lane by then.
     private static let firstCardTop: CGFloat = 476
-
-    private let features: [WelcomeFeature] = [
-        .init(id: 0, symbol: "fuelpump.fill", color: Color(whatsNewHex: 0x0A7CFF),
-              title: "Fuel and Efficiency",
-              detail: "Log every fill-up and see your economy and costs over time."),
-        .init(id: 1, symbol: "bolt.fill", color: Color(whatsNewHex: 0x2FA84F),
-              title: "EV Charging",
-              detail: "Track charging sessions, plans and what each one costs."),
-        .init(id: 2, symbol: "wrench.and.screwdriver.fill", color: Color(whatsNewHex: 0xE8801A),
-              title: "Maintenance",
-              detail: "Service history, documents and reminders in one place."),
-        .init(id: 3, symbol: "map.fill", color: Color(whatsNewHex: 0x12989E),
-              title: "Trips",
-              detail: "Record trips and estimate what a drive will cost."),
-        .init(id: 4, symbol: "person.2.fill", color: Color(whatsNewHex: 0xD8437A),
-              title: "Family Sharing",
-              detail: "Share a vehicle so everyone's fill-ups land in one log."),
-        .init(id: 5, symbol: "applewatch", color: Color(whatsNewHex: 0x6A58DE),
-              title: "Always at Hand",
-              detail: "Widgets, Apple Watch and Siri keep your numbers a glance away.")
-    ]
 
     private var palette: WhatsNewPalette { WhatsNewPalette(isDark: colorScheme == .dark) }
 
@@ -142,7 +131,7 @@ struct WelcomeRoadView: View {
     // MARK: Content
 
     private var header: some View {
-        Text("Welcome to\nFuel Log")
+        Text(title)
             .font(.system(size: titleSize, weight: .heavy, design: .rounded))
             .foregroundStyle(.white)
             .multilineTextAlignment(.center)
@@ -171,7 +160,24 @@ struct WelcomeRoadView: View {
                     .padding(.leading, 56)
                     .padding(.trailing, 16)
             }
-            Color.clear.frame(height: 150)
+            if let footnote {
+                // On its own card: straight on the map, small print loses
+                // too much contrast to the streets and river behind it.
+                Text(footnote)
+                    .font(.footnote)
+                    .foregroundStyle(.primary.opacity(0.85))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .modifier(GlassSurface(shape: RoundedRectangle(cornerRadius: 22, style: .continuous), fallback: .material, useGlass: true))
+                    .environment(\.layoutDirection, layoutDirection)
+                    .padding(.leading, 56)
+                    .padding(.trailing, 16)
+            }
+            // Room for the buttons and their fade, with the parked car
+            // clear of both.
+            Color.clear.frame(height: secondaryTitle == nil ? 180 : 224)
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
             columnHeight = height
@@ -179,26 +185,40 @@ struct WelcomeRoadView: View {
     }
 
     private func continueBar(bottomInset: CGFloat, columnWidth: CGFloat) -> some View {
-        Button(action: onContinue) {
-            Text("Continue")
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 54)
-                .contentShape(Capsule())
+        let secondaryHeight: CGFloat = secondaryTitle == nil ? 0 : 44
+        return VStack(spacing: 2) {
+            Button(action: onContinue) {
+                Text("Continue")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .modifier(WhatsNewContinueSurface(reduceTransparency: reduceTransparency))
+            if let secondaryTitle {
+                Button(action: onSecondary) {
+                    Text(secondaryTitle)
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.primary)
+            }
         }
-        .buttonStyle(.plain)
-        .modifier(WhatsNewContinueSurface(reduceTransparency: reduceTransparency))
+        .disabled(isBusy)
         .frame(maxWidth: columnWidth)
         .padding(.horizontal, 24)
         .padding(.bottom, max(bottomInset, 12) + 4)
         .frame(maxWidth: .infinity)
-        // Content fades into the land behind the button, so no sliver of
-        // text shows below it.
+        // Content fades into the land behind the buttons, so no sliver of
+        // text shows below them.
         .background(alignment: .bottom) {
-            let buttonZone = 54 + max(bottomInset, 12) + 4
+            let buttonZone = 54 + secondaryHeight + max(bottomInset, 12) + 4
             VStack(spacing: 0) {
                 LinearGradient(colors: [palette.land.opacity(0), palette.land], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 60)
+                    .frame(height: 36)
                 palette.land.frame(height: buttonZone)
             }
             .allowsHitTesting(false)
@@ -318,4 +338,41 @@ private struct WelcomeTravelLayer: View, Animatable {
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
+}
+
+extension WelcomeFeature {
+    /// What the app does (the first page).
+    static let appFeatures: [WelcomeFeature] = [
+        .init(id: 0, symbol: "fuelpump.fill", color: Color(whatsNewHex: 0x0A7CFF),
+              title: "Fuel and Efficiency",
+              detail: "Log every fill-up and see your economy and costs over time."),
+        .init(id: 1, symbol: "bolt.fill", color: Color(whatsNewHex: 0x2FA84F),
+              title: "EV Charging",
+              detail: "Track charging sessions, plans and what each one costs."),
+        .init(id: 2, symbol: "wrench.and.screwdriver.fill", color: Color(whatsNewHex: 0xE8801A),
+              title: "Maintenance",
+              detail: "Service history, documents and reminders in one place."),
+        .init(id: 3, symbol: "map.fill", color: Color(whatsNewHex: 0x12989E),
+              title: "Trips",
+              detail: "Record trips and estimate what a drive will cost."),
+        .init(id: 4, symbol: "person.2.fill", color: Color(whatsNewHex: 0xD8437A),
+              title: "Family Sharing",
+              detail: "Share a vehicle so everyone's fill-ups land in one log."),
+        .init(id: 5, symbol: "applewatch", color: Color(whatsNewHex: 0x6A58DE),
+              title: "Always at Hand",
+              detail: "Widgets, Apple Watch and Siri keep your numbers a glance away.")
+    ]
+
+    /// Why the app asks for location (the second page).
+    static let locationReasons: [WelcomeFeature] = [
+        .init(id: 0, symbol: "mappin.and.ellipse", color: Color(whatsNewHex: 0x0A7CFF),
+              title: "Nearby Stations",
+              detail: "Pick from the stations and service centers around you when you log."),
+        .init(id: 1, symbol: "clock.arrow.circlepath", color: Color(whatsNewHex: 0xE8801A),
+              title: "Places You've Been",
+              detail: "Back at a station you've used before? Fuel Log fills it in for you."),
+        .init(id: 2, symbol: "map.fill", color: Color(whatsNewHex: 0x12989E),
+              title: "Trips",
+              detail: "Mark where a trip starts and where it ends.")
+    ]
 }

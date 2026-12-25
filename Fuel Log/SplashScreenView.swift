@@ -44,61 +44,57 @@ struct AppLogoIcon: View {
 // MARK: - Splash Screen
 struct SplashScreenView: View {
     @Binding var hasSeenSplash: Bool
-    /// Keeps the 40pt look at the default text size and grows with it.
-    @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 40
     @State private var currentStep = 0
+    @State private var isAskingForLocation = false
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var locationManager = CurrentLocationManager()
 
     var body: some View {
         ZStack {
+            // Both pages share the road scene, so they cross-fade in place
+            // instead of sliding.
             if currentStep == 0 {
-                WelcomeRoadView { currentStep = 1 }
-                    .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
+                WelcomeRoadView(title: "Welcome to\nFuel Log", features: WelcomeFeature.appFeatures) {
+                    currentStep = 1
+                }
+                .transition(.opacity)
             } else {
-                locationView
-                    .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
+                WelcomeRoadView(title: "Use Your\nLocation", features: WelcomeFeature.locationReasons,
+                                footnote: "Fuel Log only uses your location while the app is open. You can change this in Settings at any time.",
+                                secondaryTitle: "Not Now", onSecondary: { hasSeenSplash = true },
+                                isBusy: isAskingForLocation) {
+                    askForLocation()
+                }
+                .transition(.opacity)
             }
         }
-        .animation(.spring(response: 0.6, dampingFraction: 0.9), value: currentStep)
+        .animation(.easeInOut(duration: 0.35), value: currentStep)
         .background(Color(uiColor: .systemBackground).ignoresSafeArea())
-    }
-    
-    private var locationView: some View {
-        VStack {
-            Spacer()
-            Image(systemName: "location.circle.fill")
-                .resizable()
-                .scaledToFit()
-                .accessibilityHidden(true)
-                .frame(width: 120, height: 120)
-                .foregroundStyle(.blue, Color.blue.opacity(0.2))
-                .shadow(color: .blue.opacity(0.3), radius: 15, x: 0, y: 8)
-                .padding(.bottom, 24)
-            Text("Location Services")
-                .font(.system(size: titleSize, weight: .heavy, design: .rounded))
-                .multilineTextAlignment(.center)
-                .padding(.bottom, 48)
-            VStack(alignment: .leading, spacing: 32) {
-                FeatureRow(icon: "mappin.and.ellipse", color: .blue, title: "Nearby Stations", description: "Find nearby gas and service centers to easily log fill-ups and maintenance.")
-                FeatureRow(icon: "clock.arrow.circlepath", color: .orange, title: "Locate Previous Data", description: "Automatically remember and auto-fill previous locations when logging.")
-                FeatureRow(icon: "map.fill", color: .green, title: "Trip Tracking", description: "Effortlessly track your starting and ending coordinates for road trips.")
-            }.padding(.horizontal, 32).centredContentColumn()
-            Spacer()
-            Button {
-                locationManager.requestLocation()
+        // The system prompt makes the app inactive while it is up. Coming
+        // back without an answer (it can be dismissed by leaving the app)
+        // must not leave the page with its buttons switched off.
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active, isAskingForLocation else { return }
+            if locationManager.needsAuthorizationPrompt {
+                isAskingForLocation = false
+            } else {
                 hasSeenSplash = true
-            } label: {
-                Text("Continue")
-                    .font(.headline.weight(.bold))
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
-            .padding(.horizontal, 24)
-            .centredContentColumn()
-            .padding(.bottom, 40)
         }
+    }
+
+    /// Asks for location and keeps this page up until the system prompt has
+    /// been answered, so the prompt appears over the page that explains it.
+    private func askForLocation() {
+        guard locationManager.needsAuthorizationPrompt else {
+            // Already answered (allowed or denied) on an earlier launch.
+            locationManager.requestLocation()
+            hasSeenSplash = true
+            return
+        }
+        isAskingForLocation = true
+        locationManager.onAuthorizationDecided = { hasSeenSplash = true }
+        locationManager.requestLocation()
     }
 }
 

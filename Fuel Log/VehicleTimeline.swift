@@ -174,6 +174,15 @@ class CurrentLocationManager: NSObject, ObservableObject, CLLocationManagerDeleg
     
     override init() { super.init(); manager.delegate = self; manager.desiredAccuracy = kCLLocationAccuracyBest }
     func requestLocation() { manager.requestWhenInUseAuthorization(); manager.startUpdatingLocation() }
+    /// True until the user has answered the system location prompt.
+    var needsAuthorizationPrompt: Bool { manager.authorizationStatus == .notDetermined }
+    /// Called once, when the user answers the system location prompt.
+    var onAuthorizationDecided: (() -> Void)?
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        guard manager.authorizationStatus != .notDetermined else { return }
+        onAuthorizationDecided?()
+        onAuthorizationDecided = nil
+    }
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let loc = locations.last else { return }
         self.location = loc; self.onLocationUpdate?(loc); manager.stopUpdatingLocation()
