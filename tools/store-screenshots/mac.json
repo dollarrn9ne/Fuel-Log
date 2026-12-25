@@ -1,0 +1,10 @@
+{
+  "canvas": [2880, 1800],
+  "slides": [
+    {"file": "01_map.png", "title": "Every fill-up, on the map", "subtitle": "Fuel economy and spend at a glance", "tint": "#E4EEFF", "radius": 0.022},
+    {"file": "02_trends.png", "title": "See what it costs", "subtitle": "Price, MPG, spend and CO₂ over time", "tint": "#E3F6EA", "radius": 0.022},
+    {"file": "03_trip.png", "title": "Track road trips", "subtitle": "Every stop and what it cost, on one map", "tint": "#E0F2FB", "radius": 0.022},
+    {"file": "04_satellite.png", "title": "Your whole history", "subtitle": "Every fill-up and charge, with MPG per tank", "tint": "#FFEEDD", "radius": 0.022},
+    {"file": "05_services.png", "title": "Service, on record", "subtitle": "Oil changes, tires and repairs with what they cost", "tint": "#FDE7EC", "radius": 0.022}
+  ]
+}

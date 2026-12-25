@@ -161,6 +161,9 @@ struct ContentView: View {
             applyTheme(appTheme)
             decideWhatsNew()
             injectMockDataIfNeeded()
+            #if DEBUG && targetEnvironment(macCatalyst)
+            stageMacScreenshotsIfNeeded()
+            #endif
             WidgetSnapshotUpdater.update(from: modelContext, lastSelectedVehicleID: lastSelectedVehicleID)
             handlePendingControlAction()
             // A cold launch from a Home Screen quick action sets
@@ -366,6 +369,41 @@ struct ContentView: View {
         }
     }
     
+    #if DEBUG && targetEnvironment(macCatalyst)
+    // MARK: - Mac store screenshot staging (development builds only)
+    /// Launch arguments used when capturing Mac App Store screenshots. Mac
+    /// development builds keep their data in a local-only store, so nothing
+    /// renamed here can reach iCloud.
+    /// - `-ScreenshotNames`: the car shows as "Fuel Log" and station names
+    ///   drop their bracketed cross streets, as in the iPhone and iPad sets.
+    /// - `-DebugWindowSize 1440x900`: sizes the window, in points.
+    private func stageMacScreenshotsIfNeeded() {
+        guard FuelLogPersistence.isMacDevelopmentBuild else { return }
+        if CommandLine.arguments.contains("-ScreenshotNames") {
+            for vehicle in (try? modelContext.fetch(Vehicle.self)) ?? [] where vehicle.name == "Prius Prime 2.0" {
+                vehicle.name = "Fuel Log"
+            }
+            for location in (try? modelContext.fetch(GasLocation.self)) ?? [] {
+                if let bracket = location.name.range(of: " (") {
+                    location.name = String(location.name[..<bracket.lowerBound])
+                }
+            }
+            try? modelContext.save()
+        }
+        if let value = UserDefaults.standard.string(forKey: "DebugWindowSize") {
+            let parts = value.split(separator: "x").compactMap { Double($0) }
+            guard parts.count == 2 else { return }
+            let size = CGSize(width: parts[0], height: parts[1])
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                    scene.sizeRestrictions?.minimumSize = size
+                    scene.sizeRestrictions?.maximumSize = size
+                }
+            }
+        }
+    }
+    #endif
+
     // MARK: - Mock Data Injector (For UI Tests)
     private func injectMockDataIfNeeded() {
         guard CommandLine.arguments.contains("-UITestMockData") else { return }

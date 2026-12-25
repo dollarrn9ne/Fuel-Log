@@ -155,6 +155,16 @@ struct TripsListView: View {
             }
             .overlay(emptyStateOverlay)
             .navigationTitle("Trips")
+            #if DEBUG && targetEnvironment(macCatalyst)
+            // Mac store screenshots: `-DebugOpenTrip "Cross Country"` opens
+            // that trip, since nothing can click the sidebar for the capture.
+            .onAppear {
+                if selectedDestination == nil, let name = UserDefaults.standard.string(forKey: "DebugOpenTrip"),
+                   let trip = trips.first(where: { $0.name == name }) {
+                    selectedDestination = .trip(trip.id)
+                }
+            }
+            #endif
             // With Duo's trailing column present, close and add move out of
             // the sidebar into that column (see `relocatedButtons`).
             .toolbar { if trailingClusterWidth == 0 { closeButton; addButton } }
