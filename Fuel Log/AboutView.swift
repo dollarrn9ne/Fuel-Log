@@ -150,6 +150,10 @@ struct AboutView: View {
                     .padding(.vertical, 12)
                     .contentShape(Rectangle())
                 }
+                // On the Mac a Menu is a native pop-up button that draws its
+                // own compact title; plain keeps the row laid out like the
+                // ones above it.
+                .macPlainMenuButton()
                 .disabled(storeKit.isPurchasing)
             }
             // Flat background, not Liquid Glass: this card sits over a plain
