@@ -7,6 +7,8 @@ decoration that may be cropped on smaller displays. The app icon and the
 name Fuel Log (the brand, not localized) sit in the safe area.
 
 Usage: python3 hero.py <duo_raw_dir> <iphone_raw_dir> <app_icon_1024.png> <out_dir>
+The icon is docs/icon-v3/previews/V3-Default.png (the primary icon as Icon
+Composer renders it); a square icon without alpha is rounded here instead.
 Needs duo_raw_dir/04_open_map.png and iphone_raw_dir/{01_map,02_log,03_trends,05_budget}.png.
 """
 import os, sys
@@ -59,8 +61,13 @@ def brand(bg, icon, cx, cy, size):
     from PIL import ImageFont
     ic = icon.resize((size, size), Image.LANCZOS)
     r = int(size * 0.2237)  # iOS icon corner ratio
-    m = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(m).rounded_rectangle([0, 0, size - 1, size - 1], radius=r, fill=255)
+    if ic.getchannel("A").getextrema()[0] < 255:
+        # An Icon Composer render (V3) already has the Home Screen shape.
+        m = ic.getchannel("A")
+    else:
+        m = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, size - 1, size - 1], radius=r, fill=255)
+    ic = ic.convert("RGB")
     f = ImageFont.truetype(FONT, int(size * 0.34)); f.set_variation_by_name("Bold")
     d = ImageDraw.Draw(bg)
     name = "Fuel Log"
@@ -110,7 +117,7 @@ def main():
     duo_dir, ip_dir, icon_path, out = sys.argv[1:5]
     os.makedirs(out, exist_ok=True)
     duo = Image.open(os.path.join(duo_dir, "04_open_map.png")).convert("RGB")
-    icon = Image.open(icon_path).convert("RGB")
+    icon = Image.open(icon_path).convert("RGBA")
     phones = [Image.open(os.path.join(ip_dir, f)).convert("RGB")
               for f in ("01_map.png", "03_trends.png", "02_log.png", "05_budget.png")]
     # Safe areas from Apple's creative assets specifications.
