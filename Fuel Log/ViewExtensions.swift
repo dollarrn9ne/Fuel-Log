@@ -286,6 +286,18 @@ extension View {
     /// the Mac's bordered pop-up button. The pop-up button sizes itself to
     /// its full title and never shrinks, so a long vehicle name pushed the
     /// dashboard header wider than the side panel and off the window.
+    /// A tooltip for an icon-only control on the Mac, where the pointer can
+    /// rest on it. Left off elsewhere: on iOS `help` becomes a VoiceOver
+    /// hint and would change what these buttons announce.
+    @ViewBuilder
+    func macHelp(_ text: LocalizedStringKey) -> some View {
+        #if targetEnvironment(macCatalyst)
+        help(text)
+        #else
+        self
+        #endif
+    }
+
     @ViewBuilder
     func macPlainMenuButton() -> some View {
         #if targetEnvironment(macCatalyst)
@@ -308,4 +320,12 @@ extension View {
         self
         #endif
     }
+}
+
+/// Whether the app is running as a Mac app. A runtime check rather than
+/// `#if targetEnvironment(macCatalyst)` where the two branches hold different
+/// user-facing text: both strings then compile on every platform, so the
+/// String Catalog keeps them however the project was last built.
+enum MacWording {
+    static let isMac = ProcessInfo.processInfo.isMacCatalystApp
 }

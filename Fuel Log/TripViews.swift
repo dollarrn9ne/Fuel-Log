@@ -200,7 +200,7 @@ struct TripsListView: View {
     @ViewBuilder
     private var emptyStateOverlay: some View {
         if trips.isEmpty {
-            VStack { Spacer(); ContentUnavailableView("No Trips", systemImage: "map", description: Text("Tap + to log your first trip for \(vehicle.name).")); Spacer() }.offset(y: 40)
+            VStack { Spacer(); ContentUnavailableView("No Trips", systemImage: "map", description: MacWording.isMac ? Text("Click + to log your first trip for \(vehicle.name).") : Text("Tap + to log your first trip for \(vehicle.name).")); Spacer() }.offset(y: 40)
         }
     }
 
@@ -212,9 +212,9 @@ struct TripsListView: View {
     private var relocatedButtons: some View {
         VStack(spacing: 12) {
             Button { dismiss() } label: { relocatedButtonLabel("xmark") }
-                .accessibilityLabel("Close")
+                .accessibilityLabel("Close").macHelp("Close")
             Button { showingAdd = true } label: { relocatedButtonLabel("plus") }
-                .accessibilityLabel("Add Trip")
+                .accessibilityLabel("Add Trip").macHelp("Add Trip")
         }
         .buttonStyle(.plain)
         // One extra button slot (44 + 12 spacing) below the cluster: the
@@ -245,14 +245,14 @@ struct TripsListView: View {
     private var closeButton: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
             Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }
-                .accessibilityLabel("Close")
+                .accessibilityLabel("Close").macHelp("Close")
         }
     }
 
     private var addButton: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Button { showingAdd = true } label: { Image(systemName: "plus.circle.fill").font(.title2) }
-                .accessibilityLabel("Add Trip")
+                .accessibilityLabel("Add Trip").macHelp("Add Trip")
         }
     }
 

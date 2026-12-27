@@ -826,7 +826,7 @@ struct VehicleMapView: View {
         }
         .animation(.easeInOut, value: selectedItemID).navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }.accessibilityLabel("Close") }
+            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }.accessibilityLabel("Close").macHelp("Close") }
             if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) }.accessibilityLabel(useSatellite ? Text("Show Standard Map") : Text("Show Satellite Map")) } }
         }
     }
@@ -859,7 +859,7 @@ struct TripMapView: View {
         }
         .animation(.easeInOut, value: selectedItemID).navigationTitle(trip.name).navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }.accessibilityLabel("Close") }
+            ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3) }.accessibilityLabel("Close").macHelp("Close") }
             if colorScheme != .dark { ToolbarItem(placement: .topBarTrailing) { Button { useSatellite.toggle() } label: { Image(systemName: useSatellite ? "map.fill" : "globe.americas.fill").foregroundStyle(.primary) }.accessibilityLabel(useSatellite ? Text("Show Standard Map") : Text("Show Satellite Map")) } }
         }
     }

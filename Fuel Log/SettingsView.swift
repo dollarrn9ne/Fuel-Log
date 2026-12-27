@@ -393,7 +393,7 @@ struct SettingsView: View {
                         .glassCircle()
                 }
                 .buttonStyle(.pressFeedback)
-                .accessibilityLabel("Close")
+                .accessibilityLabel("Close").macHelp("Close")
             } else {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark").font(.title3).foregroundStyle(.primary)
@@ -401,7 +401,7 @@ struct SettingsView: View {
                         .background(.regularMaterial, in: Circle())
                 }
                 .buttonStyle(.pressFeedback)
-                .accessibilityLabel("Close")
+                .accessibilityLabel("Close").macHelp("Close")
             }
         }
         // Lowered from 32, then further still, then raised back up a bit,
@@ -491,7 +491,7 @@ struct SettingsView: View {
                                 .glassCircle()
                         }
                         .buttonStyle(.pressFeedback)
-                        .accessibilityLabel("Close")
+                        .accessibilityLabel("Close").macHelp("Close")
                     } else {
                         Button { dismiss() } label: {
                             Image(systemName: "xmark").font(.title3).foregroundStyle(.primary)
@@ -499,7 +499,7 @@ struct SettingsView: View {
                                 .background(.regularMaterial, in: Circle())
                         }
                         .buttonStyle(.pressFeedback)
-                        .accessibilityLabel("Close")
+                        .accessibilityLabel("Close").macHelp("Close")
                     }
                 }
                 .padding(.bottom, 32)
@@ -600,7 +600,7 @@ struct SettingsView: View {
             Button { dismiss() } label: {
                 Image(systemName: "xmark.circle.fill").foregroundStyle(.primary).font(.title3)
             }
-            .accessibilityLabel("Close")
+            .accessibilityLabel("Close").macHelp("Close")
         }
     }
 
@@ -623,12 +623,12 @@ struct SettingsView: View {
             Picker("Theme", selection: $appTheme) { ForEach(AppTheme.allCases) { theme in Text(theme.displayName).tag(theme) } }
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.displayName).tag($0) } }
             Toggle("Budget on Dashboard", isOn: $showsBudgetOnDashboard)
-            Text("Shows your budget bars on the main card when a budget is set. Tap the bars to see the amounts.").font(.caption).foregroundStyle(.secondary)
+            Group { if MacWording.isMac { Text("Shows your budget bars on the main card when a budget is set. Click the bars to see the amounts.") } else { Text("Shows your budget bars on the main card when a budget is set. Tap the bars to see the amounts.") } }.font(.caption).foregroundStyle(.secondary)
             Picker("Map Pins", selection: $mapPinStyleRaw) { ForEach(MapPinStyle.allCases) { Text($0.title).tag($0.rawValue) } }
             Picker("Map Shows", selection: $mapPinScopeRaw) { ForEach(MapPinScope.allCases) { Text($0.title).tag($0.rawValue) } }
             Text("Pressing and holding the map's recenter control also changes how many stops it shows.").font(.caption).foregroundStyle(.secondary)
             Toggle("Group Nearby Stops", isOn: $mapGroupsNearbyStops)
-            Text("Grouped stops show as a number; tap one to zoom in.").font(.caption).foregroundStyle(.secondary)
+            Group { if MacWording.isMac { Text("Grouped stops show as a number; click one to zoom in.") } else { Text("Grouped stops show as a number; tap one to zoom in.") } }.font(.caption).foregroundStyle(.secondary)
             Toggle("Enter Prices in Cents", isOn: $priceEntryInCents)
             Text("Type pump prices the way they're posted in Australia and New Zealand, e.g. 277.9 for $2.779 per liter. Logs and totals still show dollars.").font(.caption).foregroundStyle(.secondary)
             serviceLoggingToggle

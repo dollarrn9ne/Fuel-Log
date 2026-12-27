@@ -118,7 +118,7 @@ struct LocationPickerView: View {
                 }
             }
             
-            VStack { Spacer(); Text("Tap anywhere to manually drop a pin").font(.subheadline.weight(.medium)).padding(.horizontal, 16).padding(.vertical, 8).background(.regularMaterial, in: Capsule()).padding(.bottom, 24) }
+            VStack { Spacer(); Group { if MacWording.isMac { Text("Click anywhere to manually drop a pin") } else { Text("Tap anywhere to manually drop a pin") } }.font(.subheadline.weight(.medium)).padding(.horizontal, 16).padding(.vertical, 8).background(.regularMaterial, in: Capsule()).padding(.bottom, 24) }
         }
         .navigationTitle("Select Location").navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }

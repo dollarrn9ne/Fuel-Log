@@ -200,13 +200,25 @@ struct VehicleChartsView: View {
                                     // stats beside it, which the width here suits fine.
                                     let heights = landscapeChartHeights(for: proxy)
                                     HStack(alignment: .top, spacing: 20) {
-                                        chartsCard(priceHeight: heights.price, efficiencyHeight: heights.efficiency)
+                                        if MacWording.isMac {
+                                            // On the Mac the CO₂ card sits under
+                                            // the charts: in a window that isn't
+                                            // full height the stats column ran far
+                                            // longer and left the space below the
+                                            // charts empty.
+                                            VStack(spacing: 16) {
+                                                chartsCard(priceHeight: heights.price, efficiencyHeight: heights.efficiency)
+                                                carbonCard
+                                            }
+                                        } else {
+                                            chartsCard(priceHeight: heights.price, efficiencyHeight: heights.efficiency)
+                                        }
                                         VStack(spacing: 16) {
                                             heroEfficiencyCard
                                             statsTileGrid(columns: 2)
                                             gradeComparisonCard
                                             chargingInsightsCard
-                                            carbonCard
+                                            if !MacWording.isMac { carbonCard }
                                             adBlueInsightsCard
                                         }
                                         .frame(width: 380)
@@ -284,7 +296,7 @@ struct VehicleChartsView: View {
             }
         }
         .buttonStyle(.pressFeedback)
-        .accessibilityLabel("Close")
+        .accessibilityLabel("Close").macHelp("Close")
         // Same offsets as Settings' outer-display close button
         // (`SettingsView.outerDisplayCloseButton`), so both sit at the same height.
         .padding(.bottom, 18)

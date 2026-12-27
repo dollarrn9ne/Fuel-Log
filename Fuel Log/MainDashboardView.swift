@@ -38,7 +38,7 @@ import FuelLogShared
 private struct OptionalAccessibilityLabel: ViewModifier {
     let label: LocalizedStringKey?
     @ViewBuilder func body(content: Content) -> some View {
-        if let label { content.accessibilityLabel(label) } else { content }
+        if let label { content.accessibilityLabel(label).macHelp(label) } else { content }
     }
 }
 
@@ -437,6 +437,7 @@ struct MainDashboardView: View {
         .frame(width: Self.mapControlButtonDiameter, height: Self.mapControlButtonDiameter)
         .hoverEffect(.highlight)
         .accessibilityLabel(Text("Recenter map"))
+        .macHelp("Recenter map")
         .accessibilityHint(Text("Press and hold to choose how many stops the map shows"))
         .onChange(of: mapPinScopeRaw) { _, _ in
             Haptics.success()
@@ -2729,6 +2730,7 @@ struct DashboardSheetContent: View {
             Image(systemName: "plus").font(.title3.weight(.semibold)).foregroundStyle(.primary)
         }
         .accessibilityLabel("Add Vehicle")
+        .macHelp("Add Vehicle")
         quickIconButton(action: {
             if let month = newReportMonth {
                 onAcknowledgeReport()
@@ -2744,6 +2746,7 @@ struct DashboardSheetContent: View {
         }
         .accessibilityIdentifier("TripsButton")
         .accessibilityLabel(newReportMonth != nil ? Text("New monthly report") : Text("Trips"))
+        .macHelp(newReportMonth != nil ? "New monthly report" : "Trips")
         // Share for logging: was greyed out and disabled while the App Clip's
         // share-for-logging flow was parked (2026-10 to 2026-12); re-enabled
         // on request to resume App Clip work.
@@ -2752,10 +2755,12 @@ struct DashboardSheetContent: View {
         }
         .accessibilityIdentifier("ShareVehicleButton")
         .accessibilityLabel("Share \(vehicle.name) for logging")
+        .macHelp("Share \(vehicle.name) for logging")
         quickIconButton(action: { showingSettings = true }) {
             Image(systemName: "gearshape.fill").font(.title3).foregroundStyle(.primary)
         }
         .accessibilityLabel("Settings")
+        .macHelp("Settings")
     }
 
     /// Used inline in the header everywhere the icon row isn't relocated (a

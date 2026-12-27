@@ -20,7 +20,16 @@ struct FuelBudgetCard: View {
     /// Collapsed by default: one slim row of bars, so the card adds almost
     /// nothing to the pill's resting height (on the Duo a taller card pushed
     /// the pill up over the map's controls). Tapping shows the amounts.
-    @State private var isExpanded = false
+    @State private var isExpanded = Self.startsExpanded
+    /// Mac store screenshots only: `-DebugBudgetExpanded YES` opens the card,
+    /// since nothing can click it for the capture.
+    private static var startsExpanded: Bool {
+        #if DEBUG && targetEnvironment(macCatalyst)
+        UserDefaults.standard.bool(forKey: "DebugBudgetExpanded")
+        #else
+        false
+        #endif
+    }
     /// Reports how much taller the card is while expanded (0 when collapsed),
     /// so the dashboard can keep its pill stops at the collapsed layout and
     /// expanding never re-detents the pill or re-fits the map.
