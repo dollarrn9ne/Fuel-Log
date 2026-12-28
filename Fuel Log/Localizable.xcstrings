@@ -9692,6 +9692,70 @@
         }
       }
     },
+    "0000" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "0000"
+          }
+        }
+      }
+    },
     "0.0" : {
       "localizations" : {
         "af" : {
@@ -22996,6 +23060,70 @@
         }
       }
     },
+    "Couldn’t Submit" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kon nie indien nie"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ማስገባት አልተቻለም"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تعذّر الإرسال"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Senden nicht möglich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se pudo enviar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Envoi impossible"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não foi possível enviar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не удалось отправить"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Imeshindwa Kutuma"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не вдалося надіслати"
+          }
+        }
+      }
+    },
     "Counter" : {
       "comment" : "App icon design: a fuel pump's price counter",
       "localizations" : {
@@ -31605,6 +31733,70 @@
         }
       }
     },
+    "ex. Costco Gas - Roseville" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "bv. Costco Gas - Roseville"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ለምሳሌ፣ Costco Gas - Roseville"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مثال: Costco Gas - Roseville"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "z. B. Costco Gas - Roseville"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "p. ej., Costco Gas - Roseville"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ex. Costco Gas - Roseville"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ex.: Costco Gas - Roseville"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "напр., Costco Gas - Roseville"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mfano: Costco Gas - Roseville"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "напр., Costco Gas - Roseville"
+          }
+        }
+      }
+    },
     "Exchange Rate:" : {
       "localizations" : {
         "af" : {
@@ -33598,6 +33790,72 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Активність у реальному часі для заправки"
+          }
+        }
+      }
+    },
+    "Fill-Up Sent" : {
+      "comment" : "A title for a confirmation view that appears when a fill-up is sent.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vulbeurt gestuur"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ መሙላቱ ተልኳል"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تم إرسال تعبئة الوقود"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tankstopp gesendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Repostaje enviado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plein envoyé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abastecimento enviado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправка отправлена"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kujaza Mafuta Kumetumwa"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправку надіслано"
           }
         }
       }
@@ -39966,6 +40224,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Показує останню заправку або заряджання авто: коли це було, станцію, обсяг і вартість."
+          }
+        }
+      }
+    },
+    "Grade" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Graad"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ደረጃ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الدرجة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sorte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Grado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indice"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tipo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Марка топлива"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Daraja"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Марка пального"
           }
         }
       }
@@ -49277,6 +49599,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Запис обслуговування цього типу починає інтервал заново."
+          }
+        }
+      }
+    },
+    "Logging for %@." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Teken aan vir %@."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ለ%@ በመመዝገብ ላይ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "التسجيل لصالح %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Erfassung für %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrando para %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enregistrement pour %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registrando para %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Запись для: %@."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unarekodi kwa ajili ya %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записи для: %@."
           }
         }
       }
@@ -63174,6 +63560,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ціна"
+          }
+        }
+      }
+    },
+    "Price / %@" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prys / %@"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ዋጋ / %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "السعر / %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preis / %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Precio / %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prix / %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preço / %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цена / %@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bei / %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціна / %@"
           }
         }
       }
@@ -80054,6 +80504,134 @@
         }
       }
     },
+    "This fill-up has been sent to the owner's account." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hierdie vulbeurt is na die eienaar se rekening gestuur."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ይህ ነዳጅ መሙላት ወደ ባለቤቱ መለያ ተልኳል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تم إرسال تعبئة الوقود هذه إلى حساب المالك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dieser Tankstopp wurde an das Konto des Besitzers gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este repostaje se ha enviado a la cuenta del propietario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ce plein a été envoyé sur le compte du propriétaire."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este abastecimento foi enviado para a conta do proprietário."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Эта заправка отправлена в учётную запись владельца."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kujaza mafuta huku kumetumwa kwenye akaunti ya mmiliki."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цю заправку надіслано на обліковий запис власника."
+          }
+        }
+      }
+    },
+    "This fill-up will be sent to the owner." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hierdie vulbeurt sal na die eienaar gestuur word."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ይህ ነዳጅ መሙላት ወደ ባለቤቱ ይላካል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "سيتم إرسال تعبئة الوقود هذه إلى المالك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dieser Tankstopp wird an den Besitzer gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este repostaje se enviará al propietario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ce plein sera envoyé au propriétaire."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Este abastecimento será enviado ao proprietário."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Эта заправка будет отправлена владельцу."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kujaza mafuta huku kutatumwa kwa mmiliki."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цю заправку буде надіслано власнику."
+          }
+        }
+      }
+    },
     "this month" : {
       "comment" : "Spoken form of a `ReportPeriod` when the period is this month.",
       "isCommentAutoGenerated" : true,
@@ -84941,6 +85519,72 @@
         }
       }
     },
+    "unknown error" : {
+      "comment" : "Error message when the user can't send a shared fill-up because of an unknown error.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "onbekende fout"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ያልታወቀ ስህተት"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "خطأ غير معروف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "unbekannter Fehler"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "error desconocido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "erreur inconnue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "erro desconhecido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "неизвестная ошибка"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "hitilafu isiyojulikana"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "невідома помилка"
+          }
+        }
+      }
+    },
     "Unlock Fuel Log" : {
       "comment" : "Unlock Fuel Log",
       "isCommentAutoGenerated" : true,
@@ -89510,6 +90154,72 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ваш електромобіль наближається до наступного планового огляду. Час записатися на сервіс!"
+          }
+        }
+      }
+    },
+    "Your fill-up couldn’t be sent. Make sure you’re connected to the internet, then try again.\n\n(%@)" : {
+      "comment" : "A message that appears when the user tries to send a fill-up to their account but fails.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jou vulbeurt kon nie gestuur word nie. Maak seker jy is aan die internet gekoppel en probeer dan weer.\n\n(%@)"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ነዳጅ መሙላትዎ ሊላክ አልቻለም። ከኢንተርኔት ጋር መገናኘትዎን ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።\n\n(%@)"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تعذّر إرسال تعبئة الوقود. تأكد من اتصالك بالإنترنت، ثم حاول مرة أخرى.\n\n(%@)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ihr Tankstopp konnte nicht gesendet werden. Stellen Sie sicher, dass Sie mit dem Internet verbunden sind, und versuchen Sie es dann erneut.\n\n(%@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se pudo enviar tu repostaje. Asegúrate de tener conexión a internet y vuelve a intentarlo.\n\n(%@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Votre plein n’a pas pu être envoyé. Vérifiez que vous êtes connecté à internet, puis réessayez.\n\n(%@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não foi possível enviar seu abastecimento. Verifique se você está conectado à internet e tente novamente.\n\n(%@)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не удалось отправить заправку. Убедитесь, что устройство подключено к интернету, и повторите попытку.\n\n(%@)"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ujazaji wako wa mafuta haukuweza kutumwa. Hakikisha umeunganishwa kwenye intaneti, kisha ujaribu tena.\n\n(%@)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не вдалося надіслати заправку. Переконайтеся, що пристрій підключено до інтернету, і повторіть спробу.\n\n(%@)"
           }
         }
       }

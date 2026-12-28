@@ -51,6 +51,8 @@ struct ContentView: View {
     @State private var showingAddVehicle = false
     @StateObject private var quickActionManager = QuickActionManager.shared
     @StateObject private var menuCommands = MenuCommandBus.shared
+    /// A borrower ("share for logging") link that opened the full app.
+    @StateObject private var sharedLinks = SharedLinkRouter.shared
     /// Snapshot from a restore that didn't finish, offered back to the user.
     @State private var pendingRecovery: Data?
     @State private var recoveryFailed = false
@@ -238,7 +240,24 @@ struct ContentView: View {
         .onChange(of: quickActionManager.action) { _, action in
             handleQuickAction(action)
         }
+        // With the full app installed, iOS opens it instead of the App Clip
+        // for a borrower's share link, so the app has to honor the link too.
+        .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+            if let url = activity.webpageURL { handleSharedLink(url) }
+        }
+        // The borrower form, while the dashboard is not on screen. The
+        // dashboard presents its own copy, nested inside its permanent sheet.
+        .sheet(item: Binding(
+            get: { isDashboardOnScreen ? nil : sharedLinks.pending },
+            set: { sharedLinks.pending = $0 }
+        )) { link in
+            NavigationStack { AppClipFuelEntryView(descriptor: link.descriptor) }
+        }
         .onOpenURL { url in
+            if url.scheme == "https" {
+                handleSharedLink(url)
+                return
+            }
             guard url.scheme == "fuellog" else { return }
             #if DEBUG
             // Debug builds only: `open fuellog://debug/<command>` drives the
@@ -267,6 +286,27 @@ struct ContentView: View {
         }
     }
     
+    /// True when MainDashboardView is what's showing (so its permanent
+    /// iPhone sheet is up and this view must not present one of its own).
+    private var isDashboardOnScreen: Bool {
+        hasSeenSplash && !showingWhatsNew && !unarchivedVehicles.isEmpty
+    }
+
+    /// A share-for-logging link. If it names a vehicle that is already in
+    /// this garage (the owner tapped their own link, or the vehicle is shared
+    /// with them through iCloud), open the normal Log Fuel form for it;
+    /// otherwise show the borrower form that sends the fill-up to the owner.
+    private func handleSharedLink(_ url: URL) {
+        guard url.host?.lowercased() == SharedLogging.linkHost,
+              let descriptor = SharedVehicleDescriptor(url: url) else { return }
+        if let own = unarchivedVehicles.first(where: { $0.id == descriptor.vehicleID }) {
+            lastSelectedVehicleID = own.id.uuidString
+            quickActionManager.action = .addFuel
+        } else {
+            sharedLinks.pending = SharedLinkRouter.Link(descriptor: descriptor)
+        }
+    }
+
     #if DEBUG
     private func handleDebugURL(_ url: URL) {
         let name = url.lastPathComponent
@@ -278,7 +318,17 @@ struct ContentView: View {
             "nextVehicle": .nextVehicle, "previousVehicle": .previousVehicle,
             "taxReport": .taxReport, "serviceReport": .serviceReport,
         ]
-        if name == "skipWelcome" {
+        if name == "sharedLink" {
+            // `fuellog://debug/sharedLink?token=…&vehicle=…&name=…`: the same
+            // query a real share link carries, since a simulator can't route
+            // the https link to the app.
+            var components = URLComponents()
+            components.scheme = SharedLogging.linkScheme
+            components.host = SharedLogging.linkHost
+            components.path = "/"
+            components.percentEncodedQuery = URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedQuery
+            if let link = components.url { handleSharedLink(link) }
+        } else if name == "skipWelcome" {
             hasSeenSplash = true
             lastSeenWhatsNewVersion = ReleaseNotes.currentVersion
             showingWhatsNew = false

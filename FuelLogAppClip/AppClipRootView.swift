@@ -132,46 +132,6 @@ struct SharedEntryTarget: Identifiable {
     var id: UUID { descriptor.token }
 }
 
-// MARK: - App Clip Invocation Prefill
-
-/// Values parsed from the App Clip invocation URL query, e.g.
-/// `https://inputfuellog.app/?vehicle=My%20Civic&station=Shell&price=3.59`.
-/// All fields are optional; the initializer returns nil when the URL carries
-/// nothing useful, so the clip falls back to its plain vehicle-list experience.
-struct AppClipPrefill {
-    var vehicleToken: String?
-    var station: String?
-    var volume: Double?
-    var price: Double?
-    var odometer: Double?
-    var notes: String?
-
-    init?(url: URL) {
-        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
-        let items = components.queryItems ?? []
-        func value(_ name: String) -> String? {
-            let raw = items.first { $0.name.caseInsensitiveCompare(name) == .orderedSame }?.value
-            let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines)
-            return (trimmed?.isEmpty == false) ? trimmed : nil
-        }
-        func number(_ name: String) -> Double? {
-            value(name).flatMap { Double($0.decimalNormalized) }
-        }
-
-        vehicleToken = value("vehicle")
-        station = value("station")
-        notes = value("notes")
-        volume = number("volume")
-        price = number("price")
-        odometer = number("odometer")
-
-        if vehicleToken == nil && station == nil && notes == nil
-            && volume == nil && price == nil && odometer == nil {
-            return nil
-        }
-    }
-}
-
 #Preview("App Clip - with vehicles") {
     let persistence = try! FuelLogPersistence(mode: .inMemory)
     let vehicle = Vehicle(

@@ -1712,6 +1712,8 @@ struct ActivityView: UIViewControllerRepresentable {
 // MARK: - Dashboard Bottom Sheet
 struct DashboardSheetContent: View {
     @Environment(\.managedObjectContext) private var modelContext
+    /// A borrower link that opened the app while the dashboard is showing.
+    @ObservedObject private var sharedLinks = SharedLinkRouter.shared
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ObservedObject var vehicle: Vehicle
@@ -2210,6 +2212,7 @@ struct DashboardSheetContent: View {
         .sheet(isPresented: $showingArchivedVehicles) { ArchivedVehiclesView().roomySheetOnPad() }
         .sheet(item: $vehicleShareItem) { item in ActivityView(activityItems: [item.url]) }
         .sheet(isPresented: $showingPendingReview) { NavigationStack { PendingSubmissionsView() }.roomySheetOnPad() }
+        .sheet(item: $sharedLinks.pending) { link in NavigationStack { AppClipFuelEntryView(descriptor: link.descriptor) }.roomySheetOnPad() }
         .alert("Delete \(vehicle.name)?", isPresented: $showingDeleteConfirmation) { Button("Cancel", role: .cancel) {}; Button("Delete", role: .destructive) { deleteVehicle() } } message: { Text("This will permanently delete this vehicle and all logs.") }
         .sheet(isPresented: $showingMonthlyReport) { NavigationStack { MonthlyReportView(month: monthlyReportMonth, vehicle: vehicle, isModal: true) }.roomySheetOnPad() }
         // A pop-up sheet rather than a full-screen cover on real iPad/phone:
