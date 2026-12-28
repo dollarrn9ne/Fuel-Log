@@ -240,7 +240,25 @@ struct AddVehicleView: View {
             }
         }
         .navigationTitle(editingVehicle == nil ? Text("Add Vehicle") : Text("Edit Vehicle")).navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveVehicle() }.disabled(isNameEmpty) } }
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            // Longer languages (German, Russian) lose the title to an ellipsis
+            // between the wider Cancel and Save buttons. When one line does
+            // not fit, the title wraps onto two. English fits on one line at
+            // full size and is unchanged.
+            ToolbarItem(placement: .principal) {
+                let title = editingVehicle == nil ? Text("Add Vehicle") : Text("Edit Vehicle")
+                ViewThatFits(in: .horizontal) {
+                    title.font(.headline).lineLimit(1)
+                    title.font(.subheadline.weight(.semibold))
+                        .lineLimit(2)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityAddTraits(.isHeader)
+            }
+            ToolbarItem(placement: .confirmationAction) { Button("Save") { saveVehicle() }.disabled(isNameEmpty) }
+        }
         .onAppear {
             if let v = editingVehicle {
                 showingMoreDetails = true
