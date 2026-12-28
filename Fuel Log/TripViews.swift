@@ -410,7 +410,7 @@ struct AddTripView: View {
                 FormTextField(title: "End Odometer", placeholder: "0.0", text: $endOdoStr, keyboardType: .decimalPad)
             }
         }
-        .navigationTitle(editingTrip == nil ? Text("Log Trip") : Text("Edit Trip")).navigationBarTitleDisplayMode(.inline)
+        .formTitle(editingTrip == nil ? Text("Log Trip") : Text("Edit Trip"))
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveTrip() }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) } }
         .onAppear { if let t = editingTrip { name = t.name; startDate = t.startDate; endDate = t.endDate; if let so = t.startOdometer { startOdoStr = so.odometerString }; if let eo = t.endOdometer { endOdoStr = eo.odometerString }; selectedVehicle = t.vehicle; selectedCategory = t.category } else { selectedVehicle = defaultVehicle ?? allVehicles.first } }
     }

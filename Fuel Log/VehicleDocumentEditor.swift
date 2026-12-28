@@ -92,8 +92,7 @@ struct VehicleDocumentEditor: View {
                     }
                 }
             }
-            .navigationTitle(isNew ? Text("New Document") : Text("Edit Document"))
-            .navigationBarTitleDisplayMode(.inline)
+            .formTitle(isNew ? Text("New Document") : Text("Edit Document"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Save") { save() } }

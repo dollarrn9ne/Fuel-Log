@@ -534,7 +534,7 @@ struct AddFillUpView: View {
             Section("Notes") { TextEditor(text: $notes).frame(minHeight: 80) }
         }
         .onChange(of: ratePlanInputs) { _, _ in applyRatePlan() }
-        .navigationTitle(editingFillUp == nil ? (isChargeMode ? Text("Log Charge") : (vehicle.fuelType == .hydrogen ? Text("Log Hydrogen") : Text("Log Fuel"))) : Text("Edit Log")).navigationBarTitleDisplayMode(.inline)
+        .formTitle(editingFillUp == nil ? (isChargeMode ? Text("Log Charge") : (vehicle.fuelType == .hydrogen ? Text("Log Hydrogen") : Text("Log Fuel"))) : Text("Edit Log"))
         .toolbar { 
             ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) { 

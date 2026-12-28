@@ -120,7 +120,7 @@ struct LocationPickerView: View {
             
             VStack { Spacer(); Group { if MacWording.isMac { Text("Click anywhere to manually drop a pin") } else { Text("Tap anywhere to manually drop a pin") } }.font(.subheadline.weight(.medium)).padding(.horizontal, 16).padding(.vertical, 8).background(.regularMaterial, in: Capsule()).padding(.bottom, 24) }
         }
-        .navigationTitle("Select Location").navigationBarTitleDisplayMode(.inline)
+        .formTitle(Text("Select Location"))
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         .onAppear {
             if latitude != 0 && longitude != 0 {

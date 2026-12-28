@@ -87,8 +87,7 @@ struct MaintenanceScheduleEditor: View {
                     }
                 }
             }
-            .navigationTitle(isNew ? Text("New Schedule") : Text("Edit Schedule"))
-            .navigationBarTitleDisplayMode(.inline)
+            .formTitle(isNew ? Text("New Schedule") : Text("Edit Schedule"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

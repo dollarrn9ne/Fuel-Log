@@ -306,8 +306,7 @@ struct StartChargingView: View {
                 }
             }
         }
-        .navigationTitle("Start Charging")
-        .navigationBarTitleDisplayMode(.inline)
+        .formTitle(Text("Start Charging"))
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {

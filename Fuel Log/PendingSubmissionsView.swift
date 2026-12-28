@@ -47,8 +47,7 @@ struct PendingSubmissionsView: View {
                 }
             }
         }
-        .navigationTitle("Review Fill-Ups")
-        .navigationBarTitleDisplayMode(.inline)
+        .formTitle(Text("Review Fill-Ups"))
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
             if importer.pending.count > 1 {

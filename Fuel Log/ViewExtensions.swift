@@ -329,3 +329,29 @@ extension View {
 enum MacWording {
     static let isMac = ProcessInfo.processInfo.isMacCatalystApp
 }
+
+// MARK: - Form Title
+
+extension View {
+    /// Inline navigation title for a form that has Cancel and Save in its
+    /// toolbar. Longer languages (German, Russian, French) lose a one-line
+    /// title to an ellipsis between those wider buttons, so when one line
+    /// does not fit the title wraps onto two. A title that fits on one line
+    /// (English) looks exactly as the system draws it.
+    func formTitle(_ title: Text) -> some View {
+        navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    ViewThatFits(in: .horizontal) {
+                        title.font(.headline).lineLimit(1)
+                        title.font(.subheadline.weight(.semibold))
+                            .lineLimit(2)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityAddTraits(.isHeader)
+                }
+            }
+    }
+}

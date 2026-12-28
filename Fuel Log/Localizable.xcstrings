@@ -11024,7 +11024,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Un type de véhicule PHEV, ainsi que des arrêts Tesla Supercharger, Electrify America et bornes de recharge rapide pour les EV."
+            "value" : "Un type de véhicule PHEV, ainsi que des arrêts Tesla Supercharger, Electrify America et bornes de recharge rapide pour les VE."
           }
         },
         "pt-BR" : {
@@ -47532,7 +47532,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ودجات لشاشة القفل وStandBy ومركز التحكم، إلى جانب ودجات الشاشة الرئيسية."
+            "value" : "أدوات لشاشة القفل وStandBy ومركز التحكم، إلى جانب أدوات الشاشة الرئيسية."
           }
         },
         "de" : {
@@ -88921,7 +88921,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "عناصر واجهة في كل مكان"
+            "value" : "أدوات في كل مكان"
           }
         },
         "de" : {
@@ -90129,7 +90129,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Votre EV approche de son prochain intervalle de contrôle prévu. Il est temps de prendre rendez-vous !"
+            "value" : "Votre VE approche de son prochain intervalle de contrôle prévu. Il est temps de prendre rendez-vous !"
           }
         },
         "pt-BR" : {
