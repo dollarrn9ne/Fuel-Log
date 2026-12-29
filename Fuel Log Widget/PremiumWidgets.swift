@@ -11,6 +11,7 @@ private func shortFuelUnit(_ raw: String) -> String {
     case .liters: return "L"
     case .kwh: return "kWh"
     case .kilograms: return "kg"
+    case .cubicMeters: return "m³"
     }
 }
 

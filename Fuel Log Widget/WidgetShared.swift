@@ -83,6 +83,8 @@ enum WidgetFormatting {
         case .miPerKg: return "mi/kg"
         case .kmPerKg: return "km/kg"
         case .kg100km: return "kg/100 km"
+        case .kmPerCubicMeter: return "km/m³"
+        case .cubicMeters100km: return "m³/100 km"
         }
     }
 

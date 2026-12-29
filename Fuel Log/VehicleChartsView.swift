@@ -97,10 +97,12 @@ struct VehicleChartsView: View {
         let measuredKind = vehicle.efficiencyUnit.energyKind
         var dist: Double = 0, vol: Double = 0
         var lastFullOdo: Double? = nil
+        var previous: FillUp? = nil
         var volumeSinceLastFull: Double = 0
         for fill in sorted {
+            if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0 }
+            previous = fill
             if fill.unit.energyKind != measuredKind { continue }
-            if fill.missedPrevious { lastFullOdo = nil; volumeSinceLastFull = 0 }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if fill.isFullTank {
@@ -1053,7 +1055,7 @@ struct VehicleChartsView: View {
         // than distance per volume, so the cost math inverts.
         let perDistance: Double
         switch vehicle.efficiencyUnit {
-        case .l100km, .kg100km:
+        case .l100km, .kg100km, .cubicMeters100km:
             perDistance = price * entry.efficiency / 100
         default:
             perDistance = price / entry.efficiency

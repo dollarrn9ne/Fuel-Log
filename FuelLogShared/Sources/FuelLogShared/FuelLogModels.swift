@@ -29,8 +29,10 @@ public enum EfficiencyConverter {
             return volume > 0 ? miles / volume : 0
         case .kmPerKg:
             return volume > 0 ? km / volume : 0
-        case .kg100km:
+        case .kg100km, .cubicMeters100km:
             return km > 0 ? (volume / km) * 100 : 0
+        case .kmPerCubicMeter:
+            return volume > 0 ? km / volume : 0
         }
     }
 }
@@ -110,6 +112,25 @@ public class Vehicle: NSManagedObject {
     /// vehicles (and older synced records) simply have none.
     @NSManaged public var vin: String?
     @NSManaged public var licensePlate: String?
+    @NSManaged public var secondFuelRaw: String?
+    @NSManaged public var secondFuelUnitRaw: String?
+    /// In `secondFuelUnit`.
+    public var secondTankCapacity: Double? {
+        get { optionalValue(forKey: "secondTankCapacity") }
+        set { setOptionalValue(newValue, forKey: "secondTankCapacity") }
+    }
+
+    /// LPG or natural gas in a second tank; nil for every other car. A
+    /// fill-up of it carries this as its grade.
+    public var secondFuel: FuelGrade? {
+        get { fuelType.canHaveSecondFuel ? secondFuelRaw.flatMap { FuelGrade(rawValue: $0) } : nil }
+        set { secondFuelRaw = newValue?.rawValue }
+    }
+    /// LPG is sold like petrol, so it always shares the vehicle's own unit.
+    public var secondFuelUnit: FuelUnit {
+        get { secondFuel == .cng ? secondFuelUnitRaw.flatMap { FuelUnit(rawValue: $0) } ?? .kilograms : fuelUnit }
+        set { secondFuelUnitRaw = newValue.rawValue }
+    }
 
     /// The vehicle's main service schedule (oil changes; any service for an
     /// EV): distance and months between services. Kept as two plain fields
@@ -240,12 +261,14 @@ public class Vehicle: NSManagedObject {
         var lastFullOdo: Double? = nil
         var volumeSinceLastFull: Double = 0
         var segmentMatchesGrade = true
+        var previous: FillUp? = nil
         for fill in sorted {
+            // Fuel that was never logged, or a turn to the other tank: the
+            // distance up to here can't be matched to a volume.
+            if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0; segmentMatchesGrade = true }
+            previous = fill
             // Only mix fill-ups whose energy type matches the efficiency unit.
             if fill.unit.energyKind != measuredKind { continue }
-            // Fuel bought in between was never logged, so the distance up to
-            // here can't be matched to a volume: start measuring afresh.
-            if fill.missedPrevious { lastFullOdo = nil; volumeSinceLastFull = 0; segmentMatchesGrade = true }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if let name, fill.effectiveGradeName != name { segmentMatchesGrade = false }
@@ -284,9 +307,11 @@ public class Vehicle: NSManagedObject {
         var result: [UUID: Double] = [:]
         var lastFullOdo: Double? = nil
         var volumeSinceLastFull: Double = 0
+        var previous: FillUp? = nil
         for fill in sorted {
+            if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0 }
+            previous = fill
             if fill.unit.energyKind != measuredKind { continue }
-            if fill.missedPrevious { lastFullOdo = nil; volumeSinceLastFull = 0 }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if fill.isFullTank {
@@ -329,10 +354,11 @@ public class Vehicle: NSManagedObject {
     /// of its earlier full-tank fill-ups (needs a few, so a new vehicle gets no
     /// answer rather than a bad one). Charging is excluded. Pass the id of a
     /// fill-up being edited so it isn't compared against itself.
-    public func usualFullTankVolume(excluding excludedID: UUID? = nil) -> Double? {
-        if let capacity = tankCapacity, capacity > 0 { return capacity }
+    /// Each tank of a two-tank car is judged on its own size.
+    public func usualFullTankVolume(excluding excludedID: UUID? = nil, secondFuel: Bool = false) -> Double? {
+        if let capacity = secondFuel ? secondTankCapacity : tankCapacity, capacity > 0 { return capacity }
         let volumes = (fillUps ?? [])
-            .filter { $0.isFullTank && $0.unit != .kwh && $0.volume > 0 && $0.id != excludedID }
+            .filter { $0.isFullTank && $0.unit != .kwh && $0.volume > 0 && $0.id != excludedID && $0.isSecondFuel == secondFuel }
             .map(\.volume)
             .sorted()
         guard volumes.count >= Self.minimumFillUpsForUsualTank else { return nil }
@@ -342,8 +368,8 @@ public class Vehicle: NSManagedObject {
 
     /// True when `volume` (in the vehicle's fuel unit) is far enough below the
     /// usual full tank that flagging it "full" will probably skew MPG.
-    public func isSuspiciouslySmallFullTank(volume: Double, excluding excludedID: UUID? = nil) -> Bool {
-        guard volume > 0, let usual = usualFullTankVolume(excluding: excludedID) else { return false }
+    public func isSuspiciouslySmallFullTank(volume: Double, excluding excludedID: UUID? = nil, secondFuel: Bool = false) -> Bool {
+        guard volume > 0, let usual = usualFullTankVolume(excluding: excludedID, secondFuel: secondFuel) else { return false }
         return volume < usual * Self.smallFullTankFraction
     }
 
@@ -732,6 +758,22 @@ public class FillUp: NSManagedObject {
         return kWh / (Double(minutes) / 60.0)
     }
 
+    /// Went into the LPG or natural gas tank of a two-tank car.
+    public var isSecondFuel: Bool {
+        guard let second = vehicle?.secondFuel else { return false }
+        return fuelGrade == second
+    }
+
+    /// Whether economy has to be measured afresh from this fill-up instead of
+    /// from the last full tank. True when a fill-up in between wasn't logged,
+    /// and when a two-tank car turns to its other tank: the odometer can't
+    /// tell which fuel covered that stretch.
+    public func startsNewMeasurement(after previous: FillUp?, measuring kind: EnergyKind) -> Bool {
+        if missedPrevious && unit.energyKind == kind { return true }
+        guard let previous, vehicle?.secondFuel != nil else { return false }
+        return isSecondFuel != previous.isSecondFuel
+    }
+
     public var fuelGrade: FuelGrade? {
         get { gradeRaw.flatMap { FuelGrade(rawValue: $0) } }
         set { gradeRaw = newValue?.rawValue }
@@ -742,9 +784,14 @@ public class FillUp: NSManagedObject {
     /// existed count toward the right grade without rewriting stored data, and
     /// keeps following the vehicle if its default is changed later.
     public var effectiveGrade: FuelGrade? {
-        // Charging and hydrogen have no fuel grade.
-        guard unit.energyKind == .liquidFuel else { return nil }
-        return fuelGrade ?? vehicle?.defaultFuelGrade
+        switch unit.energyKind {
+        // Charging has no fuel grade.
+        case .electricity: return nil
+        case .liquidFuel: return fuelGrade ?? vehicle?.defaultFuelGrade
+        // By weight it is hydrogen, which has none, unless it is natural gas.
+        case .hydrogen: return fuelGrade == .cng || vehicle?.fuelType == .cng ? .cng : nil
+        case .naturalGas: return .cng
+        }
     }
 
     /// What to show the user for this fill-up's grade: the custom name when the

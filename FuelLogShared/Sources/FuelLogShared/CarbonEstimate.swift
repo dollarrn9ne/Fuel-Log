@@ -23,6 +23,13 @@ public enum CarbonFactors {
     public static let petrolKgPerLitre = 2.348
     public static let dieselKgPerLitre = 2.689
     public static let e85KgPerLitre = 1.636
+    /// LPG and natural gas from the same source (5.68 kg per gallon of
+    /// propane, 0.0544 kg per cubic foot of gas). A gasoline gallon
+    /// equivalent of natural gas is 2.567 kg of it.
+    public static let lpgKgPerLitre = 1.500
+    public static let cngKgPerKg = 2.74
+    public static let cngKgPerCubicMeter = 1.92
+    public static let cngKgPerLitreEquivalent = 1.858
     /// CO₂ per kilogram of hydrogen at the pump, from production. Most
     /// hydrogen sold today is made from natural gas by steam reforming, at
     /// roughly 10 kg CO₂ per kg; green hydrogen from renewables is far lower,
@@ -38,11 +45,15 @@ public enum CarbonFactors {
         switch grade {
         case .diesel, .premiumDiesel: return dieselKgPerLitre
         case .e85: return e85KgPerLitre
+        case .lpg: return lpgKgPerLitre
+        case .cng: return cngKgPerLitreEquivalent
         case .regular, .midgrade, .premium: return petrolKgPerLitre
         case .other, nil:
             switch fuelType {
             case .diesel: return dieselKgPerLitre
             case .flexFuel: return e85KgPerLitre
+            case .lpg: return lpgKgPerLitre
+            case .cng: return cngKgPerLitreEquivalent
             case .gas, .plugInHybrid, .rangeExtender, .electric, .hydrogen: return petrolKgPerLitre
             }
         }
@@ -56,7 +67,8 @@ public enum CarbonFactors {
         case .liters: litres = volume
         case .gallons: litres = volume * litresPerUSGallon
         case .kwh: return 0
-        case .kilograms: return volume * hydrogenKgPerKg
+        case .kilograms: return volume * (grade == .cng || fuelType == .cng ? cngKgPerKg : hydrogenKgPerKg)
+        case .cubicMeters: return volume * cngKgPerCubicMeter
         }
         return litres * kgPerLitre(grade: grade, fuelType: fuelType)
     }
@@ -153,8 +165,9 @@ public struct CarbonInsights: Equatable {
                 switch fill.unit {
                 case .gallons: litres += fill.volume * CarbonFactors.litresPerUSGallon
                 case .liters: litres += fill.volume
-                case .kilograms: hydrogen += fill.volume
-                case .kwh: break
+                // Natural gas by weight isn't hydrogen.
+                case .kilograms: if fill.effectiveGrade != .cng { hydrogen += fill.volume }
+                case .kwh, .cubicMeters: break
                 }
             }
             count += 1

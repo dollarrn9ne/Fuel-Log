@@ -33,6 +33,8 @@ struct QuickLogView: View {
     @State private var volume: Double
     @State private var pricePerUnit: Double
     @State private var isFullTank = true
+    /// Filling the LPG or natural gas tank of a two-tank car.
+    @State private var usesSecondFuel = false
     @State private var chargerType: ChargerType = .home
     @State private var odometerText = ""
     @State private var station: StationChoice = .none
@@ -48,10 +50,14 @@ struct QuickLogView: View {
         self.onSaved = onSaved
         self.onDiscard = onDiscard
         let isCharge = mode == .charge
-        let previous = (vehicle.fillUps ?? [])
+        let logged = (vehicle.fillUps ?? [])
             .filter { ($0.unit == .kwh) == isCharge && $0.volume > 0 }
             .sorted { $0.date > $1.date }
-        let usualVolume = isCharge ? nil : vehicle.usualFullTankVolume()
+        // Goes on with the tank that was filled last.
+        let secondFuel = !isCharge && logged.first?.isSecondFuel == true
+        _usesSecondFuel = State(initialValue: secondFuel)
+        let previous = logged.filter { $0.isSecondFuel == secondFuel }
+        let usualVolume = isCharge ? nil : vehicle.usualFullTankVolume(secondFuel: secondFuel)
         _volume = State(initialValue: Self.rounded(usualVolume ?? previous.first?.volume ?? (isCharge ? 30 : 10), step: 0.1))
         let priceStep = Self.priceDigits(for: vehicle.currencyRaw).step
         _pricePerUnit = State(initialValue: Self.rounded(previous.first?.pricePerUnit ?? (isCharge ? 0.15 : 3.50), step: priceStep))
@@ -66,7 +72,7 @@ struct QuickLogView: View {
         }
     }
 
-    private var unit: FuelUnit { mode == .charge ? .kwh : vehicle.fuelUnit }
+    private var unit: FuelUnit { mode == .charge ? .kwh : (usesSecondFuel ? vehicle.secondFuelUnit : vehicle.fuelUnit) }
     private var priceDigits: (step: Double, fractionDigits: Int) { Self.priceDigits(for: vehicle.currencyRaw) }
 
     /// One crown click moves the price by the currency's smallest unit:
@@ -90,6 +96,14 @@ struct QuickLogView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
+                if mode == .fuel, let second = vehicle.secondFuel {
+                    Picker("Tank", selection: $usesSecondFuel) {
+                        Text(vehicle.fuelType.displayName).tag(false)
+                        Text(second.displayName).tag(true)
+                    }
+                    .pickerStyle(.navigationLink)
+                    .onChange(of: usesSecondFuel) { suggestAmounts() }
+                }
                 CrownNumberField(
                     title: "Price",
                     unitLabel: unit == .kwh ? "/kWh" : "",
@@ -103,7 +117,7 @@ struct QuickLogView: View {
                 )
 
                 CrownNumberField(
-                    title: unit == .kwh ? "Energy" : (unit == .kilograms ? "Kilograms" : (unit == .liters ? "Liters" : "Gallons")),
+                    title: unit == .kwh ? "Energy" : (unit == .kilograms ? "Kilograms" : (unit == .cubicMeters ? "Cubic Meters" : (unit == .liters ? "Liters" : "Gallons"))),
                     unitLabel: unit == .kwh ? unit.displayName : "",
                     value: $volume,
                     step: 0.1,
@@ -298,7 +312,7 @@ struct QuickLogView: View {
             pricePerUnit: pricePerUnit,
             isFullTank: isCharge ? true : isFullTank,
             unit: unit,
-            grade: isCharge ? nil : vehicle.defaultFuelGrade,
+            grade: isCharge ? nil : (usesSecondFuel ? vehicle.secondFuel : vehicle.defaultFuelGrade),
             vehicle: vehicle,
             location: gasLocation,
             chargerType: isCharge ? chargerType : nil,
@@ -317,6 +331,13 @@ struct QuickLogView: View {
             context.rollback()
             saveFailed = true
         }
+    }
+
+    /// The usual size and last price of the tank just picked.
+    private func suggestAmounts() {
+        let last = (vehicle.fillUps ?? []).filter { $0.unit != .kwh && $0.volume > 0 && $0.isSecondFuel == usesSecondFuel }.max { $0.date < $1.date }
+        if let usual = vehicle.usualFullTankVolume(secondFuel: usesSecondFuel) ?? last?.volume { volume = Self.rounded(usual, step: 0.1) }
+        if let last { pricePerUnit = Self.rounded(last.pricePerUnit, step: priceDigits.step) }
     }
 
     private static func rounded(_ value: Double, step: Double) -> Double {

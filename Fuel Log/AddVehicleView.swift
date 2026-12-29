@@ -127,6 +127,10 @@ struct AddVehicleView: View {
     @State private var usesAdBlue: Bool = false
     @State private var vin: String = ""
     @State private var licensePlate: String = ""
+    /// LPG or CNG in a second tank; nil for one tank.
+    @State private var secondFuel: FuelGrade?
+    @State private var secondFuelUnit: FuelUnit = .kilograms
+    @State private var secondTankCapacityStr: String = ""
     @State private var purchasePriceStr: String = ""
     @State private var currentValueStr: String = ""
     @State private var hasPurchaseDate = false
@@ -160,6 +164,29 @@ struct AddVehicleView: View {
                 Text("Vehicle")
             } footer: {
                 if isNameEmpty { Text("Give the vehicle a name to save it.") }
+            }
+            if fuelType.canHaveSecondFuel {
+                Section {
+                    Picker("Second Tank", selection: $secondFuel) {
+                        Text("None").tag(nil as FuelGrade?)
+                        Text(FuelGrade.lpg.displayName).tag(FuelGrade.lpg as FuelGrade?)
+                        Text(FuelGrade.cng.displayName).tag(FuelGrade.cng as FuelGrade?)
+                    }
+                    if secondFuel == .cng {
+                        Picker("CNG Unit", selection: $secondFuelUnit) {
+                            ForEach(FuelUnit.naturalGasUnits.filter { $0.energyKind != .liquidFuel || $0 == fuelUnit }) { Text($0.displayName).tag($0) }
+                        }
+                    }
+                    if let secondFuel {
+                        FormTextField(title: "\(secondFuel.displayName) Capacity (\((secondFuel == .cng ? secondFuelUnit : fuelUnit).displayName))", placeholder: "Optional", text: $secondTankCapacityStr, keyboardType: .decimalPad)
+                    }
+                } footer: {
+                    if secondFuel != nil {
+                        Text("Each fill-up asks which tank it was for. Economy is measured on stretches driven on one fuel.")
+                    }
+                }
+                .onChange(of: secondFuel) { keepEfficiencyUnitValid() }
+                .onChange(of: secondFuelUnit) { keepEfficiencyUnitValid() }
             }
             Section("Units") {
                 Picker("Currency", selection: $currency) { ForEach(Currency.allCases) { c in Text(c.rawValue).tag(c) } }
@@ -270,6 +297,9 @@ struct AddVehicleView: View {
                 showingMoreDetails = true
                 name = v.name; make = v.make; model = v.model; vin = v.vin ?? ""
                 licensePlate = v.licensePlate ?? ""
+                secondFuel = v.secondFuel
+                if let raw = v.secondFuelUnitRaw, let unit = FuelUnit(rawValue: raw) { secondFuelUnit = unit }
+                if let capacity = v.secondTankCapacity { secondTankCapacityStr = Self.moneyText(capacity) }
                 if let price = v.purchasePrice { purchasePriceStr = Self.moneyText(price) }
                 if let value = v.currentValue { currentValueStr = Self.moneyText(value) }
                 if let date = v.purchaseDate { hasPurchaseDate = true; purchaseDate = date }
@@ -285,6 +315,8 @@ struct AddVehicleView: View {
                 photoData = v.photoData
             }
         }
+        // Natural gas is sold in more than one kind of unit.
+        .onChange(of: fuelUnit) { keepEfficiencyUnitValid() }
         .onChange(of: fuelType) { _, newType in
             if let saved = editingVehicle, newType == saved.fuelType {
                 // Loading the saved type (onAppear fires this) or switching
@@ -296,9 +328,9 @@ struct AddVehicleView: View {
                 // EV in kWh, hydrogen in kg.
                 fuelUnit = fixed
                 efficiencyUnit = EfficiencyUnit.defaultUnit(for: fixed.energyKind, odometerUnit: odometerUnit)
-            } else if fuelUnit.energyKind != .liquidFuel {
-                fuelUnit = .gallons
-                efficiencyUnit = EfficiencyUnit.defaultUnit(for: .liquidFuel, odometerUnit: odometerUnit)
+            } else if !newType.fuelUnits.contains(fuelUnit) || newType == .cng {
+                fuelUnit = newType.fuelUnits[0]
+                efficiencyUnit = EfficiencyUnit.defaultUnit(for: fuelUnit.energyKind, odometerUnit: odometerUnit)
             }
             if newType == .rangeExtender && editingVehicle?.fuelType != .rangeExtender {
                 // Measured on its battery by default; MPG stays one tap away.
@@ -325,6 +357,10 @@ struct AddVehicleView: View {
     private func applyDetails(to vehicle: Vehicle) {
         let plate = licensePlate.trimmingCharacters(in: .whitespacesAndNewlines)
         vehicle.licensePlate = plate.isEmpty ? nil : plate
+        let second = fuelType.canHaveSecondFuel ? secondFuel : nil
+        vehicle.secondFuel = second
+        vehicle.secondFuelUnitRaw = second == .cng ? secondFuelUnit.rawValue : nil
+        vehicle.secondTankCapacity = second == nil ? nil : Double(secondTankCapacityStr.decimalNormalized)
         vehicle.purchasePrice = Double(purchasePriceStr.decimalNormalized)
         vehicle.currentValue = Double(currentValueStr.decimalNormalized)
         vehicle.purchaseDate = hasPurchaseDate ? purchaseDate : nil
@@ -337,8 +373,7 @@ struct AddVehicleView: View {
 
     /// Fill-up units that fit the chosen fuel type.
     private var fuelUnitOptions: [FuelUnit] {
-        if let fixed = fuelType.fixedFuelUnit { return [fixed] }
-        return FuelUnit.liquidUnits
+        fuelType.fuelUnits
     }
 
     /// Efficiency units that fit the chosen fuel type. A plug-in hybrid or
@@ -350,7 +385,16 @@ struct AddVehicleView: View {
         if fuelType.logsFuelAndCharging {
             return EfficiencyUnit.options(for: .liquidFuel) + EfficiencyUnit.options(for: .electricity)
         }
+        if fuelType.canHaveSecondFuel, secondFuel == .cng, secondFuelUnit.energyKind != fuelUnit.energyKind {
+            return EfficiencyUnit.options(for: fuelUnit.energyKind) + EfficiencyUnit.options(for: secondFuelUnit.energyKind)
+        }
         return EfficiencyUnit.options(for: fuelUnit.energyKind)
+    }
+
+    private func keepEfficiencyUnitValid() {
+        if !efficiencyUnitOptions.contains(efficiencyUnit) {
+            efficiencyUnit = EfficiencyUnit.defaultUnit(for: fuelUnit.energyKind, odometerUnit: odometerUnit)
+        }
     }
 
     private func saveVehicle() {

@@ -68,6 +68,8 @@ struct AddFillUpView: View {
     @State private var totalCostStr: String = ""
     @State private var isFullTank: Bool = true
     @State private var missedPrevious = false
+    /// The LPG or natural gas tank of a two-tank car is being filled.
+    @State private var usesSecondFuel = false
     // EV charging session details (charge mode only).
     @State private var chargerType: ChargerType?
     @State private var startSoCStr: String = ""
@@ -114,6 +116,29 @@ struct AddFillUpView: View {
     @FocusState private var focusedField: FillUpFocus?
     @State private var recentEdits: [FillUpFocus] = []
 
+    /// What this fill-up is measured in: the tank being filled decides.
+    private var logUnit: FuelUnit { usesSecondFuel ? vehicle.secondFuelUnit : vehicle.fuelUnit }
+
+    /// The unit across the border: gallons and liters swap; gases are sold in
+    /// one unit everywhere that matters here.
+    private static func foreignUnit(for unit: FuelUnit) -> FuelUnit {
+        switch unit {
+        case .gallons: return .liters
+        case .liters: return .gallons
+        case .kilograms, .kwh, .cubicMeters: return unit
+        }
+    }
+
+    /// What to search the map for.
+    private var stationQuery: String {
+        if vehicle.fuelType == .hydrogen { return "Hydrogen Station" }
+        switch usesSecondFuel ? vehicle.secondFuel : vehicle.fuelType.defaultGrade {
+        case .lpg: return "LPG Autogas Station"
+        case .cng: return "CNG Station"
+        default: return "Gas Station"
+        }
+    }
+
     /// Another fill-up or charge of the same kind comes before this one.
     private var hasEarlierLog: Bool {
         (vehicle.fillUps ?? []).contains { $0.id != editingFillUp?.id && $0.date < date && ($0.unit == .kwh) == isChargeMode }
@@ -127,7 +152,7 @@ struct AddFillUpView: View {
     /// doesn't suggest petrol stations, a hydrogen fill doesn't suggest
     /// chargers. Places with no fill-ups yet stay, as they always did.
     private var savedLocationsForThisLog: [GasLocation] {
-        let kind: EnergyKind = isChargeMode ? .electricity : vehicle.fuelUnit.energyKind
+        let kind: EnergyKind = isChargeMode ? .electricity : logUnit.energyKind
         return previousLocations.filter { location in
             let fills = location.fillUps ?? []
             return fills.isEmpty || fills.contains { $0.unit.energyKind == kind }
@@ -310,9 +335,9 @@ struct AddFillUpView: View {
             return max(0, total - sessionFeeValue) / price
         }()
         guard var vol = typed ?? derived, vol > 0 else { return nil }
-        if isCrossBorder, foreignUnit != vehicle.fuelUnit {
-            if vehicle.fuelUnit == .gallons && foreignUnit == .liters { vol *= 0.264172 }
-            else if vehicle.fuelUnit == .liters && foreignUnit == .gallons { vol *= 3.78541 }
+        if isCrossBorder, foreignUnit != logUnit {
+            if logUnit == .gallons && foreignUnit == .liters { vol *= 0.264172 }
+            else if logUnit == .liters && foreignUnit == .gallons { vol *= 3.78541 }
         }
         return vol
     }
@@ -325,9 +350,9 @@ struct AddFillUpView: View {
     private var smallFullTankWarning: String? {
         guard !isChargeMode, isFullTank,
               let vol = enteredVolumeInVehicleUnit,
-              vehicle.isSuspiciouslySmallFullTank(volume: vol, excluding: editingFillUp?.id),
-              let usual = vehicle.usualFullTankVolume(excluding: editingFillUp?.id) else { return nil }
-        let unit = vehicle.fuelUnit.word(for: vol, digits: 1...1)
+              vehicle.isSuspiciouslySmallFullTank(volume: vol, excluding: editingFillUp?.id, secondFuel: usesSecondFuel),
+              let usual = vehicle.usualFullTankVolume(excluding: editingFillUp?.id, secondFuel: usesSecondFuel) else { return nil }
+        let unit = logUnit.word(for: vol, digits: 1...1)
         return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), locale: .current, vol, unit, usual)
     }
 
@@ -448,7 +473,7 @@ struct AddFillUpView: View {
                     if isCrossBorder {
                         // Hydrogen is sold by the kilogram everywhere, so only
                         // liquid fuel offers a foreign unit.
-                        if vehicle.fuelUnit.energyKind == .liquidFuel {
+                        if logUnit.energyKind == .liquidFuel {
                             Picker("Foreign Unit", selection: $foreignUnit) {
                                 ForEach(FuelUnit.liquidUnits) { u in Text(u.displayName).tag(u) }
                             }
@@ -463,8 +488,18 @@ struct AddFillUpView: View {
             
             let detailsTitle: LocalizedStringKey = isChargeMode ? "Charge Details" : (vehicle.fuelType == .hydrogen ? "Hydrogen Details" : "Fuel Details")
             Section(detailsTitle) {
-                let currentUnit = isChargeMode ? FuelUnit.kwh : (isCrossBorder ? foreignUnit : vehicle.fuelUnit)
+                let currentUnit = isChargeMode ? FuelUnit.kwh : (isCrossBorder ? foreignUnit : logUnit)
                 let currentCurrency = isCrossBorder ? foreignCurrency : vehicle.currency
+
+                if !isChargeMode, let second = vehicle.secondFuel {
+                    Picker("Tank", selection: $usesSecondFuel) {
+                        Text(vehicle.fuelType.displayName).tag(false)
+                        Text(second.displayName).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    // A foreign unit chosen for one tank means nothing for the other.
+                    .onChange(of: usesSecondFuel) { foreignUnit = Self.foreignUnit(for: logUnit) }
+                }
                 
                 FormTextField(title: "Price / \(currentUnit.displayName)\(priceEntryInCents ? " (¢)" : "")", placeholder: priceEntryInCents ? "0.0" : "0.00", text: $pricePerUnitStr, keyboardType: .decimalPad)
                     .focused($focusedField, equals: .price)
@@ -479,7 +514,7 @@ struct AddFillUpView: View {
                     .onChange(of: totalCostStr) { _, _ in if focusedField == .totalCost { fieldEdited(.totalCost); if selectedRatePlan != nil, totalCostStr != lastPlanTotal { planPriceOverridden = true; planPriceIsSaved = false } } }
                 
                 if !isChargeMode {
-                    let grades = vehicle.fuelType.availableGrades
+                    let grades = usesSecondFuel ? [] : vehicle.fuelType.availableGrades
                     if !grades.isEmpty {
                         Picker("Fuel Grade", selection: $fuelGrade) {
                             Text("Not Recorded").tag(nil as FuelGrade?)
@@ -627,6 +662,7 @@ struct AddFillUpView: View {
                 pricePerUnitStr = priceFieldText(f.pricePerUnit)
                 totalCostStr = String(format: "%.2f", f.totalCost)
                 isFullTank = f.isFullTank
+                usesSecondFuel = f.isSecondFuel
                 missedPrevious = f.missedPrevious
                 chargerType = f.chargerType
                 if let v = f.startSoC { startSoCStr = formatNumber(v) }
@@ -651,20 +687,19 @@ struct AddFillUpView: View {
                 if let lastOdo = vehicle.lastOdometer {
                     odometerStr = lastOdo.odometerString
                 }
+                // A two-tank car usually goes on with the tank it filled last.
+                usesSecondFuel = (vehicle.fillUps ?? []).filter { $0.unit != .kwh }.max { $0.date < $1.date }?.isSecondFuel ?? false
                 // Preselect the vehicle's configured grade; for flex-fuel (which
                 // has no configured default) fall back to the last grade used.
                 fuelGrade = vehicle.defaultGradeRaw.flatMap { FuelGrade(rawValue: $0) }
                     ?? (vehicle.fillUps ?? [])
                         .sorted { $0.date > $1.date }
+                        .filter { !$0.isSecondFuel }
                         .compactMap(\.fuelGrade)
                         .first
                     ?? vehicle.fuelType.defaultGrade
                 if fuelGrade == .other { customGradeLabel = vehicle.customGradeLabel ?? "" }
-                switch vehicle.fuelUnit {
-                case .gallons: foreignUnit = .liters
-                case .liters: foreignUnit = .gallons
-                case .kilograms, .kwh: foreignUnit = vehicle.fuelUnit
-                }
+                foreignUnit = Self.foreignUnit(for: logUnit)
                 foreignCurrency = vehicle.currency == .usd ? .cad : .usd
                 exchangeRateStr = "\(lastExchangeRate)"
             }
@@ -674,7 +709,7 @@ struct AddFillUpView: View {
                     searchNearbyChargers(center: loc.coordinate)
                 } else {
                     let request = MKLocalSearch.Request()
-                    request.naturalLanguageQuery = vehicle.fuelType == .hydrogen ? "Hydrogen Station" : "Gas Station"
+                    request.naturalLanguageQuery = stationQuery
                     request.region = MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 5000, longitudinalMeters: 5000)
                     MKLocalSearch(request: request).start { response, _ in
                         if let items = response?.mapItems {
@@ -788,7 +823,7 @@ struct AddFillUpView: View {
 
         guard vol > 0 || price > 0 || total > 0 else { return }
 
-        let unitRaw = isChargeMode ? FuelUnit.kwh.rawValue : vehicle.fuelUnitRaw
+        let unitRaw = isChargeMode ? FuelUnit.kwh.rawValue : logUnit.rawValue
 
         if liveActivity == nil {
             liveActivity = FuelFillUpActivityManager.start(vehicleName: vehicle.name, unitRaw: unitRaw, currencyRaw: vehicle.currencyRaw)
@@ -842,11 +877,11 @@ struct AddFillUpView: View {
             lastExchangeRate = safeRate
             
             let nativeVol: Double
-            if foreignUnit == vehicle.fuelUnit {
+            if foreignUnit == logUnit {
                 nativeVol = vol
-            } else if vehicle.fuelUnit == .gallons && foreignUnit == .liters {
+            } else if logUnit == .gallons && foreignUnit == .liters {
                 nativeVol = vol * 0.264172
-            } else if vehicle.fuelUnit == .liters && foreignUnit == .gallons {
+            } else if logUnit == .liters && foreignUnit == .gallons {
                 nativeVol = vol * 3.78541
             } else {
                 nativeVol = vol
@@ -866,7 +901,7 @@ struct AddFillUpView: View {
         let finalReceiptData = scannedImage?.jpegData(compressionQuality: 0.7)
         
         // Charging has no fuel grade.
-        let finalGrade: FuelGrade? = isChargeMode ? nil : fuelGrade
+        let finalGrade: FuelGrade? = isChargeMode ? nil : (usesSecondFuel ? vehicle.secondFuel : fuelGrade)
         let trimmedGradeLabel = customGradeLabel.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalGradeLabel: String? = (finalGrade == .other && !trimmedGradeLabel.isEmpty) ? trimmedGradeLabel : nil
 
@@ -889,6 +924,8 @@ struct AddFillUpView: View {
             f.ratePlanName = savedPlanName
             f.offPeakKWh = savedOffPeakKWh
             f.date = date; f.odometer = odo; f.volume = finalVol; f.pricePerUnit = finalPPU; f.isFullTank = isChargeMode ? true : isFullTank; f.missedPrevious = missedPrevious; f.notes = finalNotes; f.receiptData = finalReceiptData
+            // The unit stays as logged unless the fill-up moved to the other tank.
+            if !isChargeMode, f.isSecondFuel != usesSecondFuel { f.unit = logUnit }
             f.fuelGrade = finalGrade
             f.customGradeLabel = finalGradeLabel
             f.chargerType = isChargeMode ? chargerType : nil
@@ -903,7 +940,7 @@ struct AddFillUpView: View {
             f.location = resolveLocation(named: finalLocationName, latitude: latitude, longitude: longitude)
         } else {
             let newLoc = resolveLocation(named: finalLocationName, latitude: latitude, longitude: longitude)
-            let newFillUp = FillUp(date: date, odometer: odo, volume: finalVol, pricePerUnit: finalPPU, isFullTank: isChargeMode ? true : isFullTank, notes: finalNotes, unit: isChargeMode ? .kwh : vehicle.fuelUnit, grade: finalGrade, vehicle: vehicle, location: newLoc, receiptData: finalReceiptData, chargerType: isChargeMode ? chargerType : nil, startSoC: isChargeMode ? startSoCValue : nil, endSoC: isChargeMode ? endSoCValue : nil, durationMinutes: isChargeMode ? durationMinutesValue : nil, sessionFee: (isChargeMode && fee > 0) ? fee : nil, ratePlanName: savedPlanName, offPeakKWh: savedOffPeakKWh)
+            let newFillUp = FillUp(date: date, odometer: odo, volume: finalVol, pricePerUnit: finalPPU, isFullTank: isChargeMode ? true : isFullTank, notes: finalNotes, unit: isChargeMode ? .kwh : logUnit, grade: finalGrade, vehicle: vehicle, location: newLoc, receiptData: finalReceiptData, chargerType: isChargeMode ? chargerType : nil, startSoC: isChargeMode ? startSoCValue : nil, endSoC: isChargeMode ? endSoCValue : nil, durationMinutes: isChargeMode ? durationMinutesValue : nil, sessionFee: (isChargeMode && fee > 0) ? fee : nil, ratePlanName: savedPlanName, offPeakKWh: savedOffPeakKWh)
             newFillUp.customGradeLabel = finalGradeLabel
             newFillUp.missedPrevious = missedPrevious
             modelContext.insert(newFillUp)

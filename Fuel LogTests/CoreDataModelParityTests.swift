@@ -25,7 +25,7 @@ struct CoreDataModelParityTests {
         // 2026-12-15: monthlyBudget, then monthlyChargingBudget added (optional doubles); stores migrate lightly.
         // 2026-12-16: the `documents` to-many relationship (vehicle documents) changed the hash again.
         // 2026-12-28: licensePlate and the `expenses` relationship; missedPrevious on FillUp; mileage rate on TripCategory.
-        "Vehicle": "985baef447d36882d4ef16483cc2454a1b75f204bf33ec2a86ce64bd1beda454",
+        "Vehicle": "4d99a9cd6d768169177fe6d88271215b44e62d4337bf0815480a7bc06d73177f",
         "FillUp": "65cac06ba1977084ea4e843694d85a6b4706b2f7d3a1a211321a18c57d8a00b3",
         "ServiceRecord": "4551c2a2a2508b45e9bbe5639cd47e356d1c4f8c54ba042989bfa72026c5e660",
         "GasLocation": "c3630a915a0324376bfabdb3b892a94c85f1f08c444f0724f86b523ee4df28e5",

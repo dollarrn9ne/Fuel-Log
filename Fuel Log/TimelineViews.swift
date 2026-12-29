@@ -714,7 +714,7 @@ struct TimelineRow: View {
     /// older partial fill left on "full" is spotted too. Edit the log to fix it.
     var smallFullTankFlag: String? {
         guard case .fillUp(let f) = event, f.isFullTank, f.unit != .kwh,
-              event.vehicle?.isSuspiciouslySmallFullTank(volume: f.volume, excluding: f.id) == true else { return nil }
+              event.vehicle?.isSuspiciouslySmallFullTank(volume: f.volume, excluding: f.id, secondFuel: f.isSecondFuel) == true else { return nil }
         return String(localized: "Small for a full tank - partial fill?")
     }
 
@@ -760,6 +760,8 @@ struct TimelineRow: View {
             case .miPerKg: unitString = "mi/kg"
             case .kmPerKg: unitString = "km/kg"
             case .kg100km: unitString = "kg/100km"
+            case .kmPerCubicMeter: unitString = "km/m³"
+            case .cubicMeters100km: unitString = "m³/100km"
             }
             
             return String(format: "%.1f %@", locale: .current, val, unitString)

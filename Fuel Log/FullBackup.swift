@@ -79,6 +79,9 @@ struct BackupVehicle: Codable {
     /// Optional so backups written before expenses and plates still decode.
     var expenses: [BackupExpense]?
     var licensePlate: String?
+    var secondFuelRaw: String?
+    var secondFuelUnitRaw: String?
+    var secondTankCapacity: Double?
 }
 
 struct BackupExpense: Codable {
@@ -259,7 +262,10 @@ enum FullBackup {
                                       notes: e.notes, odometer: e.odometer, repeatRaw: e.repeatRaw,
                                       repeatEndDate: e.repeatEndDate, receiptData: e.receiptData)
                     },
-                    licensePlate: v.licensePlate
+                    licensePlate: v.licensePlate,
+                    secondFuelRaw: v.secondFuelRaw,
+                    secondFuelUnitRaw: v.secondFuelUnitRaw,
+                    secondTankCapacity: v.secondTankCapacity
                 )
             },
             gasLocations: gasLocations.map { BackupGasLocation(id: $0.id, name: $0.name, latitude: $0.latitude, longitude: $0.longitude) },
@@ -402,6 +408,9 @@ enum FullBackup {
             object.adBlueCapacity = vehicle.adBlueCapacity
             object.vin = vehicle.vin
             object.licensePlate = vehicle.licensePlate
+            object.secondFuelRaw = vehicle.secondFuelRaw
+            object.secondFuelUnitRaw = vehicle.secondFuelUnitRaw
+            object.secondTankCapacity = vehicle.secondTankCapacity
             context.insert(object)
 
             for fillUp in vehicle.fillUps {

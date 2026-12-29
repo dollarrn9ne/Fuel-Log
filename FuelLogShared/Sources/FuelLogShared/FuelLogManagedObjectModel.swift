@@ -107,6 +107,10 @@ public enum FuelLogManagedObjectModel {
             .double("monthlyChargingBudget", optional: true),
             // Added 2026-12-28.
             .string("licensePlate", optional: true),
+            // A second tank of LPG or natural gas beside the petrol one.
+            .string("secondFuelRaw", optional: true),
+            .string("secondFuelUnitRaw", optional: true),
+            .double("secondTankCapacity", optional: true),
         ]
 
         // FillUp

@@ -38,6 +38,9 @@ struct VehicleCSVDetails: Codable {
     var monthlyChargingBudget: Double?
     var isArchived: Bool?
     var licensePlate: String?
+    var secondFuel: String?
+    var secondFuelUnit: String?
+    var secondTankCapacity: Double?
 
     init(vehicle v: Vehicle) {
         make = v.make; model = v.model; year = v.year
@@ -51,6 +54,7 @@ struct VehicleCSVDetails: Codable {
         purchaseDate = v.purchaseDate; purchasePrice = v.purchasePrice; currentValue = v.currentValue
         monthlyBudget = v.monthlyBudget; monthlyChargingBudget = v.monthlyChargingBudget
         isArchived = v.isArchived; licensePlate = v.licensePlate
+        secondFuel = v.secondFuelRaw; secondFuelUnit = v.secondFuelUnitRaw; secondTankCapacity = v.secondTankCapacity
     }
 
     /// The single CSV field holding these details.
@@ -97,6 +101,9 @@ struct VehicleCSVDetails: Codable {
         if let monthlyChargingBudget { v.monthlyChargingBudget = monthlyChargingBudget }
         if let isArchived { v.isArchived = isArchived }
         if let licensePlate { v.licensePlate = licensePlate }
+        if let secondFuel { v.secondFuelRaw = secondFuel }
+        if let secondFuelUnit { v.secondFuelUnitRaw = secondFuelUnit }
+        if let secondTankCapacity { v.secondTankCapacity = secondTankCapacity }
     }
 }
 

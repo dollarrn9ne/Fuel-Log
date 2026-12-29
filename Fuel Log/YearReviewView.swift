@@ -161,7 +161,7 @@ struct YearReviewView: View {
         if let fill = review.cheapestFill {
             LabeledContent("Best Price") {
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(verbatim: "\(fill.pricePerUnit.formatted(.currency(code: vehicle.currencyRaw))) / \(vehicle.fuelUnit.word(for: 1))")
+                    Text(verbatim: "\(fill.pricePerUnit.formatted(.currency(code: vehicle.currencyRaw))) / \(vehicle.fuelUnit.abbreviation)")
                     Text(fill.date.formatted(date: .abbreviated, time: .omitted)).font(.caption)
                 }
             }

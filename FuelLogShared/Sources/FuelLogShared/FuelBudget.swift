@@ -23,7 +23,7 @@ public enum BudgetKind: String, Codable, CaseIterable, Sendable {
         switch fuelType {
         case .electric: return [.charging]
         case .plugInHybrid, .rangeExtender: return [.fuel, .charging]
-        case .gas, .diesel, .flexFuel, .hydrogen: return [.fuel]
+        case .gas, .diesel, .flexFuel, .hydrogen, .lpg, .cng: return [.fuel]
         }
     }
 
