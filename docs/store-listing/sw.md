@@ -55,40 +55,28 @@ Fuel Log inazungumza Kiingereza, Kihispania, Kijerumani, Kifaransa, Kireno cha B
 
 Imetengenezwa California, na Mukraini. Ikiwa Fuel Log inakufaa, kukadiria au bakshishi ndogo ndani ya programu husaidia kuiendeleza.
 
-## What's New
+## What's New (4000) — version 2027.2.1
 
-Kushiriki na Familia
-• Shiriki gari na mtumiaji mwingine wa iCloud mwenye Fuel Log. Nyote wawili mnaona na kuhariri kujaza mafuta, huduma na safari zake, moja kwa moja, na hakuna kinachotoka nje ya iCloud. Anza kutoka Mipangilio › Magari Yaliyoshirikiwa; mmiliki anaweza kulifanya la kusoma tu, kuacha kushiriki au kuongeza magari zaidi kwenye ushirikishaji huo huo.
-• Pata arifa mtu unayeshiriki naye gari anaporekodi kujaza mafuta au huduma.
-• Waambie unaoshiriki nao wewe ni nani: Mipangilio › Magari Yaliyoshirikiwa › Jina Lako.
+Fuel Log kwenye Mac Yako
+• Programu nzima katika dirisha lake la Mac, pamoja na menyu, njia za mkato za kibodi na wijeti.
+• Magari yako na kumbukumbu zako huwasili kupitia iCloud, kama tu kwenye iPhone na iPad yako.
 
-Apple Watch
-• Matumizi yako ya mafuta, matumizi ya mwezi huu, huduma ijayo na kipindi cha kuchaji kinachoendelea, kwenye mkono wako.
-• Rekodi kujaza mafuta, kuchaji au huduma kutoka kwenye saa, huku kituo kikichaguliwa kulingana na ulipo.
-• Complication kwa kila sura ya saa.
+Usanidi wa Haraka wa Gari
+• Kuongeza gari huanza na mambo muhimu, na mengine yanasubiri chini ya Maelezo Zaidi.
+• Ikiwa gereji yako ni tupu, unaweza kurejesha nakala au kujiunga na gari lililoshirikiwa mara moja.
 
-Aina mpya za magari
-• Magari ya hidrojeni ya seli za mafuta, yanayorekodiwa kwa kilogramu, kwa mi/kg, km/kg au kg/100 km na makadirio ya CO₂ yanayohesabiwa hidrojeni inapozalishwa.
-• Virefusha masafa kama BMW i3 REx: kuchaji kunatangulia, petroli jenereta inapofanya kazi, na kuchaji na matumizi ya mafuta havichanganyiki kamwe.
+Viungo vya Aliyeazima
+• Mtumiaji mwingine wa Fuel Log akikushirikisha kiungo ukiwa umeazima gari lake, fomu ya kujaza mafuta sasa hufunguka moja kwa moja kwenye programu yako.
+• Weka mbili zozote kati ya ujazo, bei na jumla, na fomu itahesabu ya tatu.
 
-Bajeti, hati na CO₂
-• Bajeti ya kila mwezi kwa kila gari, tofauti kwa mafuta na kwa kuchaji: pau nyembamba kwenye dashibodi zinazofunguka hadi kwenye kiasi kwa mguso mmoja (au zifiche kwenye Mipangilio › Mwonekano), wijeti na saa, pamoja na arifa za hiari ifikapo 90% na unapovuka.
-• Hati za bima, usajili na ukaguzi pamoja na tarehe zake za kuisha muda na picha ya kila moja; Fuel Log hukukumbusha kabla ya hati kuisha muda.
-• Mienendo na Chati hukadiria CO₂ inayotokana na mafuta na kuchaji kwako, mwezi baada ya mwezi, kwa Kiwango cha Kaboni cha Gridi unachoweza kukiweka kwa eneo lako.
-
-Wijeti na Siri
-• Anza au simamisha kuchaji na urekodi huduma moja kwa moja kutoka kwenye wijeti.
-• Siri hujifunza ni lini unafungua gari au kuanza kuchaji na inaweza kukupendekezea wakati ujao; wijeti za Matengenezo na Kuchaji hupanda juu kwenye Smart Stack zinapohitajika.
-
-Ramani
-• Chagua vituo vingapi ramani ionyeshe: vyote au 10, 25 au 50 vya mwisho. Bonyeza na ushikilie kidhibiti cha kurudisha katikati, au weka kwenye Mipangilio › Mwonekano.
-• Chagua mtindo wa pini: duara, alama au pini za kawaida za iOS, nyekundu kwa mafuta, kijani kwa kuchaji na rangi ya machungwa kwa huduma.
+Aikoni Mpya ya Programu
+• Pampu ya mafuta imechorwa upya kwa tabaka za kioo, kwenye iPhone, iPad, Mac na Apple Watch.
+• Miundo ishirini bapa inaongezwa kwenye kichaguzi: Kaunta, Kipimo, Risiti na Bei, kila mmoja kwa rangi tano. Aikoni za awali bado ziko katika Mipangilio › Mwonekano.
 
 Pia
-• Mandhari yako, mtindo wa ramani, arifa na mapendeleo mengine huhamia kwenye vifaa vyako vingine kupitia iCloud, na hurudi na nakala rudufu ya ndani.
-• Ripoti Tatizo katika Kuhusu humtumia msanidi barua pepe yenye maelezo ya programu na kifaa, na huambatisha ripoti ya hivi karibuni ya hitilafu ikiwepo.
-• Lugha nne mpya: Kiarabu, Kiswahili, Kiafrikaans na Kiamhari, pamoja na ukaguzi wa wazungumzaji asilia wa zote nyingine.
-• Mseto wa plug-in: Mienendo na Chati haiongezi tena kWh kwenye galoni katika Jumla ya Ujazo na Bei ya Wastani.
+• Bango la kujaza mafuta kunakosubiri ukaguzi wako hutaja gari ambalo kunahusu.
+• Safari huonyesha umbali wake kwa maili au kilomita.
+• Mada ndefu za fomu hazikatiki tena, na skrini za mara ya kwanza kufungua programu zimetafsiriwa katika lugha zote kumi.
 
 ## App Clip card subtitle
 

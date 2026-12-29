@@ -62,40 +62,28 @@ Fuel Log spricht Englisch, Spanisch, Deutsch, Französisch, brasilianisches Port
 
 Gemacht in Kalifornien, von einem Ukrainer. Wenn Ihnen Fuel Log nützt, helfen eine Bewertung oder ein kleines Trinkgeld in der App, damit das Licht anbleibt.
 
-## What's New
+## What's New (4000) — version 2027.2.1
 
-Familienfreigabe
-• Teilen Sie ein Fahrzeug mit einer anderen Person, die iCloud und Fuel Log nutzt. Sie beide sehen und bearbeiten Tankstopps, Services und Fahrten live, und nichts verlässt iCloud. Starten Sie unter Einstellungen › Geteilte Fahrzeuge; der Eigentümer kann die Freigabe auf „Nur lesen“ setzen, beenden oder weitere Autos zur selben Freigabe hinzufügen.
-• Erhalten Sie eine Mitteilung, wenn jemand, mit dem Sie ein Fahrzeug teilen, einen Tankstopp oder einen Service erfasst.
-• Sagen Sie den Personen, mit denen Sie teilen, wer Sie sind: Einstellungen › Geteilte Fahrzeuge › Ihr Name.
+Fuel Log auf Ihrem Mac
+• Die ganze App in einem eigenen Mac-Fenster, mit Menüs, Tastaturkurzbefehlen und Widgets.
+• Ihre Fahrzeuge und Einträge kommen über iCloud an, genau wie auf Ihrem iPhone und iPad.
 
-Apple Watch
-• Ihr Verbrauch, die Ausgaben dieses Monats, der nächste Service und ein laufender Ladevorgang, direkt am Handgelenk.
-• Erfassen Sie einen Tankstopp, einen Ladevorgang oder einen Service auf der Uhr, wobei die Tankstelle anhand Ihres Standorts ausgewählt wird.
-• Komplikationen für jedes Zifferblatt.
+Schnellere Fahrzeugeinrichtung
+• Beim Hinzufügen eines Fahrzeugs beginnen Sie mit dem Wesentlichen, alles Weitere wartet unter „Weitere Details“.
+• Bei leerer Garage können Sie sofort ein Backup wiederherstellen oder einem geteilten Fahrzeug beitreten.
 
-Neue Fahrzeugtypen
-• Wasserstoff-Brennstoffzellenfahrzeuge, erfasst in Kilogramm, mit mi/kg, km/kg oder kg/100 km und einer CO₂-Schätzung, die dort zählt, wo der Wasserstoff erzeugt wird.
-• Reichweitenverlängerer wie der BMW i3 REx: Laden kommt zuerst, Benzin nur, wenn der Generator läuft, und Laden und Verbrauch werden nie vermischt.
+Entleiher-Links
+• Wenn Ihnen jemand, der Fuel Log nutzt, einen Link schickt, während Sie sich dessen Fahrzeug leihen, öffnet sich das Tankstopp-Formular jetzt direkt in Ihrer App.
+• Geben Sie zwei beliebige Werte aus Menge, Preis und Gesamtbetrag ein, und das Formular berechnet den dritten.
 
-Budgets, Dokumente und CO₂
-• Ein Monatsbudget pro Fahrzeug, getrennt für Kraftstoff und fürs Laden: schmale Balken im Dashboard, die sich per Tipp zu den Beträgen öffnen (oder in „Einstellungen“ › „Erscheinungsbild“ ausgeblendet werden), ein Widget und die Uhr, mit optionalen Hinweisen bei 90 % und bei Überschreitung.
-• Versicherungs-, Zulassungs- und Inspektionsdokumente mit Ablaufdatum und je einem Foto; Fuel Log erinnert Sie, bevor eines davon abläuft.
-• „Trends und Diagramme“ schätzt den CO₂-Ausstoß hinter Ihrem Tanken und Laden, Monat für Monat, mit einer CO₂-Intensität des Stromnetzes, die Sie für Ihre Region festlegen können.
-
-Widgets und Siri
-• Starten oder beenden Sie einen Ladevorgang und erfassen Sie einen Service direkt über die Widgets.
-• Siri lernt, wann Sie ein Fahrzeug öffnen oder einen Ladevorgang starten, und kann es Ihnen beim nächsten Mal vorschlagen; die Widgets „Wartung“ und „Laden“ rücken im Smart Stack nach oben, wenn sie wichtig werden.
-
-Karte
-• Wählen Sie, wie viele Stopps die Karte zeigt: alle oder die letzten 10, 25 oder 50. Halten Sie die Taste zum Zentrieren gedrückt oder stellen Sie es unter Einstellungen › Erscheinungsbild ein.
-• Wählen Sie einen Markierungsstil: Kreise, Marker oder die klassischen iOS-Stecknadeln, mit Rot für Tanken, Grün für Laden und Orange für Service.
+Neues App-Symbol
+• Die Zapfsäule ist in Glasschichten neu gezeichnet, auf iPhone, iPad, Mac und Apple Watch.
+• Zwanzig flache Designs kommen in die Auswahl: „Zählwerk“, „Anzeige“, „Beleg“ und „Preis“, jeweils in fünf Farben. Die früheren Symbole finden Sie weiterhin unter Einstellungen › Erscheinungsbild.
 
 Außerdem
-• Ihr Design, der Kartenstil, Hinweise und weitere Einstellungen werden über iCloud auf Ihre anderen Geräte übertragen und kehren mit einem lokalen Backup zurück.
-• „Problem melden“ unter „Über Fuel Log“ sendet dem Entwickler eine E-Mail mit App- und Gerätedaten und hängt den neuesten Absturzbericht an, falls vorhanden.
-• Vier neue Sprachen: Arabisch, Swahili, Afrikaans und Amharisch, dazu eine Prüfung aller anderen durch Muttersprachler.
-• Plug-in-Hybride: „Trends und Diagramme“ addiert kWh nicht mehr zu Gallonen bei „Gesamtmenge“ und „Ø Preis“.
+• Das Banner für Tankstopps, die auf Ihre Prüfung warten, nennt das Fahrzeug, zu dem sie gehören.
+• Fahrten zeigen ihre Strecke in Meilen oder Kilometern an.
+• Lange Titel von Eingabebildschirmen werden nicht mehr abgeschnitten, und die Bildschirme beim ersten Start sind in alle zehn Sprachen übersetzt.
 
 ## App Clip card subtitle
 

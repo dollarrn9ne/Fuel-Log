@@ -10925,6 +10925,70 @@
         }
       }
     },
+    "A New App Icon" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "’n Nuwe app-ikoon"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አዲስ የመተግበሪያ አዶ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "أيقونة تطبيق جديدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Neues App-Symbol"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Un nuevo icono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Une nouvelle icône d’app"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Um Novo Ícone do App"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новый значок приложения"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aikoni Mpya ya Programu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нова піктограма застосунку"
+          }
+        }
+      }
+    },
     "A new vehicle no longer shows Maintenance Due before its first interval is up." : {
       "localizations" : {
         "af" : {
@@ -13510,6 +13574,134 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Додано %1$@ для %2$@, %3$@. %4$@."
+          }
+        }
+      }
+    },
+    "Adding a vehicle starts with the essentials, and the rest waits under More Details until you want it." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "’n Voertuig byvoeg begin met die noodsaaklikste, en die res wag onder Meer besonderhede totdat jy dit wil hê."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪ መጨመር በአስፈላጊዎቹ ነገሮች ይጀምራል፤ የቀሩት እስከሚፈልጓቸው ድረስ በተጨማሪ ዝርዝሮች ስር ይጠብቃሉ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تبدأ إضافة المركبة بالأساسيات، وباقي الخيارات تنتظرك ضمن «مزيد من التفاصيل» حين تحتاج إليها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beim Hinzufügen eines Fahrzeugs beginnen Sie mit dem Wesentlichen, alles Weitere wartet unter „Weitere Details“, bis Sie es brauchen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Añadir un vehículo empieza por lo esencial, y el resto espera en Más detalles hasta que lo quieras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "L’ajout d’un véhicule commence par l’essentiel ; le reste attend sous Plus de détails, jusqu’à ce que vous en ayez besoin."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adicionar um veículo começa pelo essencial, e o resto fica em “Mais Detalhes” até você querer usar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добавление автомобиля начинается с главного, а остальное ждёт в разделе «Дополнительно», пока оно вам не понадобится."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kuongeza gari huanza na mambo muhimu, na mengine yanasubiri chini ya Maelezo Zaidi hadi utakapoyataka."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додавання авто починається з головного, а решта чекає в розділі «Додатково», доки не знадобиться."
+          }
+        }
+      }
+    },
+    "Adding a vehicle starts with the essentials, and the rest waits under More Details. With an empty garage, you can also restore a backup or join a shared vehicle straight away." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "’n Voertuig byvoeg begin met die noodsaaklikste, en die res wag onder Meer besonderhede. Met ’n leë garage kan jy ook dadelik ’n rugsteun herstel of by ’n gedeelde voertuig aansluit."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪ መጨመር በአስፈላጊዎቹ ነገሮች ይጀምራል፤ የቀሩት በተጨማሪ ዝርዝሮች ስር ይጠብቃሉ። ጋራዥዎ ባዶ ከሆነ ምትኬ ወደነበረበት መመለስ ወይም የተጋራ ተሽከርካሪ መቀላቀል ወዲያውኑ ይችላሉ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تبدأ إضافة المركبة بالأساسيات، وباقي الخيارات تنتظرك ضمن «مزيد من التفاصيل». وإذا كان المرآب فارغًا، يمكنك أيضًا استعادة نسخة احتياطية أو الانضمام إلى مركبة مشتركة على الفور."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beim Hinzufügen eines Fahrzeugs beginnen Sie mit dem Wesentlichen, alles Weitere wartet unter „Weitere Details“. Bei leerer Garage können Sie außerdem sofort ein Backup wiederherstellen oder einem geteilten Fahrzeug beitreten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Añadir un vehículo empieza por lo esencial, y el resto espera en Más detalles. Con el garaje vacío, también puedes restaurar una copia de seguridad o unirte a un vehículo compartido al instante."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "L’ajout d’un véhicule commence par l’essentiel ; le reste attend sous Plus de détails. Si votre garage est vide, vous pouvez aussi restaurer une sauvegarde ou rejoindre un véhicule partagé tout de suite."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adicionar um veículo começa pelo essencial, e o resto fica em “Mais Detalhes”. Com a garagem vazia, você também pode restaurar um backup ou participar de um veículo compartilhado na hora."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добавление автомобиля начинается с главного, а остальное ждёт в разделе «Дополнительно». Если гараж пуст, можно сразу восстановить данные из резервной копии или присоединиться к общему автомобилю."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kuongeza gari huanza na mambo muhimu, na mengine yanasubiri chini ya Maelezo Zaidi. Ikiwa gereji yako ni tupu, unaweza pia kurejesha nakala au kujiunga na gari lililoshirikiwa mara moja."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додавання авто починається з головного, а решта чекає в розділі «Додатково». Якщо гараж порожній, можна одразу відновити резервну копію або приєднатися до спільного авто."
           }
         }
       }
@@ -17478,6 +17670,70 @@
         }
       }
     },
+    "Better in Every Language" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beter in elke taal"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በእያንዳንዱ ቋንቋ የተሻለ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "أفضل بكل لغة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Besser in jeder Sprache"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mejor en todos los idiomas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mieux dans chaque langue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Melhor em Todos os Idiomas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Лучше на каждом языке"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bora Zaidi katika Kila Lugha"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Краще кожною мовою"
+          }
+        }
+      }
+    },
     "Better Map" : {
       "localizations" : {
         "af" : {
@@ -17988,6 +18244,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Посилання для позичальників"
+          }
+        }
+      }
+    },
+    "Borrower Links Open in the App" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lenerskakels maak in die app oop"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የተበዳሪ አገናኞች በመተግበሪያው ውስጥ ይከፈታሉ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "روابط المستعير تُفتح داخل التطبيق"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Entleiher-Links öffnen sich in der App"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los enlaces de prestatarios se abren en la app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les liens d’emprunteur s’ouvrent dans l’app"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Links para quem pega emprestado abrem no app"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ссылки открываются в приложении"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Viungo vya Aliyeazima Hufunguka Ndani ya Programu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Посилання відкриваються в застосунку"
           }
         }
       }
@@ -21558,6 +21878,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Очистити пошук"
+          }
+        }
+      }
+    },
+    "Clearer Fill-Up Reviews" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Duideliker vulbeurt-hersiening"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ይበልጥ ግልጽ የነዳጅ መሙላት ግምገማዎች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مراجعة أوضح لعمليات التعبئة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Klarere Tankstopp-Prüfung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Revisión de repostajes más clara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vérification des pleins plus claire"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Revisão de Abastecimentos Mais Clara"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Проверка заправок стала понятнее"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ukaguzi Wazi Zaidi wa Kujaza Mafuta"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зрозуміліша перевірка заправок"
           }
         }
       }
@@ -36986,6 +37370,70 @@
         }
       }
     },
+    "Fuel Log on Your Mac" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log op jou Mac"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log በእርስዎ Mac ላይ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تطبيق Fuel Log على Mac"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log auf Ihrem Mac"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log en tu Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log sur votre Mac"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O Fuel Log no seu Mac"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log на вашем Mac"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log kwenye Mac Yako"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuel Log на вашому Mac"
+          }
+        }
+      }
+    },
     "Fuel Log only uses your location while the app is open. You can change this in Settings at any time." : {
       "comment" : "Footnote for the location-based welcome page.",
       "isCommentAutoGenerated" : true,
@@ -37201,7 +37649,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "يذكّرك Fuel Log عند حلول موعد الصيانة التالية، بحسب ما يحين أولًا: المسافة (مثال: 5,000 mi) أو المدة (مثال: 6 أشهر). وبالنسبة لمركبات الديزل التي تتتبع AdBlue / DEF، يذكّرك Fuel Log أيضًا عندما يقترب نفاده. وتذكّرك المستندات (الإعدادات ‹ المستندات) قبل انتهاء صلاحيتها وفي يوم الانتهاء. تتم جميع التوقعات بخصوصية تامة على الجهاز."
+            "value" : "يذكّرك Fuel Log عند حلول موعد الصيانة التالية، بحسب ما يحين أولًا: المسافة (مثال: 5,000 mi) أو المدة (مثال: 6 أشهر). وبالنسبة لمركبات الديزل التي تتتبع AdBlue / DEF، يذكّرك Fuel Log أيضًا عندما يقترب نفاده. وتذكّرك المستندات (الإعدادات › المستندات) قبل انتهاء صلاحيتها وفي يوم الانتهاء. تتم جميع التوقعات بخصوصية تامة على الجهاز."
           }
         },
         "de" : {
@@ -42886,6 +43334,134 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Сховище iCloud заповнене"
+          }
+        }
+      }
+    },
+    "If another Fuel Log user shares a link with you while you borrow their vehicle, the fill-up form now opens right in your app." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "As ’n ander Fuel Log-gebruiker ’n skakel met jou deel terwyl jy hul voertuig leen, maak die vulbeurtvorm nou reg in jou app oop."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪያቸውን የሚዋሱት ሌላ የFuel Log ተጠቃሚ አገናኝ ቢያጋሩዎት፣ የነዳጅ መሙላት ቅጹ አሁን በቀጥታ በመተግበሪያዎ ውስጥ ይከፈታል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إذا شاركك مستخدم آخر لـ Fuel Log رابطًا أثناء استعارتك مركبته، يُفتح نموذج تعبئة الوقود الآن مباشرةً في تطبيقك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wenn Ihnen jemand, der Fuel Log nutzt, einen Link schickt, während Sie sich dessen Fahrzeug leihen, öffnet sich das Tankstopp-Formular jetzt direkt in Ihrer App."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Si otra persona que usa Fuel Log te comparte un enlace mientras le tomas prestado el vehículo, el formulario de repostaje ahora se abre directamente en tu app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Si un autre utilisateur de Fuel Log vous envoie un lien pendant que vous empruntez son véhicule, le formulaire de plein s’ouvre désormais directement dans votre app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se outra pessoa que usa o Fuel Log compartilhar um link com você enquanto você estiver com o veículo dela emprestado, o formulário de abastecimento agora abre direto no seu app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Если другой пользователь Fuel Log поделится с вами ссылкой, пока вы пользуетесь его автомобилем, форма заправки теперь откроется прямо в вашем приложении."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mtumiaji mwingine wa Fuel Log akikushirikisha kiungo ukiwa umeazima gari lake, fomu ya kujaza mafuta sasa hufunguka moja kwa moja kwenye programu yako."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Якщо інший користувач Fuel Log надсилає вам посилання, поки ви позичаєте авто, форма заправки тепер відкривається просто у вашому застосунку."
+          }
+        }
+      }
+    },
+    "If another Fuel Log user shares a link with you while you borrow their vehicle, the fill-up form now opens right in your app. Enter any two of volume, price and total, and Fuel Log works out the third." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "As ’n ander Fuel Log-gebruiker ’n skakel met jou deel terwyl jy hul voertuig leen, maak die vulbeurtvorm nou reg in jou app oop. Vul enige twee van volume, prys en totaal in, en Fuel Log bereken die derde een."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ተሽከርካሪያቸውን የሚዋሱት ሌላ የFuel Log ተጠቃሚ አገናኝ ቢያጋሩዎት፣ የነዳጅ መሙላት ቅጹ አሁን በቀጥታ በመተግበሪያዎ ውስጥ ይከፈታል። ከመጠን፣ ከዋጋ እና ከጠቅላላው ማንኛቸውንም ሁለት ያስገቡ፤ Fuel Log ሦስተኛውን ያሰላል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إذا شاركك مستخدم آخر لـ Fuel Log رابطًا أثناء استعارتك مركبته، يُفتح نموذج تعبئة الوقود الآن مباشرةً في تطبيقك. أدخل أي قيمتين من الحجم والسعر والإجمالي، وسيحسب Fuel Log القيمة الثالثة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wenn Ihnen jemand, der Fuel Log nutzt, einen Link schickt, während Sie sich dessen Fahrzeug leihen, öffnet sich das Tankstopp-Formular jetzt direkt in Ihrer App. Geben Sie zwei beliebige Werte aus Menge, Preis und Gesamtbetrag ein, und Fuel Log berechnet den dritten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Si otra persona que usa Fuel Log te comparte un enlace mientras le tomas prestado el vehículo, el formulario de repostaje ahora se abre directamente en tu app. Introduce dos cualquiera entre volumen, precio y total, y Fuel Log calcula el tercero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Si un autre utilisateur de Fuel Log vous envoie un lien pendant que vous empruntez son véhicule, le formulaire de plein s’ouvre désormais directement dans votre app. Saisissez deux des trois valeurs (volume, prix et total) et Fuel Log calcule la troisième."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se outra pessoa que usa o Fuel Log compartilhar um link com você enquanto você estiver com o veículo dela emprestado, o formulário de abastecimento agora abre direto no seu app. Informe quaisquer dois entre volume, preço e total, e o Fuel Log calcula o terceiro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Если другой пользователь Fuel Log поделится с вами ссылкой, пока вы пользуетесь его автомобилем, форма заправки теперь откроется прямо в вашем приложении. Введите любые два значения из объёма, цены и общей стоимости, и Fuel Log посчитает третье."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mtumiaji mwingine wa Fuel Log akikushirikisha kiungo ukiwa umeazima gari lake, fomu ya kujaza mafuta sasa hufunguka moja kwa moja kwenye programu yako. Weka mbili zozote kati ya ujazo, bei na jumla, na Fuel Log itahesabu ya tatu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Якщо інший користувач Fuel Log надсилає вам посилання, поки ви позичаєте авто, форма заправки тепер відкривається просто у вашому застосунку. Введіть будь-які два з трьох значень: об’єм, ціна чи загальна вартість, і Fuel Log обчислить третє."
           }
         }
       }
@@ -50059,6 +50635,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Записує обслуговування або візит на сервіс для одного з авто, як-от заміну оливи, ротацію шин чи ремонт, з вартістю та показанням одометра."
+          }
+        }
+      }
+    },
+    "Long form titles are no longer cut off, and the first-launch screens are translated into all ten languages." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lang vormtitels word nie meer afgesny nie, en die eerste-keer-skerms is in al tien tale vertaal."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ረጃጅም የቅጽ ርዕሶች ከእንግዲህ አይቆረጡም፤ የመጀመሪያ ጊዜ ማስጀመሪያ ማያ ገጾችም ወደ ሁሉም አሥር ቋንቋዎች ተተርጉመዋል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "لم تعد عناوين شاشات الإدخال الطويلة تُقتطع، وأصبحت شاشات أول تشغيل مترجمة إلى اللغات العشر كلها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lange Titel von Eingabebildschirmen werden nicht mehr abgeschnitten, und die Bildschirme beim ersten Start sind in alle zehn Sprachen übersetzt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los títulos largos de las pantallas de entrada ya no se cortan, y las pantallas del primer arranque están traducidas a los diez idiomas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les longs titres d’écrans de saisie ne sont plus coupés, et les écrans du premier lancement sont traduits dans les dix langues."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Títulos longos das telas de cadastro não são mais cortados, e as telas do primeiro uso estão traduzidas nos dez idiomas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Длинные заголовки экранов ввода больше не обрезаются, а экраны первого запуска переведены на все десять языков."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mada ndefu za fomu hazikatiki tena, na skrini za mara ya kwanza kufungua programu zimetafsiriwa katika lugha zote kumi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Довгі заголовки форм більше не обрізаються, а екрани першого запуску перекладено всіма десятьма мовами."
           }
         }
       }
@@ -61302,13 +61942,13 @@
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "በቅንብሮች › መልክ ውስጥ እያንዳንዳቸው በስድስት ቀለማት ከሚገኙት የፒን፣ የፓምፕ እና የቻርጀር ንድፎች ወይም ከዋናዎቹ ይምረጡ።"
+            "value" : "በቅንብሮች › ገጽታ ውስጥ እያንዳንዳቸው በስድስት ቀለማት ከሚገኙት የፒን፣ የፓምፕ እና የቻርጀር ንድፎች ወይም ከዋናዎቹ ይምረጡ።"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "اختر من تصاميم الدبوس والمضخة والشاحن بستة ألوان لكل منها، أو من التصاميم الأصلية، في الإعدادات ‹ المظهر."
+            "value" : "اختر من تصاميم الدبوس والمضخة والشاحن بستة ألوان لكل منها، أو من التصاميم الأصلية، في الإعدادات › المظهر."
           }
         },
         "de" : {
@@ -64932,6 +65572,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Швидше додавання заправки"
+          }
+        }
+      }
+    },
+    "Quicker Vehicle Setup" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vinniger voertuigopstelling"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ፈጣን የተሽከርካሪ ዝግጅት"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إعداد أسرع للمركبة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Schnellere Fahrzeugeinrichtung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Alta de vehículos más rápida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ajout de véhicule plus rapide"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cadastro de Veículo Mais Rápido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Быстрая настройка авто"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usanidi wa Haraka wa Gari"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Швидше додавання авто"
           }
         }
       }
@@ -78084,6 +78788,70 @@
         }
       }
     },
+    "The banner for fill-ups waiting for your review now names the vehicle they are for." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die banier vir vulbeurte wat op jou hersiening wag, noem nou die voertuig waarvoor hulle is."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ግምገማዎን በመጠበቅ ላይ ስላሉ ነዳጅ መሙላቶች የሚያሳየው ባነር አሁን የሚመለከታቸውን ተሽከርካሪ ይጠቅሳል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يذكر شريط عمليات التعبئة التي تنتظر مراجعتك الآن اسم المركبة المعنية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Das Banner für Tankstopps, die auf Ihre Prüfung warten, nennt jetzt das Fahrzeug, zu dem sie gehören."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El aviso de repostajes pendientes de revisión ahora indica el vehículo al que corresponden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le bandeau des pleins en attente de votre vérification indique désormais le véhicule concerné."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O aviso de abastecimentos aguardando sua revisão agora mostra o nome do veículo a que se referem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В баннере о заправках, ожидающих вашей проверки, теперь указан автомобиль, к которому они относятся."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bango la kujaza mafuta kunakosubiri ukaguzi wako sasa hutaja gari ambalo kunahusu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Банер заправок, що очікують перевірки, тепер вказує, для якого вони авто."
+          }
+        }
+      }
+    },
     "The charge to log: the energy and price per kWh, plus whatever else the person said, such as 42 kWh at 0.18 on a DC fast charger, 20% to 80% in 35 minutes." : {
       "comment" : "Text for the charge parameter in the Log Charge tool intent.",
       "isCommentAutoGenerated" : true,
@@ -78406,6 +79174,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Заправка для запису: обсяг і ціна за одиницю, а також усе інше, що назвав користувач, наприклад 11,2 галона по 3,49 у Costco, одометр 48 210."
+          }
+        }
+      }
+    },
+    "The fuel pump is redrawn in layers of glass, on the iPhone, iPad, Mac and Apple Watch. Twenty flat designs join the picker too: Counter, Meter, Receipt and Price, in five colors each. The earlier icons are still in Settings › Appearance." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die brandstofpomp is in lae glas hertekken, op die iPhone, iPad, Mac en Apple Watch. Twintig plat ontwerpe sluit ook by die ikoonkieser aan: Teller, Meter, Kwitansie en Prys, elk in vyf kleure. Die vroeëre ikone is steeds in Instellings › Voorkoms."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የነዳጅ ፓምፑ በብርጭቆ ንብርብሮች እንደገና ተሥሏል፤ በiPhone፣ iPad፣ Mac እና Apple Watch ላይ። ሃያ ጠፍጣፋ ንድፎችም ወደ መምረጫው ተጨምረዋል፦ ቆጣሪ፣ መለኪያ፣ ደረሰኝ እና ዋጋ፣ እያንዳንዳቸው በአምስት ቀለማት። ቀደምቶቹ አዶዎች አሁንም በቅንብሮች › ገጽታ ውስጥ ይገኛሉ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "أُعيد رسم مضخة الوقود بطبقات من الزجاج على iPhone وiPad وMac وApple Watch. وتنضم إلى أداة الاختيار عشرون تصميمًا مسطحًا أيضًا: العداد والشاشة والإيصال والسعر، بخمسة ألوان لكل منها. ولا تزال الأيقونات السابقة في الإعدادات › المظهر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Zapfsäule ist in Glasschichten neu gezeichnet, auf iPhone, iPad, Mac und Apple Watch. Zwanzig flache Designs kommen ebenfalls in die Auswahl: „Zählwerk“, „Anzeige“, „Beleg“ und „Preis“, jeweils in fünf Farben. Die früheren Symbole finden Sie weiterhin unter Einstellungen › Erscheinungsbild."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El surtidor se ha redibujado en capas de cristal, en el iPhone, el iPad, el Mac y el Apple Watch. Además, veinte diseños planos se unen al selector: Contador, Medidor, Recibo y Precio, en cinco colores cada uno. Los iconos anteriores siguen en Ajustes › Apariencia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La pompe à carburant est redessinée en couches de verre, sur iPhone, iPad, Mac et Apple Watch. Vingt designs plats rejoignent aussi le sélecteur : Compteur, Afficheur, Reçu et Prix, en cinq couleurs chacun. Les anciennes icônes restent dans Réglages › Apparence."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A bomba de combustível foi redesenhada em camadas de vidro, no iPhone, no iPad, no Mac e no Apple Watch. Vinte designs planos também entram no seletor: Contador, Medidor, Recibo e Preço, em cinco cores cada. Os ícones anteriores continuam em Ajustes › Aparência."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Топливная колонка перерисована в виде слоёв стекла на iPhone, iPad, Mac и Apple Watch. В выбор значков добавились ещё двадцать плоских дизайнов: «Счётчик», «Табло», «Чек» и «Цена», каждый в пяти цветах. Прежние значки по-прежнему доступны в разделе «Настройки» › «Оформление»."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pampu ya mafuta imechorwa upya kwa tabaka za kioo, kwenye iPhone, iPad, Mac na Apple Watch. Miundo ishirini bapa pia inaongezwa kwenye kichaguzi: Kaunta, Kipimo, Risiti na Bei, kila mmoja kwa rangi tano. Aikoni za awali bado ziko katika Mipangilio › Mwonekano."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Паливну колонку перемальовано шарами скла на iPhone, iPad, Mac і Apple Watch. До вибору також додалося двадцять плоских дизайнів: «Лічильник», «Табло», «Чек» і «Ціна», по п’ять кольорів кожен. Попередні піктограми й далі доступні в «Налаштуваннях» › «Вигляд»."
           }
         }
       }
@@ -80110,6 +80942,134 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Авто, яке потрібно використати. Залиште порожнім, щоб узяти авто з панелі."
+          }
+        }
+      }
+    },
+    "The whole app in its own Mac window, with menus, keyboard shortcuts and widgets. Your vehicles and logs arrive through iCloud, just like on your iPhone and iPad." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die hele app in sy eie Mac-venster, met kieslyste, kortpadsleutels en legstukke. Jou voertuie en logboeke kom deur iCloud aan, net soos op jou iPhone en iPad."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "መተግበሪያው በሙሉ በራሱ Mac መስኮት ውስጥ፣ ከምናሌዎች፣ የቁልፍ ሰሌዳ አቋራጮች እና ዊጀቶች ጋር። ተሽከርካሪዎችዎ እና መዝገቦችዎ ልክ እንደ iPhone እና iPad በiCloud በኩል ይደርሳሉ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "التطبيق كاملًا في نافذته الخاصة على Mac، مع القوائم واختصارات لوحة المفاتيح والأدوات. تصلك مركباتك وسجلاتك عبر iCloud، تمامًا كما على iPhone وiPad."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die ganze App in einem eigenen Mac-Fenster, mit Menüs, Tastaturkurzbefehlen und Widgets. Ihre Fahrzeuge und Einträge kommen über iCloud an, genau wie auf Ihrem iPhone und iPad."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toda la app en su propia ventana del Mac, con menús, atajos de teclado y widgets. Tus vehículos y registros llegan a través de iCloud, igual que en tu iPhone y tu iPad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toute l’app dans sa propre fenêtre Mac, avec menus, raccourcis clavier et widgets. Vos véhicules et vos enregistrements arrivent via iCloud, comme sur votre iPhone et votre iPad."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O app inteiro em uma janela própria no Mac, com menus, atalhos de teclado e widgets. Seus veículos e registros chegam pelo iCloud, como no iPhone e no iPad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всё приложение в отдельном окне на Mac, с меню, сочетаниями клавиш и виджетами. Ваши автомобили и записи приходят через iCloud, как и на iPhone и iPad."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Programu nzima katika dirisha lake la Mac, pamoja na menyu, njia za mkato za kibodi na wijeti. Magari yako na kumbukumbu zako huwasili kupitia iCloud, kama tu kwenye iPhone na iPad yako."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Весь застосунок у власному вікні Mac, з меню, комбінаціями клавіш і віджетами. Ваші авто та журнали надходять через iCloud, так само як на iPhone та iPad."
+          }
+        }
+      }
+    },
+    "The whole app in its own Mac window, with menus, shortcuts and widgets. Your log arrives through iCloud." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die hele app in sy eie Mac-venster, met kieslyste, kortpadsleutels en legstukke. Jou logboek kom deur iCloud aan."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "መተግበሪያው በሙሉ በራሱ Mac መስኮት ውስጥ፣ ከምናሌዎች፣ አቋራጮች እና ዊጀቶች ጋር። መዝገብዎ በiCloud በኩል ይደርሳል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "التطبيق كاملًا في نافذته الخاصة على Mac، مع القوائم والاختصارات والأدوات. يصلك سجلك عبر iCloud."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die ganze App in einem eigenen Mac-Fenster, mit Menüs, Kurzbefehlen und Widgets. Ihre Einträge kommen über iCloud an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toda la app en su propia ventana del Mac, con menús, atajos y widgets. Tu registro llega a través de iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Toute l’app dans sa propre fenêtre Mac, avec menus, raccourcis et widgets. Vos enregistrements arrivent via iCloud."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O app inteiro em uma janela própria no Mac, com menus, atalhos e widgets. Seu registro chega pelo iCloud."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всё приложение в отдельном окне на Mac, с меню, сочетаниями клавиш и виджетами. Ваши записи приходят через iCloud."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Programu nzima katika dirisha lake la Mac, pamoja na menyu, njia za mkato na wijeti. Kumbukumbu zako huwasili kupitia iCloud."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Весь застосунок у власному вікні Mac, з меню, комбінаціями клавіш і віджетами. Ваш журнал надходить через iCloud."
           }
         }
       }

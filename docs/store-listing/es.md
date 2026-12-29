@@ -62,40 +62,28 @@ Fuel Log habla inglés, español, alemán, francés, portugués de Brasil, ucran
 
 Hecha en California, por un ucraniano. Si Fuel Log te resulta útil, una valoración o una pequeña propina en la app ayuda a mantener las luces encendidas.
 
-## What's New
+## What's New (4000) — version 2027.2.1
 
-Compartir con la familia
-• Comparte un vehículo con otra persona con iCloud que tenga Fuel Log. Los dos veis y editáis sus repostajes, servicios y viajes, en directo, y nada sale de iCloud. Empieza desde Ajustes › Vehículos compartidos; quien lo creó puede ponerlo en solo lectura, dejar de compartir o añadir más coches al mismo grupo.
-• Recibe una notificación cuando alguien con quien compartes un vehículo registre un repostaje o un servicio.
-• Dile a las personas con quienes compartes quién eres: Ajustes › Vehículos compartidos › Tu nombre.
+Fuel Log en tu Mac
+• Toda la app en su propia ventana del Mac, con menús, atajos de teclado y widgets.
+• Tus vehículos y registros llegan a través de iCloud, igual que en tu iPhone y tu iPad.
 
-Apple Watch
-• El consumo, el gasto de este mes, el próximo servicio y una carga en curso, en la muñeca.
-• Registra un repostaje, una carga o un servicio desde el reloj, con la gasolinera elegida según dónde estés.
-• Complicaciones para cualquier esfera.
+Alta de vehículos más rápida
+• Añadir un vehículo empieza por lo esencial, y el resto espera en Más detalles.
+• Con el garaje vacío, puedes restaurar una copia de seguridad o unirte a un vehículo compartido al instante.
 
-Nuevos tipos de vehículo
-• Coches de hidrógeno de pila de combustible, registrados en kilogramos, con mi/kg, km/kg o kg/100 km y una estimación de CO₂ contada en el lugar donde se produce el hidrógeno.
-• Extensores de autonomía como el BMW i3 REx: primero va la carga, gasolina cuando funciona el generador, y la carga y el consumo nunca se mezclan.
+Enlaces de prestatarios
+• Si otra persona que usa Fuel Log te comparte un enlace mientras le tomas prestado el vehículo, el formulario de repostaje ahora se abre directamente en tu app.
+• Introduce dos cualquiera entre volumen, precio y total, y el formulario calcula el tercero.
 
-Presupuestos, documentos y CO₂
-• Un presupuesto mensual por vehículo, por separado para combustible y para carga: barras finas en el panel que muestran los importes al tocarlas (u ocúltalas en Ajustes › Apariencia), un widget y el reloj, con avisos opcionales al llegar al 90 % y al superarlo.
-• Documentos del seguro, el registro del vehículo y la inspección con sus fechas de caducidad y una foto de cada uno; Fuel Log te avisa antes de que caduque alguno.
-• Tendencias y gráficos estima el CO₂ del combustible y de la carga, mes a mes, con una intensidad de carbono de la red que puedes ajustar para tu región.
-
-Widgets y Siri
-• Inicia o detén una carga y registra un servicio directamente desde los widgets.
-• Siri aprende cuándo abres un vehículo o inicias una carga y puede sugerírtelo la próxima vez; los widgets Mantenimiento y Cargando suben en Smart Stack cuando son relevantes.
-
-Mapa
-• Elige cuántas paradas muestra el mapa: todas o las últimas 10, 25 o 50. Mantén pulsado el control de recentrado o ajústalo en Ajustes › Apariencia.
-• Elige un estilo de chincheta: círculos, marcadores o las chinchetas clásicas de iOS, con rojo para combustible, verde para carga y naranja para servicio.
+Un nuevo icono
+• El surtidor se ha redibujado en capas de cristal, en el iPhone, el iPad, el Mac y el Apple Watch.
+• Veinte diseños planos se unen al selector: Contador, Medidor, Recibo y Precio, en cinco colores cada uno. Los iconos anteriores siguen en Ajustes › Apariencia.
 
 Además
-• El tema, el estilo del mapa, los avisos y otros ajustes pasan a tus otros dispositivos a través de iCloud, y se recuperan con una copia de seguridad local.
-• Informar de un problema, en Acerca de, envía un correo al desarrollador con los datos de la app y del dispositivo, y adjunta el último informe de fallos cuando lo hay.
-• Cuatro idiomas nuevos: árabe, suajili, afrikáans y amhárico, además de una revisión de todos los demás por hablantes nativos.
-• Híbridos enchufables: Tendencias y gráficos ya no suma kWh a galones en Volumen total ni en Precio medio.
+• El aviso de repostajes pendientes de revisión ahora indica el vehículo al que corresponden.
+• Los trayectos muestran su distancia en millas o kilómetros.
+• Los títulos largos de las pantallas de entrada ya no se cortan, y las pantallas del primer arranque están traducidas a los diez idiomas.
 
 ## App Clip card subtitle
 

@@ -55,40 +55,28 @@ Fuel Log praat Engels, Spaans, Duits, Frans, Brasiliaanse Portugees, Oekraïens,
 
 Gemaak in Kalifornië, deur ’n Oekraïner. As Fuel Log vir jou nuttig is, help ’n gradering of ’n klein fooitjie in die toep om die ligte aan te hou.
 
-## What's New
+## What's New (4000) — version 2027.2.1
 
-Gesinsdeling
-• Deel ’n voertuig met ’n ander iCloud-gebruiker wat Fuel Log het. Julle sien en wysig albei sy vulbeurte, dienste en ritte, regstreeks, en niks verlaat iCloud nie. Begin by Instellings › Gedeelde voertuie; die eienaar kan dit leesalleen maak, ophou deel of meer motors by dieselfde deling voeg.
-• Kry ’n kennisgewing wanneer iemand met wie jy ’n voertuig deel ’n vulbeurt of ’n diens aanteken.
-• Vertel die mense met wie jy deel wie jy is: Instellings › Gedeelde voertuie › Jou naam.
+Fuel Log op jou Mac
+• Die hele app in sy eie Mac-venster, met kieslyste, kortpadsleutels en legstukke.
+• Jou voertuie en logboeke kom deur iCloud aan, net soos op jou iPhone en iPad.
 
-Apple Watch
-• Jou brandstofverbruik, hierdie maand se bestee, die volgende diens en ’n laaisessie wat loop, op jou pols.
-• Teken ’n vulbeurt, ’n laaisessie of ’n diens vanaf die horlosie aan, met die stasie gekies volgens waar jy is.
-• Komplikasies vir elke horlosiewyserplaat.
+Vinniger voertuigopstelling
+• ’n Voertuig byvoeg begin met die noodsaaklikste, en die res wag onder Meer besonderhede.
+• Met ’n leë garage kan jy dadelik ’n rugsteun herstel of by ’n gedeelde voertuig aansluit.
 
-Nuwe voertuigtipes
-• Waterstofbrandstofselmotors, aangeteken in kilogram, met mi/kg, km/kg of kg/100 km en ’n CO₂-skatting wat getel word waar die waterstof gemaak word.
-• Reikwydteverlengers soos die BMW i3 REx: laai kom eerste, petrol wanneer die kragopwekker loop, en laai en brandstofverbruik word nooit gemeng nie.
+Lenerskakels
+• As ’n ander Fuel Log-gebruiker ’n skakel met jou deel terwyl jy hul voertuig leen, maak die vulbeurtvorm nou reg in jou app oop.
+• Vul enige twee van volume, prys en totaal in, en die vorm bereken die derde een.
 
-Begrotings, dokumente en CO₂
-• ’n Maandelikse begroting per voertuig, afsonderlik vir brandstof en vir laai: dun balkies op die paneelbord wat met ’n tik oopmaak na die bedrae (of versteek dit in Instellings › Voorkoms), ’n legstuk en die horlosie, met opsionele kennisgewings by 90 % en wanneer jy oorgaan.
-• Versekering-, registrasie- en inspeksiedokumente met hul vervaldatums en ’n foto van elk; Fuel Log herinner jou voordat een verval.
-• Neigings en grafieke skat die CO₂ agter jou brandstof en laai, maand vir maand, met ’n kragnet-intensiteit wat jy vir jou streek kan stel.
-
-Legstukke en Siri
-• Begin of stop ’n laaisessie en teken ’n diens aan reguit vanaf die legstukke.
-• Siri leer wanneer jy ’n voertuig oopmaak of ’n laaisessie begin en kan dit die volgende keer voorstel; die Onderhoud- en Laai-legstukke skuif op in die Smart Stack wanneer dit saak maak.
-
-Kaart
-• Kies hoeveel stoppe die kaart wys: almal of die laaste 10, 25 of 50. Druk en hou die hersentreer-knoppie, of stel dit in Instellings › Voorkoms.
-• Kies ’n spelde-styl: sirkels, merkers of die klassieke iOS-spelde, met rooi vir brandstof, groen vir laai en oranje vir diens.
+’n Nuwe app-ikoon
+• Die brandstofpomp is in lae glas hertekken, op die iPhone, iPad, Mac en Apple Watch.
+• Twintig plat ontwerpe sluit by die ikoonkieser aan: Teller, Meter, Kwitansie en Prys, elk in vyf kleure. Die vroeëre ikone is steeds in Instellings › Voorkoms.
 
 Ook
-• Jou tema, kaartstyl, kennisgewings en ander voorkeure gaan deur iCloud oor na jou ander toestelle, en kom terug met ’n plaaslike rugsteun.
-• Rapporteer ’n probleem in Oor stuur die ontwikkelaar ’n e-pos met die toep- en toestelbesonderhede, en heg die nuutste ongelukverslag aan wanneer daar een is.
-• Vier nuwe tale: Arabies, Swahili, Afrikaans en Amhaars, plus ’n hersiening deur moedertaalsprekers van al die ander.
-• Plug-in-hibriede: Neigings en grafieke tel nie meer kWh by gelling by Totale volume en Gem. prys nie.
+• Die banier vir vulbeurte wat op jou hersiening wag, noem nou die voertuig waarvoor hulle is.
+• Ritte wys hul afstand in myl of kilometer.
+• Lang vormtitels word nie meer afgesny nie, en die eerste-keer-skerms is in al tien tale vertaal.
 
 ## App Clip card subtitle
 
