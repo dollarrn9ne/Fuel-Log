@@ -16,7 +16,7 @@ verbruik,petrol,diesel,elektries,motor,onderhoud,kilometerteller,rit,vulbeurt,kw
 
 ## Description
 
-Fuel Log hou elke vulbeurt, laaisessie, diens en rit vir al jou voertuie op een plek, met ’n kaart van waar jy gestop het en die syfers wat saak maak: koste per maand, brandstofverbruik, pryspatrone en wat volgende aan die beurt is. Geen intekening nie, nooit. Alles bly op jou toestel en in jou eie iCloud.
+Fuel Log hou elke vulbeurt, laaisessie, diens en rit vir al jou voertuie op een plek, met ’n kaart van waar jy gestop het en die syfers wat saak maak: koste per maand, brandstofverbruik, pryspatrone en wat volgende aan die beurt is. Dit werk met petrol, diesel, hibried, inprop-hibried, elektriese, waterstof, LPG, aardgas en reikwydteverlenger-voertuie. Geen intekening nie, nooit. Alles bly op jou toestel en in jou eie iCloud.
 
 LOG IN SEKONDES
 • Vulbeurte, laaisessies van elektriese voertuie en dienste met prys, volume, kilometerteller en ligging.
@@ -25,6 +25,8 @@ LOG IN SEKONDES
 • Begin ’n laaisessie en volg dit op die Sluitskerm en in die Dynamic Island: verstreke tyd, geskatte kWh, koste en wanneer die battery vol sal wees.
 
 SIEN WAT DIT KOS
+• Parkering, tolgelde, versekering en ander uitgawes, een keer of herhalend, saam met brandstof, dienste en waardeverlies vir een totaal en ’n koste per myl of kilometer.
+• ’n Jaar in oorsig, vergelyk met enige ander jaar.
 • Brandstofverbruik per vulbeurt in MPG, L/100 km, km/L of kWh per afstand, gemeet vanaf die laaste volle tenk sodat bysitvulbeurte dit nooit skeeftrek nie.
 • Maandelikse bestee, totale koste, prys per eenheid oor tyd en afstand gery, in grafieke wat jy tot enige tydperk kan beperk.
 • Tuislaai-tariefplanne, insluitend spits- en buitespitstye, getrapte en seisoenale pryse, sodat ’n laaisessie by die huis outomaties geprys word.
@@ -32,8 +34,10 @@ SIEN WAT DIT KOS
 
 MISS NOOIT ’N DIENS NIE
 • Olieverversings, bande, remme en inspeksies op hul eie skedules, en elkeen stel homself terug wanneer jy daardie diens log.
+• Somer- en winterbandstelle, met die afstand wat elk gery het.
 • Herinnerings voordat ’n interval verval, en ’n AdBlue / DEF-aanvullingsherinnering vir diesels.
-• Uitvoerbare diensgeskiedenis en ’n belastingverslag van ritte, kilometers en uitgawes.
+• Versekering-, registrasie- en inspeksiedokumente met ’n foto of PDF, en ’n herinnering voordat een verstryk.
+• Uitvoerbare diensgeskiedenis en ’n belastingverslag van ritte, uitgawes en wat jou kilometers werd is.
 
 DEEL ’N MOTOR
 • Gesinsdeling: deel ’n voertuig met ’n ander iCloud-gebruiker wat Fuel Log het. Julle sien en wysig albei sy vulbeurte, dienste en ritte, regstreeks, en kry ’n kennisgewing wanneer die ander persoon iets log. Niks verlaat iCloud nie.
@@ -69,11 +73,23 @@ Skakels vir gasbestuurders
 • As ’n ander Fuel Log-gebruiker ’n skakel met jou deel terwyl jy hul voertuig leen, maak die vulbeurtvorm nou reg in jou app oop.
 • Vul enige twee van volume, prys en totaal in, en die vorm bereken die derde een.
 
+Wat jou motor werklik kos
+• Teken parkering, tolgelde, versekering en ander uitgawes aan, en laat maandelikse of jaarlikse een vanself herhaal.
+• Sien een totaal met brandstof, dienste en die waarde wat jou motor verloor, en wat elke myl of kilometer kos.
+
+Jaar in oorsig
+• Afstand, bestee en verbruik vir enige jaar, maand vir maand met ’n ander een vergelyk. Deel die opsomming as ’n prent.
+
 ’n Nuwe app-ikoon
 • Die brandstofpomp is in lae glas hertekken, op die iPhone, iPad, Mac en Apple Watch.
 • Twintig plat ontwerpe sluit by die ikoonkieser aan: Teller, Meter, Kwitansie en Prys, elk in vyf kleure. Die vroeëre ikone is steeds in Instellings › Voorkoms.
 
 Ook
+• Teken LPG en CNG aan, en motors met ’n tweede tenk. Elke brandstof kry sy eie verbruik.
+• Hou somer- en winterbande by in Instellings › Bande en sien hoe ver elke stel al gery het.
+• Voer die ritteller in plaas van die odometer in, merk ’n vulbeurt wat jy gemis het, of teken ’n vervangde odometer aan.
+• Stel ’n kilometertarief vir sakeritte, en die belastingverslag bereken wat dit werd is.
+• Heg ’n PDF aan ’n vulbeurt, diens, uitgawe of dokument, en voeg jou nommerplaat by.
 • Voeg voertuie by, wysig, argiveer of vee dit uit in Instellings › Garage. Die voertuigkieslys op die paneelbord wissel nou net tussen voertuie, en laaisessies begin by die Laai-knoppie.
 • Die verwelkomingskerm en die Wat is nuut-skerm is nou ’n padtog: blaai af, en ’n klein blou karretjie ry van halte tot halte.
 • Die banier vir vulbeurte wat op jou hersiening wag, noem nou die voertuig waarvoor hulle is.

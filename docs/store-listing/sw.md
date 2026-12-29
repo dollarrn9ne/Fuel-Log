@@ -25,6 +25,8 @@ REKODI KWA SEKUNDE CHACHE
 • Anza kipindi cha kuchaji na ukifuatilie kwenye Skrini Iliyofungwa na kwenye Dynamic Island: muda uliopita, kWh zinazokadiriwa, gharama na wakati betri itakapojaa.
 
 ONA INAGHARIMU KIASI GANI
+• Maegesho, ushuru wa barabara, bima na gharama nyingine, mara moja au zinazojirudia, zikiongezwa kwenye mafuta, huduma na thamani iliyopotea kwa jumla moja na gharama kwa maili au kilomita.
+• Mapitio ya mwaka, yakilinganishwa na mwaka mwingine wowote.
 • Matumizi ya mafuta kwa kila kujaza katika MPG, L/100 km, km/L au kWh kwa umbali, yakipimwa tangu tanki lililojaa mara ya mwisho ili kuongeza kidogo kusiyapotoshe kamwe.
 • Matumizi ya kila mwezi, gharama jumla, bei kwa kila kipimo kwa muda na umbali uliosafiri, katika chati unazoweza kuzipunguza hadi kipindi chochote.
 • Mipango ya viwango vya kuchaji nyumbani, ikiwa ni pamoja na bei za nyakati za kilele na zisizo za kilele, za ngazi na za kimsimu, ili kuchaji nyumbani kupangiwe bei kiotomatiki.
@@ -32,8 +34,9 @@ ONA INAGHARIMU KIASI GANI
 
 USIKOSE HUDUMA YOYOTE
 • Kubadilisha mafuta ya injini, matairi, breki na ukaguzi kila kimoja kwa ratiba yake, kila kimoja kikianza upya unaporekodi huduma hiyo.
+• Seti za matairi ya kiangazi na ya baridi, pamoja na umbali ambao kila moja imetembea.
 • Vikumbusho kabla ya muda kufika, na kikumbusho cha kujaza AdBlue / DEF kwa magari ya dizeli.
-• Historia ya huduma inayoweza kuhamishwa nje na ripoti ya kodi ya safari, umbali na gharama.
+• Historia ya huduma inayoweza kuhamishwa nje na ripoti ya kodi ya safari, gharama na thamani ya umbali wako.
 
 SHIRIKI GARI
 • Kushiriki na Familia: shiriki gari na mtumiaji mwingine wa iCloud mwenye Fuel Log. Nyote wawili mnaona na kuhariri kujaza mafuta, huduma na safari zake, moja kwa moja, na mnapata arifa mtu mwingine anaporekodi kitu. Hakuna kinachotoka nje ya iCloud.
@@ -61,6 +64,13 @@ Fuel Log kwenye Mac Yako
 • Programu nzima katika dirisha lake la Mac, pamoja na menyu, njia za mkato za kibodi na wijeti.
 • Magari yako na kumbukumbu zako huwasili kupitia iCloud, kama tu kwenye iPhone na iPad yako.
 
+Gari Lako Linagharimu Kiasi Gani Hasa
+• Rekodi maegesho, ushuru wa barabara, bima na gharama nyingine, na uache za kila mwezi au kila mwaka zijirudie zenyewe.
+• Ona jumla moja pamoja na mafuta, huduma na thamani ambayo gari lako hupoteza, na kila maili au kilomita inagharimu kiasi gani.
+
+Mapitio ya Mwaka
+• Umbali, matumizi na ufanisi wa mwaka wowote, ukilinganishwa na mwingine mwezi kwa mwezi. Shiriki muhtasari kama picha.
+
 Usanidi wa Haraka wa Gari
 • Kuongeza gari huanza na mambo muhimu, na mengine yanasubiri chini ya Maelezo Zaidi.
 • Ikiwa gereji yako ni tupu, unaweza kurejesha nakala au kujiunga na gari lililoshirikiwa mara moja.
@@ -74,6 +84,11 @@ Aikoni Mpya ya Programu
 • Miundo ishirini bapa inaongezwa kwenye kichaguzi: Kaunta, Kipimo, Risiti na Bei, kila mmoja kwa rangi tano. Aikoni za awali bado ziko katika Mipangilio › Mwonekano.
 
 Pia
+• Rekodi LPG na CNG, na magari yenye tangi la pili. Kila mafuta hupata ufanisi wake.
+• Hifadhi matairi ya kiangazi na ya baridi katika Mipangilio › Matairi na uone kila seti imetembea umbali gani.
+• Weka kipimo cha safari badala ya odomita, weka alama kujaza mafuta ulikokosa, au rekodi odomita iliyobadilishwa.
+• Weka kiwango kwa maili au kilomita kwa safari za kikazi, na ripoti ya kodi itahesabu thamani yake.
+• Ambatisha PDF kwenye kujaza mafuta, huduma, gharama au hati, na uongeze nambari ya usajili.
 • Ongeza, hariri, hifadhi kwenye kumbukumbu au futa magari katika Mipangilio › Gereji. Menyu ya gari kwenye dashibodi sasa hubadilisha magari tu, na vipindi vya kuchaji huanza kutoka kwenye kitufe cha Chaji.
 • Skrini za Karibu na Mapya sasa ni safari ya burudani: telezesha, na gari dogo la buluu linaendeshwa kutoka kituo hadi kituo.
 • Bango la kujaza mafuta kunakosubiri ukaguzi wako hutaja gari ambalo kunahusu.
