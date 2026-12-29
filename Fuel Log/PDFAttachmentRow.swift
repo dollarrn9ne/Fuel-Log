@@ -59,11 +59,10 @@ struct PDFAttachmentRow: View {
             } else {
                 Button { isImporting = true } label: {
                     HStack {
-                        Image(systemName: "doc.badge.plus").font(.title2)
+                        Image(systemName: "doc.badge.plus").font(.title2).attachmentIconColumn()
                         Text("Attach PDF").fontWeight(.semibold)
                         Spacer()
                     }
-                    .padding(.vertical, 6)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -101,6 +100,16 @@ struct PDFAttachmentRow: View {
             problem = .unreadable
         }
     }
+}
+
+extension View {
+    /// One width for the scan, photo and PDF icons, so their labels line up.
+    func attachmentIconColumn() -> some View { modifier(AttachmentIconColumn()) }
+}
+
+private struct AttachmentIconColumn: ViewModifier {
+    @ScaledMetric(relativeTo: .title2) private var width: CGFloat = 32
+    func body(content: Content) -> some View { content.frame(width: width) }
 }
 
 /// The first page, small.

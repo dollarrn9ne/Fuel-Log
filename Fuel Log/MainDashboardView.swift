@@ -1877,6 +1877,7 @@ struct DashboardSheetContent: View {
     @Binding var showingAddVehicle: Bool
     @Binding var showingCharts: Bool
     @Binding var showingExpenses: Bool
+    @ScaledMetric(relativeTo: .title3) private var linkIconWidth: CGFloat = 26
     @Binding var showingMonthlyReport: Bool
     @Binding var monthlyReportMonth: Date
     @Binding var eventToEdit: VehicleEvent?
@@ -2292,7 +2293,7 @@ struct DashboardSheetContent: View {
                 Image(systemName: icon)
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Color.accentColor)
-                    .frame(width: 24)
+                    .frame(width: linkIconWidth)
                 Text(title)
                     .font(.headline.weight(.bold))
                     .foregroundColor(.primary)

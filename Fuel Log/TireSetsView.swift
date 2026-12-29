@@ -73,10 +73,17 @@ private struct TireSetRow: View {
     @ObservedObject var tireSet: VehicleTireSet
     let unit: OdometerUnit
     @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 26
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var distance: some View {
+        Text(unit.text(for: tireSet.distance))
+            .foregroundStyle(.secondary)
+            .monospacedDigit()
+    }
 
     private var status: String {
         if let mount = tireSet.currentMount {
-            return String(localized: "On the car since \(mount.mountedOn.formatted(date: .abbreviated, time: .omitted))")
+            return String(localized: "On since \(mount.mountedOn.formatted(date: .abbreviated, time: .omitted))")
         }
         return tireSet.isRetired ? String(localized: "Retired") : String(localized: "In storage")
     }
@@ -90,11 +97,10 @@ private struct TireSetRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(tireSet.title)
                 Text(status).font(.caption).foregroundStyle(.secondary)
+                if typeSize.isAccessibilitySize { distance }
             }
             Spacer(minLength: 0)
-            Text(unit.text(for: tireSet.distance))
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
+            if !typeSize.isAccessibilitySize { distance.fixedSize() }
             Image(systemName: "chevron.right")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.tertiary)

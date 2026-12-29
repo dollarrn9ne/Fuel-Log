@@ -27,7 +27,7 @@ mileage,mpg,gas,petrol,diesel,ev,charge,car,maintenance,odometer,trip,expense,fi
 
 Track fuel, charging, maintenance and road trips for every vehicle in one beautiful, native app. No subscriptions. No ads. Just your data, in your own iCloud.
 
-Fuel Log keeps every fill-up, charge, service and trip in one place, with a map of where you stopped and the numbers that matter: cost per month, fuel economy, price trends and what is due next. It works with petrol, diesel, hybrid, plug-in hybrid, electric, hydrogen and range-extender vehicles.
+Fuel Log keeps every fill-up, charge, service and trip in one place, with a map of where you stopped and the numbers that matter: cost per month, fuel economy, price trends and what is due next. It works with petrol, diesel, hybrid, plug-in hybrid, electric, hydrogen, LPG, natural gas and range-extender vehicles.
 
 LOG IN SECONDS
 • Fill-ups, EV charging sessions and services with price, volume, odometer and location.
@@ -36,6 +36,8 @@ LOG IN SECONDS
 • Start a charging session and follow it on the Lock Screen and in the Dynamic Island: elapsed time, estimated kWh, cost and when the battery will be full.
 
 SEE WHAT IT COSTS
+• Parking, tolls, insurance and other expenses, once or repeating, added to fuel, services and value lost for one total and a cost per mile or kilometer.
+• A year in review, compared with any other year.
 • Fuel economy per fill-up in MPG, L/100 km, km/L, kWh or kg per distance, measured from the last full tank so top-ups never skew it.
 • Monthly spend, price per unit over time and distance driven, in charts you can narrow to any period, plus a recap at the start of each month.
 • A monthly budget per vehicle, for fuel and for charging, with optional alerts before you go over.
@@ -45,9 +47,10 @@ SEE WHAT IT COSTS
 
 NEVER MISS A SERVICE
 • Oil changes, tyres, brakes and inspections on their own schedules, each one resetting when you log that service.
+• Summer and winter tyre sets, with the distance each has gone.
 • Reminders before an interval comes due, and an AdBlue / DEF refill reminder for diesels.
-• Insurance, registration and inspection documents with a photo, and a reminder before one expires.
-• Exportable service history and a tax report of trips, mileage and expenses.
+• Insurance, registration and inspection documents with a photo or PDF, and a reminder before one expires.
+• Exportable service history and a tax report of trips, expenses and what your mileage is worth.
 
 SHARE A CAR
 • Family Sharing: share a vehicle with another iCloud user who has Fuel Log. You both see and edit its log, live, and get a notification when the other person adds something.
@@ -77,6 +80,13 @@ Fuel Log on Your Mac
 • The whole app in its own Mac window, with menus, keyboard shortcuts and widgets.
 • Your vehicles and logs arrive through iCloud, just like on your iPhone and iPad.
 
+What Your Car Really Costs
+• Log parking, tolls, insurance and other expenses, and let monthly or yearly ones repeat by themselves.
+• See one total with fuel, services and the value your car loses, and what each mile or kilometer costs.
+
+Year in Review
+• Distance, spending and economy for any year, compared with another one month by month. Share the summary as a picture.
+
 Quicker Vehicle Setup
 • Adding a vehicle starts with the essentials, and the rest waits under More Details.
 • With an empty garage, you can restore a backup or join a shared vehicle straight away.
@@ -90,6 +100,11 @@ A New App Icon
 • Twenty flat designs join the picker: Counter, Meter, Receipt and Price, in five colors each. The earlier icons are still in Settings › Appearance.
 
 Also
+• Log LPG and CNG, and cars with a second tank. Each fuel gets its own economy.
+• Keep summer and winter tires in Settings › Tires and see how far each set has gone.
+• Enter the trip meter instead of the odometer, mark a missed fill-up, or record a replaced odometer.
+• Set a mileage rate for business trips, and the tax report works out what they are worth.
+• Attach a PDF to a fill-up, service, expense or document, and add your license plate.
 • Add, edit, archive or delete vehicles in Settings › Garage. The vehicle menu on the dashboard now only switches vehicles, and charging sessions start from the Charge button.
 • The welcome and What's New screens are now a road trip: scroll, and a little blue car drives from stop to stop.
 • The banner for fill-ups waiting for your review names the vehicle they are for.

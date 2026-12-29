@@ -95,6 +95,7 @@ struct AddServiceView: View {
                             HStack {
                                 Image(systemName: "doc.viewfinder")
                                     .font(.title2)
+                                    .attachmentIconColumn()
                                 Text("Scan Receipt for Auto-Fill")
                                     .fontWeight(.semibold)
                                 Spacer()
@@ -112,6 +113,7 @@ struct AddServiceView: View {
                             HStack {
                                 Image(systemName: "photo.on.rectangle")
                                     .font(.title2)
+                                    .attachmentIconColumn()
                                 Text("Choose Receipt Photo")
                                     .fontWeight(.semibold)
                                 Spacer()

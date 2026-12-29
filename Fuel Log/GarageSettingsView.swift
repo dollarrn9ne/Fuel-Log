@@ -178,7 +178,8 @@ private struct GarageVehicleLabel: View {
         let car = [vehicle.year.map { String($0) } ?? "", vehicle.make, vehicle.model]
             .filter { !$0.isEmpty }
             .joined(separator: " ")
-        return [car, vehicle.fuelType.displayName].filter { !$0.isEmpty }.joined(separator: " · ")
+        let fuel = [vehicle.fuelType.displayName, vehicle.secondFuel?.displayName].compactMap { $0 }.joined(separator: " + ")
+        return [car, fuel].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     var body: some View {

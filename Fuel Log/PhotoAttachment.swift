@@ -124,7 +124,7 @@ struct PhotoAttachmentSection: View {
 
     private func row(_ title: LocalizedStringKey, icon: String) -> some View {
         HStack {
-            Image(systemName: icon).font(.title2)
+            Image(systemName: icon).font(.title2).attachmentIconColumn()
             Text(title).fontWeight(.semibold)
             Spacer()
         }
