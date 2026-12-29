@@ -176,9 +176,8 @@ struct SettingsView: View {
         /// groups its own rows: how the app looks and behaves, day-to-day
         /// features, your data, then the one-way door and About.
         static let phoneGroups: [[SettingsSection]] = [
-            [.garage],
             [.assistant],
-            [.appearance, .notifications, .security],
+            [.garage, .appearance, .notifications, .security],
             [.budget, .maintenance, .documents, .charging, .sharing],
             [.transfer, .reports],
             [.danger],

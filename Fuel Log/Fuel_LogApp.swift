@@ -5,6 +5,7 @@
 //  Created by Denis Yeremuk on 3/12/26.
 //
 
+import CarPlay
 import SwiftUI
 import CoreData
 import Combine
@@ -141,6 +142,13 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         if let shortcutItem = options.shortcutItem {
             QuickActionManager.shared.action = QuickActionManager.QuickAction(rawValue: shortcutItem.type)
         }
+        #if !targetEnvironment(macCatalyst)
+        // Asked for every scene, the car's included; without this it would
+        // get the phone's delegate instead of the one named in Info.plist.
+        if connectingSceneSession.role == .carTemplateApplication {
+            return UISceneConfiguration(name: "CarPlay", sessionRole: connectingSceneSession.role)
+        }
+        #endif
         let configuration = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
         configuration.delegateClass = SceneDelegate.self
         return configuration

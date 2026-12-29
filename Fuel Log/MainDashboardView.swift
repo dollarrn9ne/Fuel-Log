@@ -325,7 +325,7 @@ struct MainDashboardView: View {
         // Split View layout (icons in a pill column, map buttons top-left).
         // Confirmed from a regular iPhone screenshot. Split View doesn't
         // exist on a regular iPhone, so this keeps the layout Duo-only.
-        let screenWidth = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen.bounds.width ?? UIScreen.main.bounds.width
+        let screenWidth = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first?.screen.bounds.width ?? UIScreen.main.bounds.width
         guard proxy.size.width < screenWidth - 40 else { return false }
         return proxy.frame(in: .global).minX < 10
     }
@@ -635,7 +635,7 @@ struct MainDashboardView: View {
     /// Split View pane).
     private func offersMiddleDetent(_ proxy: GeometryProxy) -> Bool {
         guard sheetIconClusterWidth(proxy) == 0 else { return false }
-        let screenWidth = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen.bounds.width ?? UIScreen.main.bounds.width
+        let screenWidth = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first?.screen.bounds.width ?? UIScreen.main.bounds.width
         return proxy.size.width >= screenWidth - 40
     }
 

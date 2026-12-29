@@ -410,7 +410,8 @@ struct ContentView: View {
     }
 
     private func applyTheme(_ theme: AppTheme) {
-        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
+        // Not simply the first scene: that can be CarPlay's.
+        guard let windowScene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
         for window in windowScene.windows {
             switch theme {
             case .system: window.overrideUserInterfaceStyle = .unspecified

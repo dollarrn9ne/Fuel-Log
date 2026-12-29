@@ -103,8 +103,10 @@ struct VehicleChartsView: View {
             if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0 }
             if fill.unit != .kwh { previous = fill }
             if fill.unit.energyKind != measuredKind { continue }
-            guard let odo = fill.odometer else { continue }
+            // A log without a reading can't end a stretch, but its fuel was
+            // burned on it, so it counts toward the next one that does.
             volumeSinceLastFull += fill.volume(in: vehicle.fuelUnit)
+            guard let odo = fill.odometer else { continue }
             if fill.isFullTank {
                 if let prevOdo = lastFullOdo, odo > prevOdo {
                     dist += (odo - prevOdo)

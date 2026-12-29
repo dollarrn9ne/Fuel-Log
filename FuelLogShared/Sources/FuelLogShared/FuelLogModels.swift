@@ -289,10 +289,12 @@ public class Vehicle: NSManagedObject {
             if fill.unit != .kwh { previous = fill }
             // Only mix fill-ups whose energy type matches the efficiency unit.
             if fill.unit.energyKind != measuredKind { continue }
-            guard let odo = fill.odometer else { continue }
+            // A log without a reading can't end a stretch, but its fuel was
+            // burned on it, so it counts toward the next one that does.
             volumeSinceLastFull += fill.volume(in: fuelUnit)
             if let name, fill.effectiveGradeName != name { segmentMatchesGrade = false }
             if let secondFuel, fill.isSecondFuel != secondFuel { segmentMatchesGrade = false }
+            guard let odo = fill.odometer else { continue }
             if fill.isFullTank {
                 if let prevOdo = lastFullOdo, odo > prevOdo, segmentMatchesGrade, interval.map({ fill.date >= $0.start && fill.date < $0.end }) ?? true {
                     dist += (odo - prevOdo)
@@ -333,8 +335,10 @@ public class Vehicle: NSManagedObject {
             if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0 }
             if fill.unit != .kwh { previous = fill }
             if fill.unit.energyKind != measuredKind { continue }
-            guard let odo = fill.odometer else { continue }
+            // A log without a reading can't end a stretch, but its fuel was
+            // burned on it, so it counts toward the next one that does.
             volumeSinceLastFull += fill.volume(in: fuelUnit)
+            guard let odo = fill.odometer else { continue }
             if fill.isFullTank {
                 if let prevOdo = lastFullOdo, odo > prevOdo, volumeSinceLastFull > 0 {
                     result[fill.id] = EfficiencyConverter.convert(distance: odo - prevOdo, odometerUnit: odometerUnit, volume: volumeSinceLastFull, fuelUnit: fuelUnit, to: efficiencyUnit)

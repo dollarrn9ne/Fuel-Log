@@ -1,0 +1,130 @@
+//
+//  CarPlayTests.swift
+//  Fuel LogTests
+//
+//  The CarPlay screens' logic. The templates themselves need a car, or an
+//  iPhone connected to CarPlay Simulator.
+//
+
+import Testing
+import Foundation
+import CoreData
+import CoreLocation
+import FuelLogShared
+@testable import Fuel_Log
+
+@MainActor
+struct CarPlayTests {
+    private func gasCar(in context: NSManagedObjectContext) -> Vehicle {
+        let car = Vehicle(name: "Car", tankCapacity: 14.5)
+        context.insert(car)
+        return car
+    }
+
+    @Test("A volume is picked in two taps, never from more than ten numbers")
+    func volumePicker() {
+        var picker = CarPlayNumberPicker(suggestion: 14.5, steps: [1, 0.1])
+        #expect(picker.options == [10, 11, 12, 13, 14, 15, 16, 17, 18, 19])
+        #expect(abs(picker.upperEnd(of: 12) - 12.9) < 1e-9)
+        #expect(picker.choose(12) == nil)
+        #expect(picker.options.count == 10 && !picker.canPageUp && !picker.canPageDown)
+        #expect(picker.choose(picker.options[4]) == 12.4)
+    }
+
+    @Test("Paging moves by ten and stops at the bottom")
+    func paging() {
+        var picker = CarPlayNumberPicker(suggestion: 6, steps: [1, 0.1])
+        #expect(picker.options.first == 2 && picker.canPageDown)
+        picker.page(up: true)
+        #expect(picker.options.first == 12)
+        picker.page(up: false); picker.page(up: false)
+        #expect(picker.options.first == 0 && !picker.canPageDown)
+    }
+
+    @Test("Any price can be reached, whatever the currency's smallest coin", arguments: [
+        ("USD", FuelUnit.gallons, 4.19, 4.3), ("EUR", .liters, 1.799, 1.65), ("JPY", .liters, 172, 168), ("USD", .gallons, 0.07, 0.05),
+    ])
+    func prices(currency: String, unit: FuelUnit, target: Double, suggestion: Double) {
+        var picker = CarPlayNumberPicker(suggestion: suggestion, steps: CarPlayFuelDraft.priceSteps(currencyCode: currency, unit: unit))
+        var result: Double?
+        for _ in 0..<4 where result == nil {
+            let option = picker.options.last { $0 <= target + 1e-9 }
+            result = option.flatMap { picker.choose($0) }
+        }
+        #expect(result == target)
+    }
+
+    @Test("The odometer can't be set below the last reading")
+    func odometer() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context)
+        car.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 45_267, volume: 10)
+        var picker = CarPlayFuelDraft().odometerPicker(for: car)
+        #expect(picker.options.first == 45_200 && !picker.canPageDown)
+        #expect(picker.choose(45_200) == nil)
+        #expect(picker.options.first == 45_260)
+        #expect(picker.choose(45_260) == nil)
+        #expect(picker.options == [45_267, 45_268, 45_269])
+        #expect(picker.choose(45_268) == 45_268)
+    }
+
+    @Test("Saving needs a volume and a price, and reuses a station already in the log")
+    func save() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context)
+        let costco = GasLocation(name: "Costco", latitude: 37.33, longitude: -122.03)
+        context.insert(costco)
+        var draft = CarPlayFuelDraft(station: CarPlayStation(name: "Costco", latitude: 37.3301, longitude: -122.0301))
+        #expect(try draft.insert(for: car, in: context) == nil)
+        draft.volume = 11.2; draft.pricePerUnit = 4.19; draft.isFullTank = false
+        let fill = try #require(try draft.insert(for: car, in: context))
+        try context.save()
+        #expect(fill.volume == 11.2 && fill.unit == .gallons && !fill.isFullTank && fill.odometer == nil)
+        #expect(fill.location === costco && fill.fuelGrade == .regular)
+        #expect(try context.count(of: GasLocation.self) == 1)
+        #expect(abs((draft.total ?? 0) - 46.928) < 0.001)
+    }
+
+    @Test("Stations come nearest first with what was paid there, twelve at most")
+    func stations() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context)
+        let shell = GasLocation(name: "Shell on Main", latitude: 37.4002, longitude: -122)
+        context.insert(shell)
+        car.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 1_000, volume: 10, price: 4.05).location = shell
+        car.addFillUp(in: context, date: TestStore.date(2026, 2, 1), odometer: 1_300, volume: 10, price: 4.25).location = shell
+        let found = (0..<20).reversed().map { CarPlayStation(name: "S\($0)", latitude: 37.4 + Double($0) * 0.01, longitude: -122) }
+        let ranked = CarPlayStation.ranked(found, for: car, from: CLLocation(latitude: 37.4, longitude: -122))
+        #expect(ranked.count == 12 && ranked.map(\.name).prefix(3) == ["S0", "S1", "S2"])
+        #expect(ranked[0].lastPrice == 4.25, "matched by place, though the names differ")
+        #expect(ranked[1].lastPrice == nil)
+        #expect(CarPlayStation.logged(for: car).map(\.name) == ["Shell on Main"])
+        #expect(ranked[0].directionsURL?.absoluteString.contains("daddr=37.4,-122") == true)
+    }
+
+    @Test("Electric and archived cars aren't offered; a full tank's range is")
+    func garage() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context)
+        context.insert(Vehicle(name: "EV", fuelType: .electric, fuelUnit: .kwh, efficiencyUnit: .miPerKWh))
+        let old = Vehicle(name: "Old")
+        old.isArchived = true
+        context.insert(old)
+        #expect(CarPlayGarage.vehicles(in: context).map(\.name) == ["Car"])
+        #expect(CarPlayGarage.fullTankRange(of: car) == nil)
+        car.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 1_000, volume: 10)
+        car.addFillUp(in: context, date: TestStore.date(2026, 1, 8), odometer: 1_300, volume: 10)
+        #expect(abs((CarPlayGarage.fullTankRange(of: car) ?? 0) - 435) < 0.01)
+    }
+
+    @Test("Fuel logged without an odometer counts toward the next reading")
+    func fuelWithoutOdometer() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context)
+        car.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 1_000, volume: 10)
+        context.insert(FillUp(date: TestStore.date(2026, 1, 8), volume: 10, pricePerUnit: 4, vehicle: car))
+        let last = car.addFillUp(in: context, date: TestStore.date(2026, 1, 15), odometer: 1_600, volume: 10)
+        #expect(abs((car.averageEfficiency ?? 0) - 30) < 0.001, "600 miles on both tanks, not 60 MPG on one")
+        #expect(abs((car.segmentEfficiencies()[last.id] ?? 0) - 30) < 0.001)
+    }
+}
