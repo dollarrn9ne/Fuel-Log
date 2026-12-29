@@ -90,6 +90,7 @@ struct EfficiencyTests {
     }
 }
 
+@MainActor
 struct EfficiencyConverterTests {
     @Test func milesPerUSGallon() {
         #expect(abs(EfficiencyConverter.convert(distance: 300, odometerUnit: .miles, volume: 12, fuelUnit: .gallons, to: .mpgUS) - 25) < 0.0001)

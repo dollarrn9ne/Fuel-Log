@@ -11,6 +11,7 @@ import Foundation
 import CoreData
 import FuelLogShared
 
+@MainActor
 struct CarbonEstimateTests {
     private var calendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)

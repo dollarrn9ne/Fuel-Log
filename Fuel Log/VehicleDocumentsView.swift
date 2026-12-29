@@ -106,6 +106,12 @@ struct DocumentRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(document.title)
+                    if showsPhotoBadge, document.pdfData != nil {
+                        Image(systemName: "doc.text")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                            .accessibilityLabel("Has a PDF")
+                    }
                     if showsPhotoBadge, document.photoData != nil {
                         Image(systemName: "photo")
                             .font(.caption2)

@@ -12,6 +12,7 @@ import Foundation
 import CoreData
 import FuelLogShared
 
+@MainActor
 struct CoreDataModelParityTests {
     private func hex(_ data: Data) -> String { data.map { String(format: "%02x", $0) }.joined() }
 
@@ -24,18 +25,21 @@ struct CoreDataModelParityTests {
     static let swiftDataVersionHashes: [String: String] = [
         // 2026-12-15: monthlyBudget, then monthlyChargingBudget added (optional doubles); stores migrate lightly.
         // 2026-12-16: the `documents` to-many relationship (vehicle documents) changed the hash again.
-        // 2026-12-28: licensePlate and the `expenses` relationship; missedPrevious on FillUp; mileage rate on TripCategory.
-        "Vehicle": "4d99a9cd6d768169177fe6d88271215b44e62d4337bf0815480a7bc06d73177f",
-        "FillUp": "65cac06ba1977084ea4e843694d85a6b4706b2f7d3a1a211321a18c57d8a00b3",
-        "ServiceRecord": "4551c2a2a2508b45e9bbe5639cd47e356d1c4f8c54ba042989bfa72026c5e660",
+        // 2026-12-28: pdfData on every record that has a photo; on Vehicle the replaced odometer, second tank and tire sets,
+        // licensePlate and the `expenses` relationship; missedPrevious on FillUp; mileage rate on TripCategory.
+        "Vehicle": "e21791a98be0aa48864d2afba130dc7ea7b11e9eaee73839452a01a26079bdde",
+        "FillUp": "2e3c4ad0d6ef9f94660692d1f7e35ff5b3776ed49919fc6697782d4e9bb33107",
+        "ServiceRecord": "0be85e3c6fa9759f19445d1e8d3f4cbde1d8cdc8babd2c18f16fe7ada223fcbf",
         "GasLocation": "c3630a915a0324376bfabdb3b892a94c85f1f08c444f0724f86b523ee4df28e5",
         "Trip": "0e25d9df0a476118a2638ac4bb258eb2f04ab2564e3fbd4098b962d6ea2c5364",
         "TripCategory": "3163dbabb9d16ee7f440ef9327784f2ba2416319f3d8777842f4f45c954a938b",
         "ShareToken": "d7738c424468ab1214bd6f556ca0248dee6d38fa729ca27e38b3eb40192499d5",
         // 2026-12-16: new entity for document expiry reminders (additive; CloudKit gets CD_VehicleDocument).
-        "VehicleDocument": "a7c4b376278703b15ac3cc95b14c05cd58ec2417403ce0621e488a848aefb66c",
+        "VehicleDocument": "a4c93077a192e2d55d99203df337418f0a343e050b7af62da01c5ed7acd478fe",
         // 2026-12-28: new entity for parking, tolls, insurance and the like (additive; CloudKit gets CD_VehicleExpense).
-        "VehicleExpense": "d964536b4eb79cc0ed31c627f125246c48a3a1966c68b47b5e4ade56c8c11ee6",
+        // 2026-12-28: new entity, sets of tires and when they were on the car (additive; CloudKit gets CD_VehicleTireSet).
+        "VehicleTireSet": "f74f9c1ed0c73bcfe71e3b1d3a6fdea2af22c667d50a6be9cb7e05b758b68c96",
+        "VehicleExpense": "4bddfa1d84c60fc9031db7493c17a46db4647a495f247d19f263ce5814e52e75",
     ]
 
     @Test("Every entity version hash matches the SwiftData-derived model")

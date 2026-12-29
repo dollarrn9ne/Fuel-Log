@@ -112,6 +112,17 @@ public class Vehicle: NSManagedObject {
     /// vehicles (and older synced records) simply have none.
     @NSManaged public var vin: String?
     @NSManaged public var licensePlate: String?
+    /// What a replaced odometer ended on, what the new one started from, and
+    /// the day it was swapped. See `OdometerReplacement.swift`.
+    public var oldOdometerReading: Double? {
+        get { optionalValue(forKey: "oldOdometerReading") }
+        set { setOptionalValue(newValue, forKey: "oldOdometerReading") }
+    }
+    public var newOdometerReading: Double? {
+        get { optionalValue(forKey: "newOdometerReading") }
+        set { setOptionalValue(newValue, forKey: "newOdometerReading") }
+    }
+    @NSManaged public var odometerReplacedOn: Date?
     @NSManaged public var secondFuelRaw: String?
     @NSManaged public var secondFuelUnitRaw: String?
     /// In `secondFuelUnit`.
@@ -179,6 +190,11 @@ public class Vehicle: NSManagedObject {
     public var trips: [Trip]? {
         get { toManyArray(forKey: "trips") }
         set { setToManyArray(newValue, forKey: "trips") }
+    }
+    /// Summer and winter tires and the like; see `VehicleTireSet`.
+    public var tireSets: [VehicleTireSet]? {
+        get { toManyArray(forKey: "tireSets") }
+        set { setToManyArray(newValue, forKey: "tireSets") }
     }
     /// Parking, tolls, insurance and other running costs; see `VehicleExpense`.
     public var expenses: [VehicleExpense]? {
@@ -717,6 +733,9 @@ public class FillUp: NSManagedObject {
     }
 
     @NSManaged public var receiptData: Data?
+    /// A PDF kept with the record. Its own field, so an older app version that
+    /// only knows photos can't drop it.
+    @NSManaged public var pdfData: Data?
 
     public var unit: FuelUnit {
         get { FuelUnit(rawValue: unitRaw) ?? .gallons }
@@ -1024,6 +1043,9 @@ public class ServiceRecord: NSManagedObject {
     }
 
     @NSManaged public var receiptData: Data?
+    /// A PDF kept with the record. Its own field, so an older app version that
+    /// only knows photos can't drop it.
+    @NSManaged public var pdfData: Data?
 
     public var type: ServiceType {
         get { ServiceType(rawValue: typeRaw) ?? .general }
@@ -1127,6 +1149,7 @@ public class VehicleDocument: NSManagedObject {
     /// How many days before the expiry date the document counts as expiring
     /// soon (dashboard amber, first reminder). Default 30.
     @NSManaged public var reminderDays: Int64
+    @NSManaged public var pdfData: Data?
     @NSManaged public var photoData: Data?
     @NSManaged public var vehicle: Vehicle?
 
@@ -1344,3 +1367,4 @@ extension Trip: Identifiable {}
 extension TripCategory: Identifiable {}
 extension ShareToken: Identifiable {}
 extension VehicleExpense: Identifiable {}
+extension VehicleTireSet: Identifiable {}

@@ -606,7 +606,7 @@ final class SharedLoggingImporter {
 
         let fill = FillUp(
             date: payload.date,
-            odometer: payload.odometer,
+            odometer: vehicle.totalOdometer(payload.odometer, on: payload.date),
             volume: payload.volume,
             pricePerUnit: payload.pricePerUnit,
             isFullTank: payload.isFullTank,

@@ -10,6 +10,7 @@ import Testing
 import Foundation
 import FuelLogShared
 
+@MainActor
 struct WidgetRolloverTests {
 
     private func vehicle(monthStart: Date?) -> FuelLogWidgetVehicle {

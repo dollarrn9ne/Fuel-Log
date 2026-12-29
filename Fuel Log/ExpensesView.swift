@@ -221,6 +221,12 @@ private struct ExpenseRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(expense.title)
+                    if expense.pdfData != nil {
+                        Image(systemName: "doc.text")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                            .accessibilityLabel("Has a PDF")
+                    }
                     if expense.receiptData != nil {
                         Image(systemName: "photo")
                             .font(.caption2)

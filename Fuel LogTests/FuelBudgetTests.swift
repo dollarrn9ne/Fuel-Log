@@ -10,6 +10,7 @@ import Foundation
 import CoreData
 import FuelLogShared
 
+@MainActor
 struct FuelBudgetTests {
     private var calendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)

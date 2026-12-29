@@ -338,6 +338,12 @@ enum VehicleEvent: Identifiable, Hashable, Equatable {
         case .service(let s): return s.location?.name.isEmpty == false ? s.location!.name : String(localized: "Service")
         }
     }
+    var pdfData: Data? {
+        switch self {
+        case .fillUp(let f): return f.pdfData
+        case .service(let s): return s.pdfData
+        }
+    }
     var receiptData: Data? {
         switch self {
         case .fillUp(let f): return f.receiptData

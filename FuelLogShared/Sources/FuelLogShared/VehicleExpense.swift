@@ -118,6 +118,7 @@ public class VehicleExpense: NSManagedObject {
     /// The last day a repeating cost can fall on; nil while it is ongoing.
     @NSManaged public var repeatEndDate: Date?
     @NSManaged public var receiptData: Data?
+    @NSManaged public var pdfData: Data?
     @NSManaged public var vehicle: Vehicle?
 
     public var category: ExpenseCategory {

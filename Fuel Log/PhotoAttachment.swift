@@ -2,8 +2,8 @@
 //  PhotoAttachment.swift
 //  Fuel Log
 //
-//  One photo kept with a record: scanned, picked or dropped, shown full
-//  screen, and removed. Shared by the document and expense editors.
+//  One photo and one PDF kept with a record: scanned, picked or dropped,
+//  shown full screen, and removed. Shared by the document and expense editors.
 //
 
 import SwiftUI
@@ -12,13 +12,15 @@ import PhotosUI
 @MainActor @Observable
 final class PhotoAttachment {
     var photo: UIImage?
+    var pdf: Data?
     var pickerItem: PhotosPickerItem?
     var isScanning = false
     var isTargetingDrop = false
     var showingScannerUnavailable = false
     var showingPhoto = false
 
-    init(data: Data?) {
+    init(data: Data?, pdf: Data?) {
+        self.pdf = pdf
         photo = data.flatMap(UIImage.init(data:))
     }
 
@@ -62,6 +64,7 @@ struct PhotoAttachmentSection: View {
     let scanTitle: LocalizedStringKey
     let footer: LocalizedStringKey
     let photoLabel: LocalizedStringKey
+    let recordTitle: String
 
     var body: some View {
         Section {
@@ -110,6 +113,7 @@ struct PhotoAttachmentSection: View {
                 }
                 .onDrop(of: [.image], isTargeted: $attachment.isTargetingDrop) { attachment.handleDrop($0) }
             }
+            PDFAttachmentRow(pdf: $attachment.pdf, title: recordTitle)
         } header: {
             Text(title)
         } footer: {

@@ -35,6 +35,7 @@ struct AddServiceView: View {
     
     // Receipt Scanning
     @State private var scannedImage: UIImage?
+    @State private var pdfData: Data?
     @State private var isScanningReceipt = false
     @State private var isParsingReceipt = false
     @State private var showingScannerUnavailableAlert = false
@@ -132,6 +133,7 @@ struct AddServiceView: View {
                     // makes that a real path to expect, not just a phone affordance.
                     .onDrop(of: [.image], isTargeted: $isTargetingReceiptDrop) { handleReceiptDrop($0) }
                 }
+                PDFAttachmentRow(pdf: $pdfData, title: locationName.isEmpty ? type.displayName : locationName)
             }
             .listRowBackground(isTargetingReceiptDrop ? Color.accentColor.opacity(0.15) : Color(uiColor: .secondarySystemGroupedBackground))
             
@@ -208,11 +210,12 @@ struct AddServiceView: View {
         }
         .onAppear {
             if let s = editingService { 
-                date = s.date; locationName = s.location?.name ?? ""; latitude = s.location?.latitude ?? 0; longitude = s.location?.longitude ?? 0; odometerStr = s.odometer.odometerString; type = s.type; costStr = String(format: "%.2f", s.cost); notes = s.notes
+                date = s.date; locationName = s.location?.name ?? ""; latitude = s.location?.latitude ?? 0; longitude = s.location?.longitude ?? 0; odometerStr = vehicle.dashboardOdometer(s.odometer, on: s.date)?.odometerString ?? ""; type = s.type; costStr = String(format: "%.2f", s.cost); notes = s.notes
                 if let v = s.volume { volumeStr = "\(v)" }
                 filledToFull = s.filledToFull ?? true
+                pdfData = s.pdfData
                 if let rData = s.receiptData { scannedImage = UIImage(data: rData) }
-            } else if let lastOdo = vehicle.lastOdometer { 
+            } else if let lastOdo = vehicle.dashboardOdometer(vehicle.lastOdometer, on: date) { 
                 odometerStr = lastOdo.odometerString 
             } 
             
@@ -236,11 +239,11 @@ struct AddServiceView: View {
     }
 
     private func saveService() {
-        let odo = Double(odometerStr.odometerNormalized) ?? 0, cost = Double(costStr.decimalNormalized) ?? 0, finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let odo = vehicle.totalOdometer(Double(odometerStr.odometerNormalized), on: date) ?? 0, cost = Double(costStr.decimalNormalized) ?? 0, finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalReceiptData = scannedImage?.jpegData(compressionQuality: 0.7)
         
         if let s = editingService {
-            s.date = date; s.odometer = odo; s.type = type; s.cost = cost; s.notes = notes; s.receiptData = finalReceiptData
+            s.date = date; s.odometer = odo; s.type = type; s.cost = cost; s.notes = notes; s.receiptData = finalReceiptData; s.pdfData = pdfData
             s.volume = type == .adBlue ? volumeValue : nil
             s.filledToFull = type == .adBlue ? filledToFull : nil
             // Re-point rather than rename: GasLocation is shared, so editing it
@@ -249,6 +252,7 @@ struct AddServiceView: View {
         } else {
             let newLoc = resolveLocation(named: finalLocationName, latitude: latitude, longitude: longitude)
             let newService = ServiceRecord(date: date, odometer: odo, type: type, cost: cost, notes: notes, vehicle: vehicle, location: newLoc, receiptData: finalReceiptData, volume: type == .adBlue ? volumeValue : nil, filledToFull: type == .adBlue ? filledToFull : nil)
+            newService.pdfData = pdfData
             modelContext.insert(newService)
             if vehicle.services == nil { vehicle.services = [] }
             vehicle.services?.append(newService)

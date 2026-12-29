@@ -14,6 +14,7 @@ import Foundation
 import CoreData
 import FuelLogShared
 
+@MainActor
 struct HydrogenAndRangeExtenderTests {
 
     @Test("Hydrogen efficiency converts to mi/kg, km/kg and kg/100 km")

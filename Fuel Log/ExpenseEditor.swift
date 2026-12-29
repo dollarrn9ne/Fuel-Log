@@ -40,9 +40,9 @@ struct ExpenseEditor: View {
         _repeats = State(initialValue: expense?.repeats)
         _hasEnd = State(initialValue: expense?.repeatEndDate != nil)
         _endDate = State(initialValue: expense?.repeatEndDate ?? (Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now))
-        _odometerText = State(initialValue: expense?.odometer?.odometerString ?? "")
+        _odometerText = State(initialValue: expense.flatMap { vehicle.dashboardOdometer($0.odometer, on: $0.date) }?.odometerString ?? "")
         _notes = State(initialValue: expense?.notes ?? "")
-        _attachment = State(initialValue: PhotoAttachment(data: expense?.receiptData))
+        _attachment = State(initialValue: PhotoAttachment(data: expense?.receiptData, pdf: expense?.pdfData))
     }
 
     private var isNew: Bool { expense == nil }
@@ -88,7 +88,8 @@ struct ExpenseEditor: View {
                     title: "Receipt",
                     scanTitle: "Scan Receipt",
                     footer: "Stored with the expense and synced with iCloud.",
-                    photoLabel: "Receipt photo"
+                    photoLabel: "Receipt photo",
+                    recordTitle: name.isEmpty ? category.displayName : name
                 )
                 Section("Notes") {
                     TextField("Notes", text: $notes, axis: .vertical)
@@ -142,6 +143,7 @@ struct ExpenseEditor: View {
               let lastDay = Calendar.current.date(byAdding: .day, value: -1, to: next) else { return }
         let created = VehicleExpense(date: next, amount: amount, category: category, name: name.trimmingCharacters(in: .whitespacesAndNewlines),
                                      notes: notes, repeats: repeats, repeatEndDate: hasEnd ? endDate : nil, receiptData: attachment.storedData, vehicle: vehicle)
+        created.pdfData = attachment.pdf
         context.insert(created, alongside: vehicle)
         expense.repeatEndDate = lastDay
         Self.commit(context)
@@ -163,9 +165,10 @@ struct ExpenseEditor: View {
         target.date = date
         target.repeats = repeats
         target.repeatEndDate = repeats != nil && hasEnd ? endDate : nil
-        target.odometer = Double(odometerText.decimalNormalized)
+        target.odometer = vehicle.totalOdometer(Double(odometerText.odometerNormalized), on: date)
         target.notes = notes
         target.receiptData = attachment.storedData
+        target.pdfData = attachment.pdf
         Self.commit(context)
         dismiss()
     }

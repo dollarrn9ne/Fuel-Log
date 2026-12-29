@@ -162,7 +162,7 @@ private struct LogServiceView: View {
             .filter { $0.type == schedule.serviceType && $0.cost > 0 }
             .max { $0.date < $1.date }
         _cost = State(initialValue: (last?.cost ?? 0).rounded())
-        if let odometer = vehicle.lastOdometer {
+        if let odometer = vehicle.dashboardOdometer(vehicle.lastOdometer, on: .now) {
             _odometerText = State(initialValue: odometer.formatted(.number.precision(.fractionLength(0)).grouping(.never)))
         }
     }
@@ -223,7 +223,7 @@ private struct LogServiceView: View {
 
     private func save() {
         guard let context = vehicle.managedObjectContext, let odometer else { saveFailed = true; return }
-        let record = ServiceRecord(odometer: odometer, type: serviceType, cost: cost, notes: schedule.isPrimary ? "" : schedule.name, vehicle: vehicle)
+        let record = ServiceRecord(odometer: vehicle.totalOdometer(odometer, on: .now) ?? odometer, type: serviceType, cost: cost, notes: schedule.isPrimary ? "" : schedule.name, vehicle: vehicle)
         context.insert(record, alongside: vehicle)
         do {
             try context.save()

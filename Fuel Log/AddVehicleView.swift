@@ -136,6 +136,10 @@ struct AddVehicleView: View {
     @State private var hasPurchaseDate = false
     @State private var purchaseDate: Date = .now
     @State private var showingPurchase = false
+    @State private var odometerReplaced = false
+    @State private var odometerReplacedOn: Date = .now
+    @State private var oldReadingStr: String = ""
+    @State private var newReadingStr: String = "0"
     @State private var adBlueCapacityStr: String = ""
     @State private var maintenanceIntervalStr: String = "5000"
     @State private var maintenanceIntervalMonthsStr: String = "6"
@@ -274,6 +278,21 @@ struct AddVehicleView: View {
                     .padding(.vertical, 8)
                 }
             }
+            // Only for a car with a history; a new one just starts counting.
+            if editingVehicle != nil {
+                Section {
+                    Toggle("Odometer Was Replaced", isOn: $odometerReplaced)
+                    if odometerReplaced {
+                        DatePicker("Replaced On", selection: $odometerReplacedOn, in: ...Date.now, displayedComponents: .date)
+                        FormTextField(title: "Old Odometer Ended At", placeholder: "0", text: $oldReadingStr, keyboardType: .decimalPad)
+                        FormTextField(title: "New Odometer Started At", placeholder: "0", text: $newReadingStr, keyboardType: .decimalPad)
+                    }
+                } footer: {
+                    if odometerReplaced {
+                        Text("Keep typing what the dashboard shows. The old distance is added for you, so economy and service reminders carry on.")
+                    }
+                }
+            }
             Section {
                 DisclosureGroup("Purchase and Value", isExpanded: $showingPurchase) {
                     FormTextField(title: "Purchase Price", placeholder: "\(currency.rawValue)", text: $purchasePriceStr, keyboardType: .decimalPad)
@@ -297,6 +316,10 @@ struct AddVehicleView: View {
                 showingMoreDetails = true
                 name = v.name; make = v.make; model = v.model; vin = v.vin ?? ""
                 licensePlate = v.licensePlate ?? ""
+                if let day = v.odometerReplacedOn, let old = v.oldOdometerReading {
+                    odometerReplaced = true; odometerReplacedOn = day
+                    oldReadingStr = old.odometerString; newReadingStr = (v.newOdometerReading ?? 0).odometerString
+                }
                 secondFuel = v.secondFuel
                 if let raw = v.secondFuelUnitRaw, let unit = FuelUnit(rawValue: raw) { secondFuelUnit = unit }
                 if let capacity = v.secondTankCapacity { secondTankCapacityStr = Self.moneyText(capacity) }
@@ -422,6 +445,11 @@ struct AddVehicleView: View {
             v.adBlueCapacity = parsedAdBlueCapacity
             v.vin = finalVIN
             applyDetails(to: v)
+            if odometerReplaced, let old = Double(oldReadingStr.odometerNormalized), old > 0 {
+                v.replaceOdometer(old: old, new: Double(newReadingStr.odometerNormalized) ?? 0, on: odometerReplacedOn)
+            } else if !odometerReplaced {
+                v.removeOdometerReplacement()
+            }
             v.defaultFuelGrade = defaultGrade
             v.customGradeLabel = finalGradeLabel
             v.photoData = photoData

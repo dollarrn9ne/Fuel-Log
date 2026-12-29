@@ -1007,6 +1007,9 @@ struct RecordReadOnlyDetailView: View {
                     if !s.notes.isEmpty { Section("Notes") { Text(s.notes).font(.body) } }
                 }
                 
+                if let pdf = event.pdfData {
+                    Section { PDFAttachmentRow(pdf: .constant(pdf), title: event.title, isEditable: false) }
+                }
                 if let rData = event.receiptData, let uiImage = UIImage(data: rData) {
                     Section("Receipt") {
                         Image(uiImage: uiImage)

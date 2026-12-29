@@ -273,7 +273,7 @@ struct LogFuelIntent: AppIntent {
         let resolvedVehicle = try resolveVehicle(vehicle, in: context)
         let resolvedLocation = try resolveLocation(named: location, for: resolvedVehicle, in: context)
 
-        let fillUp = FillUp(date: date ?? Date(), odometer: odometer, volume: volume, pricePerUnit: pricePerUnit, isFullTank: isFullTank, notes: notes ?? "", unit: resolvedVehicle.fuelUnit, vehicle: resolvedVehicle, location: resolvedLocation)
+        let fillUp = FillUp(date: date ?? Date(), odometer: resolvedVehicle.totalOdometer(odometer, on: date ?? Date()), volume: volume, pricePerUnit: pricePerUnit, isFullTank: isFullTank, notes: notes ?? "", unit: resolvedVehicle.fuelUnit, vehicle: resolvedVehicle, location: resolvedLocation)
         context.insert(fillUp)
         if resolvedVehicle.fillUps == nil { resolvedVehicle.fillUps = [] }
         resolvedVehicle.fillUps?.append(fillUp)
@@ -353,7 +353,7 @@ struct LogChargeIntent: AppIntent {
 
         // Charges are stored as kWh fill-ups, always "full" - mirrors AddFillUpView.
         let fee = (sessionFee ?? 0) > 0 ? sessionFee : nil
-        let charge = FillUp(date: date ?? Date(), odometer: odometer, volume: energy, pricePerUnit: pricePerKWh, isFullTank: true, notes: notes ?? "", unit: .kwh, vehicle: resolvedVehicle, location: resolvedLocation, chargerType: chargerType, startSoC: startSoC, endSoC: endSoC, durationMinutes: durationMinutes, sessionFee: fee)
+        let charge = FillUp(date: date ?? Date(), odometer: resolvedVehicle.totalOdometer(odometer, on: date ?? Date()), volume: energy, pricePerUnit: pricePerKWh, isFullTank: true, notes: notes ?? "", unit: .kwh, vehicle: resolvedVehicle, location: resolvedLocation, chargerType: chargerType, startSoC: startSoC, endSoC: endSoC, durationMinutes: durationMinutes, sessionFee: fee)
         context.insert(charge)
         if resolvedVehicle.fillUps == nil { resolvedVehicle.fillUps = [] }
         resolvedVehicle.fillUps?.append(charge)
@@ -408,7 +408,7 @@ struct LogServiceIntent: AppIntent {
         let resolvedVehicle = try resolveVehicle(vehicle, in: context)
         let resolvedLocation = try resolveLocation(named: location, for: resolvedVehicle, in: context)
 
-        let record = ServiceRecord(date: date ?? Date(), odometer: odometer, type: type, cost: cost, notes: notes ?? "", vehicle: resolvedVehicle, location: resolvedLocation)
+        let record = ServiceRecord(date: date ?? Date(), odometer: resolvedVehicle.totalOdometer(odometer, on: date ?? Date()) ?? odometer, type: type, cost: cost, notes: notes ?? "", vehicle: resolvedVehicle, location: resolvedLocation)
         context.insert(record)
         if resolvedVehicle.services == nil { resolvedVehicle.services = [] }
         resolvedVehicle.services?.append(record)

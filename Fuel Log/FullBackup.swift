@@ -82,6 +82,22 @@ struct BackupVehicle: Codable {
     var secondFuelRaw: String?
     var secondFuelUnitRaw: String?
     var secondTankCapacity: Double?
+    var oldOdometerReading: Double?
+    var newOdometerReading: Double?
+    var odometerReplacedOn: Date?
+    var tireSets: [BackupTireSet]?
+}
+
+struct BackupTireSet: Codable {
+    var id: UUID
+    var name: String
+    var kindRaw: String
+    var size: String
+    var notes: String
+    var purchaseDate: Date?
+    var earlierDistance: Double
+    var mountsJSON: String
+    var isRetired: Bool
 }
 
 struct BackupExpense: Codable {
@@ -95,6 +111,7 @@ struct BackupExpense: Codable {
     var repeatRaw: String?
     var repeatEndDate: Date?
     var receiptData: Data?
+    var pdfData: Data? = nil
 }
 
 struct BackupDocument: Codable {
@@ -105,6 +122,7 @@ struct BackupDocument: Codable {
     var notes: String
     var reminderDays: Int
     var photoData: Data?
+    var pdfData: Data?
 }
 
 struct BackupFillUp: Codable {
@@ -121,6 +139,7 @@ struct BackupFillUp: Codable {
     var customGradeLabel: String?
     var locationID: UUID?
     var receiptData: Data?
+    var pdfData: Data? = nil
     // EV charging session details. Optional so backups written before they
     // existed still decode.
     var chargerTypeRaw: String?
@@ -143,6 +162,7 @@ struct BackupService: Codable {
     var notes: String
     var locationID: UUID?
     var receiptData: Data?
+    var pdfData: Data? = nil
     var volume: Double?
     var filledToFull: Bool?
 }
@@ -240,14 +260,14 @@ enum FullBackup {
                         BackupFillUp(id: f.id, date: f.date, odometer: f.odometer, volume: f.volume, pricePerUnit: f.pricePerUnit,
                                      isFullTank: f.isFullTank, notes: f.notes, unitRaw: f.unitRaw, gradeRaw: f.gradeRaw,
                                      customGradeLabel: f.customGradeLabel,
-                                     locationID: f.location?.id, receiptData: f.receiptData,
+                                     locationID: f.location?.id, receiptData: f.receiptData, pdfData: f.pdfData,
                                      chargerTypeRaw: f.chargerTypeRaw, startSoC: f.startSoC, endSoC: f.endSoC,
                                      durationMinutes: f.durationMinutes, sessionFee: f.sessionFee,
                                      ratePlanName: f.ratePlanName, offPeakKWh: f.offPeakKWh, missedPrevious: f.missedPrevious)
                     },
                     services: (v.services ?? []).sorted { $0.date < $1.date }.map { s in
                         BackupService(id: s.id, date: s.date, odometer: s.odometer, typeRaw: s.typeRaw, cost: s.cost,
-                                      notes: s.notes, locationID: s.location?.id, receiptData: s.receiptData, volume: s.volume, filledToFull: s.filledToFull)
+                                      notes: s.notes, locationID: s.location?.id, receiptData: s.receiptData, pdfData: s.pdfData, volume: s.volume, filledToFull: s.filledToFull)
                     },
                     trips: (v.trips ?? []).sorted { $0.startDate < $1.startDate }.map { t in
                         BackupTrip(id: t.id, name: t.name, startDate: t.startDate, endDate: t.endDate,
@@ -255,17 +275,24 @@ enum FullBackup {
                     },
                     documents: v.documentsByExpiry.map { d in
                         BackupDocument(id: d.id, kindRaw: d.kindRaw, name: d.name, expiryDate: d.expiryDate,
-                                       notes: d.notes, reminderDays: Int(d.reminderDays), photoData: d.photoData)
+                                       notes: d.notes, reminderDays: Int(d.reminderDays), photoData: d.photoData, pdfData: d.pdfData)
                     },
                     expenses: (v.expenses ?? []).sorted { $0.date < $1.date }.map { e in
                         BackupExpense(id: e.id, date: e.date, amount: e.amount, categoryRaw: e.categoryRaw, name: e.name,
                                       notes: e.notes, odometer: e.odometer, repeatRaw: e.repeatRaw,
-                                      repeatEndDate: e.repeatEndDate, receiptData: e.receiptData)
+                                      repeatEndDate: e.repeatEndDate, receiptData: e.receiptData, pdfData: e.pdfData)
                     },
                     licensePlate: v.licensePlate,
                     secondFuelRaw: v.secondFuelRaw,
                     secondFuelUnitRaw: v.secondFuelUnitRaw,
-                    secondTankCapacity: v.secondTankCapacity
+                    secondTankCapacity: v.secondTankCapacity,
+                    oldOdometerReading: v.oldOdometerReading,
+                    newOdometerReading: v.newOdometerReading,
+                    odometerReplacedOn: v.odometerReplacedOn,
+                    tireSets: (v.tireSets ?? []).map {
+                        BackupTireSet(id: $0.id, name: $0.name, kindRaw: $0.kindRaw, size: $0.size, notes: $0.notes, purchaseDate: $0.purchaseDate,
+                                      earlierDistance: $0.earlierDistance, mountsJSON: $0.mountsJSON, isRetired: $0.isRetired)
+                    }
                 )
             },
             gasLocations: gasLocations.map { BackupGasLocation(id: $0.id, name: $0.name, latitude: $0.latitude, longitude: $0.longitude) },
@@ -411,6 +438,9 @@ enum FullBackup {
             object.secondFuelRaw = vehicle.secondFuelRaw
             object.secondFuelUnitRaw = vehicle.secondFuelUnitRaw
             object.secondTankCapacity = vehicle.secondTankCapacity
+            object.oldOdometerReading = vehicle.oldOdometerReading
+            object.newOdometerReading = vehicle.newOdometerReading
+            object.odometerReplacedOn = vehicle.odometerReplacedOn
             context.insert(object)
 
             for fillUp in vehicle.fillUps {
@@ -427,16 +457,19 @@ enum FullBackup {
                     ratePlanName: fillUp.ratePlanName, offPeakKWh: fillUp.offPeakKWh
                 )
                 restoredFillUp.customGradeLabel = fillUp.customGradeLabel
+                restoredFillUp.pdfData = fillUp.pdfData
                 restoredFillUp.missedPrevious = fillUp.missedPrevious ?? false
                 context.insert(restoredFillUp)
             }
             for service in vehicle.services {
-                context.insert(ServiceRecord(
+                let restoredService = ServiceRecord(
                     id: service.id, date: service.date, odometer: service.odometer,
                     type: ServiceType(rawValue: service.typeRaw) ?? .general, cost: service.cost,
                     notes: service.notes, vehicle: object, location: service.locationID.flatMap { gasLocations[$0] },
                     receiptData: service.receiptData, volume: service.volume, filledToFull: service.filledToFull
-                ))
+                )
+                restoredService.pdfData = service.pdfData
+                context.insert(restoredService)
             }
             for trip in vehicle.trips {
                 context.insert(Trip(
@@ -446,11 +479,24 @@ enum FullBackup {
                 ))
             }
             for document in vehicle.documents ?? [] {
-                context.insert(VehicleDocument(
+                let restoredDocument = VehicleDocument(
                     id: document.id, kind: DocumentKind(rawValue: document.kindRaw) ?? .other, name: document.name,
                     expiryDate: document.expiryDate, notes: document.notes, reminderDays: document.reminderDays,
                     photoData: document.photoData, vehicle: object
-                ))
+                )
+                restoredDocument.pdfData = document.pdfData
+                context.insert(restoredDocument)
+            }
+            for tires in vehicle.tireSets ?? [] {
+                let restored = VehicleTireSet(id: tires.id, kind: .summer, name: tires.name, vehicle: object)
+                restored.kindRaw = tires.kindRaw
+                restored.size = tires.size
+                restored.notes = tires.notes
+                restored.purchaseDate = tires.purchaseDate
+                restored.earlierDistance = tires.earlierDistance
+                restored.mountsJSON = tires.mountsJSON
+                restored.isRetired = tires.isRetired
+                context.insert(restored)
             }
             for expense in vehicle.expenses ?? [] {
                 let restored = VehicleExpense(
@@ -461,6 +507,7 @@ enum FullBackup {
                 // Raw values, so a kind this version doesn't know survives.
                 restored.categoryRaw = expense.categoryRaw
                 restored.repeatRaw = expense.repeatRaw
+                restored.pdfData = expense.pdfData
                 context.insert(restored)
             }
         }

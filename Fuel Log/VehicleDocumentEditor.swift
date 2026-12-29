@@ -41,7 +41,7 @@ struct VehicleDocumentEditor: View {
         _expiryDate = State(initialValue: document?.expiryDate ?? (Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now))
         _reminderDays = State(initialValue: document.map { Int($0.reminderDays) } ?? 30)
         _notes = State(initialValue: document?.notes ?? "")
-        _attachment = State(initialValue: PhotoAttachment(data: document?.photoData))
+        _attachment = State(initialValue: PhotoAttachment(data: document?.photoData, pdf: document?.pdfData))
     }
 
     private var isNew: Bool { document == nil }
@@ -76,10 +76,11 @@ struct VehicleDocumentEditor: View {
                 }
                 PhotoAttachmentSection(
                     attachment: attachment,
-                    title: "Photo",
+                    title: "Photo or PDF",
                     scanTitle: "Scan Document",
                     footer: "Stored with the document and synced with iCloud, so the policy or certificate is on hand when you need it.",
-                    photoLabel: "Document photo"
+                    photoLabel: "Document photo",
+                    recordTitle: name.isEmpty ? kind.displayName : name
                 )
                 Section("Notes") {
                     TextField("Policy number, provider, where the original is…", text: $notes, axis: .vertical)
@@ -133,8 +134,10 @@ struct VehicleDocumentEditor: View {
             document.reminderDays = Int64(reminderDays)
             document.notes = notes
             document.photoData = photoData
+            document.pdfData = attachment.pdf
         } else {
             let created = VehicleDocument(kind: kind, name: trimmedName, expiryDate: expiryDate, notes: notes, reminderDays: reminderDays, photoData: photoData, vehicle: vehicle)
+            created.pdfData = attachment.pdf
             context.insert(created, alongside: vehicle)
         }
         Self.commit(context, for: vehicle)

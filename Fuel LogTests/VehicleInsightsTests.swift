@@ -12,6 +12,7 @@ import CoreData
 import FuelLogShared
 @testable import Fuel_Log
 
+@MainActor
 struct VehicleInsightsTests {
     private var calendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)

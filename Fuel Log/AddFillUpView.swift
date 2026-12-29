@@ -63,6 +63,10 @@ struct AddFillUpView: View {
     private func priceFieldText(_ perUnit: Double) -> String { formatNumber(perUnit * priceScale) }
     
     @State private var odometerStr: String = ""
+    /// Drivers who reset a trip meter at the pump type that instead; the
+    /// choice sticks.
+    @AppStorage("entersTripMeter") private var entersTripMeter = false
+    @State private var tripMeterStr: String = ""
     @State private var volumeStr: String = ""
     @State private var pricePerUnitStr: String = ""
     @State private var totalCostStr: String = ""
@@ -100,6 +104,7 @@ struct AddFillUpView: View {
     
     // Receipt Scanning
     @State private var scannedImage: UIImage?
+    @State private var pdfData: Data?
     @State private var isScanningReceipt = false
     @State private var isParsingReceipt = false
     @State private var showingScannerUnavailableAlert = false
@@ -118,6 +123,19 @@ struct AddFillUpView: View {
 
     /// What this fill-up is measured in: the tank being filled decides.
     private var logUnit: FuelUnit { usesSecondFuel ? vehicle.secondFuelUnit : vehicle.fuelUnit }
+
+    /// The last fill-up's reading, which is where a trip meter was reset.
+    private var previousOdometer: Double? {
+        (vehicle.fillUps ?? []).filter { $0.date < date && $0.odometer != nil }.max { $0.date < $1.date }?.odometer
+    }
+    private var usesTripMeter: Bool { entersTripMeter && editingFillUp == nil && previousOdometer != nil }
+    private var tripMeterValue: Double? { Double(tripMeterStr.odometerNormalized).flatMap { $0 > 0 ? $0 : nil } }
+
+    /// The car's true total, from whichever of the two was typed.
+    private var enteredOdometer: Double? {
+        if usesTripMeter, let base = previousOdometer { return tripMeterValue.map { base + $0 } }
+        return vehicle.totalOdometer(Double(odometerStr.odometerNormalized), on: date)
+    }
 
     /// The unit across the border: gallons and liters swap; gases are sold in
     /// one unit everywhere that matters here.
@@ -429,6 +447,7 @@ struct AddFillUpView: View {
                     // makes that a real path to expect, not just a phone affordance.
                     .onDrop(of: [.image], isTargeted: $isTargetingReceiptDrop) { handleReceiptDrop($0) }
                 }
+                PDFAttachmentRow(pdf: $pdfData, title: locationName.isEmpty ? vehicle.name : locationName)
             }
             .listRowBackground(isTargetingReceiptDrop ? Color.accentColor.opacity(0.15) : Color(uiColor: .secondarySystemGroupedBackground))
             
@@ -463,8 +482,28 @@ struct AddFillUpView: View {
                     .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 12, trailing: 16))
                 }
                 
-                FormTextField(title: "Odometer (\(vehicle.odometerUnit.displayName))", placeholder: "0.0", text: $odometerStr, keyboardType: .decimalPad)
-                    .focused($focusedField, equals: .odometer)
+                if usesTripMeter, let base = previousOdometer {
+                    FormTextField(title: "Trip Meter (\(vehicle.odometerUnit.displayName))", placeholder: "0.0", text: $tripMeterStr, keyboardType: .decimalPad)
+                        .focused($focusedField, equals: .odometer)
+                    // Shows its sum, so a trip meter that wasn't reset at the
+                    // last fill-up is noticed before it is saved.
+                    Text("\(vehicle.odometerUnit.text(for: base)) at the last fill-up, \(vehicle.odometerUnit.text(for: base + (tripMeterValue ?? 0))) now")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } else {
+                    FormTextField(title: "Odometer (\(vehicle.odometerUnit.displayName))", placeholder: "0.0", text: $odometerStr, keyboardType: .decimalPad)
+                        .focused($focusedField, equals: .odometer)
+                    if let total = vehicle.totalOdometer(Double(odometerStr.odometerNormalized), on: date), total != Double(odometerStr.odometerNormalized) {
+                        Text("\(vehicle.odometerUnit.text(for: total)) in all, with the replaced odometer")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                if editingFillUp == nil, previousOdometer != nil {
+                    Button(entersTripMeter ? "Enter Odometer Instead" : "Enter Trip Meter Instead") { entersTripMeter.toggle() }
+                        .font(.footnote.weight(.semibold))
+                        .buttonStyle(.borderless)
+                }
             }
             
             if editingFillUp == nil && !isChargeMode {
@@ -657,7 +696,8 @@ struct AddFillUpView: View {
                 locationName = f.location?.name ?? ""
                 latitude = f.location?.latitude ?? 0
                 longitude = f.location?.longitude ?? 0
-                if let o = f.odometer { odometerStr = o.odometerString }
+                pdfData = f.pdfData
+                if let o = vehicle.dashboardOdometer(f.odometer, on: f.date) { odometerStr = o.odometerString }
                 volumeStr = "\(f.volume)"
                 pricePerUnitStr = priceFieldText(f.pricePerUnit)
                 totalCostStr = String(format: "%.2f", f.totalCost)
@@ -684,7 +724,7 @@ struct AddFillUpView: View {
                 notes = f.notes
                 if let rData = f.receiptData { scannedImage = UIImage(data: rData) }
             } else {
-                if let lastOdo = vehicle.lastOdometer {
+                if let lastOdo = vehicle.dashboardOdometer(vehicle.lastOdometer, on: date) {
                     odometerStr = lastOdo.odometerString
                 }
                 // A two-tank car usually goes on with the tank it filled last.
@@ -896,7 +936,7 @@ struct AddFillUpView: View {
             finalPPU = nativePPU
         }
         
-        let odo = Double(odometerStr.odometerNormalized), finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let odo = enteredOdometer, finalLocationName = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalNotes = isCrossBorder ? (notes + appendedNotes) : notes
         let finalReceiptData = scannedImage?.jpegData(compressionQuality: 0.7)
         
@@ -923,7 +963,7 @@ struct AddFillUpView: View {
         if let f = editingFillUp {
             f.ratePlanName = savedPlanName
             f.offPeakKWh = savedOffPeakKWh
-            f.date = date; f.odometer = odo; f.volume = finalVol; f.pricePerUnit = finalPPU; f.isFullTank = isChargeMode ? true : isFullTank; f.missedPrevious = missedPrevious; f.notes = finalNotes; f.receiptData = finalReceiptData
+            f.date = date; f.odometer = odo; f.volume = finalVol; f.pricePerUnit = finalPPU; f.isFullTank = isChargeMode ? true : isFullTank; f.missedPrevious = missedPrevious; f.notes = finalNotes; f.receiptData = finalReceiptData; f.pdfData = pdfData
             // The unit stays as logged unless the fill-up moved to the other tank.
             if !isChargeMode, f.isSecondFuel != usesSecondFuel { f.unit = logUnit }
             f.fuelGrade = finalGrade
@@ -943,6 +983,7 @@ struct AddFillUpView: View {
             let newFillUp = FillUp(date: date, odometer: odo, volume: finalVol, pricePerUnit: finalPPU, isFullTank: isChargeMode ? true : isFullTank, notes: finalNotes, unit: isChargeMode ? .kwh : logUnit, grade: finalGrade, vehicle: vehicle, location: newLoc, receiptData: finalReceiptData, chargerType: isChargeMode ? chargerType : nil, startSoC: isChargeMode ? startSoCValue : nil, endSoC: isChargeMode ? endSoCValue : nil, durationMinutes: isChargeMode ? durationMinutesValue : nil, sessionFee: (isChargeMode && fee > 0) ? fee : nil, ratePlanName: savedPlanName, offPeakKWh: savedOffPeakKWh)
             newFillUp.customGradeLabel = finalGradeLabel
             newFillUp.missedPrevious = missedPrevious
+            newFillUp.pdfData = pdfData
             modelContext.insert(newFillUp)
             if vehicle.fillUps == nil { vehicle.fillUps = [] }
             vehicle.fillUps?.append(newFillUp)

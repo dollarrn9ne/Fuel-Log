@@ -87,7 +87,7 @@ struct QuickLogView: View {
     }
     private var total: Double { volume * pricePerUnit }
     private var lastOdometer: Double? {
-        (vehicle.fillUps ?? []).compactMap(\.odometer).max()
+        vehicle.dashboardOdometer((vehicle.fillUps ?? []).compactMap(\.odometer).max(), on: .now)
     }
     private var enteredOdometer: Double? {
         Double(odometerText.odometerNormalized)
@@ -307,7 +307,7 @@ struct QuickLogView: View {
         let estimate = session?.estimate()
         let fill = FillUp(
             date: session?.startDate ?? .now,
-            odometer: enteredOdometer,
+            odometer: vehicle.totalOdometer(enteredOdometer, on: session?.startDate ?? .now),
             volume: volume,
             pricePerUnit: pricePerUnit,
             isFullTank: isCharge ? true : isFullTank,

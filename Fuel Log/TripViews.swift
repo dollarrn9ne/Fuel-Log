@@ -416,11 +416,13 @@ struct AddTripView: View {
         }
         .formTitle(editingTrip == nil ? Text("Log Trip") : Text("Edit Trip"))
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Save") { saveTrip() }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) } }
-        .onAppear { if let t = editingTrip { name = t.name; startDate = t.startDate; endDate = t.endDate; if let so = t.startOdometer { startOdoStr = so.odometerString }; if let eo = t.endOdometer { endOdoStr = eo.odometerString }; selectedVehicle = t.vehicle; selectedCategory = t.category } else { selectedVehicle = defaultVehicle ?? allVehicles.first } }
+        .onAppear { if let t = editingTrip { name = t.name; startDate = t.startDate; endDate = t.endDate; if let so = t.vehicle?.dashboardOdometer(t.startOdometer, on: t.startDate) ?? t.startOdometer { startOdoStr = so.odometerString }; if let eo = t.vehicle?.dashboardOdometer(t.endOdometer, on: t.endDate) ?? t.endOdometer { endOdoStr = eo.odometerString }; selectedVehicle = t.vehicle; selectedCategory = t.category } else { selectedVehicle = defaultVehicle ?? allVehicles.first } }
     }
     
     private func saveTrip() {
-        let startOdo = Double(startOdoStr.odometerNormalized), endOdo = Double(endOdoStr.odometerNormalized)
+        let startReading = Double(startOdoStr.odometerNormalized), endReading = Double(endOdoStr.odometerNormalized)
+        let startOdo = selectedVehicle?.totalOdometer(startReading, on: startDate) ?? startReading
+        let endOdo = selectedVehicle?.totalOdometer(endReading, on: endDate) ?? endReading
         if let t = editingTrip { t.name = name; t.startDate = startDate; t.endDate = endDate; t.startOdometer = startOdo; t.endOdometer = endOdo; t.vehicle = selectedVehicle; t.category = selectedCategory } else {
             let newTrip = Trip(name: name, startDate: startDate, endDate: endDate, startOdometer: startOdo, endOdometer: endOdo, category: selectedCategory, vehicle: selectedVehicle)
             modelContext.insert(newTrip)
