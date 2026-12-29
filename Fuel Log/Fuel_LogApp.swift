@@ -374,8 +374,8 @@ final class SharedLoggingImporter {
     /// push and imports in the background the moment a borrower submits.
     func registerSubscription(for token: UUID) {
         // Mac development builds stay off iCloud entirely (see
-        // `FuelLogPersistence.isMacDevelopmentBuild`).
-        guard !FuelLogPersistence.isMacDevelopmentBuild else { return }
+        // `FuelLogPersistence.isLocalOnlyBuild`).
+        guard !FuelLogPersistence.isLocalOnlyBuild else { return }
         let predicate = NSPredicate(format: "%K == %@", SharedLogging.Field.token, token.uuidString)
         let subscription = CKQuerySubscription(
             recordType: SharedLogging.recordType,
@@ -392,8 +392,8 @@ final class SharedLoggingImporter {
 
     func removeSubscription(for token: UUID) {
         // Mac development builds stay off iCloud entirely (see
-        // `FuelLogPersistence.isMacDevelopmentBuild`).
-        guard !FuelLogPersistence.isMacDevelopmentBuild else { return }
+        // `FuelLogPersistence.isLocalOnlyBuild`).
+        guard !FuelLogPersistence.isLocalOnlyBuild else { return }
         let db = database
         Task { try? await db.deleteSubscription(withID: "share-\(token.uuidString)") }
     }
@@ -403,8 +403,8 @@ final class SharedLoggingImporter {
     /// Fetches and imports any pending submissions for the owner's active tokens.
     func importNow() async {
         // Mac development builds stay off iCloud entirely (see
-        // `FuelLogPersistence.isMacDevelopmentBuild`).
-        guard !FuelLogPersistence.isMacDevelopmentBuild else { return }
+        // `FuelLogPersistence.isLocalOnlyBuild`).
+        guard !FuelLogPersistence.isLocalOnlyBuild else { return }
         guard let persistence else {
             sharedImportLog.error("importNow: persistence not configured")
             return

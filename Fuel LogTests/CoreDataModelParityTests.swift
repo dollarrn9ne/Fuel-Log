@@ -184,4 +184,24 @@ struct CoreDataModelParityTests {
         #expect(try context.count(of: FillUp.self) == 0)
         #expect(try context.count(of: GasLocation.self) == 1)
     }
+
+    @Test("A device test build works on a copy and leaves the real store as it was")
+    func deviceTestCopy() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("FuelLogCopy-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder.appendingPathComponent(".default_SUPPORT/_EXTERNAL_DATA"), withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        func write(_ text: String, _ name: String) throws { try Data(text.utf8).write(to: folder.appendingPathComponent(name)) }
+        func read(_ name: String) -> String? { (try? Data(contentsOf: folder.appendingPathComponent(name))).map { String(decoding: $0, as: UTF8.self) } }
+        try write("real", "default.store"); try write("journal", "default.store-wal"); try write("photo", ".default_SUPPORT/_EXTERNAL_DATA/A")
+
+        FuelLogPersistence.copyStore(named: "default", to: "device-development", in: folder)
+        #expect(read("device-development.store") == "real" && read("device-development.store-wal") == "journal")
+        #expect(read(".device-development_SUPPORT/_EXTERNAL_DATA/A") == "photo")
+
+        // Only once: what was tried out in the copy stays, and never goes back.
+        try write("tested", "device-development.store")
+        FuelLogPersistence.copyStore(named: "default", to: "device-development", in: folder)
+        #expect(read("device-development.store") == "tested" && read("default.store") == "real")
+        #expect(!FuelLogPersistence.isLocalOnlyBuild, "simulators keep syncing")
+    }
 }
