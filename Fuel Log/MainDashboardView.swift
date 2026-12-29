@@ -172,6 +172,8 @@ struct MainDashboardView: View {
     @StateObject private var locationManager = CurrentLocationManager()
     @State private var isMapReady = false
     @StateObject private var menuCommands = MenuCommandBus.shared
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.contentLayoutDirection) private var contentLayoutDirection
     @ObservedObject private var quickActionManager = QuickActionManager.shared
     @State private var layoutMode: DashboardLayout = .bottomSheet
     /// Whether Duo's hinge is half-open ("book" mode) rather than closed or
@@ -528,7 +530,7 @@ struct MainDashboardView: View {
             Spacer()
         }
         .ignoresSafeArea(.container, edges: .trailing)
-        .fullScreenCover(isPresented: $showFullScreenMap) { NavigationStack { VehicleMapView(vehicle: vehicle, useSatellite: $useSatellite, selectedTab: selectedLogTab, initialSelection: nil) } }
+        .fullScreenCover(isPresented: $showFullScreenMap) { NavigationStack { VehicleMapView(vehicle: vehicle, useSatellite: $useSatellite, selectedTab: selectedLogTab, initialSelection: nil) }.environment(\.layoutDirection, contentLayoutDirection ?? layoutDirection) }
     }
 
     /// Baseline vertical clearance so the map controls sit below Duo's
@@ -976,6 +978,7 @@ struct MainDashboardView: View {
                     .sheet(item: $mapEventToView) { ev in
                         RecordReadOnlyDetailView(event: ev, doneOnLeading: isLeadingSplitViewPane(proxy))
                             .roomySheetOnPad(duoLeadingWidth: layout(proxy) == .sidePanel ? leadingSheetWidth(proxy) : nil)
+                            .environment(\.layoutDirection, contentLayoutDirection ?? layoutDirection)
                     }
             }
             
@@ -1887,6 +1890,8 @@ struct DashboardSheetContent: View {
     private var charging: ChargingSessionCoordinator { ChargingSessionCoordinator.shared }
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.contentLayoutDirection) private var contentLayoutDirection
     @State private var searchText: String = ""
     @StateObject private var sheetMenuCommands = MenuCommandBus.shared
     /// Measured, not estimated, once the sheet is first seen resting at its
@@ -2117,6 +2122,10 @@ struct DashboardSheetContent: View {
             onMeasureStops?(m.logTabs.map { m.header + $0 + Self.stopMargin }, m.firstRow.map { m.header + $0 + Self.stopMargin }, m.safeBottom)
             onMeasureBookMode?(m.search.map { m.header + $0 + Self.stopMargin }, m.safeBottom)
         }
+        // The text keeps the language's own direction inside a layout that may
+        // be pinned (see `DuoFixedColumnLayout`). Before the padding below,
+        // which belongs to the layout.
+        .environment(\.layoutDirection, contentLayoutDirection ?? layoutDirection)
         // See `relocatedColumnNeedsManualInset`'s own doc comment: the real
         // outer-display case needs nothing here because a real safe area
         // already narrows this entire view's available width before its
@@ -2187,6 +2196,7 @@ struct DashboardSheetContent: View {
         .onChange(of: duoBookModePortrait) { _, _ in measuredRestingIconTargetY = nil }
         .onChange(of: measuredSmallStop) { _, _ in measuredRestingIconTargetY = nil }
         }
+        .environment(\.layoutDirection, contentLayoutDirection == nil ? layoutDirection : .leftToRight)
         // Presentations for this content's own actions. Nested here rather
         // than on MainDashboardView: on iPhone this view is itself always
         // inside a permanently-presented sheet (see the .bottomSheet case
@@ -2267,6 +2277,8 @@ struct DashboardSheetContent: View {
             }
             if let command { sheetMenuCommands.consume(command) }
         }
+        // Last, so everything presented above reads in the language's direction.
+        .environment(\.layoutDirection, contentLayoutDirection ?? layoutDirection)
     }
 
     /// True whenever the pill isn't at its smallest detent on Duo's outer

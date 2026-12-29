@@ -85,6 +85,7 @@ Também
 • As telas de boas-vindas e de Novidades agora são uma viagem de carro: role e um carrinho azul vai de parada em parada.
 • O aviso de abastecimentos aguardando sua revisão agora mostra o nome do veículo a que se referem.
 • As viagens mostram a distância em milhas ou quilômetros.
+• Em todos os idiomas, exceto o inglês, as viagens nos registros de combustível mostravam km para veículos que usam milhas. Corrigido.
 • Títulos longos das telas de cadastro não são mais cortados, e as telas do primeiro uso estão traduzidas nos dez idiomas.
 
 ## App Clip card subtitle (56)

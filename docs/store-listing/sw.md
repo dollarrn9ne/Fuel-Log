@@ -78,6 +78,7 @@ Pia
 • Skrini za Karibu na Mapya sasa ni safari ya burudani: telezesha, na gari dogo la buluu linaendeshwa kutoka kituo hadi kituo.
 • Bango la kujaza mafuta kunakosubiri ukaguzi wako hutaja gari ambalo kunahusu.
 • Safari huonyesha umbali wake kwa maili au kilomita.
+• Katika kila lugha isipokuwa Kiingereza, safari katika rekodi za mafuta zilionyesha km kwa magari yanayotumia maili. Imerekebishwa.
 • Mada ndefu za fomu hazikatiki tena, na skrini za mara ya kwanza kufungua programu zimetafsiriwa katika lugha zote kumi.
 
 ## App Clip card subtitle

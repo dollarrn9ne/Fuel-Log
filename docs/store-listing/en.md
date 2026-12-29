@@ -94,6 +94,7 @@ Also
 • The welcome and What's New screens are now a road trip: scroll, and a little blue car drives from stop to stop.
 • The banner for fill-ups waiting for your review names the vehicle they are for.
 • Trips show their distance in miles or kilometers.
+• In every language but English, trips in the fuel logs said km for vehicles that use miles. Fixed.
 • Long form titles are no longer cut off, and the first-launch screens are translated into all ten languages.
 
 ## App Clip card subtitle (56)

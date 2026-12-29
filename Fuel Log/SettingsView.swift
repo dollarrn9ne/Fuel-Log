@@ -95,6 +95,7 @@ struct SettingsView: View {
     @State private var showImportSuccess = false
     @State private var showingBiometricError = false
     @State private var unlockMethodName = String(localized: "Biometrics")
+    @Environment(\.layoutDirection) private var layoutDirection
     /// Sidebar selection on iPad. Unused on iPhone, which shows every section.
     @State private var selectedSection: SettingsSection? = .appearance
     #if DEBUG && targetEnvironment(macCatalyst)
@@ -473,6 +474,10 @@ struct SettingsView: View {
                 sectionPage(for: section)
             }
         }
+        // Duo's clock and camera column is on the physical right in every
+        // language, so on Duo the close button below is placed left to right;
+        // the settings themselves keep the language's own direction.
+        .environment(\.layoutDirection, layoutDirection)
         .overlay(alignment: .bottomTrailing) {
             // Bottom-trailing, requested directly - matches where
             // MainDashboardView's own relocated gear/settings icon lives
@@ -521,6 +526,7 @@ struct SettingsView: View {
                 .ignoresSafeArea(.container, edges: .trailing)
             }
         }
+        .environment(\.layoutDirection, forcesRegularLayout ? .leftToRight : layoutDirection)
     }
 
     /// The page a section opens to, on iPhone (pushed) and iPad (the detail
@@ -954,7 +960,12 @@ struct SettingsView: View {
         // "Fuel Grade" is appended as a trailing column so older importers that
         // read only the first eight fields keep working.
         var csvString = "Vehicle,Record Type,Date,Odometer,Cost,Details,Location,Notes,Fuel Grade,Charger Type,Start %,End %,Minutes,Session Fee,Rate Plan,Off-Peak kWh,Fluid Volume,Filled To Full,Latitude,Longitude,Vehicle Details\n"
-        let df = DateFormatter(); df.dateStyle = .short; df.timeStyle = .short
+        // One fixed form: the device's short style read back wrongly in another
+        // region (day and month swapped, or another calendar's year).
+        let df = DateFormatter()
+        df.locale = Locale(identifier: "en_US_POSIX")
+        df.calendar = Calendar(identifier: .gregorian)
+        df.dateFormat = "yyyy-MM-dd HH:mm"
         let vehiclesToExport = targetVehicle == nil ? vehicles : [targetVehicle!]
         let totalEvents = vehiclesToExport.reduce(0) { $0 + ($1.fillUps ?? []).count + ($1.services ?? []).count }
         let totalDouble = Double(max(1, totalEvents)); var currentCount = 0.0
@@ -1029,6 +1040,8 @@ struct SettingsView: View {
 
     private var defaultBackupFilename: String {
         let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar(identifier: .gregorian)
         formatter.dateFormat = "yyyy-MM-dd"
         return "FuelLog_Backup_\(formatter.string(from: Date()))"
     }

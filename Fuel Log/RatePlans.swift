@@ -108,7 +108,9 @@ struct RatePlan: Codable, Identifiable, Equatable {
     /// Whether the plan applies in the month of `date`. Year-round plans always do.
     func isActive(on date: Date, calendar: Calendar = .current) -> Bool {
         guard let start = seasonStartMonth, let end = seasonEndMonth else { return true }
-        let month = calendar.component(.month, from: date)
+        // Seasons are stored as January-December numbers, whatever calendar the
+        // device shows dates in.
+        let month = calendar.westernMonths.component(.month, from: date)
         if start <= end { return month >= start && month <= end }
         return month >= start || month <= end   // wraps the new year
     }
@@ -117,7 +119,7 @@ struct RatePlan: Codable, Identifiable, Equatable {
     var seasonText: String? {
         guard let start = seasonStartMonth, let end = seasonEndMonth,
               (1...12).contains(start), (1...12).contains(end) else { return nil }
-        let names = Calendar.current.shortMonthSymbols
+        let names = Calendar.current.westernMonths.shortMonthSymbols
         return start == end ? names[start - 1] : "\(names[start - 1]) – \(names[end - 1])"
     }
 
@@ -668,10 +670,10 @@ private struct RatePlanEditor: View {
                 ))
                 if draft.hasSeason {
                     Picker("From", selection: Binding(get: { draft.seasonStartMonth ?? 6 }, set: { draft.seasonStartMonth = $0 })) {
-                        ForEach(1...12, id: \.self) { Text(Calendar.current.monthSymbols[$0 - 1]).tag($0) }
+                        ForEach(1...12, id: \.self) { Text(Calendar.current.westernMonths.monthSymbols[$0 - 1]).tag($0) }
                     }
                     Picker("Through", selection: Binding(get: { draft.seasonEndMonth ?? 9 }, set: { draft.seasonEndMonth = $0 })) {
-                        ForEach(1...12, id: \.self) { Text(Calendar.current.monthSymbols[$0 - 1]).tag($0) }
+                        ForEach(1...12, id: \.self) { Text(Calendar.current.westernMonths.monthSymbols[$0 - 1]).tag($0) }
                     }
                 }
             } header: {

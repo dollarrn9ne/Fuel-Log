@@ -85,6 +85,7 @@ Además
 • Las pantallas de bienvenida y de Novedades ahora son un viaje por carretera: desplázate y un cochecito azul va conduciendo de parada en parada.
 • El aviso de repostajes pendientes de revisión ahora indica el vehículo al que corresponden.
 • Los trayectos muestran su distancia en millas o kilómetros.
+• En todos los idiomas salvo el inglés, los viajes de los registros de combustible indicaban km en los vehículos que usan millas. Corregido.
 • Los títulos largos de las pantallas de entrada ya no se cortan, y las pantallas del primer arranque están traducidas a los diez idiomas.
 
 ## App Clip card subtitle

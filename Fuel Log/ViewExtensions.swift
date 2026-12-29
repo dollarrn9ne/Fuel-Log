@@ -332,6 +332,37 @@ enum MacWording {
 
 // MARK: - Form Title
 
+// MARK: - Duo in right-to-left languages
+
+extension EnvironmentValues {
+    /// The reading direction for text and forms, set only where the layout
+    /// around them is pinned left to right (see `DuoFixedColumnLayout`).
+    @Entry var contentLayoutDirection: LayoutDirection? = nil
+}
+
+/// Duo's clock and camera column is on the physical right in every language,
+/// and the dashboard docks its panel and buttons to it as "trailing". In a
+/// right-to-left language trailing is the left, so the panel went to the far
+/// side and the buttons landed on top of it. While that column is there, the
+/// dashboard's arrangement is laid out left to right and only its content
+/// (`contentLayoutDirection`) keeps the language's own direction.
+struct DuoFixedColumnLayout: ViewModifier {
+    @Environment(\.layoutDirection) private var layoutDirection
+    @State private var hasRightColumn = false
+
+    func body(content: Content) -> some View {
+        let isPinned = layoutDirection == .rightToLeft && hasRightColumn
+        content
+            .environment(\.layoutDirection, isPinned ? .leftToRight : layoutDirection)
+            .environment(\.contentLayoutDirection, isPinned ? layoutDirection : nil)
+            // Read outside the override: here "leading" is the right edge. A
+            // regular iPhone's landscape inset stays well under 70.
+            .onGeometryChange(for: Bool.self) { proxy in
+                proxy.safeAreaInsets.leading > 70
+            } action: { hasRightColumn = $0 }
+    }
+}
+
 extension View {
     /// Inline navigation title for a form that has Cancel and Save in its
     /// toolbar. Longer languages (German, Russian, French) lose a one-line

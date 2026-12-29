@@ -156,7 +156,7 @@ struct AddFillUpView: View {
     private var householdKWhBeforeThisCharge: Double {
         guard let plan = selectedRatePlan, plan.isTiered else { return 0 }
         let baseline = plan.tierBaselineKWh ?? 0
-        guard let month = Calendar.current.dateInterval(of: .month, for: date) else { return baseline }
+        guard let month = Calendar.current.westernMonths.dateInterval(of: .month, for: date) else { return baseline }
         let start = month.start, end = month.end
         let inMonth = (try? modelContext.fetch(FillUp.self, predicate: NSPredicate(format: "date >= %@ AND date < %@", start as NSDate, end as NSDate))) ?? []
         let editingID = editingFillUp?.id

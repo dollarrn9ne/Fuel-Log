@@ -121,6 +121,7 @@ struct ContentView: View {
                                 IntentDonations.vehicleOpened(picked)
                             }
                         }, newReportMonth: newReportMonth, onAcknowledgeReport: { acknowledgedReportMonth = Date().monthIdentifier })
+                            .modifier(DuoFixedColumnLayout())
                             // Tells Siri and Apple Intelligence which vehicle is on
                             // screen, so "log fuel for this car" resolves to it.
                             .userActivity(VehicleEntity.viewActivityType, element: vehicle.id) { id, activity in

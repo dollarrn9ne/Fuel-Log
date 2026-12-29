@@ -85,6 +85,7 @@ Außerdem
 • Der Begrüßungsbildschirm und „Neu in dieser Version“ sind jetzt ein Roadtrip: Beim Scrollen fährt ein kleines blaues Auto von Stopp zu Stopp.
 • Das Banner für Tankstopps, die auf Ihre Prüfung warten, nennt das Fahrzeug, zu dem sie gehören.
 • Fahrten zeigen ihre Strecke in Meilen oder Kilometern an.
+• In allen Sprachen außer Englisch zeigten Fahrten in den Tankeinträgen bei Fahrzeugen, die Meilen verwenden, km an. Behoben.
 • Lange Titel von Eingabebildschirmen werden nicht mehr abgeschnitten, und die Bildschirme beim ersten Start sind in alle zehn Sprachen übersetzt.
 
 ## App Clip card subtitle

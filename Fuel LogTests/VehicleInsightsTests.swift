@@ -78,6 +78,27 @@ struct VehicleInsightsTests {
         let sentence = VehicleFacts.maintenanceSentence(for: vehicle, now: TestStore.date(2026, 6, 2))
         #expect(sentence.contains("2,000"))
     }
+    /// A device set to the Islamic calendar still means the Western month and
+    /// year when a question names one.
+    @Test func namedMonthsAreWesternOnOtherCalendars() {
+        var islamic = Calendar(identifier: .islamicUmmAlQura); islamic.timeZone = .current
+        let western = islamic.westernMonths
+        let now = TestStore.date(2026, 12, 28)
+        let month = ReportWindow.resolve(period: .allTime, month: 11, year: 2026, now: now, calendar: islamic)
+        #expect(month.interval == western.dateInterval(of: .month, for: TestStore.date(2026, 11, 15)))
+        let year = ReportWindow.resolve(period: .allTime, month: 0, year: 2025, now: now, calendar: islamic)
+        #expect(year.interval == western.dateInterval(of: .year, for: TestStore.date(2025, 6, 1)))
+    }
+
+    /// A summer rate runs June to September whatever calendar the device uses.
+    @Test func rateSeasonsAreWesternOnOtherCalendars() {
+        var islamic = Calendar(identifier: .islamicUmmAlQura); islamic.timeZone = .current
+        var plan = RatePlan(name: "Summer")
+        plan.seasonStartMonth = 6; plan.seasonEndMonth = 9
+        #expect(plan.isActive(on: TestStore.date(2026, 7, 15), calendar: islamic))
+        #expect(!plan.isActive(on: TestStore.date(2026, 12, 15), calendar: islamic))
+    }
+
     @Test("A named month beats the period, and a month still ahead means last year")
     func monthWindow() throws {
         let now = TestStore.date(2026, 12, 6)

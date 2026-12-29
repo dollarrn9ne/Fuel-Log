@@ -29324,6 +29324,7 @@
       }
     },
     "Edit Vehicle..." : {
+      "extractionState" : "stale",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -50898,6 +50899,7 @@
       }
     },
     "Long form titles are no longer cut off, and the first-launch screens are translated into all ten languages." : {
+      "extractionState" : "stale",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -86029,6 +86031,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Поїздки"
+          }
+        }
+      }
+    },
+    "Trips in the fuel logs say miles again when your vehicle uses miles, instead of km. Long form titles are no longer cut off, and the first-launch screens are translated into all ten languages." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ritte in die brandstofinskrywings sê weer myl as jou voertuig myl gebruik, in plaas van km. Lang vormtitels word nie meer afgesny nie, en die eerste-keer-skerms is in al tien tale vertaal."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "በነዳጅ መዝገቦች ውስጥ ያሉ ጉዞዎች ተሽከርካሪዎ ማይል ሲጠቀም ከkm ይልቅ እንደገና ማይል ያሳያሉ። ረጃጅም የቅጽ ርዕሶች ከእንግዲህ አይቆረጡም፤ የመጀመሪያ ጊዜ ማስጀመሪያ ማያ ገጾችም ወደ ሁሉም አሥር ቋንቋዎች ተተርጉመዋል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تعرض الرحلات في سجلات الوقود الأميال مجددًا بدلًا من km عندما تستخدم مركبتك الأميال. لم تعد عناوين شاشات الإدخال الطويلة تُقتطع، وأصبحت شاشات أول تشغيل مترجمة إلى اللغات العشر كلها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fahrten in den Tankeinträgen zeigten bei Fahrzeugen mit Meilen fälschlich km an; jetzt stehen dort wieder Meilen. Lange Titel von Eingabebildschirmen werden nicht mehr abgeschnitten, und die Bildschirme beim ersten Start sind in alle zehn Sprachen übersetzt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La distancia de los viajes en los registros de combustible aparecía en km para los vehículos que usan millas; ahora vuelve a aparecer en millas. Los títulos largos de las pantallas de entrada ya no se cortan, y las pantallas del primer arranque están traducidas a los diez idiomas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dans les enregistrements de carburant, la distance des trajets s’affichait à tort en km pour les véhicules réglés en miles ; elle s’affiche de nouveau en miles. Les longs titres d’écrans de saisie ne sont plus coupés, et les écrans du premier lancement sont traduits dans les dix langues."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A distância das viagens nos registros de combustível aparecia em km para veículos que usam milhas; agora volta a aparecer em milhas. Títulos longos das telas de cadastro não são mais cortados, e as telas do primeiro uso estão traduzidas nos dez idiomas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поездки в записях о заправках снова показываются в милях, а не в km, если для вашего автомобиля выбраны мили. Длинные заголовки экранов ввода больше не обрезаются, а экраны первого запуска переведены на все десять языков."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Safari katika Rekodi za Fuel Log zinaonyesha maili tena gari lako likitumia maili, badala ya km. Mada ndefu za fomu hazikatiki tena, na skrini za mara ya kwanza kufungua programu zimetafsiriwa katika lugha zote kumi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поїздки в записах пального знову показують милі, а не km, якщо для вашого авто вибрано милі. Довгі заголовки форм більше не обрізаються, а екрани першого запуску перекладено всіма десятьма мовами."
           }
         }
       }

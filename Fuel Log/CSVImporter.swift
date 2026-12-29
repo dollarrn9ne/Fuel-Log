@@ -186,6 +186,7 @@ class CSVImporter: ObservableObject {
     private func parseFlexibleDate(_ dateStr: String) -> Date? {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar(identifier: .gregorian)
         let formats: [String] = [
             "yyyy-MM-dd'T'HH:mm:ssZ", "yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd h:mm a", "yyyy-MM-dd", "yyyy-M-d H:mm:ss", "yyyy-M-d H:mm", "yyyy-M-d",
             "MM/dd/yyyy HH:mm:ss", "MM/dd/yyyy HH:mm", "MM/dd/yyyy h:mm a", "MM/dd/yyyy", "M/d/yyyy H:mm", "M/d/yyyy h:mm a", "M/d/yyyy",
@@ -263,7 +264,10 @@ class CSVImporter: ObservableObject {
                 modelContext.insert(Trip(name: "Since Day One - \(vehicleName)", startDate: .distantPast, endDate: .distantFuture, vehicle: vehicle), alongside: vehicle)
             }
 
-            let date = dateFormatter.date(from: dateStr) ?? parseFlexibleDate(dateStr) ?? Date()
+            // Exports write "2026-12-09 14:30"; older ones used the device's own
+            // short style, so that is tried for anything else.
+            let isStandard = dateStr.wholeMatch(of: /\d{4}-\d{2}-\d{2}.*/) != nil
+            let date = (isStandard ? parseFlexibleDate(dateStr) : nil) ?? dateFormatter.date(from: dateStr) ?? parseFlexibleDate(dateStr) ?? Date()
             let odo = Double(odoStr)
             let cost = Double(costStr) ?? 0
             // Latitude / Longitude are optional trailing columns (18, 19); files from

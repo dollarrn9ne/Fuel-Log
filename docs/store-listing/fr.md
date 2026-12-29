@@ -85,6 +85,7 @@ Et aussi
 • Les écrans de bienvenue et des nouveautés deviennent un road trip : faites défiler, et une petite voiture bleue roule d’étape en étape.
 • Le bandeau des pleins en attente de votre vérification indique désormais le véhicule concerné.
 • Les trajets affichent leur distance en miles ou en kilomètres.
+• Dans toutes les langues sauf l’anglais, les trajets des enregistrements de carburant indiquaient des km pour les véhicules qui utilisent les miles. Corrigé.
 • Les longs titres d’écrans de saisie ne sont plus coupés, et les écrans du premier lancement sont traduits dans les dix langues.
 
 ## App Clip card subtitle (56)

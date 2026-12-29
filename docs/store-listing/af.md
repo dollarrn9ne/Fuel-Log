@@ -78,6 +78,7 @@ Ook
 • Die verwelkomingskerm en die Wat is nuut-skerm is nou ’n padtog: blaai af, en ’n klein blou karretjie ry van halte tot halte.
 • Die banier vir vulbeurte wat op jou hersiening wag, noem nou die voertuig waarvoor hulle is.
 • Ritte wys hul afstand in myl of kilometer.
+• In elke taal behalwe Engels het ritte in die brandstofinskrywings km gewys vir voertuie wat myl gebruik. Reggemaak.
 • Lang vormtitels word nie meer afgesny nie, en die eerste-keer-skerms is in al tien tale vertaal.
 
 ## App Clip card subtitle

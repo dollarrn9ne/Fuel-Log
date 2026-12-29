@@ -84,6 +84,19 @@ enum ReportPeriod: String, AppEnum, CaseIterable {
     }
 }
 
+extension Calendar {
+    /// This calendar, or its January-December counterpart when the device uses
+    /// another one (Islamic, Buddhist...). For month and year numbers that are
+    /// stored or typed; what is shown as "this month" keeps the device's own.
+    nonisolated var westernMonths: Calendar {
+        guard identifier != .gregorian else { return self }
+        var western = Calendar(identifier: .gregorian)
+        western.timeZone = timeZone
+        western.locale = locale
+        return western
+    }
+}
+
 /// A resolved window plus a label for tool output and cards. A named month
 /// or year in the question beats the named period: "in November" means that
 /// month (this year, or last year if November is still ahead), "in 2025"
@@ -93,6 +106,10 @@ struct ReportWindow: Equatable {
     let label: String
 
     static func resolve(period: ReportPeriod, month: Int, year: Int, now: Date = .now, calendar: Calendar = .current) -> ReportWindow {
+        // A month or year named in a question ("in November", "in 2025") is a
+        // Western one, also on a device whose own calendar isn't.
+        let deviceCalendar = calendar
+        let calendar = calendar.westernMonths
         let currentYear = calendar.component(.year, from: now)
         let currentMonth = calendar.component(.month, from: now)
         if (1...12).contains(month) {
@@ -101,7 +118,7 @@ struct ReportWindow: Equatable {
             var components = DateComponents()
             components.year = resolvedYear; components.month = month; components.day = 1
             if let start = calendar.date(from: components), let interval = calendar.dateInterval(of: .month, for: start) {
-                return ReportWindow(interval: interval, label: start.formatted(.dateTime.month(.wide).year()))
+                return ReportWindow(interval: interval, label: start.formatted(Date.FormatStyle(calendar: calendar).month(.wide).year()))
             }
         }
         if year > 0 {
@@ -111,7 +128,7 @@ struct ReportWindow: Equatable {
                 return ReportWindow(interval: interval, label: String(year))
             }
         }
-        return ReportWindow(interval: period.dateInterval(now: now, calendar: calendar), label: period.displayName)
+        return ReportWindow(interval: period.dateInterval(now: now, calendar: deviceCalendar), label: period.displayName)
     }
 }
 
