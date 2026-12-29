@@ -402,16 +402,11 @@ struct AddVehicleView: View {
     /// Efficiency units that fit the chosen fuel type. A plug-in hybrid or
     /// range extender can be measured on either its fuel or its charging.
     private var efficiencyUnitOptions: [EfficiencyUnit] {
-        if fuelType == .rangeExtender {
-            return EfficiencyUnit.options(for: .electricity) + EfficiencyUnit.options(for: .liquidFuel)
-        }
-        if fuelType.logsFuelAndCharging {
-            return EfficiencyUnit.options(for: .liquidFuel) + EfficiencyUnit.options(for: .electricity)
-        }
-        if fuelType.canHaveSecondFuel, secondFuel == .cng, secondFuelUnit.energyKind != fuelUnit.energyKind {
-            return EfficiencyUnit.options(for: fuelUnit.energyKind) + EfficiencyUnit.options(for: secondFuelUnit.energyKind)
-        }
-        return EfficiencyUnit.options(for: fuelUnit.energyKind)
+        var kinds = [fuelUnit.energyKind]
+        // A range extender is battery first, so its battery leads.
+        if fuelType == .rangeExtender { kinds.insert(.electricity, at: 0) } else if fuelType.logsFuelAndCharging { kinds.append(.electricity) }
+        if fuelType.canHaveSecondFuel, secondFuel == .cng, !kinds.contains(secondFuelUnit.energyKind) { kinds.append(secondFuelUnit.energyKind) }
+        return kinds.flatMap { EfficiencyUnit.options(for: $0) }
     }
 
     private func keepEfficiencyUnitValid() {

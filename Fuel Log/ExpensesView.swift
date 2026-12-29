@@ -2,7 +2,8 @@
 //  ExpensesView.swift
 //  Fuel Log
 //
-//  A vehicle's costs in one place, opened from the dashboard: what it costs
+//  A vehicle's costs in one place, opened from Settings > Expenses &
+//  Documents: what it costs
 //  altogether over a period, the costs that come back by themselves, and
 //  everything else that was paid.
 //
@@ -12,7 +13,6 @@ import CoreData
 import FuelLogShared
 
 struct ExpensesView: View {
-    @Environment(\.dismiss) private var dismiss
     @ObservedObject var vehicle: Vehicle
     /// Fetched rather than read off the vehicle: an edited amount changes the
     /// expense only, and the totals above it have to follow.
@@ -73,14 +73,9 @@ struct ExpensesView: View {
                     Text("Parking, tolls, insurance, car washes: everything besides fuel and services.")
                 }
             }
-
-            Section {
-                NavigationLink { YearReviewView(vehicle: vehicle) } label: { Label("Year in Review", systemImage: "calendar") }
-            }
         }
         .formTitle(Text("Expenses"))
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
             ToolbarItem(placement: .primaryAction) {
                 Button { editing = ExpenseEdit(expense: nil) } label: { Label("Add Expense", systemImage: "plus") }
             }

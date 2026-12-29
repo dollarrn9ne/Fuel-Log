@@ -104,7 +104,7 @@ struct SettingsView: View {
     
     /// Settings categories, shown as the iPad sidebar.
     private enum SettingsSection: String, CaseIterable, Identifiable {
-        case assistant, garage, appearance, backup, security, notifications, budget, maintenance, tires, documents, reports, charging, transfer, sharing, danger, whatsNew, about
+        case assistant, garage, appearance, backup, security, notifications, budget, maintenance, documents, reports, charging, transfer, sharing, danger, whatsNew, about
 
         var id: String { rawValue }
 
@@ -118,8 +118,7 @@ struct SettingsView: View {
             case .notifications: return String(localized: "Notifications")
             case .budget: return String(localized: "Fuel Budget")
             case .maintenance: return String(localized: "Maintenance Schedules")
-            case .tires: return String(localized: "Tires")
-            case .documents: return String(localized: "Documents")
+            case .documents: return String(localized: "Expenses & Documents")
             case .reports: return String(localized: "Reports")
             case .charging: return String(localized: "Home Charging Rates")
             case .transfer: return String(localized: "Import & Export")
@@ -140,8 +139,7 @@ struct SettingsView: View {
             case .notifications: return "bell.badge.fill"
             case .budget: return "banknote.fill"
             case .maintenance: return "wrench.and.screwdriver.fill"
-            case .tires: return "circle.circle.fill"
-            case .documents: return "doc.badge.clock.fill"
+            case .documents: return "creditcard.fill"
             case .reports: return "doc.text.fill"
             case .charging: return "bolt.fill"
             case .transfer: return "square.and.arrow.up.on.square.fill"
@@ -163,7 +161,6 @@ struct SettingsView: View {
             case .notifications: return .red
             case .budget: return .mint
             case .maintenance: return .brown
-            case .tires: return .gray
             case .documents: return .blue
             case .reports: return .indigo
             case .charging: return .orange
@@ -182,7 +179,7 @@ struct SettingsView: View {
             [.garage],
             [.assistant],
             [.appearance, .notifications, .security],
-            [.budget, .maintenance, .tires, .documents, .charging, .sharing],
+            [.budget, .maintenance, .documents, .charging, .sharing],
             [.transfer, .reports],
             [.danger],
             [.whatsNew, .about]
@@ -199,7 +196,7 @@ struct SettingsView: View {
         static func isVisible(_ section: SettingsSection) -> Bool {
             switch section {
             case .assistant: return assistantSupported
-            case .maintenance, .tires: return ServiceLogging.isEnabled
+            case .maintenance: return ServiceLogging.isEnabled
             default: return true
             }
         }
@@ -548,7 +545,6 @@ struct SettingsView: View {
         case .sharing: SharedLinksView()
         case .budget: FuelBudgetSettingsView()
         case .maintenance: MaintenanceSchedulesView()
-        case .tires: TireSetsView()
         case .documents: VehicleDocumentsView()
         default:
             Form { sectionContent(for: section) }
@@ -574,7 +570,7 @@ struct SettingsView: View {
         case .backup: backupSection
         case .security: securitySection
         case .notifications: notificationsSection
-        case .garage, .budget, .maintenance, .tires, .documents: EmptyView()
+        case .garage, .budget, .maintenance, .documents: EmptyView()
         case .reports: reportsSection
         case .charging: chargingSection
         case .transfer: transferSection

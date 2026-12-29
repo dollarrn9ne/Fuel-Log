@@ -101,8 +101,9 @@ A New App Icon
 
 Also
 • Log LPG and CNG, and cars with a second tank. Each fuel gets its own economy.
-• Keep summer and winter tires in Settings › Tires and see how far each set has gone.
+• Keep summer and winter tires in Settings › Maintenance Schedules and see how far each set has gone.
 • Enter the trip meter instead of the odometer, mark a missed fill-up, or record a replaced odometer.
+• The trip cost calculator fills in your own economy and latest price, and works for electric, plug-in, hydrogen and gas-powered cars.
 • Set a mileage rate for business trips, and the tax report works out what they are worth.
 • Attach a PDF to a fill-up, service, expense or document, and add your license plate.
 • Add, edit, archive or delete vehicles in Settings › Garage. The vehicle menu on the dashboard now only switches vehicles, and charging sessions start from the Charge button.

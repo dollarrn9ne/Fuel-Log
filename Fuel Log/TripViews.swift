@@ -44,7 +44,7 @@ struct TripsListView: View {
     @State private var selectedDestination: TripDestination?
 
     enum TripDestination: Hashable {
-        case costCalculator, monthlyReports, trip(UUID)
+        case costCalculator, monthlyReports, yearReview, trip(UUID)
     }
 
     var trips: [Trip] { allTrips.filter { $0.vehicle?.id == vehicle.id } }
@@ -87,7 +87,7 @@ struct TripsListView: View {
                 Color(uiColor: .systemGroupedBackground).ignoresSafeArea()
                 List {
                     Section {
-                        NavigationLink(destination: TripCostCalculatorView(currency: vehicle.currencyRaw)) {
+                        NavigationLink(destination: TripCostCalculatorView(vehicle: vehicle)) {
                             HStack {
                                 Image(systemName: "dollarsign.arrow.circlepath")
                                     .font(.title3.weight(.bold))
@@ -108,6 +108,19 @@ struct TripsListView: View {
                                     .accessibilityHidden(true)
                                     .frame(width: 24)
                                 Text("Monthly Reports")
+                                    .font(.headline.weight(.bold))
+                            }
+                            .padding(.vertical, 4)
+                        }
+                        .listRowBackground(Color(uiColor: .secondarySystemGroupedBackground))
+                        NavigationLink(destination: YearReviewView(vehicle: vehicle)) {
+                            HStack {
+                                Image(systemName: "calendar")
+                                    .font(.title3.weight(.bold))
+                                    .foregroundStyle(Color.accentColor)
+                                    .accessibilityHidden(true)
+                                    .frame(width: 24)
+                                Text("Year in Review")
                                     .font(.headline.weight(.bold))
                             }
                             .padding(.vertical, 4)
@@ -143,6 +156,8 @@ struct TripsListView: View {
                         .tag(TripDestination.costCalculator)
                     Label("Monthly Reports", systemImage: "clock.arrow.circlepath")
                         .tag(TripDestination.monthlyReports)
+                    Label("Year in Review", systemImage: "calendar")
+                        .tag(TripDestination.yearReview)
                 }
                 Section("Trip Log") {
                     ForEach(trips) { trip in
@@ -176,9 +191,11 @@ struct TripsListView: View {
             NavigationStack {
                 switch selectedDestination {
                 case .costCalculator:
-                    TripCostCalculatorView(currency: vehicle.currencyRaw)
+                    TripCostCalculatorView(vehicle: vehicle)
                 case .monthlyReports:
                     MonthlyReportsView(vehicle: vehicle)
+                case .yearReview:
+                    YearReviewView(vehicle: vehicle)
                 case .trip(let id):
                     if let trip = trips.first(where: { $0.id == id }) {
                         TripDetailView(trip: trip)
@@ -440,31 +457,3 @@ struct AddTripView: View {
         try? modelContext.save(); dismiss()
     }
 }
-
-struct TripCostCalculatorView: View {
-    @Environment(\.dismiss) private var dismiss
-    let currency: String
-    
-    @State private var distanceStr = ""
-    @State private var efficiencyStr = ""
-    @State private var priceStr = ""
-    
-    var estimatedCost: Double {
-        let dist = Double(distanceStr.decimalNormalized) ?? 0, eff = Double(efficiencyStr.decimalNormalized) ?? 0, price = Double(priceStr.decimalNormalized) ?? 0
-        guard eff > 0 else { return 0 }
-        return (dist / eff) * price
-    }
-    
-    var body: some View {
-        Form {
-            Section(header: Text("Trip Details")) {
-                FormTextField(title: "Total Distance", placeholder: "Miles/Km", text: $distanceStr, keyboardType: .decimalPad)
-                FormTextField(title: "Vehicle Efficiency", placeholder: "MPG/L/100km", text: $efficiencyStr, keyboardType: .decimalPad)
-                FormTextField(title: "Fuel Price", placeholder: "Per Unit", text: $priceStr, keyboardType: .decimalPad)
-            }
-            Section(header: Text("Estimated Cost")) { Text(estimatedCost.formatted(.currency(code: currency))).font(.largeTitle.weight(.bold)).tracking(-0.7).foregroundStyle(.blue).frame(maxWidth: .infinity, alignment: .center).padding() }
-        }.navigationTitle("Cost Calculator").navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
-    }
-}
-
-

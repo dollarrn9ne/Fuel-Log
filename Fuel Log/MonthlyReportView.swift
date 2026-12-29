@@ -254,11 +254,6 @@ struct MonthlyReportsView: View {
                 ContentUnavailableView("No Reports Yet", systemImage: "clock.arrow.circlepath", description: Text("Your monthly reports will appear here after you log fuel or services."))
             } else {
                 List {
-                    Section {
-                        NavigationLink(destination: YearReviewView(vehicle: vehicle)) {
-                            Label("Year in Review", systemImage: "sparkles.rectangle.stack")
-                        }
-                    }
                     Section("Monthly Reports") {
                         ForEach(monthsWithData) { report in
                             NavigationLink(destination: MonthlyReportView(month: report.date, vehicle: vehicle)) {

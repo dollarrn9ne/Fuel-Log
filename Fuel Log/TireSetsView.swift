@@ -2,8 +2,8 @@
 //  TireSetsView.swift
 //  Fuel Log
 //
-//  Settings > Tires: each car's sets, which one is on it, and how far each
-//  has gone. Swapping a set records the odometer, so the distance adds up by
+//  Settings > Maintenance Schedules > Tire Sets: a car's sets, which one is
+//  on it, and how far each has gone. Swapping a set records the odometer, so the distance adds up by
 //  itself.
 //
 
@@ -12,60 +12,41 @@ import CoreData
 import FuelLogShared
 
 struct TireSetsView: View {
-    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)], predicate: NSPredicate(format: "isArchived == NO"))
-    private var vehicles: FetchedResults<Vehicle>
+    @ObservedObject var vehicle: Vehicle
     @State private var editing: TireSetEdit?
-    @State private var swapping: Vehicle?
+    @State private var isSwapping = false
 
     /// nil set = adding.
     private struct TireSetEdit: Identifiable {
-        let vehicle: Vehicle
         let set: VehicleTireSet?
-        var id: String { "\(vehicle.objectID.uriRepresentation().absoluteString)|\(set?.objectID.uriRepresentation().absoluteString ?? "new")" }
+        var id: String { self.set?.objectID.uriRepresentation().absoluteString ?? "new" }
     }
-
-    var body: some View {
-        List {
-            if vehicles.isEmpty {
-                Text("No vehicles yet. Add one from the dashboard first.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            }
-            ForEach(vehicles, id: \.objectID) { vehicle in
-                TireSetsSection(vehicle: vehicle, onEdit: { editing = TireSetEdit(vehicle: vehicle, set: $0) }, onSwap: { swapping = vehicle })
-            }
-        }
-        .navigationTitle("Tires")
-        .navigationBarTitleDisplayMode(.inline)
-        // On the List, never on a Section.
-        .sheet(item: $editing) { edit in TireSetEditor(vehicle: edit.vehicle, tireSet: edit.set) }
-        .sheet(item: $swapping) { vehicle in TireSwapView(vehicle: vehicle) }
-    }
-}
-
-private struct TireSetsSection: View {
-    @ObservedObject var vehicle: Vehicle
-    let onEdit: (VehicleTireSet?) -> Void
-    let onSwap: () -> Void
 
     var body: some View {
         // The set on the car first, retired ones last.
         let sets = (vehicle.tireSets ?? []).sorted {
             ($0.isMounted ? 0 : 1, $0.isRetired ? 1 : 0, $0.title) < ($1.isMounted ? 0 : 1, $1.isRetired ? 1 : 0, $1.title)
         }
-        Section {
-            ForEach(sets, id: \.objectID) { set in
-                Button { onEdit(set) } label: { TireSetRow(tireSet: set, unit: vehicle.odometerUnit) }
-                    .foregroundStyle(.primary)
-                    .accessibilityHint("Edits this set")
+        List {
+            Section {
+                ForEach(sets, id: \.objectID) { set in
+                    Button { editing = TireSetEdit(set: set) } label: { TireSetRow(tireSet: set, unit: vehicle.odometerUnit) }
+                        .foregroundStyle(.primary)
+                        .accessibilityHint("Edits this set")
+                }
+                if !sets.isEmpty {
+                    Button { isSwapping = true } label: { Label("Swap Tires", systemImage: "arrow.left.arrow.right") }
+                }
+                Button { editing = TireSetEdit(set: nil) } label: { Label("Add Tire Set", systemImage: "plus.circle") }
+            } header: {
+                Text(vehicle.name)
             }
-            if !sets.isEmpty {
-                Button { onSwap() } label: { Label("Swap Tires", systemImage: "arrow.left.arrow.right") }
-            }
-            Button { onEdit(nil) } label: { Label("Add Tire Set", systemImage: "plus.circle") }
-        } header: {
-            Text(vehicle.name)
         }
+        .navigationTitle("Tire Sets")
+        .navigationBarTitleDisplayMode(.inline)
+        // On the List, never on a Section.
+        .sheet(item: $editing) { edit in TireSetEditor(vehicle: vehicle, tireSet: edit.set) }
+        .sheet(isPresented: $isSwapping) { TireSwapView(vehicle: vehicle) }
     }
 }
 

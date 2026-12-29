@@ -2,8 +2,9 @@
 //  VehicleDocumentsView.swift
 //  Fuel Log
 //
-//  Settings > Documents: insurance, registration, inspection and the other
-//  paperwork that runs out on a date, per active vehicle. Each row shows
+//  Settings > Expenses & Documents, per active vehicle: the way into its
+//  costs, then insurance, registration, inspection and the other paperwork
+//  that runs out on a date. Each document row shows
 //  when it expires and flags the ones inside their reminder window or past
 //  it; tapping opens the editor, which also holds the photo.
 //
@@ -37,7 +38,7 @@ struct VehicleDocumentsView: View {
                 }
             }
         }
-        .navigationTitle("Documents")
+        .navigationTitle("Expenses & Documents")
         .navigationBarTitleDisplayMode(.inline)
         // On the List, never on a Section (see the family-sharing lessons).
         .sheet(item: $editing) { edit in
@@ -56,6 +57,21 @@ private struct VehicleDocumentsSection: View {
     var body: some View {
         let documents = vehicle.documentsByExpiry
         Section {
+            NavigationLink { ExpensesView(vehicle: vehicle) } label: {
+                LabeledContent {
+                    Text(vehicle.expenseCost(in: ReportPeriod.thisYear.dateInterval()).formatted(.currency(code: vehicle.currencyRaw)))
+                        .monospacedDigit()
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Expenses")
+                            Text("This Year").font(.caption).foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "creditcard.fill").foregroundStyle(.orange)
+                    }
+                }
+            }
             ForEach(documents, id: \.objectID) { document in
                 Button { onEdit(document) } label: {
                     HStack {

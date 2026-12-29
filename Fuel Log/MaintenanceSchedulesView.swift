@@ -111,6 +111,24 @@ private struct VehicleSchedulesSection: View {
                 remaining.remove(atOffsets: offsets)
                 MaintenanceSchedulesView.write(remaining, to: vehicle)
             }
+            // With the schedules rather than in Settings on its own: a tire
+            // rotation and the set it is for belong together.
+            NavigationLink { TireSetsView(vehicle: vehicle) } label: {
+                HStack {
+                    Image(systemName: ServiceType.tires.icon)
+                        .foregroundStyle(ServiceType.tires.color)
+                        .frame(width: 24)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Tire Sets")
+                        if let set = vehicle.mountedTireSet {
+                            Text(verbatim: "\(set.title) · \(vehicle.odometerUnit.text(for: set.distance))")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
             Button { onEdit(nil) } label: { Label("Add Schedule", systemImage: "plus.circle") }
         } header: {
             Text(vehicle.name)

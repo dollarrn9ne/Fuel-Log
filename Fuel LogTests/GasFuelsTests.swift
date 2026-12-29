@@ -48,8 +48,8 @@ struct GasFuelsTests {
         #expect(car.usualFullTankVolume(secondFuel: true) == 32)
         #expect(car.isSuspiciouslySmallFullTank(volume: 28))
         #expect(!car.isSuspiciouslySmallFullTank(volume: 28, secondFuel: true))
-        car.fuelType = .diesel
-        #expect(car.secondFuel == nil, "only petrol cars have a second tank")
+        car.fuelType = .electric
+        #expect(car.secondFuel == nil, "an EV has no second tank")
     }
 
     @Test("Natural gas is measured by weight or by volume, and isn't hydrogen")
@@ -77,5 +77,40 @@ struct GasFuelsTests {
         let car = Vehicle(name: "Mirai", fuelType: .hydrogen, fuelUnit: .kilograms, efficiencyUnit: .miPerKg)
         context.insert(car)
         #expect(car.addFillUp(in: context, date: day(0), odometer: 0, volume: 5).effectiveGrade == nil)
+    }
+
+    @Test("The trip calculator counts L/100 km the right way round and fills in each energy", arguments: [
+        (EfficiencyUnit.mpgUS, OdometerUnit.miles, FuelUnit.gallons, 300.0, 30.0, 10.0),
+        (.l100km, .kilometers, .liters, 300, 6, 18),
+        (.l100km, .miles, .gallons, 100, 6, 2.5508),
+        (.kmPerKWh, .kilometers, .kwh, 300, 6, 50),
+        (.kg100km, .kilometers, .kilograms, 200, 4, 8),
+    ])
+    func tripAmount(unit: EfficiencyUnit, odometer: OdometerUnit, fuel: FuelUnit, distance: Double, economy: Double, expected: Double) {
+        let energy = TripEnergy(kind: .main, title: "", fuelUnit: fuel, efficiencyUnit: unit)
+        #expect(abs(energy.amount(distance: distance, odometerUnit: odometer, efficiency: economy) - expected) < 0.01)
+    }
+
+    @Test("Each vehicle gets its own choices, and a plug-in with LPG keeps them apart")
+    func tripEnergies() throws {
+        let context = try TestStore.makeContext()
+        let car = Vehicle(name: "Prius", fuelType: .plugInHybrid)
+        context.insert(car)
+        #expect(TripEnergy.options(for: car).map(\.kind) == [.main, .electricity])
+        car.secondFuel = .lpg
+        car.addFillUp(in: context, date: day(0), odometer: 1_000, volume: 8, price: 2, grade: .lpg)
+        // A charge between two LPG tanks isn't a change of tank.
+        context.insert(FillUp(date: day(2), odometer: 1_100, volume: 7, pricePerUnit: 0.2, unit: .kwh, vehicle: car))
+        car.addFillUp(in: context, date: day(4), odometer: 1_300, volume: 10, price: 2.5, grade: .lpg)
+        let options = TripEnergy.options(for: car)
+        #expect(options.map(\.kind) == [.asLogged, .main, .second, .electricity])
+        #expect(options[2].averageEfficiency(of: car) == 30)
+        #expect(options[2].lastPrice(of: car) == 2.5)
+        #expect(options[1].averageEfficiency(of: car) == nil)
+        #expect(options[3].lastPrice(of: car) == 0.2)
+
+        let ev = Vehicle(name: "Model 3", fuelType: .electric, fuelUnit: .kwh, efficiencyUnit: .miPerKWh)
+        context.insert(ev)
+        #expect(TripEnergy.options(for: ev).map(\.kind) == [.electricity])
     }
 }

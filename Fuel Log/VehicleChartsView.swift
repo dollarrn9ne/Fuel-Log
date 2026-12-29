@@ -101,7 +101,7 @@ struct VehicleChartsView: View {
         var volumeSinceLastFull: Double = 0
         for fill in sorted {
             if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0 }
-            previous = fill
+            if fill.unit != .kwh { previous = fill }
             if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume

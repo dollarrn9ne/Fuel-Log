@@ -102,9 +102,14 @@ public enum FuelType: String, Codable, CaseIterable, Identifiable {
         return self == .cng ? FuelUnit.naturalGasUnits : FuelUnit.liquidUnits
     }
 
-    /// Petrol cars are the ones converted, or built, to carry a second tank
-    /// of LPG or natural gas.
-    public var canHaveSecondFuel: Bool { self == .gas || self == .flexFuel }
+    /// Cars that burn petrol or diesel can be converted, or built, to carry a
+    /// second tank of LPG or natural gas; plug-in hybrids included.
+    public var canHaveSecondFuel: Bool {
+        switch self {
+        case .gas, .diesel, .flexFuel, .plugInHybrid, .rangeExtender: return true
+        case .electric, .hydrogen, .lpg, .cng: return false
+        }
+    }
 
     /// Grades that make sense to offer for this vehicle at the pump.
     public var availableGrades: [FuelGrade] {

@@ -265,7 +265,11 @@ public class Vehicle: NSManagedObject {
     ///   as `.other` and matching on the case alone averaged them together.
     /// - Parameter interval: only tanks finished inside it count (its end is
     ///   exclusive); a tank started before still counts whole. Nil means all.
-    public func averageEfficiency(forGradeNamed name: String?, in interval: DateInterval? = nil) -> Double? {
+    /// - Parameter unit: measure in this unit (and its kind of energy) instead
+    ///   of the vehicle's own.
+    /// - Parameter secondFuel: only one tank of a two-tank car; nil for both.
+    public func averageEfficiency(forGradeNamed name: String?, in interval: DateInterval? = nil, unit: EfficiencyUnit? = nil, secondFuel: Bool? = nil) -> Double? {
+        let efficiencyUnit = unit ?? self.efficiencyUnit
         let sorted = (fillUps ?? []).sorted { $0.date < $1.date }
         guard sorted.count >= 2 else { return nil }
         let measuredKind = efficiencyUnit.energyKind
@@ -282,12 +286,13 @@ public class Vehicle: NSManagedObject {
             // Fuel that was never logged, or a turn to the other tank: the
             // distance up to here can't be matched to a volume.
             if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0; segmentMatchesGrade = true }
-            previous = fill
+            if fill.unit != .kwh { previous = fill }
             // Only mix fill-ups whose energy type matches the efficiency unit.
             if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if let name, fill.effectiveGradeName != name { segmentMatchesGrade = false }
+            if let secondFuel, fill.isSecondFuel != secondFuel { segmentMatchesGrade = false }
             if fill.isFullTank {
                 if let prevOdo = lastFullOdo, odo > prevOdo, segmentMatchesGrade, interval.map({ fill.date >= $0.start && fill.date < $0.end }) ?? true {
                     dist += (odo - prevOdo)
@@ -326,7 +331,7 @@ public class Vehicle: NSManagedObject {
         var previous: FillUp? = nil
         for fill in sorted {
             if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0 }
-            previous = fill
+            if fill.unit != .kwh { previous = fill }
             if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
@@ -789,6 +794,8 @@ public class FillUp: NSManagedObject {
     /// tell which fuel covered that stretch.
     public func startsNewMeasurement(after previous: FillUp?, measuring kind: EnergyKind) -> Bool {
         if missedPrevious && unit.energyKind == kind { return true }
+        // A charge goes in the battery, not in either tank.
+        guard unit != .kwh else { return false }
         guard let previous, vehicle?.secondFuel != nil else { return false }
         return isSecondFuel != previous.isSecondFuel
     }
