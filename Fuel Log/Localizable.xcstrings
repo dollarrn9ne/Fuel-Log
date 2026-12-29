@@ -31306,7 +31306,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Carga de VE"
+            "value" : "Carga de EV"
           }
         },
         "fr" : {
@@ -61386,7 +61386,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Elige entre las estaciones y los talleres de tu zona al registrar."
+            "value" : "Elige entre las estaciones y los centros de servicio de tu zona al registrar."
           }
         },
         "fr" : {
@@ -71737,7 +71737,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Deel ’n voertuig sodat almal se vulbeurte in een log beland."
+            "value" : "Deel ’n voertuig sodat almal se vulbeurte in een logboek beland."
           }
         },
         "am" : {

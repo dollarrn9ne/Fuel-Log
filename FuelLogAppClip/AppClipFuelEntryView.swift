@@ -103,6 +103,11 @@ struct AppClipFuelEntryView: View {
     @State private var volumeStr: String = ""
     @State private var pricePerUnitStr: String = ""
     @State private var totalCostStr: String = ""
+    /// Which of volume, price and total the person is typing in, and the order
+    /// they were last edited, so the third value can be filled in for them.
+    private enum AmountField: Hashable { case volume, price, total }
+    @FocusState private var amountFocus: AmountField?
+    @State private var recentAmountEdits: [AmountField] = []
     @State private var isFullTank: Bool = true
     @State private var notes: String = ""
     @State private var locationName: String = ""
@@ -285,18 +290,21 @@ struct AppClipFuelEntryView: View {
                     TextField("0.0", text: $volumeStr)
                         .multilineTextAlignment(.trailing)
                         .keyboardType(.decimalPad)
+                        .focused($amountFocus, equals: .volume)
                 }
                 HStack {
                     Text("Price / \(fuelUnitLabel)")
                     TextField("0.00", text: $pricePerUnitStr)
                         .multilineTextAlignment(.trailing)
                         .keyboardType(.decimalPad)
+                        .focused($amountFocus, equals: .price)
                 }
                 HStack {
                     Text("Total Cost (\(currencyLabel))")
                     TextField("0.00", text: $totalCostStr)
                         .multilineTextAlignment(.trailing)
                         .keyboardType(.decimalPad)
+                        .focused($amountFocus, equals: .total)
                 }
                 if !isElectric {
                     Picker("Grade", selection: $grade) {
@@ -391,9 +399,9 @@ struct AppClipFuelEntryView: View {
             }
         }
         .onAppear { locationProvider.start() }
-        .onChange(of: volumeStr) { _, _ in recalculate() }
-        .onChange(of: pricePerUnitStr) { _, _ in recalculate() }
-        .onChange(of: totalCostStr) { _, _ in recalculate() }
+        .onChange(of: volumeStr) { _, _ in amountEdited(.volume) }
+        .onChange(of: pricePerUnitStr) { _, _ in amountEdited(.price) }
+        .onChange(of: totalCostStr) { _, _ in amountEdited(.total) }
         .onChange(of: sessionFeeStr) { _, _ in recalculate() }
         .alert("Couldn’t Submit", isPresented: Binding(
             get: { submitError != nil },
@@ -405,16 +413,60 @@ struct AppClipFuelEntryView: View {
         }
     }
 
+    /// Only typing counts as an edit; a value this form filled in itself
+    /// arrives while another field has focus and is ignored.
+    private func amountEdited(_ field: AmountField) {
+        guard amountFocus == field else { return }
+        if recentAmountEdits.last != field {
+            recentAmountEdits.removeAll { $0 == field }
+            recentAmountEdits.append(field)
+        }
+        recalculate()
+    }
+
+    /// Fills in whichever of volume, price and total was not typed most
+    /// recently, the same way the full Log Fuel form does.
     private func recalculate() {
-        let vol = Double(volumeStr.decimalNormalized)
-        let ppu = Double(pricePerUnitStr.decimalNormalized)
-        let total = Double(totalCostStr.decimalNormalized)
+        let vol = Double(volumeStr.decimalNormalized).flatMap { $0 > 0 ? $0 : nil }
+        let ppu = Double(pricePerUnitStr.decimalNormalized).flatMap { $0 > 0 ? $0 : nil }
+        let total = Double(totalCostStr.decimalNormalized).flatMap { $0 > 0 ? $0 : nil }
 
-        guard let v = vol, let p = ppu, let t = total else { return }
+        guard let changing = recentAmountEdits.last else { return }
+        let fixed: AmountField
+        if recentAmountEdits.count >= 2 {
+            fixed = recentAmountEdits[recentAmountEdits.count - 2]
+        } else {
+            // First field typed: pair it with a value that is already there
+            // (for example a prefilled price), preferring price, then volume.
+            let present: [AmountField] = [ppu != nil ? .price : nil, vol != nil ? .volume : nil, total != nil ? .total : nil]
+                .compactMap { $0 }
+                .filter { $0 != changing }
+            guard let first = present.first else { return }
+            fixed = first
+        }
 
-        let expected = v * p + sessionFeeValue
-        if abs(expected - t) > 0.01 {
-            totalCostStr = String(format: "%.2f", expected)
+        let all: Set<AmountField> = [.volume, .price, .total]
+        guard let target = all.subtracting([changing, fixed]).first else { return }
+
+        switch target {
+        case .total:
+            if let v = vol, let p = ppu {
+                totalCostStr = String(format: "%.2f", v * p + sessionFeeValue)
+            } else {
+                totalCostStr = ""
+            }
+        case .volume:
+            if let t = total, let p = ppu, t - sessionFeeValue > 0 {
+                volumeStr = String(format: "%.3f", (t - sessionFeeValue) / p)
+            } else {
+                volumeStr = ""
+            }
+        case .price:
+            if let t = total, let v = vol {
+                pricePerUnitStr = String(format: "%.3f", max(0, t - sessionFeeValue) / v)
+            } else {
+                pricePerUnitStr = ""
+            }
         }
     }
 
