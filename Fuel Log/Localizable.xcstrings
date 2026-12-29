@@ -1231,6 +1231,24 @@
             "state" : "machine_translated",
             "value" : "%@ par mois"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ por mês"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ в месяц"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ на місяць"
+          }
         }
       }
     },
@@ -1683,6 +1701,24 @@
             "state" : "machine_translated",
             "value" : "%1$@ au dernier plein, %2$@ maintenant"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ no último abastecimento, %2$@ agora"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ на последней заправке, сейчас %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ на останній заправці, зараз %@"
+          }
         }
       }
     },
@@ -1782,6 +1818,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Capacité %1$@ (%2$@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capacidade de %1$@ (%2$@)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ёмкость %1$@ (%2$@)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Місткість %@ (%@)"
           }
         }
       }
@@ -2711,6 +2765,24 @@
             "state" : "machine_translated",
             "value" : "%@ au total, avec l’ancien compteur"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ no total, com o hodômetro substituído"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всего %@ с учётом замены одометра"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Загалом %@ з урахуванням заміненого одометра"
+          }
         }
       }
     },
@@ -2804,6 +2876,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@ est comptée jusqu’au même jour de l’année."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ é contado até o mesmo dia do ano."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ учитывается до того же дня года."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ враховано до того самого дня року."
           }
         }
       }
@@ -3783,6 +3873,24 @@
             "state" : "machine_translated",
             "value" : "%@ par kilomètre"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ por quilômetro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ за километр"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ за кілометр"
+          }
         }
       }
     },
@@ -3806,6 +3914,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@ par mile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ por milha"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ за милю"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ за милю"
           }
         }
       }
@@ -3896,6 +4022,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@ dépensés"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ gastos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Потрачено: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрачено %@"
           }
         }
       }
@@ -11077,6 +11221,24 @@
             "state" : "machine_translated",
             "value" : "Une recharge précédente n’a pas été enregistrée"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Uma recarga anterior a esta não foi registrada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Предыдущая зарядка не записана"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Попереднє заряджання не записано"
+          }
         }
       }
     },
@@ -11231,6 +11393,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Un plein précédent n’a pas été enregistré"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Um abastecimento anterior a este não foi registrado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Предыдущая заправка не записана"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Попередню заправку не записано"
           }
         }
       }
@@ -13387,6 +13567,24 @@
             "state" : "machine_translated",
             "value" : "Ajouter une dépense"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adicionar despesa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добавить расход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додати витрату"
+          }
         }
       }
     },
@@ -13925,6 +14123,24 @@
             "state" : "machine_translated",
             "value" : "Ajoutez la date d’achat dans Réglages › Garage pour répartir la perte de valeur sur chaque année."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adicione a data de compra em Ajustes › Garagem para distribuir a desvalorização ao longo de cada ano."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Укажите дату покупки в разделе «Настройки › Гараж», чтобы распределить потерю стоимости по годам."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вкажіть дату придбання в розділі Налаштування › Гараж, щоб розподілити втрату вартості за роками."
+          }
         }
       }
     },
@@ -13946,6 +14162,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ajoutez le prix d’achat et la valeur actuelle dans Réglages › Garage pour comptabiliser la valeur perdue."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adicione o preço de compra e o valor atual em Ajustes › Garagem para contabilizar a desvalorização do veículo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Укажите цену покупки и текущую стоимость в разделе «Настройки › Гараж», чтобы учитывать потерю стоимости."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вкажіть ціну придбання та поточну вартість у розділі Налаштування › Гараж, щоб порахувати втрату вартості."
           }
         }
       }
@@ -14034,6 +14268,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ajouter un jeu de pneus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adicionar jogo de pneus"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добавить комплект шин"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додати комплект шин"
           }
         }
       }
@@ -14581,6 +14833,24 @@
             "state" : "machine_translated",
             "value" : "Tous ses paiements disparaissent avec elle, y compris les anciens. Pour l’arrêter à la place, activez Fin."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Todos os pagamentos dela também são excluídos, inclusive os passados. Para só encerrá-la, ative Termina."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Все его платежи тоже удалятся, в том числе прошлые. Чтобы просто прекратить его, включите «Заканчивается»."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Разом із нею видаляються всі її платежі, у тому числі минулі. Щоб лише зупинити її, увімкніть «Закінчується»."
+          }
         }
       }
     },
@@ -14604,6 +14874,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tous les paiements"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Todos os pagamentos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Все платежи"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Усі платежі"
           }
         }
       }
@@ -14886,6 +15174,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Déjà parcouru (%@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Já rodados (%@)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Уже пройдено (%@)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Уже пройдено (%@)"
           }
         }
       }
@@ -15172,6 +15478,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Montant (%@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Valor (%@)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сумма (%@)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сума (%@)"
           }
         }
       }
@@ -16949,6 +17273,24 @@
             "state" : "machine_translated",
             "value" : "Joignez une facture ou un contrat PDF à un plein, un entretien, une dépense ou un document. La plaque d’immatriculation a aussi sa place dans les détails du véhicule."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Anexe uma nota fiscal ou apólice em PDF a um abastecimento, serviço, despesa ou documento. A placa também tem lugar nos detalhes do veículo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Прикрепляйте PDF со счётом или полисом к заправке, обслуживанию, расходу или документу. В сведениях об автомобиле есть и место для номерного знака."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додайте PDF-рахунок або поліс до заправки, обслуговування, витрати чи документа. Номерний знак також можна вказати в подробицях авто."
+          }
         }
       }
     },
@@ -16972,6 +17314,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Joindre un PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Anexar PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Прикрепить PDF"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Додати PDF"
           }
         }
       }
@@ -17323,6 +17683,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Prix moyen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preço médio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Средняя цена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Середня ціна"
           }
         }
       }
@@ -18647,6 +19025,24 @@
             "state" : "machine_translated",
             "value" : "Meilleur prix"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Melhor preço"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Лучшая цена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Найкраща ціна"
+          }
         }
       }
     },
@@ -19310,6 +19706,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Acheté le"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Comprado em"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дата покупки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Куплено"
           }
         }
       }
@@ -21028,6 +21442,24 @@
             "state" : "machine_translated",
             "value" : "Recharges"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recargas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зарядки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заряджання"
+          }
         }
       }
     },
@@ -21115,6 +21547,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Recharge"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recarga"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зарядка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заряджання"
           }
         }
       }
@@ -22116,6 +22566,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Choisissez un fichier de moins de 15 Mo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Escolha um arquivo menor que 15 MB."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выберите файл размером менее 15 МБ."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Оберіть файл розміром до 15 МБ."
           }
         }
       }
@@ -23377,6 +23845,24 @@
             "state" : "machine_translated",
             "value" : "Unité CNG"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unidade de CNG"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Единица для CNG"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одиниця CNG"
+          }
         }
       }
     },
@@ -23850,6 +24336,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Comparer avec"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Comparar com"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сравнить с"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Порівняти з"
           }
         }
       }
@@ -24452,6 +24956,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Impossible de joindre le PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não foi possível anexar o PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не удалось прикрепить PDF"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не вдалося додати PDF"
           }
         }
       }
@@ -25183,6 +25705,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Valeur actuelle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Valor atual"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Текущая стоимость"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Поточна вартість"
           }
         }
       }
@@ -26116,6 +26656,24 @@
             "state" : "machine_translated",
             "value" : "Supprimer la dépense"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Excluir despesa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Удалить расход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Видалити витрату"
+          }
         }
       }
     },
@@ -26206,6 +26764,24 @@
             "state" : "machine_translated",
             "value" : "Supprimer cette dépense ?"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Excluir esta despesa?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Удалить этот расход?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Видалити цю витрату?"
+          }
         }
       }
     },
@@ -26230,6 +26806,24 @@
             "state" : "machine_translated",
             "value" : "Supprimer ce jeu de pneus ?"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Excluir este jogo de pneus?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Удалить этот комплект шин?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Видалити цей комплект шин?"
+          }
         }
       }
     },
@@ -26253,6 +26847,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Supprimer le jeu de pneus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Excluir jogo de pneus"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Удалить комплект шин"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Видалити комплект шин"
           }
         }
       }
@@ -27576,6 +28188,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "En baisse de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Queda de %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Снижение на %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зменшення на %@"
           }
         }
       }
@@ -29131,6 +29761,8 @@
       }
     },
     "e.g., 205/55 R16" : {
+      "comment" : "Placeholder text for the tire size text field.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29148,6 +29780,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "p. ex. 205/55 R16"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "por ex., 205/55 R16"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "например, 205/55 R16"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "напр., 205/55 R16"
           }
         }
       }
@@ -29811,6 +30461,24 @@
             "state" : "machine_translated",
             "value" : "Chaque plein demande pour quel réservoir il était. La consommation se mesure sur les trajets faits avec un seul carburant."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cada abastecimento pergunta para qual tanque foi. O consumo é medido em trechos rodados com um só combustível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "При каждой заправке приложение спрашивает, в какой бак она была. Расход считается на отрезках, пройденных на одном топливе."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кожна заправка запитує, для якого вона бака. Витрату обчислюють на відрізках, пройдених на одному пальному."
+          }
         }
       }
     },
@@ -29835,6 +30503,24 @@
             "state" : "machine_translated",
             "value" : "Chaque paiement est compté le jour dit. Rien à saisir de nouveau."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cada pagamento é contado no seu dia. Não é preciso registrar de novo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Каждый платёж учитывается в свой день. Записывать повторно не нужно."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кожен платіж враховується в свій день. Записувати повторно нічого не потрібно."
+          }
         }
       }
     },
@@ -29856,6 +30542,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "La distance de chaque jeu est comptée entre deux changements."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A distância de cada jogo é contada entre as trocas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пробег каждого комплекта считается между переобувками."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Відстань кожного комплекту враховується між замінами шин."
           }
         }
       }
@@ -30010,6 +30714,24 @@
             "state" : "machine_translated",
             "value" : "Consommation"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Consumo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрата"
+          }
         }
       }
     },
@@ -30031,6 +30753,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "La consommation repart de zéro à partir d’ici, pour que le trou ne la fausse pas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "O consumo recomeça a partir daqui, para que a lacuna não o distorça."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расчёт расхода начнётся заново с этого места, и пропуск не исказит результат."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрата відраховується заново з цього місця, тож пропуск її не спотворить."
           }
         }
       }
@@ -30250,6 +30990,24 @@
             "state" : "machine_translated",
             "value" : "Modifier la dépense"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Editar despesa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Изменить расход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Редагувати витрату"
+          }
         }
       }
     },
@@ -30465,6 +31223,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Modifier le jeu de pneus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Editar jogo de pneus"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Изменить комплект шин"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Редагувати комплект шин"
           }
         }
       }
@@ -30749,6 +31525,24 @@
             "state" : "machine_translated",
             "value" : "Modifie cette dépense"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edita esta despesa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Изменяет этот расход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Редагує цю витрату"
+          }
         }
       }
     },
@@ -30900,6 +31694,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Modifie ce jeu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edita este jogo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Изменяет этот комплект"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Редагує цей комплект"
           }
         }
       }
@@ -32159,6 +32971,24 @@
             "state" : "machine_translated",
             "value" : "Fin"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Termina"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заканчивается"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Закінчується"
+          }
         }
       }
     },
@@ -32575,6 +33405,24 @@
             "state" : "machine_translated",
             "value" : "Saisir plutôt le compteur"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informar o hodômetro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ввести показания одометра"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Натомість ввести одометр"
+          }
         }
       }
     },
@@ -32661,6 +33509,24 @@
             "state" : "machine_translated",
             "value" : "Saisissez le compteur journalier au lieu du compteur kilométrique, signalez un plein oublié pour qu’il ne fausse pas votre consommation, ou indiquez à Fuel Log que le compteur a été remplacé."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informe o hodômetro parcial em vez do hodômetro, marque um abastecimento que você perdeu para não distorcer o consumo ou avise o Fuel Log que o hodômetro foi substituído."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вводите суточный пробег вместо показаний одометра, отмечайте пропущенную заправку, чтобы она не исказила расход, или сообщите Fuel Log, что одометр заменили."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вводьте добовий пробіг замість одометра, позначайте пропущену заправку, щоб вона не спотворила витрату, або повідомте Fuel Log, що одометр замінено."
+          }
         }
       }
     },
@@ -32682,6 +33548,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Saisir plutôt le compteur journalier"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Informar o hodômetro parcial"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ввести суточный пробег"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Натомість ввести добовий пробіг"
           }
         }
       }
@@ -34132,6 +35016,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Dépenses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Despesas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Расходы"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Витрати"
           }
         }
       }
@@ -35962,6 +36864,24 @@
             "state" : "machine_translated",
             "value" : "Pleins"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abastecimentos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Заправки"
+          }
         }
       }
     },
@@ -36619,6 +37539,8 @@
       }
     },
     "First Payment" : {
+      "comment" : "A title for a date picker that appears when editing an expense.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -36636,6 +37558,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Premier paiement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Primeiro pagamento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Первый платёж"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Перший платіж"
           }
         }
       }
@@ -37251,6 +38191,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Pour des pneus qui n’étaient pas neufs quand vous les avez ajoutés ici."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Para pneus que não eram novos quando você os adicionou aqui."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Для шин, которые не были новыми, когда вы добавили их сюда."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Для шин, що вже були в користуванні, коли їх додали сюди."
           }
         }
       }
@@ -40708,6 +41666,24 @@
             "state" : "machine_translated",
             "value" : "Paiements futurs uniquement"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Só pagamentos futuros"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Только будущие платежи"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Лише майбутні платежі"
+          }
         }
       }
     },
@@ -43070,6 +44046,24 @@
             "state" : "machine_translated",
             "value" : "Contient un PDF"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tem PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Есть PDF"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Має PDF"
+          }
         }
       }
     },
@@ -43415,6 +44409,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Points forts"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Destaques"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Главное"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Головне"
           }
         }
       }
@@ -46015,6 +47027,8 @@
       }
     },
     "In storage" : {
+      "comment" : "The status of a tire set that's not mounted but not retired.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46032,6 +47046,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "En stockage"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guardado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "На хранении"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "На зберіганні"
           }
         }
       }
@@ -46120,6 +47152,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "au total"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "no total"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "всего"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "усього"
           }
         }
       }
@@ -46726,6 +47776,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sa distance et son historique de changements disparaissent avec lui."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A distância e o histórico de trocas também são excluídos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Его пробег и история переобувок тоже удалятся."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Разом із ним видаляються його відстань та історія замін."
           }
         }
       }
@@ -47530,6 +48598,24 @@
             "state" : "machine_translated",
             "value" : "Gardez vos pneus été et hiver dans Réglages › Pneus. Enregistrez un changement, et Fuel Log compte la distance parcourue par chaque jeu."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cadastre os pneus de verão e de inverno em Ajustes › Pneus. Registre uma troca e o Fuel Log conta quanto cada jogo já rodou."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ведите учёт летних и зимних шин в разделе «Настройки › Шины». Записывайте переобувку, и Fuel Log посчитает пробег каждого комплекта."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ведіть облік літніх і зимових шин у розділі Налаштування › Шини. Записуйте заміну, і Fuel Log порахує, скільки пройшов кожен комплект."
+          }
         }
       }
     },
@@ -47551,6 +48637,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Continuez à saisir ce qu’affiche le tableau de bord de la voiture. L’ancienne distance est ajoutée pour vous : consommation et rappels d’entretien continuent."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Continue digitando o que o painel do carro mostra. A distância antiga é somada para você, e o consumo e os lembretes de serviço seguem normais."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Продолжайте вводить то, что показывает приборная панель. Прежний пробег добавится сам, поэтому расход и напоминания об обслуживании продолжат работать."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вводьте й далі те, що показує панель приладів. Стару відстань буде додано автоматично, тож витрата й нагадування про обслуговування працюватимуть без змін."
           }
         }
       }
@@ -47705,6 +48809,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Kilomètre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quilômetro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Километр"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кілометр"
           }
         }
       }
@@ -48443,6 +49565,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Dernier jour"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Último dia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Последний день"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Останній день"
           }
         }
       }
@@ -49527,6 +50667,24 @@
             "state" : "machine_translated",
             "value" : "Plaque d’immatriculation"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Placa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Номерной знак"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Номерний знак"
+          }
         }
       }
     },
@@ -49746,6 +50904,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Les mensualités du crédit (%@) ne sont pas ajoutées : la perte de valeur couvre déjà ce que le véhicule vous a coûté."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "As parcelas do financiamento (%@) não são somadas: a desvalorização já cobre o que o veículo custou a você."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Платежи по кредиту (%@) не добавляются: потеря стоимости уже покрывает то, во сколько вам обошёлся автомобиль."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кредитні платежі (%@) не додаються: втрата вартості вже враховує, у скільки вам обійшлося авто."
           }
         }
       }
@@ -51443,6 +52619,24 @@
             "state" : "machine_translated",
             "value" : "Enregistrez le LPG et le CNG, aussi en kilogrammes ou en mètres cubes. Une voiture à deuxième réservoir demande lequel vous avez rempli, et chaque carburant a sa propre consommation."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registre LPG e CNG, também em quilogramas ou metros cúbicos. Um carro com segundo tanque pergunta qual você abasteceu, e cada combustível tem o próprio consumo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записывайте LPG и CNG, в том числе в килограммах или кубометрах. Для авто со вторым баком приложение спросит, какой бак вы заправили, а у каждого топлива будет свой расход."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записуйте LPG і CNG, також у кілограмах чи кубічних метрах. Для авто з другим баком запитується, який із них ви заправили, і кожне пальне має власну витрату."
+          }
         }
       }
     },
@@ -51465,6 +52659,24 @@
             "state" : "machine_translated",
             "value" : "Enregistrez stationnement, péages et assurance, une fois ou en répétition. Voyez un seul total avec le carburant, les entretiens et la valeur que perd votre voiture."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registre estacionamento, pedágios e seguro, uma vez ou com repetição. Veja um total com combustível, serviços e a desvalorização do carro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записывайте парковку, платные дороги и страховку: разовые и повторяющиеся. Смотрите общий итог вместе с топливом, обслуживанием и потерей стоимости автомобиля."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записуйте паркування, плату за проїзд і страхування, разові чи регулярні. Дивіться одну загальну суму разом із пальним, обслуговуванням і втратою вартості авто."
+          }
         }
       }
     },
@@ -51486,6 +52698,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Enregistrez stationnement, péages, assurance et autres dépenses, et laissez les dépenses mensuelles ou annuelles se répéter toutes seules. Le nouvel écran Dépenses les ajoute au carburant, aux entretiens et à la valeur que perd votre voiture, pour un seul total et un coût par mile ou par kilomètre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Registre estacionamento, pedágios, seguro e outras despesas, e deixe as mensais ou anuais se repetirem sozinhas. A nova tela Despesas soma tudo ao combustível, aos serviços e à desvalorização do carro, para um total e um custo por milha ou quilômetro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записывайте парковку, платные дороги, страховку и другие расходы, а ежемесячные или ежегодные пусть повторяются сами. Новый экран «Расходы» объединяет их с топливом, обслуживанием и потерей стоимости автомобиля: вы увидите общий итог и стоимость мили или километра."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Записуйте паркування, плату за проїзд, страхування та інші витрати, а щомісячні чи щорічні нехай повторюються самі. Новий екран «Витрати» додає їх до пального, обслуговування та втрати вартості авто, щоб показати одну загальну суму й вартість милі або кілометра."
           }
         }
       }
@@ -53318,6 +54548,24 @@
             "state" : "machine_translated",
             "value" : "LPG, gaz naturel et deux réservoirs"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG, gás natural e dois tanques"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG, природный газ и два бака"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG, природний газ і два баки"
+          }
         }
       }
     },
@@ -55026,6 +56274,24 @@
             "state" : "machine_translated",
             "value" : "Mile"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Milha"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Миля"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Миля"
+          }
         }
       }
     },
@@ -55116,6 +56382,24 @@
             "state" : "machine_translated",
             "value" : "Barèmes kilométriques"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reembolso por distância"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ставки за пробег"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ставки за пробіг"
+          }
         }
       }
     },
@@ -55143,6 +56427,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Valeur kilométrique, %1$@ : %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reembolso por distância, %1$@: %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Стоимость пробега, %1$@: %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вартість пробігу, %@: %@"
           }
         }
       }
@@ -55427,6 +56729,24 @@
             "state" : "machine_translated",
             "value" : "Recharge oubliée avant celle-ci"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Faltou uma recarga antes desta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пропущена зарядка перед этой"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пропущено заряджання перед цим"
+          }
         }
       }
     },
@@ -55448,6 +56768,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Plein oublié avant celui-ci"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Faltou um abastecimento antes deste"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пропущена заправка перед этой"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пропущено заправку перед цією"
           }
         }
       }
@@ -56311,10 +57649,30 @@
             "state" : "machine_translated",
             "value" : "Mois le plus cher"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mês mais caro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Самый дорогой месяц"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Найдорожчий місяць"
+          }
         }
       }
     },
     "Most Visited" : {
+      "comment" : "A label for the most visited station.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -56332,6 +57690,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "La plus fréquentée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mais visitado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Чаще всего посещали"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Найчастіше відвідувана"
           }
         }
       }
@@ -57141,6 +58517,24 @@
             "state" : "machine_translated",
             "value" : "Nouvelle dépense"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nova despesa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новый расход"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нова витрата"
+          }
         }
       }
     },
@@ -57423,6 +58817,24 @@
             "state" : "machine_translated",
             "value" : "Nouveau compteur reparti de"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Novo hodômetro começou em"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новый одометр начал с"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новий одометр почався з"
+          }
         }
       }
     },
@@ -57510,6 +58922,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nouveau jeu de pneus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Novo jogo de pneus"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новый комплект шин"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новий комплект шин"
           }
         }
       }
@@ -57662,6 +59092,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "prochain : %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "próxima em %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "следующий: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "далі %@"
           }
         }
       }
@@ -59314,6 +60762,24 @@
             "state" : "machine_translated",
             "value" : "Aucune catégorie de trajet pour l’instant. Ouvrez Trajets une fois pour obtenir les catégories habituelles."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ainda não há categorias de viagem. Abra Viagens uma vez para obter as habituais."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Категорий поездок пока нет. Откройте «Поездки» один раз, чтобы получить обычные."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Категорій поїздок ще немає. Відкрийте «Поїздки» один раз, щоб отримати звичайні."
+          }
         }
       }
     },
@@ -60380,6 +61846,24 @@
             "state" : "machine_translated",
             "value" : "Rien d’enregistré cette année pour l’instant."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nada registrado este ano ainda."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "В этом году записей пока нет."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цього року ще нічого не записано."
+          }
         }
       }
     },
@@ -60669,6 +62153,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "aujourd’hui"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "agora"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "сейчас"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "зараз"
           }
         }
       }
@@ -61345,6 +62847,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Compteur remplacé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hodômetro foi substituído"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одометр заменили"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Одометр замінено"
           }
         }
       }
@@ -62479,6 +63999,24 @@
             "state" : "machine_translated",
             "value" : "Ancien compteur arrêté à"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hodômetro antigo terminou em"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Старый одометр закончил на"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Старий одометр зупинився на"
+          }
         }
       }
     },
@@ -62567,6 +64105,24 @@
             "state" : "machine_translated",
             "value" : "Monté depuis le %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Montado desde %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Установлены с %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "На авто з %@"
+          }
         }
       }
     },
@@ -62591,6 +64147,24 @@
             "state" : "machine_translated",
             "value" : "Sur la voiture"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No carro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "На автомобиле"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "На авто"
+          }
         }
       }
     },
@@ -62614,6 +64188,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Actuellement sur la voiture"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No carro agora"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сейчас на автомобиле"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зараз на авто"
           }
         }
       }
@@ -63028,6 +64620,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ouvre le PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abre o PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Открывает PDF"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Відкриває PDF"
           }
         }
       }
@@ -63587,6 +65197,24 @@
             "state" : "machine_translated",
             "value" : "Stationnement, péages, assurance, lavages : tout ce qui n’est ni carburant ni entretien."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Estacionamento, pedágios, seguro, lavagens: tudo além de combustível e serviços."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Парковка, платные дороги, страховка, мойка: всё, кроме топлива и обслуживания."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Паркування, плата за проїзд, страхування, автомийки: усе, крім пального й обслуговування."
+          }
         }
       }
     },
@@ -63980,6 +65608,8 @@
       }
     },
     "PDF" : {
+      "comment" : "The name of the file type.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -63994,6 +65624,24 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDF"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "PDF"
@@ -64019,6 +65667,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Des PDF avec vos enregistrements"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDFs com seus registros"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDF к вашим записям"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDF разом із записами"
           }
         }
       }
@@ -64235,6 +65901,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Par"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Por"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "За"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "За"
           }
         }
       }
@@ -64650,6 +66334,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Photo ou PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Foto ou PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Фото или PDF"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Фото або PDF"
           }
         }
       }
@@ -68122,6 +69824,24 @@
             "state" : "machine_translated",
             "value" : "Achat et valeur"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Compra e valor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Покупка и стоимость"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Придбання та вартість"
+          }
         }
       }
     },
@@ -68143,6 +69863,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Date d’achat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Data de compra"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дата покупки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дата придбання"
           }
         }
       }
@@ -68230,6 +69968,24 @@
             "state" : "machine_translated",
             "value" : "Prix d’achat"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Preço de compra"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цена покупки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ціна придбання"
+          }
         }
       }
     },
@@ -68253,6 +70009,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Monter"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Montar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Установить"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Встановити"
           }
         }
       }
@@ -68668,6 +70442,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Taux"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Valor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ставка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ставка"
           }
         }
       }
@@ -70389,6 +72181,24 @@
             "state" : "machine_translated",
             "value" : "Retirer le PDF"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Remover PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Удалить PDF"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Видалити PDF"
+          }
         }
       }
     },
@@ -70609,6 +72419,24 @@
             "state" : "machine_translated",
             "value" : "Récurrentes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Recorrentes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Повторяющиеся"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Регулярні"
+          }
         }
       }
     },
@@ -70633,6 +72461,24 @@
             "state" : "machine_translated",
             "value" : "Répétition"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Repete"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Повтор"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Повторюється"
+          }
         }
       }
     },
@@ -70654,6 +72500,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Remplacé le"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Substituído em"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Дата замены"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Замінено"
           }
         }
       }
@@ -71518,6 +73382,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Mis au rebut"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Descartado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Списаны"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Списано"
           }
         }
       }
@@ -72447,6 +74329,24 @@
             "state" : "machine_translated",
             "value" : "Scanner un reçu"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Escanear recibo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сканировать чек"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сканувати чек"
+          }
         }
       }
     },
@@ -72982,6 +74882,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Deuxième réservoir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Segundo tanque"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Второй бак"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Другий бак"
           }
         }
       }
@@ -74872,6 +76790,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Définissez un taux par mile ou par kilomètre pour les trajets professionnels et autres, et le rapport fiscal calcule ce qu’ils valent."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Defina um valor por milha ou quilômetro para viagens de trabalho e outras, e o relatório fiscal calcula quanto elas valem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Задайте ставку за милю или километр для рабочих и других поездок, и налоговый отчёт посчитает их стоимость."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Укажіть ставку за милю чи кілометр для службових та інших поїздок, і податковий звіт обчислить їхню вартість."
           }
         }
       }
@@ -77680,6 +79616,24 @@
             "state" : "machine_translated",
             "value" : "Dimensions"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Medida"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Размер"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Розмір"
+          }
         }
       }
     },
@@ -77895,6 +79849,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Un compteur plus malin"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hodômetro mais inteligente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Умный одометр"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Розумніший одометр"
           }
         }
       }
@@ -80230,6 +82202,24 @@
             "state" : "machine_translated",
             "value" : "Conservé avec la dépense et synchronisé avec iCloud."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guardado com a despesa e sincronizado com o iCloud."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Хранится вместе с расходом и синхронизируется через iCloud."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зберігається разом із витратою та синхронізується з iCloud."
+          }
         }
       }
     },
@@ -80383,6 +82373,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Changer les pneus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trocar pneus"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сменить шины"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Замінити шини"
           }
         }
       }
@@ -80669,6 +82677,24 @@
             "state" : "machine_translated",
             "value" : "Démonter"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Desmontar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Снять"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зняти"
+          }
         }
       }
     },
@@ -80690,6 +82716,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Réservoir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tanque"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бак"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бак"
           }
         }
       }
@@ -82361,6 +84405,24 @@
             "state" : "machine_translated",
             "value" : "Le fichier n’a pas pu être lu."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Não foi possível ler o arquivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не удалось прочитать файл."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Не вдалося прочитати файл."
+          }
         }
       }
     },
@@ -83819,6 +85881,24 @@
             "state" : "machine_translated",
             "value" : "La valeur perdue depuis l’achat fait partie de ce que coûte le véhicule."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A desvalorização desde a compra faz parte do custo de ter o veículo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Потеря стоимости с момента покупки входит в стоимость владения автомобилем."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Втрата вартості з моменту купівлі — частина того, у скільки обходиться володіння авто."
+          }
         }
       }
     },
@@ -84756,6 +86836,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Cette action est irréversible."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Esta ação não pode ser desfeita."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Это действие нельзя отменить."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Цю дію не можна скасувати."
           }
         }
       }
@@ -86214,6 +88312,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Jeux de pneus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jogos de pneus"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Комплекты шин"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Комплекти шин"
           }
         }
       }
@@ -88853,6 +90969,24 @@
             "state" : "machine_translated",
             "value" : "Compteur journalier (%@)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hodômetro parcial (%@)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Суточный пробег (%@)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Добовий пробіг (%@)"
+          }
         }
       }
     },
@@ -90296,6 +92430,24 @@
             "state" : "machine_translated",
             "value" : "jusqu’au %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "até %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "до %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "до %@"
+          }
         }
       }
     },
@@ -90319,6 +92471,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "En hausse de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Alta de %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Рост на %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Збільшення на %@"
           }
         }
       }
@@ -90666,6 +92836,24 @@
             "state" : "machine_translated",
             "value" : "Utilisez le taux publié par l’administration fiscale ou votre employeur. Les rapports l’appliquent à chaque trajet : réglez le bon taux avant de créer un rapport pour une autre année. Laissez vide pour les trajets que vous ne déclarez pas."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Use o valor publicado pelo fisco ou pelo seu empregador. Os relatórios o aplicam a todas as viagens, então defina o valor certo antes de gerar um relatório de outro ano. Deixe em branco nas viagens que você não declara."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Укажите ставку, которую публикует налоговая служба или работодатель. Отчёты применяют её ко всем поездкам, поэтому задайте нужную ставку, прежде чем создавать отчёт за другой год. Для поездок, которые вы не заявляете, оставьте поле пустым."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Використовуйте ставку, яку оприлюднює податкова служба або роботодавець. Звіти застосовують її до кожної поїздки, тож укажіть правильну, перш ніж створювати звіт за інший рік. Для поїздок без відшкодування залиште поле порожнім."
+          }
         }
       }
     },
@@ -90883,6 +93071,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Perte de valeur"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Desvalorização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Потеря стоимости"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Втрата вартості"
           }
         }
       }
@@ -92267,6 +94473,24 @@
             "state" : "machine_translated",
             "value" : "Ce que votre voiture vous coûte vraiment"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quanto seu carro realmente custa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Сколько на самом деле стоит авто"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Скільки насправді коштує авто"
+          }
         }
       }
     },
@@ -93343,6 +95567,24 @@
             "state" : "machine_translated",
             "value" : "À quels paiements s’applique le nouveau montant ?"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A quais pagamentos o novo valor se aplica?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "К каким платежам применить новую сумму?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "До яких платежів застосувати нову суму?"
+          }
         }
       }
     },
@@ -93691,6 +95933,24 @@
             "state" : "machine_translated",
             "value" : "Avec un taux, le rapport calcule aussi ce que valent vos trajets."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Com um valor definido, o relatório também calcula quanto suas viagens valem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Если задана ставка, отчёт также посчитает стоимость ваших поездок."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зі ставкою звіт також обчислює вартість ваших поїздок."
+          }
         }
       }
     },
@@ -93714,6 +95974,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Usé ou vendu. Il garde son historique mais n’est plus proposé pour un changement."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gasto ou vendido. Mantém o histórico, mas não aparece para troca."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Изношены или проданы. История сохраняется, но для переобувки они не предлагаются."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зношені або продані. Історія зберігається, але для заміни вони не пропонуються."
           }
         }
       }
@@ -93803,6 +96081,24 @@
             "state" : "machine_translated",
             "value" : "Bilan de l’année"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Retrospectiva do ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Итоги года"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Підсумки року"
+          }
         }
       }
     },
@@ -93826,6 +96122,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "D’une année à l’autre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ano a ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Год к году"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Рік до року"
           }
         }
       }
@@ -94842,6 +97156,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Votre distance, vos dépenses et votre consommation pour n’importe quelle année, comparées mois par mois à une autre. Partagez le résumé sous forme d’image. À retrouver dans Dépenses et dans Rapports mensuels."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sua distância, seus gastos e seu consumo em qualquer ano, comparados mês a mês com outro. Compartilhe o resumo como imagem. Encontre em Despesas e em Relatórios mensais."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Пробег, траты и расход за любой год в сравнении с другим по месяцам. Поделитесь итогами в виде картинки. Раздел находится в «Расходах» и в «Ежемесячных отчётах»."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Відстань, витрати та витрата пального за будь-який рік, порівняні з іншим по місяцях. Діліться підсумком як зображенням. Шукайте в розділах «Витрати» та «Місячні звіти»."
           }
         }
       }

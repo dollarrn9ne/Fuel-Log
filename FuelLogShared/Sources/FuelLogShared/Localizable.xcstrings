@@ -1004,6 +1004,24 @@
             "state" : "machine_translated",
             "value" : "Accessoires"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Acessórios"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Аксессуары"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Аксесуари"
+          }
         }
       }
     },
@@ -1159,6 +1177,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Pneus 4 saisons"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pneus para todas as estações"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всесезонные шины"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Всесезонні шини"
           }
         }
       }
@@ -1382,6 +1418,24 @@
             "state" : "machine_translated",
             "value" : "Lavage"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lavagem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Мойка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Автомийка"
+          }
         }
       }
     },
@@ -1604,6 +1658,24 @@
             "state" : "machine_translated",
             "value" : "CNG"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CNG"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CNG"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CNG"
+          }
         }
       }
     },
@@ -1691,6 +1763,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Mètres cubes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Metros cúbicos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кубические метры"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кубічні метри"
           }
         }
       }
@@ -2440,6 +2530,24 @@
             "state" : "machine_translated",
             "value" : "Tous les 3 mois"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A cada 3 meses"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Раз в 3 месяца"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кожні 3 місяці"
+          }
         }
       }
     },
@@ -2463,6 +2571,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tous les 6 mois"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A cada 6 meses"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Раз в 6 месяцев"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кожні 6 місяців"
           }
         }
       }
@@ -2488,6 +2614,24 @@
             "state" : "machine_translated",
             "value" : "Tous les mois"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Todo mês"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Каждый месяц"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Щомісяця"
+          }
         }
       }
     },
@@ -2511,6 +2655,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tous les ans"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Todo ano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Каждый год"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Щороку"
           }
         }
       }
@@ -2601,6 +2763,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Amende"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Multa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Штраф"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Штраф"
           }
         }
       }
@@ -4332,6 +4512,24 @@
             "state" : "machine_translated",
             "value" : "km/m³"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "km/m³"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "км/м³"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "км/м³"
+          }
         }
       }
     },
@@ -4752,6 +4950,24 @@
             "state" : "machine_translated",
             "value" : "Crédit ou location"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Financiamento ou leasing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кредит или лизинг"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кредит або лізинг"
+          }
         }
       }
     },
@@ -4772,6 +4988,24 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "LPG"
@@ -4800,6 +5034,24 @@
             "state" : "machine_translated",
             "value" : "LPG (GPL carburant)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG (autogás)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG (автогаз)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "LPG (автогаз)"
+          }
         }
       }
     },
@@ -4824,6 +5076,24 @@
             "state" : "machine_translated",
             "value" : "m³"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "m³"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "м³"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "м³"
+          }
         }
       }
     },
@@ -4847,6 +5117,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "m³/100 km"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "m³/100 km"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "м³/100 км"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "м³/100 км"
           }
         }
       }
@@ -5396,6 +5684,24 @@
             "state" : "machine_translated",
             "value" : "Gaz naturel (CNG)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gás natural (CNG)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Природный газ (CNG)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Природний газ (CNG)"
+          }
         }
       }
     },
@@ -5618,6 +5924,24 @@
             "state" : "machine_translated",
             "value" : "Pneus tout-terrain"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pneus off-road"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Внедорожные шины"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Шини для бездоріжжя"
+          }
         }
       }
     },
@@ -5773,6 +6097,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Stationnement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Estacionamento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Парковка"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Паркування"
           }
         }
       }
@@ -6590,6 +6932,24 @@
             "state" : "machine_translated",
             "value" : "Assistance dépannage"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Assistência na estrada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Помощь на дороге"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Допомога на дорозі"
+          }
         }
       }
     },
@@ -6877,6 +7237,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Pneus été"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pneus de verão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Летние шины"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Літні шини"
           }
         }
       }
@@ -7298,6 +7676,24 @@
             "state" : "machine_translated",
             "value" : "Péages"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pedágios"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Платные дороги"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Плата за проїзд"
+          }
         }
       }
     },
@@ -7517,6 +7913,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Pneus hiver"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pneus de inverno"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зимние шины"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Зимові шини"
           }
         }
       }

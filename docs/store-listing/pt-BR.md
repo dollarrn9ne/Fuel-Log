@@ -18,15 +18,17 @@ quilometragem,consumo,gasolina,diesel,elétrico,carro,manutenção,hodômetro,ab
 
 Acompanhe combustível, recarga, manutenção e viagens de cada veículo em um app nativo e elegante. Sem assinatura, sem anúncios. Só os seus dados, no seu iCloud.
 
-O Fuel Log guarda cada abastecimento, recarga, serviço e viagem em um só lugar, com um mapa de onde você parou e os números que importam: custo por mês, consumo, tendência de preços e o que vence a seguir. Funciona com carros a gasolina, diesel, híbridos, plug-in, elétricos, a hidrogênio e com extensor de autonomia.
+O Fuel Log guarda cada abastecimento, recarga, serviço e viagem em um só lugar, com um mapa de onde você parou e os números que importam: custo por mês, consumo, tendência de preços e o que vence a seguir. Funciona com carros a gasolina, diesel, híbridos, plug-in, elétricos, a hidrogênio, a LPG, a gás natural e com extensor de autonomia.
 
 REGISTRE EM SEGUNDOS
 • Abastecimentos, recargas de carro elétrico e serviços com preço, volume, hodômetro e local.
-• Escaneie um recibo e preço, volume e total são preenchidos sozinhos.
+• Escaneie um recibo e os valores são preenchidos sozinhos.
 • Postos próximos são sugeridos e lugares já usados são lembrados.
 • Inicie uma recarga e acompanhe na Tela Bloqueada e na Dynamic Island: tempo, kWh estimados, custo e quando a bateria estará cheia.
 
 VEJA QUANTO CUSTA
+• Estacionamento, pedágios, seguro e outras despesas, somados a combustível, serviços e desvalorização, com um custo por distância.
+• Uma retrospectiva do ano.
 • Consumo por abastecimento em MPG, L/100 km, km/L, kWh ou kg por distância, medido a partir do último tanque cheio para que reabastecimentos parciais não distorçam o resultado.
 • Gasto mensal, preço por unidade ao longo do tempo e distância percorrida, em gráficos que você pode restringir a qualquer período.
 • Orçamento mensal por veículo, para combustível e recarga, com alertas opcionais.
@@ -36,9 +38,10 @@ VEJA QUANTO CUSTA
 
 NUNCA PERCA UM SERVIÇO
 • Troca de óleo, pneus, freios e inspeções com agendas próprias, cada uma reiniciada quando você registra aquele serviço.
+• Jogos de pneus de verão e de inverno.
 • Lembretes antes de um intervalo vencer e um lembrete de reabastecimento de AdBlue / DEF para diesel.
-• Documentos de seguro, licenciamento e inspeção com foto e um lembrete antes de vencerem.
-• Histórico de serviços exportável e um relatório fiscal de viagens, quilometragem e despesas.
+• Documentos de seguro, licenciamento e inspeção com foto ou PDF e lembrete de vencimento.
+• Histórico de serviços exportável e um relatório fiscal de viagens, despesas e quilometragem.
 
 COMPARTILHE UM CARRO
 • Compartilhamento Familiar: compartilhe um veículo com outra pessoa que use iCloud e tenha o Fuel Log. Vocês dois veem e editam o registro ao vivo e são avisados quando a outra pessoa adiciona algo.
@@ -49,24 +52,30 @@ EM TODO LUGAR QUE VOCÊ OLHA
 • Widgets na Tela de Início, na Tela Bloqueada, no StandBy e na Central de Controle, incluindo botões para iniciar uma recarga ou registrar um serviço.
 • Siri: pergunte quanto gastou, qual é o seu consumo, qual foi o último abastecimento ou se a manutenção está em dia; registre um abastecimento ou uma recarga por voz.
 • Pergunte ao Fuel Log: pergunte sobre o seu histórico em linguagem natural e receba a resposta a partir do seu próprio registro, no seu aparelho.
-• Ações do app Atalhos para registrar e gerar relatórios.
 
 SEUS DADOS, DO SEU JEITO
 • Sincroniza entre iPhone, iPad e Apple Watch pelo seu próprio iCloud. Sem conta, sem rastreamento.
-• Importe um CSV de outros apps de combustível e quilometragem e exporte o seu registro para uma planilha quando quiser. Seus dados nunca ficam presos.
+• Importe um CSV de outros apps e exporte o seu registro para uma planilha quando quiser. Seus dados nunca ficam presos.
 • Backup completo no iCloud ou em arquivo, com restauração em um novo aparelho.
 • Bloqueio do app com Face ID, Touch ID ou código.
-• Escolha o estilo dos pinos, o tema e o ícone do app.
+• Escolha o tema e o ícone do app.
 
 O Fuel Log fala inglês, espanhol, alemão, francês, português do Brasil, ucraniano, russo, árabe, suaíli, africâner e amárico. É acessível com VoiceOver, Dynamic Type e Reduzir Movimento.
 
-Feito na Califórnia, por um ucraniano. Se o Fuel Log é útil para você, uma avaliação ou uma pequena gorjeta no app ajuda a manter as luzes acesas.
+Feito na Califórnia, por um ucraniano. Se o Fuel Log é útil para você, uma avaliação ajuda a manter as luzes acesas.
 
 ## What's New (4000) — version 2027.2.1
 
 O Fuel Log no seu Mac
 • O app inteiro em uma janela própria no Mac, com menus, atalhos de teclado e widgets.
 • Seus veículos e registros chegam pelo iCloud, como no iPhone e no iPad.
+
+Quanto seu carro realmente custa
+• Registre estacionamento, pedágios, seguro e outras despesas, e deixe as mensais ou anuais se repetirem sozinhas.
+• Veja um total com combustível, serviços e a desvalorização do carro, e quanto custa cada milha ou quilômetro.
+
+Retrospectiva do ano
+• Distância, gastos e consumo de qualquer ano, comparados mês a mês com outro. Compartilhe o resumo como imagem.
 
 Cadastro de Veículo Mais Rápido
 • Adicionar um veículo começa pelo essencial, e o resto fica em “Mais Detalhes”.
@@ -81,6 +90,11 @@ Um Novo Ícone do App
 • Vinte designs planos entram no seletor: Contador, Medidor, Recibo e Preço, em cinco cores cada. Os ícones anteriores continuam em Ajustes › Aparência.
 
 Também
+• Registre LPG e CNG, e carros com um segundo tanque. Cada combustível tem o próprio consumo.
+• Cadastre pneus de verão e de inverno em Ajustes › Pneus e veja quanto cada jogo já rodou.
+• Informe o hodômetro parcial em vez do hodômetro, marque um abastecimento que faltou ou registre um hodômetro substituído.
+• Defina um valor de reembolso por distância para viagens de trabalho, e o relatório fiscal calcula quanto elas valem.
+• Anexe um PDF a um abastecimento, serviço, despesa ou documento e adicione a placa do veículo.
 • Adicione, edite, arquive ou exclua veículos em Ajustes › Garagem. O menu de veículos no painel agora só alterna entre veículos, e as sessões de recarga começam pelo botão Recarga.
 • As telas de boas-vindas e de Novidades agora são uma viagem de carro: role e um carrinho azul vai de parada em parada.
 • O aviso de abastecimentos aguardando sua revisão agora mostra o nome do veículo a que se referem.

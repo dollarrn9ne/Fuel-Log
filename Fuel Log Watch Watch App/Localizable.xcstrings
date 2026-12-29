@@ -1156,6 +1156,24 @@
             "state" : "machine_translated",
             "value" : "Mètres cubes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Metros cúbicos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кубические метры"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Кубічні метри"
+          }
         }
       }
     },
@@ -5067,6 +5085,24 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Réservoir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tanque"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бак"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Бак"
           }
         }
       }
