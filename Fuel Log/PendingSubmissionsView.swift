@@ -118,7 +118,7 @@ struct PendingSubmissionRow: View {
 
     private var odometerUnitName: String {
         guard let raw = vehicle?.odometerUnitRaw else { return String(localized: "miles") }
-        return OdometerUnit(rawValue: raw)?.displayName.lowercased() ?? raw.lowercased()
+        return OdometerUnit(rawValue: raw)?.displayName.asInlineUnit ?? raw.lowercased()
     }
 
     private func detail(_ symbol: String, _ text: String) -> some View {

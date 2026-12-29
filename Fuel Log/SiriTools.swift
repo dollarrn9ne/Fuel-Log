@@ -202,7 +202,7 @@ struct EstimateTripCostIntent {
 
         let perUnit = spent / tracked
         let cost = perUnit * distance
-        let unit = resolvedVehicle.odometerUnit.displayName.lowercased()
+        let unit = resolvedVehicle.odometerUnit.displayName.asInlineUnit
         let trip = "\(Int(distance.rounded()).formatted()) \(unit)"
         let total = VehicleFacts.currency(cost, for: resolvedVehicle)
         let rate = perUnit.formatted(.currency(code: resolvedVehicle.currencyRaw).precision(.fractionLength(2...3)))
@@ -236,7 +236,7 @@ enum SiriToolText {
     static func status(of status: MaintenanceStatus, vehicle: Vehicle) -> String {
         if status.isDue { return String(localized: "Due now") }
         if let remaining = status.remainingDistance, remaining > 0 {
-            let distance = "\(Int(remaining).formatted()) \(vehicle.odometerUnit.displayName.lowercased())"
+            let distance = "\(Int(remaining).formatted()) \(vehicle.odometerUnit.displayName.asInlineUnit)"
             return String(localized: "Due in \(distance)")
         }
         if let dueDate = status.dueDate {

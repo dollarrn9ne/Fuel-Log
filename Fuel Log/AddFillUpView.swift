@@ -215,14 +215,14 @@ struct AddFillUpView: View {
                 }
                 if plan.isTiered, !planPriceOverridden, let breakdown = planBreakdown {
                     ForEach(Array(breakdown.tierSlices.enumerated()).filter { $0.element.kWh > 0 }, id: \.offset) { index, slice in
-                        LabeledContent("Tier \(index + 1)", value: String(format: "%.1f kWh × %@", slice.kWh, RatePlan.priceText(slice.rate)))
+                        LabeledContent("Tier \(index + 1)", value: String(format: "%.1f kWh × %@", locale: .current, slice.kWh, RatePlan.priceText(slice.rate)))
                     }
                     Text("Tiers use the calendar month: this plan's baseline plus home charges already logged this month.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 if plan.kind == .timeOfUse, !planPriceOverridden, let breakdown = planBreakdown {
-                    LabeledContent("Off-Peak", value: String(format: "%.1f kWh × %@", breakdown.offPeakKWh, RatePlan.priceText(plan.offPeakRate)))
-                    LabeledContent("Peak", value: String(format: "%.1f kWh × %@", breakdown.peakKWh, RatePlan.priceText(plan.peakRate)))
+                    LabeledContent("Off-Peak", value: String(format: "%.1f kWh × %@", locale: .current, breakdown.offPeakKWh, RatePlan.priceText(plan.offPeakRate)))
+                    LabeledContent("Peak", value: String(format: "%.1f kWh × %@", locale: .current, breakdown.peakKWh, RatePlan.priceText(plan.peakRate)))
                     if durationMinutesValue == nil {
                         Text("No duration entered, so the whole session is priced at the rate in effect when it started.")
                             .font(.footnote).foregroundStyle(.secondary)
@@ -321,8 +321,8 @@ struct AddFillUpView: View {
               let vol = enteredVolumeInVehicleUnit,
               vehicle.isSuspiciouslySmallFullTank(volume: vol, excluding: editingFillUp?.id),
               let usual = vehicle.usualFullTankVolume(excluding: editingFillUp?.id) else { return nil }
-        let unit = vehicle.fuelUnit.displayName.lowercased()
-        return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), vol, unit, usual)
+        let unit = vehicle.fuelUnit.displayName.asInlineUnit
+        return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), locale: .current, vol, unit, usual)
     }
 
     var body: some View {
@@ -514,7 +514,7 @@ struct AddFillUpView: View {
                             .font(.footnote).foregroundStyle(Color.warningText)
                     }
                     if volumeStr.isEmpty, let estimate = estimatedKWhFromSoC {
-                        Button("Estimate \(String(format: "%.1f", estimate)) kWh from battery %") {
+                        Button("Estimate \(String(format: "%.1f", locale: .current, estimate)) kWh from battery %") {
                             volumeStr = formatNumber(estimate)
                             fieldEdited(.volume)
                         }
@@ -527,7 +527,7 @@ struct AddFillUpView: View {
                             .onChange(of: sessionFeeStr) { _, _ in recalculateFields() }
                     }
                     if let kw = liveAverageKW {
-                        LabeledContent("Average Speed", value: String(format: "%.1f kW", kw))
+                        LabeledContent("Average Speed", value: String(format: "%.1f kW", locale: .current, kw))
                     }
                 }
             }

@@ -100,7 +100,7 @@ struct MonthlyReportView: View {
     }
 
     private var distanceUnitName: String {
-        vehicle.odometerUnit.displayName.lowercased()
+        vehicle.odometerUnit.displayName.asInlineUnit
     }
 
     /// Every stop this month that has a saved place - fuel or charging, and now
@@ -161,8 +161,8 @@ struct MonthlyReportView: View {
                     }
 
                     HStack(spacing: 12) {
-                        FlightyStatBox(value: totalVolume > 0 ? String(format: "%.1f", totalVolume) : "-", unit: fuelUnitName, alignment: .leading)
-                        FlightyStatBox(value: avgPricePerUnit.map { String(format: "%.2f", $0) } ?? "-", unit: String(localized: "avg price"), alignment: .center)
+                        FlightyStatBox(value: totalVolume > 0 ? String(format: "%.1f", locale: .current, totalVolume) : "-", unit: fuelUnitName, alignment: .leading)
+                        FlightyStatBox(value: avgPricePerUnit.map { String(format: "%.2f", locale: .current, $0) } ?? "-", unit: String(localized: "avg price"), alignment: .center)
                         // Service hidden: an empty box keeps the other two in place.
                         FlightyStatBox(value: serviceLoggingEnabled ? (serviceCost > 0 ? serviceCost.formatted(.currency(code: currencyCode)) : "-") : "", unit: serviceLoggingEnabled ? String(localized: "service cost") : "", alignment: .trailing)
                     }
@@ -182,7 +182,7 @@ struct MonthlyReportView: View {
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 2) {
-                                    Text(String(format: "%.1f %@", fillUp.volume, fillUp.unit.displayName))
+                                    Text(String(format: "%.1f %@", locale: .current, fillUp.volume, fillUp.unit.displayName))
                                         .font(.subheadline.weight(.bold))
                                     Text(fillUp.totalCost.formatted(.currency(code: currencyCode)))
                                         .font(.subheadline.weight(.bold))

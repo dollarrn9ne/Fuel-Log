@@ -215,7 +215,7 @@ struct AppClipFuelEntryView: View {
               let vol = Double(volumeStr.decimalNormalized),
               vehicle.isSuspiciouslySmallFullTank(volume: vol),
               let usual = vehicle.usualFullTankVolume() else { return nil }
-        return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), vol, vehicle.fuelUnit.rawValue.lowercased(), usual)
+        return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), locale: .current, vol, vehicle.fuelUnit.rawValue.lowercased(), usual)
     }
 
     private var navigationTitleText: Text { isElectric ? Text("Log Charge") : Text("Log Fuel") }
@@ -372,7 +372,7 @@ struct AppClipFuelEntryView: View {
                     if let vol = Double(volumeStr.decimalNormalized),
                        let minutes = durationMinutesValue,
                        let kw = FillUp.averageChargingKW(kWh: vol, minutes: minutes) {
-                        LabeledContent("Average Speed", value: String(format: "%.1f kW", kw))
+                        LabeledContent("Average Speed", value: String(format: "%.1f kW", locale: .current, kw))
                     }
                 }
             }

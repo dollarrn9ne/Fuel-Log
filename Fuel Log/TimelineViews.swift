@@ -423,7 +423,7 @@ struct FlightyStatsGrid: View {
     /// same figure the grid did.
     static func distanceStat(for vehicle: Vehicle, mode: DistanceStatMode) -> (value: String, unit: String) {
         let isMiles = vehicle.odometerUnit == .miles
-        let unit = vehicle.odometerUnit.displayName.lowercased()
+        let unit = vehicle.odometerUnit.displayName.asInlineUnit
         guard let last = vehicle.lastOdometer else { return ("-", unit) }
         switch mode {
         case .tracked:
@@ -492,7 +492,7 @@ struct FlightyStatsGrid: View {
     }
 
     private var efficiencyValue: String {
-        vehicle.averageEfficiency.map { String(format: "%.1f", $0) } ?? "-"
+        vehicle.averageEfficiency.map { String(format: "%.1f", locale: .current, $0) } ?? "-"
     }
 
     private var costValue: String {
@@ -518,7 +518,7 @@ struct FlightyStatsGrid: View {
             if !serviceLoggingEnabled && selectedTab != .service {
                 let other = distanceStat(distanceStatMode == .tracked ? .odometer : .tracked)
                 accessibilityStatLine(other.value, other.unit)
-                accessibilityStatLine(lastFillUpEfficiency.map { String(format: "%.1f", $0) } ?? "-", String(localized: "last \(vehicle.efficiencyUnit.rawValue)"))
+                accessibilityStatLine(lastFillUpEfficiency.map { String(format: "%.1f", locale: .current, $0) } ?? "-", String(localized: "last \(vehicle.efficiencyUnit.rawValue)"))
                 accessibilityStatLine(lastFillUp.map { $0.totalCost.formatted(.currency(code: vehicle.currencyRaw)) } ?? "-", String(localized: "last fill-up cost"))
             }
         }
@@ -547,7 +547,7 @@ struct FlightyStatsGrid: View {
         HStack(spacing: 12) {
             let other = distanceStat(distanceStatMode == .tracked ? .odometer : .tracked)
             FlightyStatBox(value: other.value, unit: other.unit, alignment: .leading)
-            FlightyStatBox(value: lastFillUpEfficiency.map { String(format: "%.1f", $0) } ?? "-", unit: String(localized: "last \(vehicle.efficiencyUnit.rawValue)"), alignment: .center)
+            FlightyStatBox(value: lastFillUpEfficiency.map { String(format: "%.1f", locale: .current, $0) } ?? "-", unit: String(localized: "last \(vehicle.efficiencyUnit.rawValue)"), alignment: .center)
             FlightyStatBox(value: lastFillUp.map { $0.totalCost.formatted(.currency(code: vehicle.currencyRaw)) } ?? "-", unit: String(localized: "last fill-up cost"), alignment: .trailing)
         }
     }
@@ -577,7 +577,7 @@ struct CompactStatsLine: View {
             stat(distance.value, caption: distance.unit)
             if isFuelStat {
                 separator
-                stat(vehicle.averageEfficiency.map { String(format: "%.1f", $0) } ?? "-", caption: vehicle.efficiencyUnit.rawValue)
+                stat(vehicle.averageEfficiency.map { String(format: "%.1f", locale: .current, $0) } ?? "-", caption: vehicle.efficiencyUnit.rawValue)
             }
             separator
             stat(costText, caption: nil)
@@ -679,7 +679,7 @@ struct TimelineRow: View {
     var chargeDetailText: String? {
         // An AdBlue / DEF top-up: show how much went in.
         if case .service(let s) = event, s.type == .adBlue, let volume = s.volume {
-            return "\(String(format: "%.1f", volume)) \(s.vehicle?.fluidUnitLabel ?? "L")"
+            return "\(String(format: "%.1f", locale: .current, volume)) \(s.vehicle?.fluidUnitLabel ?? "L")"
         }
         guard case .fillUp(let f) = event, f.unit == .kwh else { return nil }
         var parts: [String] = []
@@ -699,7 +699,7 @@ struct TimelineRow: View {
 
     var chargeSpeedText: String? {
         guard case .fillUp(let f) = event, let kw = f.averageChargingKW else { return nil }
-        return String(format: String(localized: "%.1f kW avg"), kw)
+        return String(format: String(localized: "%.1f kW avg"), locale: .current, kw)
     }
     
     var tripDistanceText: String? {
@@ -720,7 +720,7 @@ struct TimelineRow: View {
             guard vol > 0 else { return nil }
             if f.unit == .kwh {
                 let unitString = (event.vehicle?.odometerUnit == .kilometers) ? "km/kWh" : "mi/kWh"
-                return String(format: "%.1f %@", dist / vol, unitString)
+                return String(format: "%.1f %@", locale: .current, dist / vol, unitString)
             }
             let effUnit = event.vehicle?.efficiencyUnit ?? .mpgUS
             // Measured from the previous *full* tank across any partial fills
@@ -741,7 +741,7 @@ struct TimelineRow: View {
             case .kg100km: unitString = "kg/100km"
             }
             
-            return String(format: "%.1f %@", val, unitString)
+            return String(format: "%.1f %@", locale: .current, val, unitString)
         }
         return nil
     }
@@ -767,7 +767,9 @@ struct TimelineRow: View {
                         .fixedSize(horizontal: false, vertical: true)
                     
                     if let odo = event.odometer {
-                        Text("\(Int(odo).formatted()) \(distanceUnit)")
+                        // Verbatim: as a localized format each half is isolated,
+                        // which put the unit before the number in Arabic.
+                        Text(verbatim: "\(Int(odo).formatted()) \(distanceUnit)")
                             .font(.body.weight(.medium))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -967,18 +969,18 @@ struct RecordReadOnlyDetailView: View {
                             if let charger = f.chargerType { LabeledContent("Charger Type", value: charger.displayName) }
                             if let start = f.startSoC, let end = f.endSoC { LabeledContent("Battery", value: "\(Int(start.rounded()))% → \(Int(end.rounded()))%") }
                             if let minutes = f.durationMinutes { LabeledContent("Duration", value: FillUp.durationText(minutes: minutes)) }
-                            if let kw = f.averageChargingKW { LabeledContent("Average Speed", value: String(format: "%.1f kW", kw)) }
+                            if let kw = f.averageChargingKW { LabeledContent("Average Speed", value: String(format: "%.1f kW", locale: .current, kw)) }
                             if let plan = f.ratePlanName { LabeledContent("Rate Plan", value: plan) }
                             if let off = f.offPeakKWh {
-                                LabeledContent("Off-Peak Energy", value: String(format: "%.1f kWh", off))
-                                LabeledContent("Peak Energy", value: String(format: "%.1f kWh", max(0, f.volume - off)))
+                                LabeledContent("Off-Peak Energy", value: String(format: "%.1f kWh", locale: .current, off))
+                                LabeledContent("Peak Energy", value: String(format: "%.1f kWh", locale: .current, max(0, f.volume - off)))
                             }
                             if let fee = f.sessionFee, fee > 0 { LabeledContent("Session Fee", value: fee.formatted(.currency(code: event.vehicle?.currencyRaw ?? "USD"))) }
                         }
                     }
                     if !f.notes.isEmpty { Section("Notes") { Text(f.notes).font(.body) } }
                 case .service(let s):
-                    Section("Service Details") { LabeledContent("Type", value: s.type.displayName); if let volume = s.volume { LabeledContent("\(AdBlueNaming.name) Added", value: "\(String(format: "%.1f", volume)) \(event.vehicle?.fluidUnitLabel ?? "L")") } }
+                    Section("Service Details") { LabeledContent("Type", value: s.type.displayName); if let volume = s.volume { LabeledContent("\(AdBlueNaming.name) Added", value: "\(String(format: "%.1f", locale: .current, volume)) \(event.vehicle?.fluidUnitLabel ?? "L")") } }
                     if !s.notes.isEmpty { Section("Notes") { Text(s.notes).font(.body) } }
                 }
                 

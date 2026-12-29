@@ -1691,6 +1691,16 @@ enum LogTabChoice: String, CaseIterable, Identifiable {
     case fuel = "Fuel Logs", service = "Service Logs"
     var id: String { rawValue }
     var displayName: String { self == .fuel ? String(localized: "Fuel Logs") : String(localized: "Service Logs") }
+    /// For a control too narrow for the full names in this language.
+    var shortName: String { self == .fuel ? String(localized: "Fuel") : String(localized: "Service") }
+
+    /// Whether both full names fit a two-segment control this wide. Segments
+    /// are equal, so the longer name decides.
+    static func fullNamesFit(in width: CGFloat) -> Bool {
+        let font = UIFont.systemFont(ofSize: 14, weight: .semibold)
+        let widest = allCases.map { ($0.displayName as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+        return widest + 20 <= width / 2
+    }
 }
 
 /// Identifiable wrapper so the share sheet can be presented with `.sheet(item:)`.
@@ -1883,6 +1893,7 @@ struct DashboardSheetContent: View {
     }
     @State private var showingStartCharging = false
     @State private var isVehicleListOpen = false
+    @State private var usesShortTabNames = false
     private var sharing: FamilySharing { FamilySharing.shared }
     /// The ended charging session being logged; drives an item sheet so the
     /// form always opens in charge mode with this session's values.
@@ -2412,8 +2423,10 @@ struct DashboardSheetContent: View {
     /// The Fuel Logs / Service Logs control, one definition for both the
     /// content flow and the pinned strip so the two read as one.
     private var logTabPicker: some View {
-        Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(tab.displayName).tag(tab) } }
+        Picker("Log View", selection: $selectedLogTab) { ForEach(LogTabChoice.allCases) { tab in Text(usesShortTabNames ? tab.shortName : tab.displayName).tag(tab) } }
             .pickerStyle(.segmented)
+            // "Enregistrements de carburant" was cut off on the Duo.
+            .onGeometryChange(for: Bool.self) { $0.size.width > 0 && !LogTabChoice.fullNamesFit(in: $0.size.width) } action: { usesShortTabNames = $0 }
             // The pill turns near-white over a pale map and the native
             // control's selected segment is white too, so the active tab
             // vanished into the track. A clearly darker track (it adapts to
@@ -3016,7 +3029,10 @@ struct DashboardSheetContent: View {
         let whole = Int(value.rounded())
         // Keep the decimals for values that have them, e.g. a 12.4 gallon fill.
         guard value != value.rounded() else { return "\(whole)" }
-        return "\(whole) \(String(format: "%.2f", value))"
+        let plain = String(format: "%.2f", value)
+        // "53,5" as well as "53.5", so what the row shows can be found.
+        let local = String(format: "%.2f", locale: .current, value)
+        return local == plain ? "\(whole) \(plain)" : "\(whole) \(plain) \(local)"
     }
     
     @ViewBuilder
@@ -3057,7 +3073,7 @@ struct DashboardSheetContent: View {
 
     private func logRow(index: Int, event: VehicleEvent) -> some View {
         let prevOdo: Double? = selectedLogTab == .fuel ? filteredEvents[(index + 1)...].first(where: { $0.odometer != nil })?.odometer : nil
-        return TimelineRow(event: event, isFirst: index == 0, isLast: index == filteredEvents.count - 1, previousOdometer: prevOdo, distanceUnit: vehicle.odometerUnit.displayName.lowercased())
+        return TimelineRow(event: event, isFirst: index == 0, isLast: index == filteredEvents.count - 1, previousOdometer: prevOdo, distanceUnit: vehicle.odometerUnit.displayName.asInlineUnit)
             .contentShape(Rectangle())
             .onTapGesture { eventToEdit = event }
             .accessibilityAddTraits(.isButton)

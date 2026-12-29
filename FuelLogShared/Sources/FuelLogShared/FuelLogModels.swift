@@ -580,7 +580,7 @@ public struct MaintenanceSchedule: Codable, Identifiable, Equatable, Hashable, S
     public func intervalDescription(odometerUnit: OdometerUnit) -> String {
         var parts: [String] = []
         if let distanceInterval, distanceInterval > 0 {
-            parts.append("\(distanceInterval.formatted(.number.precision(.fractionLength(0)))) \(odometerUnit.displayName.lowercased())")
+            parts.append("\(distanceInterval.formatted(.number.precision(.fractionLength(0)))) \(odometerUnit.displayName.asInlineUnit)")
         }
         if let monthInterval, monthInterval > 0 {
             parts.append(monthInterval == 1 ? String(localized: "1 month", bundle: sharedLocalizationBundle) : String(localized: "\(monthInterval) months", bundle: sharedLocalizationBundle))

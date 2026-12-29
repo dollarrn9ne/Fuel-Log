@@ -223,6 +223,15 @@ public enum ChargerType: String, Codable, CaseIterable, Identifiable {
 
 // MARK: - Odometer & Efficiency
 
+extension String {
+    /// A unit name for the middle of a sentence or after a number: "74,019
+    /// miles". Lowercase, except in German, where nouns keep their capital.
+    public var asInlineUnit: String {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        return language.hasPrefix("de") ? self : lowercased()
+    }
+}
+
 public enum OdometerUnit: String, Codable, CaseIterable, Identifiable {
     case miles = "Miles"
     case kilometers = "Kilometers"

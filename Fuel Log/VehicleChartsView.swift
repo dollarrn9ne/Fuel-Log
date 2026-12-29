@@ -29,7 +29,10 @@ struct VehicleChartsView: View {
             switch self {
             case .all: return String(localized: "All")
             case .custom: return String(localized: "Custom")
-            default: return rawValue
+            case .oneMonth: return String(localized: "1M", comment: "Chart range button: one month, as short as possible")
+            case .sixMonths: return String(localized: "6M", comment: "Chart range button: six months, as short as possible")
+            case .year: return String(localized: "1Y", comment: "Chart range button: one year, as short as possible")
+            case .twoYears: return String(localized: "2Y", comment: "Chart range button: two years, as short as possible")
             }
         }
     }
@@ -143,11 +146,101 @@ struct VehicleChartsView: View {
         return min(visibleDomain, max(paddedSpan, 3600 * 24))
     }
 
+    /// Time kept free before the first and after the last fill-up, so their
+    /// points aren't cut in half by the chart's edge.
+    private var edgeRoom: TimeInterval { effectiveVisibleDomain * 0.03 }
+
+    /// One range for both charts, so their months line up.
+    private var chartDomain: ClosedRange<Date> {
+        guard let first = filteredFills.first?.date, let last = filteredFills.last?.date else { return Date.now...Date.now.addingTimeInterval(86400) }
+        return first.addingTimeInterval(-edgeRoom)...last.addingTimeInterval(trailingRoom)
+    }
+
+    /// Room after the last fill-up: at least enough for its month's label,
+    /// which starts at the first of the month and was cut off at the edge.
+    private var trailingRoom: TimeInterval {
+        guard let last = filteredFills.last?.date,
+              let monthStart = Calendar.current.dateInterval(of: .month, for: last)?.start else { return edgeRoom }
+        let labelTime = effectiveVisibleDomain * Double(monthLabelWidth / plotWidth)
+        return max(edgeRoom, monthStart.addingTimeInterval(labelTime).timeIntervalSince(last))
+    }
+
+    /// The length of time on screen: everything when it fits or nearly does,
+    /// so a six-month range doesn't open a few points short of its first
+    /// fill-up; otherwise a window that scrolls.
+    private var windowLength: TimeInterval {
+        let whole = chartDomain.upperBound.timeIntervalSince(chartDomain.lowerBound)
+        return whole <= visibleDomain * 1.25 ? whole : effectiveVisibleDomain
+    }
+
+    /// Width of the longest month label in this language and calendar.
+    private var monthLabelWidth: CGFloat {
+        let font = UIFont.preferredFont(forTextStyle: .caption2)
+        let newest = filteredFills.last?.date ?? .now
+        let widths = (0..<12).compactMap { Calendar.current.date(byAdding: .month, value: -$0, to: newest) }
+            .map { ($0.formatted(monthLabelFormat) as NSString).size(withAttributes: [.font: font]).width }
+        return ((widths.max() ?? 40) + 12).rounded(.up)
+    }
+
+    @State private var chartsWidth: CGFloat = 360
+    private var plotWidth: CGFloat { max(chartsWidth - valueLabelWidth - 12, 120) }
+
+    /// Months that get a label: every one that fits, else every second or
+    /// third, counted back from the newest.
+    private var labelledMonths: [Date] {
+        let calendar = Calendar.current
+        guard let newest = (filteredFills.last?.date).flatMap({ calendar.dateInterval(of: .month, for: $0)?.start }) else { return [] }
+        let monthsInView = windowLength / (86400 * 30)
+        let step = max(1, Int((monthsInView / Double(max(plotWidth / monthLabelWidth, 1))).rounded(.up)))
+        var months: [Date] = []
+        var month = newest
+        while month >= chartDomain.lowerBound, months.count < 600 {
+            months.append(month)
+            guard let previous = calendar.date(byAdding: .month, value: -step, to: month) else { break }
+            month = previous
+        }
+        return months
+    }
+
+    /// Both charts give their value labels the width of the widest one, so the
+    /// plots are equally wide and the months above and below line up.
+    private var valueLabelWidth: CGFloat {
+        let font = UIFont.preferredFont(forTextStyle: .caption2)
+        let topPrice = ((filteredFills.map(\.pricePerUnit).max() ?? 0) * 1.3).rounded(.up)
+        let topEfficiency = ((efficiencyData.map(\.value).max() ?? 0) * 1.3).rounded(.up)
+        let labels = [topPrice.formatted(.currency(code: vehicle.currencyRaw)), topEfficiency.formatted()]
+        return (labels.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 40).rounded(.up) + 4
+    }
+
+    private func valueLabel(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(.caption2)
+            .lineLimit(1)
+            .frame(width: valueLabelWidth, alignment: .leading)
+    }
+
+    /// Month labels: "Jul 26". Other calendars have long month names that got
+    /// cut off beside the year, so there the month stands alone.
+    private var monthLabelFormat: Date.FormatStyle {
+        Calendar.current.identifier == .gregorian ? .dateTime.month(.abbreviated).year(.twoDigits) : .dateTime.month(.abbreviated)
+    }
+
+    /// The unit above a chart, clear of its bars and lines.
+    private func chartCaption(_ text: String, color: Color) -> some View {
+        Text(verbatim: text)
+            .font(.caption.weight(.bold))
+            .foregroundStyle(color)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding([.top, .leading], 8)
+            .padding(.bottom, 4)
+            .accessibilityHidden(true)
+    }
+
     /// Anchors the scroll so the most recent fill-ups are visible. If the whole
     /// data set fits in the window, this lands on the first fill (showing all).
     private func resetScrollPosition() {
         guard let first = filteredFills.first?.date, let last = filteredFills.last?.date else { return }
-        let leading = max(first.timeIntervalSince1970, last.timeIntervalSince1970 - effectiveVisibleDomain)
+        let leading = max(first.timeIntervalSince1970 - edgeRoom, last.timeIntervalSince1970 + trailingRoom - windowLength)
         scrollPosition = Date(timeIntervalSince1970: leading)
     }
     
@@ -324,13 +417,17 @@ struct VehicleChartsView: View {
         let available = proxy.size.height - 100
         let price = min(max(available * 0.24, 200), 320)
         let efficiency = min(max(available * 0.34, 260), 460)
-        return (price, efficiency)
+        // Less the captions above each chart, so the pair still fits the screen.
+        return (price - 26, efficiency - 26)
     }
 
     @ViewBuilder
     private func chartsCard(priceHeight: CGFloat, efficiencyHeight: CGFloat) -> some View {
         VStack(spacing: 0) {
+            Color.clear.frame(height: 0)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { chartsWidth = $0; resetScrollPosition() }
             // Price Chart
+            chartCaption("\(vehicle.currencyRaw)/\(vehicle.fuelUnit.abbreviation)", color: .yellow)
             syncableChart(
                 Chart(filteredFills) { fillUp in
                     LineMark(
@@ -351,7 +448,7 @@ struct VehicleChartsView: View {
                         AxisGridLine()
                         AxisTick()
                         if let val = value.as(Double.self) {
-                            AxisValueLabel(val.formatted(.currency(code: vehicle.currencyRaw)))
+                            AxisValueLabel { valueLabel(val.formatted(.currency(code: vehicle.currencyRaw))) }
                         }
                     }
                 }
@@ -362,12 +459,6 @@ struct VehicleChartsView: View {
                 }
                 .frame(height: priceHeight)
                 .accessibilityLabel("Fuel price per unit over time")
-                .overlay(alignment: .topLeading) {
-                    Text("\(vehicle.currencyRaw)/\(vehicle.fuelUnit.abbreviation)")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(Color.yellow)
-                        .padding([.top, .leading], 8)
-                }
             )
 
             // Vertical breathing room, not just the hairline itself: Swift
@@ -378,6 +469,7 @@ struct VehicleChartsView: View {
             Divider().background(Color.white.opacity(0.1)).padding(.vertical, 8)
 
             // Efficiency Chart
+            chartCaption(vehicle.efficiencyUnit.rawValue, color: .pink)
             syncableChart(
                 Chart(efficiencyData, id: \.date) { item in
                     LineMark(
@@ -395,27 +487,25 @@ struct VehicleChartsView: View {
                     .interpolationMethod(.stepCenter)
                 }
                 .chartYAxis {
-                    AxisMarks(position: .trailing) { _ in
+                    AxisMarks(position: .trailing) { value in
                         AxisGridLine()
                         AxisTick()
-                        AxisValueLabel()
+                        if let val = value.as(Double.self) {
+                            AxisValueLabel { valueLabel(val.formatted()) }
+                        }
                     }
                 }
                 .chartXAxis {
                     AxisMarks(values: .stride(by: .month, count: 1)) { _ in
                         AxisGridLine()
+                    }
+                    AxisMarks(values: labelledMonths) { _ in
                         AxisTick()
-                        AxisValueLabel(format: .dateTime.month(.abbreviated).year(.twoDigits))
+                        AxisValueLabel(format: monthLabelFormat)
                     }
                 }
                 .frame(height: efficiencyHeight)
                 .accessibilityLabel(Text("Efficiency over time") + Text(verbatim: ", ") + Text(verbatim: vehicle.efficiencyUnit.rawValue))
-                .overlay(alignment: .topLeading) {
-                    Text(vehicle.efficiencyUnit.rawValue)
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(Color.pink)
-                        .padding([.top, .leading], 8)
-                }
             )
         }
         .padding(.top, 8)
@@ -437,7 +527,7 @@ struct VehicleChartsView: View {
                     .frame(width: 52, height: 52)
                     .background(Color.accentColor.opacity(0.15), in: Circle())
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(String(format: "%.2f", eff))
+                    Text(String(format: "%.2f", locale: .current, eff))
                         .font(.system(size: heroValueSize, weight: .bold, design: .rounded))
                         .tracking(-0.8)
                         .monospacedDigit()
@@ -474,17 +564,17 @@ struct VehicleChartsView: View {
                           value: totalCost.formatted(.currency(code: vehicle.currencyRaw)),
                           label: vehicle.fuelType == .electric ? LocalizedStringKey("Total Energy Cost") : LocalizedStringKey("Total Fuel Cost"))
                 StatTile(icon: vehicle.fuelType == .electric ? "bolt.fill" : "fuelpump.fill", tint: .blue,
-                          value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
+                          value: "\(Int(totalVolume).formatted()) \(vehicle.fuelUnit.displayName.asInlineUnit)",
                           label: "Total Volume")
                 StatTile(icon: "tag.fill", tint: .orange,
                           value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit.abbreviation)"),
                           label: "Avg Price")
             }
             StatTile(icon: "point.topleft.down.curvedto.point.bottomright.up", tint: .purple,
-                      value: "\(Int(totalDistance).formatted()) \(vehicle.odometerUnit.displayName.lowercased())",
+                      value: "\(Int(totalDistance).formatted()) \(vehicle.odometerUnit.displayName.asInlineUnit)",
                       label: "Total Distance")
             StatTile(icon: "calendar", tint: .teal,
-                      value: String(localized: "\(String(format: "%.1f", distPerDay)) \(vehicle.odometerUnit == .miles ? "mi" : "km")/day"),
+                      value: String(localized: "\(String(format: "%.1f", locale: .current, distPerDay)) \(vehicle.odometerUnit == .miles ? "mi" : "km")/day"),
                       label: "Distance / Day")
             StatTile(icon: "creditcard.fill", tint: .pink,
                       value: String(localized: "\(costPerDay.formatted(.currency(code: vehicle.currencyRaw)))/day"),
@@ -552,7 +642,7 @@ struct VehicleChartsView: View {
                       value: fuelFills.reduce(0) { $0 + $1.totalCost }.formatted(.currency(code: vehicle.currencyRaw)),
                       label: "Total Fuel Cost")
             StatTile(icon: "fuelpump.fill", tint: .blue,
-                      value: "\(Int(totalVolume)) \(vehicle.fuelUnit.displayName.lowercased())",
+                      value: "\(Int(totalVolume).formatted()) \(vehicle.fuelUnit.displayName.asInlineUnit)",
                       label: "Total Volume")
             StatTile(icon: "tag.fill", tint: .orange,
                       value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit.abbreviation)"),
@@ -615,10 +705,10 @@ struct VehicleChartsView: View {
                         StatTile(icon: "tag.fill", tint: .orange, value: perKWh(cost), label: "Avg Cost (fees incl.)")
                     }
                     if let kw = insights.avgKW {
-                        StatTile(icon: "speedometer", tint: .blue, value: String(format: "%.1f kW", kw), label: "Avg Charging Speed")
+                        StatTile(icon: "speedometer", tint: .blue, value: String(format: "%.1f kW", locale: .current, kw), label: "Avg Charging Speed")
                     }
                     if let kw = insights.fastestKW {
-                        StatTile(icon: "bolt.horizontal.fill", tint: .red, value: String(format: "%.1f kW", kw), label: "Fastest Session")
+                        StatTile(icon: "bolt.horizontal.fill", tint: .red, value: String(format: "%.1f kW", locale: .current, kw), label: "Fastest Session")
                     }
                 }
 
@@ -641,7 +731,7 @@ struct VehicleChartsView: View {
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {
                                 if let cost = entry.avgCostPerKWh { Text(perKWh(cost)).font(.subheadline.weight(.medium)).monospacedDigit() }
-                                if let kw = entry.avgKW { Text(String(format: String(localized: "%.1f kW avg"), kw)).font(.caption).foregroundStyle(.secondary).monospacedDigit() }
+                                if let kw = entry.avgKW { Text(String(format: String(localized: "%.1f kW avg"), locale: .current, kw)).font(.caption).foregroundStyle(.secondary).monospacedDigit() }
                             }
                         }
                     }
@@ -712,7 +802,7 @@ struct VehicleChartsView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     if let rate = insights.consumptionPer1000 {
                         StatTile(icon: "drop.triangle.fill", tint: .cyan,
-                                 value: String(format: "%.2f %@", rate, volumeUnit),
+                                 value: String(format: "%.2f %@", locale: .current, rate, volumeUnit),
                                  label: "Use per 1,000 \(distanceUnit)")
                     }
                     if let cost = insights.costPer1000 {
@@ -721,7 +811,7 @@ struct VehicleChartsView: View {
                                  label: "Cost per 1,000 \(distanceUnit)")
                     }
                     StatTile(icon: "drop.fill", tint: .blue,
-                             value: String(format: "%.1f %@", insights.totalVolume, volumeUnit),
+                             value: String(format: "%.1f %@", locale: .current, insights.totalVolume, volumeUnit),
                              label: "\(insights.topUps) Top-ups")
                     if let range = insights.rangeLeft {
                         StatTile(icon: "road.lanes", tint: insights.isLow ? .red : .green,
@@ -738,7 +828,7 @@ struct VehicleChartsView: View {
                         }
                     }
                     .frame(height: 10)
-                    Text("About \(Int((fraction * 100).rounded()))% left (\(String(format: "%.1f", remaining)) of \(String(format: "%.1f", capacity)) \(volumeUnit))" + (insights.isLow ? " - time to top up." : "."))
+                    Text("About \(Int((fraction * 100).rounded()))% left (\(String(format: "%.1f", locale: .current, remaining)) of \(String(format: "%.1f", locale: .current, capacity)) \(volumeUnit))" + (insights.isLow ? " - time to top up." : "."))
                         .font(.caption)
                         .foregroundStyle(insights.isLow ? Color.red : Color.secondary)
                 }
@@ -859,7 +949,7 @@ struct VehicleChartsView: View {
                     .chartXAxis {
                         AxisMarks(values: carbonAxisDates) { _ in
                             AxisGridLine()
-                            AxisValueLabel(format: .dateTime.month(.abbreviated).year(.twoDigits))
+                            AxisValueLabel(format: monthLabelFormat)
                         }
                     }
                     .frame(height: carbonChartHeight)
@@ -932,7 +1022,7 @@ struct VehicleChartsView: View {
                             .frame(minWidth: 70, alignment: .leading)
 
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("\(String(format: "%.1f", entry.efficiency)) \(vehicle.efficiencyUnit.rawValue)")
+                            Text("\(String(format: "%.1f", locale: .current, entry.efficiency)) \(vehicle.efficiencyUnit.rawValue)")
                                 .font(.subheadline.weight(.medium))
                                 .monospacedDigit()
                             if let costPer = costPerDistance(for: entry) {
@@ -975,8 +1065,9 @@ struct VehicleChartsView: View {
     private func syncableChart<C: View>(_ chart: C) -> some View {
         if #available(iOS 17.0, *) {
             chart
+                .chartXScale(domain: chartDomain)
                 .chartScrollableAxes(.horizontal)
-                .chartXVisibleDomain(length: effectiveVisibleDomain)
+                .chartXVisibleDomain(length: windowLength)
                 .chartScrollPosition(x: $scrollPosition)
         } else {
             ScrollView(.horizontal) {

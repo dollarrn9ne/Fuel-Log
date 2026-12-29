@@ -288,7 +288,7 @@ struct TripRow: View {
     /// The trip's length in its vehicle's unit ("250 miles"). A trip with no
     /// vehicle has no unit to name, so it keeps the generic wording.
     private func distanceText(_ dist: Double) -> Text {
-        if let unit = trip.vehicle?.odometerUnit.displayName.lowercased() {
+        if let unit = trip.vehicle?.odometerUnit.displayName.asInlineUnit {
             return Text(verbatim: "\(Int(dist).formatted()) \(unit)")
         }
         return Text("\(Int(dist).formatted()) distance")
@@ -314,7 +314,7 @@ struct TripDetailView: View {
         return (f + s).sorted { $0.date > $1.date }
     }
     var totalTripCost: Double { relevantEvents.map(\.cost).reduce(0, +) }
-    var vehicleDistanceUnit: String { if let tv = trip.vehicle { return tv.odometerUnit.displayName.lowercased() }; return allFillUps.first?.vehicle?.odometerUnit.displayName.lowercased() ?? String(localized: "distance") }
+    var vehicleDistanceUnit: String { if let tv = trip.vehicle { return tv.odometerUnit.displayName.asInlineUnit }; return allFillUps.first?.vehicle?.odometerUnit.displayName.asInlineUnit ?? String(localized: "distance") }
 
     /// Total fuel logged during the trip, used for the trip efficiency figure.
     var tripFuelVolume: Double {
@@ -360,7 +360,7 @@ struct TripDetailView: View {
                     HStack(spacing: 12) {
                         let code = trip.vehicle?.currencyRaw ?? "USD"
                         FlightyStatBox(value: totalTripCost.formatted(.currency(code: code)), unit: String(localized: "total \(code) cost"), alignment: .center)
-                        FlightyStatBox(value: tripEfficiency.map { String(format: "%.1f", $0) } ?? "-", unit: efficiencyUnitLabel, alignment: .center)
+                        FlightyStatBox(value: tripEfficiency.map { String(format: "%.1f", locale: .current, $0) } ?? "-", unit: efficiencyUnitLabel, alignment: .center)
                         FlightyStatBox(value: derivedDistance.map { "\(Int($0).formatted())" } ?? "-", unit: vehicleDistanceUnit, alignment: .center)
                     }.padding()
                     

@@ -68,7 +68,7 @@ struct VehicleSelectionIntent: WidgetConfigurationIntent {
 enum WidgetFormatting {
     static func efficiencyValue(_ vehicle: FuelLogWidgetVehicle, efficiency: Double) -> String {
         let unit = EfficiencyUnit(rawValue: vehicle.efficiencyUnitRaw) ?? .mpgUS
-        return String(format: unit == .l100km ? "%.1f" : "%.1f", efficiency)
+        return String(format: unit == .l100km ? "%.1f" : "%.1f", locale: .current, efficiency)
     }
 
     static func efficiencyUnitLabel(_ vehicle: FuelLogWidgetVehicle) -> String {
