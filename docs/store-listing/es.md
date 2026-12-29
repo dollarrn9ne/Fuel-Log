@@ -18,7 +18,7 @@ kilometraje,consumo,gasolina,diésel,eléctrico,coche,mantenimiento,viaje,gastos
 
 Registra combustible, cargas, mantenimiento y viajes de todos tus vehículos en una sola app nativa. Sin suscripciones. Sin anuncios. Solo tus datos, en tu propio iCloud.
 
-Fuel Log guarda repostajes, cargas, servicios y viajes en un solo sitio, con un mapa de tus paradas y las cifras que importan: coste al mes, consumo, evolución de precios y qué toca a continuación. Sirve para gasolina, diésel, híbridos, híbridos enchufables, eléctricos, hidrógeno y extensor de autonomía.
+Fuel Log guarda repostajes, cargas, servicios y viajes en un solo sitio, con un mapa de tus paradas y las cifras que importan: coste al mes, consumo, evolución de precios y qué toca a continuación. Sirve para gasolina, diésel, híbridos, híbridos enchufables, eléctricos, hidrógeno, LPG, CNG y extensor de autonomía.
 
 REGISTRA EN SEGUNDOS
 • Repostajes, cargas de eléctricos y servicios con precio, volumen, cuentakilómetros y ubicación.
@@ -27,6 +27,7 @@ REGISTRA EN SEGUNDOS
 • Inicia una sesión de carga y síguela en la pantalla bloqueada y en la Dynamic Island: tiempo, kWh estimados, coste y cuándo estará llena la batería.
 
 DESCUBRE CUÁNTO TE CUESTA
+• Peajes, aparcamiento, seguro y otros gastos, junto al combustible y los servicios.
 • Consumo por repostaje en MPG, L/100 km, km/L, kWh o kg por distancia, medido desde el último depósito lleno para que los repostajes parciales no lo falseen.
 • Gasto mensual, precio por unidad y distancia recorrida, en gráficos que puedes acotar a cualquier periodo, y un resumen cada mes.
 • Presupuesto mensual por vehículo, para combustible y carga, con avisos opcionales antes de pasarte.
@@ -37,8 +38,8 @@ DESCUBRE CUÁNTO TE CUESTA
 QUE NO SE TE PASE NINGÚN SERVICIO
 • Aceite, neumáticos, frenos e inspecciones, cada uno con su propio calendario, que se reinicia al registrar el servicio.
 • Avisos antes de que venza un intervalo y recordatorio de AdBlue / DEF para los diésel.
-• Documentos del seguro, la matrícula y la inspección con foto, y un aviso antes de que caduquen.
-• Historial de servicios exportable e informe fiscal de viajes, kilometraje y gastos.
+• Documentos del seguro, la matrícula y la inspección con foto o PDF, y un aviso antes de que caduquen.
+• Historial de servicios exportable e informe fiscal de viajes, gastos y kilometraje.
 
 COMPARTE UN COCHE
 • Compartir con la familia: comparte un vehículo con otra persona con iCloud que tenga Fuel Log. Los dos veis y editáis su registro, en directo, y recibes una notificación cuando la otra persona añade algo.
@@ -68,6 +69,13 @@ Fuel Log en tu Mac
 • Toda la app en su propia ventana del Mac, con menús, atajos de teclado y widgets.
 • Tus vehículos y registros llegan a través de iCloud, igual que en tu iPhone y tu iPad.
 
+Lo que de verdad cuesta tu coche
+• Registra aparcamiento, peajes, seguro y otros gastos, y deja que los mensuales o anuales se repitan solos.
+• Consulta un total con el combustible, los servicios y el valor que pierde tu coche, y lo que cuesta cada milla o kilómetro.
+
+Resumen del año
+• Distancia, gasto y consumo de cualquier año, comparados con otro mes a mes. Comparte el resumen como imagen.
+
 Alta de vehículos más rápida
 • Añadir un vehículo empieza por lo esencial, y el resto espera en Más detalles.
 • Con el garaje vacío, puedes restaurar una copia de seguridad o unirte a un vehículo compartido al instante.
@@ -81,6 +89,11 @@ Un nuevo icono
 • Veinte diseños planos se unen al selector: Contador, Medidor, Recibo y Precio, en cinco colores cada uno. Los iconos anteriores siguen en Ajustes › Apariencia.
 
 Además
+• Registra LPG y CNG, y coches con un segundo depósito. Cada combustible tiene su propio consumo.
+• Guarda los neumáticos de verano e invierno en Ajustes › Neumáticos y consulta cuánto ha recorrido cada juego.
+• Introduce el cuentakilómetros parcial en lugar del total, marca un repostaje que te saltaste o registra un cuentakilómetros sustituido.
+• Fija una tarifa por kilometraje para los viajes de trabajo, y el informe fiscal calcula cuánto valen.
+• Adjunta un PDF a un repostaje, un servicio, un gasto o un documento, y añade tu matrícula.
 • Añade, edita, archiva o elimina vehículos en Ajustes › Garaje. El menú de vehículos del panel ahora solo cambia de vehículo, y las sesiones de carga se inician desde el botón Cargar.
 • Las pantallas de bienvenida y de Novedades ahora son un viaje por carretera: desplázate y un cochecito azul va conduciendo de parada en parada.
 • El aviso de repostajes pendientes de revisión ahora indica el vehículo al que corresponden.

@@ -18,7 +18,7 @@ Verbrauch,Benzin,Diesel,Elektroauto,Auto,Wartung,Kilometerstand,Fahrt,Kosten,Tan
 
 Tanken, Laden, Wartung und Fahrten für jedes Fahrzeug in einer schönen, nativen App. Keine Abos. Keine Werbung. Nur Ihre Daten, in Ihrer eigenen iCloud.
 
-Fuel Log hält jeden Tankstopp, Ladevorgang, Service und jede Fahrt an einem Ort fest mit einer Karte Ihrer Stopps und den wichtigen Zahlen: Kosten pro Monat, Verbrauch, Preisentwicklung und was als Nächstes ansteht. Für Benzin, Diesel, Hybrid, Plug-in-Hybrid, Elektro, Wasserstoff und Reichweitenverlängerer.
+Fuel Log hält jeden Tankstopp, Ladevorgang, Service und jede Fahrt an einem Ort fest mit einer Karte Ihrer Stopps und den wichtigen Zahlen: Kosten pro Monat, Verbrauch, Preisentwicklung und was als Nächstes ansteht. Für Benzin, Diesel, Hybrid, Plug-in-Hybrid, Elektro, Wasserstoff, LPG, Erdgas und Reichweitenverlängerer.
 
 IN SEKUNDEN ERFASST
 • Tankstopps, Ladevorgänge und Services mit Preis, Menge, Kilometerstand und Standort.
@@ -27,6 +27,7 @@ IN SEKUNDEN ERFASST
 • Starten Sie einen Ladevorgang und verfolgen Sie ihn auf dem Sperrbildschirm und in der Dynamic Island: Dauer, geschätzte kWh, Kosten und Ladeende.
 
 SEHEN, WAS ES KOSTET
+• Parken, Maut, Versicherung und mehr, auch wiederkehrend, samt Wertverlust in einer Gesamtsumme, plus Jahresrückblick und Reifensätze.
 • Verbrauch pro Tankstopp in MPG, l/100 km, km/l, kWh oder kg pro Strecke, gemessen ab dem letzten vollen Tank, damit Nachtanken nichts verfälscht.
 • Monatliche Ausgaben, Preis pro Einheit im Zeitverlauf und gefahrene Strecke, in Diagrammen für jeden Zeitraum, dazu ein Monatsrückblick.
 • Ein Monatsbudget pro Fahrzeug, getrennt für Kraftstoff und fürs Laden, mit optionalen Hinweisen, bevor Sie es überschreiten.
@@ -37,8 +38,8 @@ SEHEN, WAS ES KOSTET
 KEINE WARTUNG VERPASSEN
 • Ölwechsel, Reifen, Bremsen und Inspektionen mit eigenen Intervallen, die sich jeweils zurücksetzen, sobald Sie den Service erfassen.
 • Erinnerungen vor Fälligkeit und ans AdBlue-Nachfüllen für Diesel.
-• Versicherungs-, Zulassungs- und Inspektionsdokumente mit Foto und Ablauferinnerung.
-• Exportierbare Service-Historie und Steuerbericht zu Fahrten, Kilometern und Ausgaben.
+• Versicherungs-, Zulassungs- und Inspektionsdokumente mit Foto oder PDF und Erinnerung.
+• Exportierbare Service-Historie und Steuerbericht zu Fahrten und Ausgaben.
 
 AUTO TEILEN
 • Familienfreigabe: Teilen Sie ein Fahrzeug mit einer anderen Person, die iCloud und Fuel Log nutzt. Sie beide bearbeiten das Logbuch live und erhalten eine Mitteilung, wenn die andere Person etwas erfasst.
@@ -68,6 +69,13 @@ Fuel Log auf Ihrem Mac
 • Die ganze App in einem eigenen Mac-Fenster, mit Menüs, Tastaturkurzbefehlen und Widgets.
 • Ihre Fahrzeuge und Einträge kommen über iCloud an, genau wie auf Ihrem iPhone und iPad.
 
+Was Ihr Auto wirklich kostet
+• Erfassen Sie Parken, Maut, Versicherung und weitere Ausgaben, und lassen Sie monatliche oder jährliche von selbst wiederkehren.
+• Sehen Sie eine Gesamtsumme mit Kraftstoff, Services und dem Wertverlust Ihres Autos, dazu die Kosten pro Meile oder Kilometer.
+
+Jahresrückblick
+• Strecke, Ausgaben und Verbrauch für jedes Jahr, Monat für Monat mit einem anderen verglichen. Teilen Sie die Zusammenfassung als Bild.
+
 Schnellere Fahrzeugeinrichtung
 • Beim Hinzufügen eines Fahrzeugs beginnen Sie mit dem Wesentlichen, alles Weitere wartet unter „Weitere Details“.
 • Bei leerer Garage können Sie sofort ein Backup wiederherstellen oder einem geteilten Fahrzeug beitreten.
@@ -81,6 +89,11 @@ Neues App-Symbol
 • Zwanzig flache Designs kommen in die Auswahl: „Zählwerk“, „Anzeige“, „Beleg“ und „Preis“, jeweils in fünf Farben. Die früheren Symbole finden Sie weiterhin unter Einstellungen › Erscheinungsbild.
 
 Außerdem
+• Erfassen Sie LPG und CNG sowie Autos mit zweitem Tank. Jeder Kraftstoff hat seinen eigenen Verbrauch.
+• Verwalten Sie Sommer- und Winterreifen unter Einstellungen › Reifen und sehen Sie, wie weit jeder Satz gefahren ist.
+• Geben Sie den Tageskilometerzähler statt des Kilometerstands ein, markieren Sie einen verpassten Tankstopp oder erfassen Sie einen ersetzten Kilometerzähler.
+• Legen Sie einen Kilometersatz für Geschäftsfahrten fest, und der Steuerbericht berechnet, was sie wert sind.
+• Hängen Sie ein PDF an einen Tankstopp, Service, eine Ausgabe oder ein Dokument an, und tragen Sie Ihr Kennzeichen ein.
 • Fahrzeuge hinzufügen, bearbeiten, archivieren oder löschen Sie jetzt unter Einstellungen › Garage. Das Fahrzeugmenü im Dashboard wechselt nur noch das Fahrzeug, und Ladevorgänge starten Sie über die Taste „Laden“.
 • Der Begrüßungsbildschirm und „Neu in dieser Version“ sind jetzt ein Roadtrip: Beim Scrollen fährt ein kleines blaues Auto von Stopp zu Stopp.
 • Das Banner für Tankstopps, die auf Ihre Prüfung warten, nennt das Fahrzeug, zu dem sie gehören.
