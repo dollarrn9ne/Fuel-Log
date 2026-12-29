@@ -403,6 +403,10 @@ struct FlightyStatsGrid: View {
 
     @ObservedObject var vehicle: Vehicle
     let selectedTab: LogTabChoice
+    /// Duo's narrow panels: equal columns shrank only the longest figure
+    /// ("$6,089.23"), so there the columns take their natural widths and all
+    /// three figures step down together if they still don't fit.
+    var matchesValueSizes = false
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     /// See `ServiceLogging`: with the service row gone there's room for a
     /// second stats row (`fuelOnlyStats`) - the rest of the same user request.
@@ -444,7 +448,35 @@ struct FlightyStatsGrid: View {
     var body: some View {
         if dynamicTypeSize.isAccessibilitySize {
             accessibilityStats
+        } else if matchesValueSizes && serviceLoggingEnabled && selectedTab != .service {
+            ViewThatFits(in: .horizontal) {
+                matchedStats(value: .title2, caption: .subheadline)
+                matchedStats(value: .title3, caption: .subheadline)
+                matchedStats(value: .title3, caption: .caption)
+                // Long translations ("coût total du carburant"): captions take
+                // two lines before the figures shrink any further.
+                matchedStats(value: .title2, caption: .caption, captionWidth: 88)
+                matchedStats(value: .title3, caption: .caption, captionWidth: 86)
+                matchedStats(value: .headline, caption: .caption, captionWidth: 86)
+            }
         } else {
+            equalColumns
+        }
+    }
+
+    /// One row, every figure in the same size, columns as wide as they need.
+    private func matchedStats(value: Font, caption: Font, captionWidth: CGFloat? = nil) -> some View {
+        let distance = distanceStat(distanceStatMode)
+        return HStack(alignment: .top, spacing: 0) {
+            FlightyStatBox(value: distance.value, unit: distance.unit, alignment: .leading, valueFont: value, unitFont: caption, fillsColumn: false, unitWidth: captionWidth)
+            Spacer(minLength: 8)
+            FlightyStatBox(value: efficiencyValue, unit: vehicle.efficiencyUnit.rawValue, alignment: .center, valueFont: value, unitFont: caption, fillsColumn: false, unitWidth: captionWidth)
+            Spacer(minLength: 8)
+            FlightyStatBox(value: costValue, unit: costCaption, alignment: .trailing, valueFont: value, unitFont: caption, fillsColumn: false, unitWidth: captionWidth)
+        }
+    }
+
+    private var equalColumns: some View {
             VStack(spacing: 0) {
                 HStack(spacing: 12) {
                     let distance = distanceStat(distanceStatMode)
@@ -457,7 +489,6 @@ struct FlightyStatsGrid: View {
                 }
                 if !serviceLoggingEnabled && selectedTab != .service { fuelOnlyStats }
             }
-        }
     }
 
     private var efficiencyValue: String {
@@ -589,6 +620,12 @@ struct FlightyStatBox: View {
     let value: String
     let unit: String
     var alignment: HorizontalAlignment
+    var valueFont: Font = .title2
+    var unitFont: Font = .subheadline
+    /// False lets the box be as wide as its text instead of a full column.
+    var fillsColumn = true
+    /// Set to let the unit wrap onto a second line within this width.
+    var unitWidth: CGFloat? = nil
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     var body: some View {
@@ -602,10 +639,13 @@ struct FlightyStatBox: View {
         VStack(alignment: alignment, spacing: -2) {
             // Text styles so the stats grow with the user's text size; the
             // scale factor still lets a long value fit its column.
-            Text(value).font(.title2.weight(.heavy)).fontDesign(.rounded).tracking(-0.4).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(valueScale)
-            if !unit.isEmpty { Text(unit).font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary).lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(scale) }
+            Text(value).font(valueFont.weight(.heavy)).fontDesign(.rounded).tracking(-0.4).foregroundStyle(.primary).monospacedDigit().lineLimit(1).minimumScaleFactor(valueScale)
+            if !unit.isEmpty { Text(unit).font(unitFont.weight(.bold)).fontDesign(.rounded).foregroundStyle(.secondary).lineLimit(dynamicTypeSize.isAccessibilitySize || unitWidth != nil ? 2 : 1).minimumScaleFactor(scale)
+                .multilineTextAlignment(alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center))
+                .frame(width: unitWidth, alignment: alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center))
+                .fixedSize(horizontal: false, vertical: unitWidth != nil) }
         }
-        .accessibilityElement(children: .combine).frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center)).padding(.vertical, 12)
+        .accessibilityElement(children: .combine).frame(maxWidth: fillsColumn ? .infinity : nil, alignment: alignment == .leading ? .leading : (alignment == .trailing ? .trailing : .center)).padding(.vertical, 12)
     }
 }
 
@@ -664,7 +704,10 @@ struct TimelineRow: View {
     
     var tripDistanceText: String? {
         if case .fillUp = event, let odo = event.odometer, let prev = previousOdometer, odo > prev {
-            let distanceText = "\(Int(odo - prev).formatted()) \(distanceUnit == "miles" ? String(localized: "mile") : String(localized: "km"))"
+            // The unit itself, never `distanceUnit`: that is translated, so
+            // comparing it with "miles" called every mile "km" outside English.
+            let isMiles = (event.vehicle?.odometerUnit ?? .miles) == .miles
+            let distanceText = "\(Int(odo - prev).formatted()) \(isMiles ? String(localized: "mile") : String(localized: "km"))"
             return String(localized: "\(distanceText) trip")
         }
         return nil

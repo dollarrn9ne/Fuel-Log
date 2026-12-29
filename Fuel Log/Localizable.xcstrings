@@ -3845,7 +3845,7 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%@-rit"
+            "value" : "%@ rit"
           }
         },
         "am" : {
@@ -3863,7 +3863,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%@-Fahrt"
+            "value" : "%@ Fahrt"
           }
         },
         "es" : {
@@ -53070,61 +53070,61 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "myl"
+            "value" : "mi"
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ማይል"
+            "value" : "mi"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ميل"
+            "value" : "mi"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Meile"
+            "value" : "mi"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "milla"
+            "value" : "mi"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "mile"
+            "value" : "mi"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "milha"
+            "value" : "mi"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "миля"
+            "value" : "mi"
           }
         },
         "sw" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "maili"
+            "value" : "mi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "миля"
+            "value" : "mi"
           }
         }
       }
@@ -84312,7 +84312,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gesamtenergiekosten"
+            "value" : "Energie gesamt"
           }
         },
         "es" : {
@@ -84504,7 +84504,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gesamtkraftstoffkosten"
+            "value" : "Kraftstoff gesamt"
           }
         },
         "es" : {

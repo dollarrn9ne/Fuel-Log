@@ -1989,7 +1989,7 @@ struct DashboardSheetContent: View {
                 // buttons already do over the map, and needs nothing from
                 // this content at all.
                 VStack(spacing: 0) {
-                    FlightyStatsGrid(vehicle: vehicle, selectedTab: selectedLogTab)
+                    FlightyStatsGrid(vehicle: vehicle, selectedTab: selectedLogTab, matchesValueSizes: iconRowIsRelocated || isSidePanelLayout)
                         .padding(.horizontal, 24)
                         // Melts as it leaves: fades over its own height and
                         // shrinks a touch, except under Reduce Motion, where
@@ -2322,6 +2322,13 @@ struct DashboardSheetContent: View {
     }
     private static let meltDistance: CGFloat = 24
 
+    /// The stats line and the content passing under it share the same
+    /// pixels, so they take turns: the content is gone by the middle of the
+    /// melt and only then does the line come in. Crossfading them showed both
+    /// at half strength whenever a scroll stopped partway.
+    private var meltContentHidden: CGFloat { min(meltProgress * 2, 1) }
+    private var meltLineShown: CGFloat { max(meltProgress * 2 - 1, 0) }
+
     /// The control's own handover: a 2 pt window centred on
     /// `coincidenceOffset`, so the in-flow control and the strip's copy
     /// swap while they overlap to within a point - a cut in all but name,
@@ -2343,7 +2350,7 @@ struct DashboardSheetContent: View {
         VStack(spacing: 8) {
             if !dynamicTypeSize.isAccessibilitySize {
                 CompactStatsLine(vehicle: vehicle, selectedTab: selectedLogTab, maintenanceDue: serviceLoggingEnabled && vehicle.isMaintenanceDue, documentsDue: !vehicle.documentsNeedingAttention().isEmpty)
-                    .opacity(meltProgress)
+                    .opacity(meltLineShown)
             }
             if serviceLoggingEnabled {
                 logTabPicker
@@ -2360,15 +2367,16 @@ struct DashboardSheetContent: View {
 
     /// Hides the scrolled content behind the strip and brings it back over
     /// the next 24 pt. Two bands, since they fill at different times: the
-    /// stats-line region follows `meltProgress`, the control region
+    /// stats-line region follows `meltContentHidden`, the control region
     /// follows `controlSwap` (so the in-flow control stays visible right
     /// up to its swap). Before the strip is in, a short fade at the very
     /// top (`edgeFade`, only once scrolling has begun) softens the edge
     /// the pills and grid leave under, instead of a hard clip. At rest
     /// everything is black, which masks nothing.
     private var meltMask: some View {
-        let hiddenStats = 1 - meltProgress
-        let hiddenControl = 1 - controlSwap
+        let hiddenStats = 1 - meltContentHidden
+        // With no log control the stats line is the whole strip.
+        let hiddenControl = serviceLoggingEnabled ? 1 - controlSwap : hiddenStats
         let statsBand = max(measuredStripPickerTop, 0)
         // The edge fade lies in whichever band starts at the top.
         let hiddenTop = statsBand >= Self.edgeFadeHeight ? hiddenStats : hiddenControl
@@ -2809,8 +2817,8 @@ struct DashboardSheetContent: View {
             if serviceLoggingEnabled {
                 Button { showingAddService = true } label: {
                     Label("Service", systemImage: "wrench.and.screwdriver.fill")
-                        .font(.headline.weight(.bold))
-                        .frame(maxWidth: .infinity)
+                        .modifier(QuickActionLabelStyle(isNarrow: isSidePanelLayout, isSingleWord: true))
+                        .frame(maxWidth: .infinity, maxHeight: isSidePanelLayout ? .infinity : nil)
                         .padding(.vertical, 14)
                         .background(Color.accessibleOrange, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .foregroundColor(.white)
@@ -2821,6 +2829,8 @@ struct DashboardSheetContent: View {
                 .disabled(!sharing.canEdit(vehicle))
             }
         }
+        // Side panel: both pills as tall as the taller one, and no taller.
+        .fixedSize(horizontal: false, vertical: isSidePanelLayout)
         .padding(.horizontal, 24)
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollContentSpace)).maxY } action: { measuredQuickActionsBottom = $0 }
         .padding(.bottom, 16)
@@ -2916,8 +2926,8 @@ struct DashboardSheetContent: View {
         } icon: {
             Image(systemName: vehicle.fuelType == .electric || vehicle.fuelType == .rangeExtender ? "bolt.car.fill" : "fuelpump.fill")
         }
-            .font(.headline.weight(.bold))
-            .frame(maxWidth: .infinity)
+            .modifier(QuickActionLabelStyle(isNarrow: isSidePanelLayout))
+            .frame(maxWidth: .infinity, maxHeight: isSidePanelLayout ? .infinity : nil)
             .padding(.vertical, 14)
             .background(fuelPillColor, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .foregroundColor(.white)
@@ -3066,6 +3076,46 @@ struct DashboardSheetContent: View {
         try? modelContext.save()
         if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
             SmartRemindersManager.shared.updateReminders(for: vehicle)
+        }
+    }
+}
+
+/// Text of the Fuel / Charge and Service pills. Duo's side panel is narrow
+/// enough that "Fuel / Charge" ran to the pill's edges, so both step down a
+/// size there and keep a margin; everywhere else they are unchanged.
+private struct QuickActionLabelStyle: ViewModifier {
+    let isNarrow: Bool
+    /// One long word ("Обслуживание") shrinks instead of breaking in two.
+    var isSingleWord = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    func body(content: Content) -> some View {
+        if isNarrow && !dynamicTypeSize.isAccessibilitySize {
+            // One line if it fits, a slightly smaller line if not, and two
+            // lines only for the long translations ("Carburant / Recharge").
+            ViewThatFits(in: .horizontal) {
+                content.font(.subheadline.weight(.bold)).lineLimit(1)
+                content.font(.footnote.weight(.bold)).lineLimit(1)
+                content.font(.subheadline.weight(.bold))
+                    .labelStyle(CentredIconLabelStyle())
+                    .lineLimit(isSingleWord ? 1 : 2)
+                    .minimumScaleFactor(isSingleWord ? 0.7 : 0.8)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(.horizontal, 8)
+        } else {
+            content.font(.headline.weight(.bold))
+        }
+    }
+}
+
+/// Keeps the icon level with the middle of a two-line title; the standard
+/// style lines it up with the first line.
+private struct CentredIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 8) {
+            configuration.icon
+            configuration.title
         }
     }
 }
