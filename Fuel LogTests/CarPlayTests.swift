@@ -127,4 +127,16 @@ struct CarPlayTests {
         #expect(abs((car.averageEfficiency ?? 0) - 30) < 0.001, "600 miles on both tanks, not 60 MPG on one")
         #expect(abs((car.segmentEfficiencies()[last.id] ?? 0) - 30) < 0.001)
     }
+
+    /// Xcode's generated scene manifest once replaced the one in Info.plist
+    /// with an empty list, and nothing complained: the app just never opened
+    /// in a car.
+    @Test("The built app declares its CarPlay scene, with a class that exists")
+    func sceneManifest() throws {
+        let manifest = try #require(Bundle.main.object(forInfoDictionaryKey: "UIApplicationSceneManifest") as? [String: Any])
+        let scenes = try #require(manifest["UISceneConfigurations"] as? [String: [[String: String]]])
+        let carPlay = try #require(scenes["CPTemplateApplicationSceneSessionRoleApplication"]?.first)
+        #expect(carPlay["UISceneConfigurationName"] == "CarPlay", "the name AppDelegate asks for")
+        #expect(NSClassFromString(carPlay["UISceneDelegateClassName"] ?? "") != nil)
+    }
 }
