@@ -581,7 +581,7 @@ struct TripsTool: Tool {
                 for fill in fillUps where trip.vehicle == nil || fill.vehicle?.id == trip.vehicle?.id {
                     guard fill.date >= trip.startDate, fill.date <= trip.endDate else { continue }
                     if let s = trip.startOdometer, let e = trip.endOdometer, let o = fill.odometer, !(o >= s && o <= e) { continue }
-                    f.cost += fill.totalCost; f.fuelVolume += fill.volume; f.entries += 1; f.dates.append(fill.date)
+                    f.cost += fill.totalCost; f.fuelVolume += fill.volume(in: fill.vehicle?.fuelUnit ?? fill.unit); f.entries += 1; f.dates.append(fill.date)
                     if let o = fill.odometer { f.odometers.append(o) }
                 }
                 for service in services where trip.vehicle == nil || service.vehicle?.id == trip.vehicle?.id {
@@ -722,7 +722,7 @@ struct StatsTool: Tool {
                 let rows = monthStarts().map { start -> String in
                     let fuel = inMonth(start).0.filter { $0.unit != .kwh }
                     guard !fuel.isEmpty else { return "\(ToolText.month(start)): no fill-ups" }
-                    let prices = fuel.map(\.pricePerUnit)
+                    let prices = fuel.map { $0.pricePerUnit(in: v.fuelUnit) }
                     let volume = fuel.map(\.volume).reduce(0, +)
                     let weighted = volume > 0 ? fuel.map(\.totalCost).reduce(0, +) / volume : prices.reduce(0, +) / Double(prices.count)
                     return "\(ToolText.month(start)): average \(weighted.formatted(.currency(code: cur).precision(.fractionLength(2...3)))) per \(unit), lowest \(prices.min()!.formatted(.currency(code: cur).precision(.fractionLength(2...3)))), highest \(prices.max()!.formatted(.currency(code: cur).precision(.fractionLength(2...3))))"

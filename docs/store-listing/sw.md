@@ -85,8 +85,9 @@ Aikoni Mpya ya Programu
 
 Pia
 • Rekodi LPG na CNG, na magari yenye tangi la pili. Kila mafuta hupata ufanisi wake.
-• Hifadhi matairi ya kiangazi na ya baridi katika Mipangilio › Matairi na uone kila seti imetembea umbali gani.
+• Hifadhi matairi ya kiangazi na ya baridi katika Mipangilio › Ratiba za Matengenezo na uone kila seti imetembea umbali gani.
 • Weka kipimo cha safari badala ya odomita, weka alama kujaza mafuta ulikokosa, au rekodi odomita iliyobadilishwa.
+• Kikokotoo cha gharama ya safari hujaza ufanisi wako mwenyewe na bei ya hivi karibuni, na hufanya kazi kwa magari ya umeme, ya plug-in, ya hidrojeni na ya gesi.
 • Weka kiwango kwa maili au kilomita kwa safari za kikazi, na ripoti ya kodi itahesabu thamani yake.
 • Ambatisha PDF kwenye kujaza mafuta, huduma, gharama au hati, na uongeze nambari ya usajili.
 • Ongeza, hariri, hifadhi kwenye kumbukumbu au futa magari katika Mipangilio › Gereji. Menyu ya gari kwenye dashibodi sasa hubadilisha magari tu, na vipindi vya kuchaji huanza kutoka kwenye kitufe cha Chaji.

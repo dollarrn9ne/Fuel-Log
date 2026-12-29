@@ -16,6 +16,24 @@ import FuelLogShared
 
 @MainActor
 struct EfficiencyTests {
+    @Test("Switching a car from gallons to liters keeps its economy and its log")
+    func unitSwitchKeepsEconomy() throws {
+        let context = try TestStore.makeContext()
+        let car = Vehicle(name: "Car")
+        context.insert(car)
+        car.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 1_000, volume: 10)
+        let second = car.addFillUp(in: context, date: TestStore.date(2026, 1, 8), odometer: 1_300, volume: 10, price: 4)
+        #expect(abs((car.averageEfficiency ?? 0) - 30) < 0.001)
+
+        car.fuelUnit = .liters
+        car.efficiencyUnit = .l100km
+        #expect(abs((car.averageEfficiency ?? 0) - 7.84) < 0.01)
+        #expect(abs((car.segmentEfficiencies()[second.id] ?? 0) - 7.84) < 0.01)
+        #expect(abs(second.pricePerUnit(in: .liters) - 1.0567) < 0.001)
+        #expect(second.volume == 10, "the log itself stays as entered")
+        #expect(FuelUnit.kwh.text(for: 75, locale: Locale(identifier: "en_US")) == "75 kWh")
+    }
+
 
     @Test("A partial fill is rolled into the next full tank, not measured on its own")
     func partialFillRollsIntoNextSegment() throws {

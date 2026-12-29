@@ -91,8 +91,9 @@ Um Novo Ícone do App
 
 Também
 • Registre LPG e CNG, e carros com um segundo tanque. Cada combustível tem o próprio consumo.
-• Cadastre pneus de verão e de inverno em Ajustes › Pneus e veja quanto cada jogo já rodou.
+• Cadastre pneus de verão e de inverno em Ajustes › Cronogramas de manutenção e veja quanto cada jogo já rodou.
 • Informe o hodômetro parcial em vez do hodômetro, marque um abastecimento que faltou ou registre um hodômetro substituído.
+• A calculadora de custo de viagem usa seu próprio consumo e o último preço, e funciona para carros elétricos, híbridos plug-in, a hidrogênio e a gás.
 • Defina um valor de reembolso por distância para viagens de trabalho, e o relatório fiscal calcula quanto elas valem.
 • Anexe um PDF a um abastecimento, serviço, despesa ou documento e adicione a placa do veículo.
 • Adicione, edite, arquive ou exclua veículos em Ajustes › Garagem. O menu de veículos no painel agora só alterna entre veículos, e as sessões de recarga começam pelo botão Recarga.

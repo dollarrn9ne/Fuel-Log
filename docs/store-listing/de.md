@@ -90,8 +90,9 @@ Neues App-Symbol
 
 Außerdem
 • Erfassen Sie LPG und CNG sowie Autos mit zweitem Tank. Jeder Kraftstoff hat seinen eigenen Verbrauch.
-• Verwalten Sie Sommer- und Winterreifen unter Einstellungen › Reifen und sehen Sie, wie weit jeder Satz gefahren ist.
+• Verwalten Sie Sommer- und Winterreifen unter Einstellungen › Wartungspläne und sehen Sie, wie weit jeder Satz gefahren ist.
 • Geben Sie den Tageskilometerzähler statt des Kilometerstands ein, markieren Sie einen verpassten Tankstopp oder erfassen Sie einen ersetzten Kilometerzähler.
+• Der Fahrtkostenrechner übernimmt Ihren eigenen Verbrauch und den letzten Preis und funktioniert für Elektro-, Plug-in-, Wasserstoff- und Gasfahrzeuge.
 • Legen Sie einen Kilometersatz für Geschäftsfahrten fest, und der Steuerbericht berechnet, was sie wert sind.
 • Hängen Sie ein PDF an einen Tankstopp, Service, eine Ausgabe oder ein Dokument an, und tragen Sie Ihr Kennzeichen ein.
 • Fahrzeuge hinzufügen, bearbeiten, archivieren oder löschen Sie jetzt unter Einstellungen › Garage. Das Fahrzeugmenü im Dashboard wechselt nur noch das Fahrzeug, und Ladevorgänge starten Sie über die Taste „Laden“.

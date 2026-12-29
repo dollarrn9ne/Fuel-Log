@@ -86,8 +86,9 @@ Jaar in oorsig
 
 Ook
 • Teken LPG en CNG aan, en motors met ’n tweede tenk. Elke brandstof kry sy eie verbruik.
-• Hou somer- en winterbande by in Instellings › Bande en sien hoe ver elke stel al gery het.
+• Hou somer- en winterbande by in Instellings › Onderhoudskedules en sien hoe ver elke stel al gery het.
 • Voer die ritteller in plaas van die odometer in, merk ’n vulbeurt wat jy gemis het, of teken ’n vervangde odometer aan.
+• Die ritkoste-sakrekenaar vul jou eie verbruik en nuutste prys in, en werk vir elektriese, inprop-, waterstof- en gasaangedrewe motors.
 • Stel ’n kilometertarief vir sakeritte, en die belastingverslag bereken wat dit werd is.
 • Heg ’n PDF aan ’n vulbeurt, diens, uitgawe of dokument, en voeg jou nommerplaat by.
 • Voeg voertuie by, wysig, argiveer of vee dit uit in Instellings › Garage. Die voertuigkieslys op die paneelbord wissel nou net tussen voertuie, en laaisessies begin by die Laai-knoppie.

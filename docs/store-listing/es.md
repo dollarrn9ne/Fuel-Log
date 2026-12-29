@@ -90,8 +90,9 @@ Un nuevo icono
 
 Además
 • Registra LPG y CNG, y coches con un segundo depósito. Cada combustible tiene su propio consumo.
-• Guarda los neumáticos de verano e invierno en Ajustes › Neumáticos y consulta cuánto ha recorrido cada juego.
+• Guarda los neumáticos de verano e invierno en Ajustes › Programas de mantenimiento y consulta cuánto ha recorrido cada juego.
 • Introduce el cuentakilómetros parcial en lugar del total, marca un repostaje que te saltaste o registra un cuentakilómetros sustituido.
+• La calculadora de coste del viaje usa tu propio consumo y el último precio, y sirve para coches eléctricos, híbridos enchufables, de hidrógeno y de gas.
 • Fija una tarifa por kilometraje para los viajes de trabajo, y el informe fiscal calcula cuánto valen.
 • Adjunta un PDF a un repostaje, un servicio, un gasto o un documento, y añade tu matrícula.
 • Añade, edita, archiva o elimina vehículos en Ajustes › Garaje. El menú de vehículos del panel ahora solo cambia de vehículo, y las sesiones de carga se inician desde el botón Cargar.

@@ -26,7 +26,9 @@ struct YearReview {
     var total: Double { spend.totalCost + serviceCost + otherCost }
     var hasData: Bool { spend.entryCount > 0 || serviceCost > 0 || otherCost > 0 }
     /// Average paid per gallon or liter, in liquid (or hydrogen) fuel only.
-    var averagePrice: Double? { spend.fuelVolume > 0 ? spend.fuelCost / spend.fuelVolume : nil }
+    let averagePrice: Double?
+    /// Fuel in the vehicle's own unit; a second tank sold by weight can't be added.
+    let fuelVolume: Double
 
     init(vehicle: Vehicle, interval: DateInterval, includesServices: Bool, now: Date = .now, calendar: Calendar = .current) {
         self.interval = interval
@@ -49,9 +51,13 @@ struct YearReview {
         }
         monthlyCosts = months
 
+        let ownFuel = fills.filter { $0.unit.energyKind == vehicle.fuelUnit.energyKind && $0.unit != .kwh }
+        fuelVolume = ownFuel.reduce(0) { $0 + $1.volume(in: vehicle.fuelUnit) }
+        averagePrice = fuelVolume > 0 ? ownFuel.reduce(0) { $0 + $1.totalCost } / fuelVolume : nil
+
         let names = Dictionary(grouping: fills.compactMap { $0.location?.name }.filter { !$0.isEmpty }, by: { $0 })
         topStation = names.max { ($0.value.count, $1.key) < ($1.value.count, $0.key) }.map { ($0.key, $0.value.count) }
-        cheapestFill = fills.filter { $0.unit.energyKind == vehicle.fuelUnit.energyKind && $0.pricePerUnit > 0 }.min { $0.pricePerUnit < $1.pricePerUnit }
+        cheapestFill = fills.filter { $0.unit.energyKind == vehicle.fuelUnit.energyKind && $0.pricePerUnit > 0 }.min { $0.pricePerUnit(in: vehicle.fuelUnit) < $1.pricePerUnit(in: vehicle.fuelUnit) }
     }
 
     /// Whole years with any activity, newest first, always including this one.
@@ -161,7 +167,7 @@ struct YearReviewView: View {
         if let fill = review.cheapestFill {
             LabeledContent("Best Price") {
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(verbatim: "\(fill.pricePerUnit.formatted(.currency(code: vehicle.currencyRaw))) / \(vehicle.fuelUnit.abbreviation)")
+                    Text(verbatim: "\(fill.pricePerUnit(in: vehicle.fuelUnit).formatted(.currency(code: vehicle.currencyRaw))) / \(vehicle.fuelUnit.abbreviation)")
                     Text(fill.date.formatted(date: .abbreviated, time: .omitted)).font(.caption)
                 }
             }
@@ -302,7 +308,7 @@ private struct YearReviewCard: View {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .topLeading), count: typeSize.isAccessibilitySize ? 1 : 2), alignment: .leading, spacing: 12) {
                     if review.spend.fillUpCount > 0 {
                         stat("Fill-Ups", review.spend.fillUpCount.formatted())
-                        stat("Fuel", vehicle.fuelUnit.text(for: review.spend.fuelVolume, digits: 0...0))
+                        stat("Fuel", vehicle.fuelUnit.text(for: review.fuelVolume, digits: 0...0))
                     }
                     if review.spend.chargeCount > 0 {
                         stat("Charges", review.spend.chargeCount.formatted())

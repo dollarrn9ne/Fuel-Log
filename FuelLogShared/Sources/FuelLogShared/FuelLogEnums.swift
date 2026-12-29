@@ -304,17 +304,29 @@ extension OdometerUnit {
 }
 
 extension FuelUnit {
+    /// The name after a number. kWh is a symbol, so its capitals stay.
+    private var inlineName: String { self == .kwh ? displayName : displayName.asInlineUnit }
+
+    /// What one of this unit is in `other`; nil between kinds of energy.
+    public func factor(to other: FuelUnit) -> Double? {
+        switch (self, other) {
+        case (.gallons, .liters): return CarbonFactors.litresPerUSGallon
+        case (.liters, .gallons): return 1 / CarbonFactors.litresPerUSGallon
+        default: return self == other ? 1 : nil
+        }
+    }
+
     /// "12.4 gallons", in the form the language asks for.
     public func text(for value: Double, digits: ClosedRange<Int> = 0...1, locale: Locale = .current) -> String {
         guard let formatted = systemText(for: value, digits: digits, locale: locale) else {
-            return "\(value.formatted(.number.precision(.fractionLength(digits)).locale(locale))) \(displayName.asInlineUnit)"
+            return "\(value.formatted(.number.precision(.fractionLength(digits)).locale(locale))) \(inlineName)"
         }
         return Self.withoutCountry(String(formatted.characters))
     }
 
     /// "gallons", in the form that follows `value`.
     public func word(for value: Double, digits: ClosedRange<Int> = 0...1, locale: Locale = .current) -> String {
-        guard let formatted = systemText(for: value, digits: digits, locale: locale) else { return displayName.asInlineUnit }
+        guard let formatted = systemText(for: value, digits: digits, locale: locale) else { return inlineName }
         return Self.withoutCountry(unitWord(in: formatted))
     }
 

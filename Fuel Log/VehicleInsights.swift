@@ -163,7 +163,7 @@ struct FuelSpendSummary: Equatable {
             if entry.unit == .kwh {
                 chargeCost += entry.totalCost; energy += entry.volume; charges += 1
             } else {
-                fuelCost += entry.totalCost; fuelVolume += entry.volume; fillUps += 1
+                fuelCost += entry.totalCost; fuelVolume += entry.volume(in: vehicle.fuelUnit); fillUps += 1
             }
         }
         self.fuelCost = fuelCost; self.chargeCost = chargeCost

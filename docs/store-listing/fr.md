@@ -92,8 +92,9 @@ Une nouvelle icône d’app
 
 Et aussi
 • Enregistrez le LPG et le CNG, ainsi que les voitures à deuxième réservoir. Chaque carburant a sa propre consommation.
-• Gardez vos pneus été et hiver dans Réglages › Pneus et voyez la distance parcourue par chaque jeu.
+• Gardez vos pneus été et hiver dans Réglages › Calendriers d’entretien et voyez la distance parcourue par chaque jeu.
 • Saisissez le compteur journalier au lieu du compteur kilométrique, signalez un plein oublié ou indiquez un compteur remplacé.
+• Le calculateur de coût de trajet reprend votre propre consommation et le dernier prix, et fonctionne pour les voitures électriques, hybrides rechargeables, à hydrogène et au gaz.
 • Définissez un taux kilométrique pour les trajets professionnels, et le rapport fiscal calcule ce qu’ils valent.
 • Joignez un PDF à un plein, un entretien, une dépense ou un document, et ajoutez votre plaque d’immatriculation.
 • Ajoutez, modifiez, archivez ou supprimez des véhicules dans Réglages › Garage. Le menu des véhicules du tableau de bord sert désormais uniquement à changer de véhicule, et les sessions de recharge démarrent depuis le bouton Recharge.

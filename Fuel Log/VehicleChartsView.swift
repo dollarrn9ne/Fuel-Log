@@ -75,7 +75,7 @@ struct VehicleChartsView: View {
     /// Fill-ups in the vehicle's own unit: for a plug-in, the petrol stops
     /// without the kWh charges, so volume and price per unit stay in one unit.
     var fuelFills: [FillUp] { filteredFills.filter { $0.unit.energyKind == vehicle.fuelUnit.energyKind } }
-    var totalVolume: Double { fuelFills.reduce(0) { $0 + $1.volume } }
+    var totalVolume: Double { fuelFills.reduce(0) { $0 + $1.volume(in: vehicle.fuelUnit) } }
     var totalDistance: Double {
         let odos = filteredFills.compactMap(\.odometer)
         guard let minOdo = odos.min(), let maxOdo = odos.max(), maxOdo > minOdo else { return 0 }
@@ -104,7 +104,7 @@ struct VehicleChartsView: View {
             if fill.unit != .kwh { previous = fill }
             if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
-            volumeSinceLastFull += fill.volume
+            volumeSinceLastFull += fill.volume(in: vehicle.fuelUnit)
             if fill.isFullTank {
                 if let prevOdo = lastFullOdo, odo > prevOdo {
                     dist += (odo - prevOdo)
@@ -209,7 +209,7 @@ struct VehicleChartsView: View {
     /// plots are equally wide and the months above and below line up.
     private var valueLabelWidth: CGFloat {
         let font = UIFont.preferredFont(forTextStyle: .caption2)
-        let topPrice = ((filteredFills.map(\.pricePerUnit).max() ?? 0) * 1.3).rounded(.up)
+        let topPrice = ((filteredFills.map { $0.pricePerUnit(in: vehicle.fuelUnit) }.max() ?? 0) * 1.3).rounded(.up)
         let topEfficiency = ((efficiencyData.map(\.value).max() ?? 0) * 1.3).rounded(.up)
         let labels = [topPrice.formatted(.currency(code: vehicle.currencyRaw)), topEfficiency.formatted()]
         return (labels.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 40).rounded(.up) + 4
@@ -435,14 +435,14 @@ struct VehicleChartsView: View {
                 Chart(filteredFills) { fillUp in
                     LineMark(
                         x: .value("Date", fillUp.date),
-                        y: .value("Price", fillUp.pricePerUnit)
+                        y: .value("Price", fillUp.pricePerUnit(in: vehicle.fuelUnit))
                     )
                     .foregroundStyle(Color.yellow)
                     .interpolationMethod(.monotone)
 
                     PointMark(
                         x: .value("Date", fillUp.date),
-                        y: .value("Price", fillUp.pricePerUnit)
+                        y: .value("Price", fillUp.pricePerUnit(in: vehicle.fuelUnit))
                     )
                     .foregroundStyle(Color.yellow)
                 }

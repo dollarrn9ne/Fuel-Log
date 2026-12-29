@@ -290,7 +290,7 @@ public class Vehicle: NSManagedObject {
             // Only mix fill-ups whose energy type matches the efficiency unit.
             if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
-            volumeSinceLastFull += fill.volume
+            volumeSinceLastFull += fill.volume(in: fuelUnit)
             if let name, fill.effectiveGradeName != name { segmentMatchesGrade = false }
             if let secondFuel, fill.isSecondFuel != secondFuel { segmentMatchesGrade = false }
             if fill.isFullTank {
@@ -334,7 +334,7 @@ public class Vehicle: NSManagedObject {
             if fill.unit != .kwh { previous = fill }
             if fill.unit.energyKind != measuredKind { continue }
             guard let odo = fill.odometer else { continue }
-            volumeSinceLastFull += fill.volume
+            volumeSinceLastFull += fill.volume(in: fuelUnit)
             if fill.isFullTank {
                 if let prevOdo = lastFullOdo, odo > prevOdo, volumeSinceLastFull > 0 {
                     result[fill.id] = EfficiencyConverter.convert(distance: odo - prevOdo, odometerUnit: odometerUnit, volume: volumeSinceLastFull, fuelUnit: fuelUnit, to: efficiencyUnit)
@@ -380,7 +380,7 @@ public class Vehicle: NSManagedObject {
         if let capacity = secondFuel ? secondTankCapacity : tankCapacity, capacity > 0 { return capacity }
         let volumes = (fillUps ?? [])
             .filter { $0.isFullTank && $0.unit != .kwh && $0.volume > 0 && $0.id != excludedID && $0.isSecondFuel == secondFuel }
-            .map(\.volume)
+            .map { $0.volume(in: secondFuel ? secondFuelUnit : fuelUnit) }
             .sorted()
         guard volumes.count >= Self.minimumFillUpsForUsualTank else { return nil }
         let mid = volumes.count / 2
@@ -424,7 +424,7 @@ public class Vehicle: NSManagedObject {
     public func averagePrice(forGradeNamed name: String) -> Double? {
         let matching = (fillUps ?? []).filter { $0.effectiveGradeName == name && $0.volume > 0 }
         guard !matching.isEmpty else { return nil }
-        let volume = matching.map(\.volume).reduce(0, +)
+        let volume = matching.map { $0.volume(in: fuelUnit) }.reduce(0, +)
         guard volume > 0 else { return nil }
         return matching.map(\.totalCost).reduce(0, +) / volume
     }
@@ -780,6 +780,17 @@ public class FillUp: NSManagedObject {
     public static func averageChargingKW(kWh: Double, minutes: Int) -> Double? {
         guard kWh > 0, minutes > 0 else { return nil }
         return kWh / (Double(minutes) / 60.0)
+    }
+
+    /// The volume in the vehicle's current unit. A log keeps the unit it was
+    /// entered in, so a car switched from gallons to liters has both.
+    public func volume(in other: FuelUnit) -> Double {
+        volume * (unit.factor(to: other) ?? 1)
+    }
+
+    /// The price per one `other`, the same way.
+    public func pricePerUnit(in other: FuelUnit) -> Double {
+        pricePerUnit / (unit.factor(to: other) ?? 1)
     }
 
     /// Went into the LPG or natural gas tank of a two-tank car.
