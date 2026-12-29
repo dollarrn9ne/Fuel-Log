@@ -77,17 +77,19 @@ Fuel Log on Your Mac
 • The whole app in its own Mac window, with menus, keyboard shortcuts and widgets.
 • Your vehicles and logs arrive through iCloud, just like on your iPhone and iPad.
 
+Quicker Vehicle Setup
+• Adding a vehicle starts with the essentials, and the rest waits under More Details.
+• With an empty garage, you can restore a backup or join a shared vehicle straight away.
+
+Borrower Links
+• If another Fuel Log user shares a link with you while you borrow their vehicle, the fill-up form now opens right in your app.
+• Enter any two of volume, price and total, and the form works out the third.
+
 A New App Icon
 • The fuel pump is redrawn in layers of glass, on the iPhone, iPad, Mac and Apple Watch.
 • Twenty flat designs join the picker: Counter, Meter, Receipt and Price, in five colors each. The earlier icons are still in Settings › Appearance.
 
-Borrower Links
-• If you have Fuel Log, a link to a borrowed car now opens the fill-up form right in the app.
-• Enter any two of volume, price and total, and the form works out the third.
-
 Also
-• Adding a vehicle starts with the essentials, and the rest waits under More Details.
-• With an empty garage, you can restore a backup or join a shared vehicle straight away.
 • The banner for fill-ups waiting for your review names the vehicle they are for.
 • Trips show their distance in miles or kilometers.
 • Long form titles are no longer cut off, and the first-launch screens are translated into all ten languages.

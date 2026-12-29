@@ -22,10 +22,13 @@ struct WhatsNewRoad {
         let W = Self.roadWidth, X = Self.laneX, k = width / 440
 
         // One continuous centre line, so there is no seam or kink.
+        // The pump keeps its size at every width, so the far end is shifted to
+        // come over the hill about 41 pt right of centre, at the pump's foot.
+        let far = 41 - 46 * k
         var pts: [Node] = []
         for i in 0...240 {
             let u = CGFloat(i) / 240
-            let p = Self.bezier(CGPoint(x: 238 * k, y: 328), CGPoint(x: 372 * k, y: 362), CGPoint(x: X, y: 376), CGPoint(x: X, y: 528), u)
+            let p = Self.bezier(CGPoint(x: 238 * k + far, y: 328), CGPoint(x: 372 * k + far, y: 362), CGPoint(x: X, y: 376), CGPoint(x: X, y: 528), u)
             pts.append(Node(x: p.x, y: p.y, w: 3 + (W - 3) * u * u * (3 - 2 * u)))
         }
         let turn = end.top - 176

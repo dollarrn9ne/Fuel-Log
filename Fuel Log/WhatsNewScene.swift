@@ -134,13 +134,15 @@ struct WhatsNewStaticScene: View, Equatable {
     /// pump layer ("ScenePump", a template image cut out by
     /// tools/make_icon_v3.py). One icon pixel is a third of a point here, so
     /// the pump keeps the icon's size relative to the sun (324 px there, 108
-    /// here), with the cabinet centred on it and the foot on the horizon.
+    /// here), with the cabinet centred on it. The foot reaches 5 pt below
+    /// the hilltop: the land is painted over it, so the pump stands in the
+    /// curved ground instead of hovering where the hill falls away.
     private static func drawPump(in context: inout GraphicsContext, centreX: CGFloat, color: Color) {
         var pump = context.resolve(Image("ScenePump"))
         pump.shading = .color(color)
         let size = CGSize(width: 351.0 / 3, height: 360.0 / 3)
         // 136 px: from the artwork's left edge to the cabinet's centre line.
-        context.draw(pump, in: CGRect(x: centreX - 136.0 / 3, y: 339 - size.height, width: size.width, height: size.height))
+        context.draw(pump, in: CGRect(x: centreX - 136.0 / 3, y: 344 - size.height, width: size.width, height: size.height))
     }
 
     private static func draw(in context: inout GraphicsContext, geometry: WhatsNewGeometry, palette: WhatsNewPalette, visible: ClosedRange<CGFloat>) {
