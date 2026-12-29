@@ -769,7 +769,7 @@ struct TimelineRow: View {
                     if let odo = event.odometer {
                         // Verbatim: as a localized format each half is isolated,
                         // which put the unit before the number in Arabic.
-                        Text(verbatim: "\(Int(odo).formatted()) \(distanceUnit)")
+                        Text(verbatim: event.vehicle.map { $0.odometerUnit.text(for: odo) } ?? "\(Int(odo).formatted()) \(distanceUnit)")
                             .font(.body.weight(.medium))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)

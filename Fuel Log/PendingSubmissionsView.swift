@@ -84,7 +84,7 @@ struct PendingSubmissionRow: View {
                 if !payload.locationName.isEmpty { detail("mappin.and.ellipse", payload.locationName) }
                 detail("fuelpump.fill", fillUpDetail)
                 if let odo = payload.odometer {
-                    detail("gauge.with.dots.needle.67percent", "\(odo.formatted(.number.precision(.fractionLength(0)))) \(odometerUnitName)")
+                    detail("gauge.with.dots.needle.67percent", odometerText(odo))
                 }
                 if !payload.notes.isEmpty { detail("note.text", payload.notes) }
             }
@@ -116,9 +116,8 @@ struct PendingSubmissionRow: View {
         return text
     }
 
-    private var odometerUnitName: String {
-        guard let raw = vehicle?.odometerUnitRaw else { return String(localized: "miles") }
-        return OdometerUnit(rawValue: raw)?.displayName.asInlineUnit ?? raw.lowercased()
+    private func odometerText(_ odometer: Double) -> String {
+        (vehicle.flatMap { OdometerUnit(rawValue: $0.odometerUnitRaw) } ?? .miles).text(for: odometer.rounded())
     }
 
     private func detail(_ symbol: String, _ text: String) -> some View {

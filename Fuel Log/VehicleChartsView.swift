@@ -564,14 +564,14 @@ struct VehicleChartsView: View {
                           value: totalCost.formatted(.currency(code: vehicle.currencyRaw)),
                           label: vehicle.fuelType == .electric ? LocalizedStringKey("Total Energy Cost") : LocalizedStringKey("Total Fuel Cost"))
                 StatTile(icon: vehicle.fuelType == .electric ? "bolt.fill" : "fuelpump.fill", tint: .blue,
-                          value: "\(Int(totalVolume).formatted()) \(vehicle.fuelUnit.displayName.asInlineUnit)",
+                          value: vehicle.fuelUnit.text(for: totalVolume.rounded(.towardZero), digits: 0...0),
                           label: "Total Volume")
                 StatTile(icon: "tag.fill", tint: .orange,
                           value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit.abbreviation)"),
                           label: "Avg Price")
             }
             StatTile(icon: "point.topleft.down.curvedto.point.bottomright.up", tint: .purple,
-                      value: "\(Int(totalDistance).formatted()) \(vehicle.odometerUnit.displayName.asInlineUnit)",
+                      value: vehicle.odometerUnit.text(for: totalDistance),
                       label: "Total Distance")
             StatTile(icon: "calendar", tint: .teal,
                       value: String(localized: "\(String(format: "%.1f", locale: .current, distPerDay)) \(vehicle.odometerUnit == .miles ? "mi" : "km")/day"),
@@ -642,7 +642,7 @@ struct VehicleChartsView: View {
                       value: fuelFills.reduce(0) { $0 + $1.totalCost }.formatted(.currency(code: vehicle.currencyRaw)),
                       label: "Total Fuel Cost")
             StatTile(icon: "fuelpump.fill", tint: .blue,
-                      value: "\(Int(totalVolume).formatted()) \(vehicle.fuelUnit.displayName.asInlineUnit)",
+                      value: vehicle.fuelUnit.text(for: totalVolume.rounded(.towardZero), digits: 0...0),
                       label: "Total Volume")
             StatTile(icon: "tag.fill", tint: .orange,
                       value: String(localized: "\(avgPrice.formatted(.currency(code: vehicle.currencyRaw)))/\(vehicle.fuelUnit.abbreviation)"),

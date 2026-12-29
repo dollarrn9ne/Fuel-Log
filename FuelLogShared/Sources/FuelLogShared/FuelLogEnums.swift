@@ -232,6 +232,69 @@ extension String {
     }
 }
 
+/// A number with its unit, in the form the language asks for: "74 019 миль" but
+/// "74 022 мили", "12,4 литра", "maili 74,019". The system's formatter knows
+/// the plural, case and word order that gluing a fixed unit name on can't.
+private func inflected<U: Dimension>(_ value: Double, _ unit: U, digits: ClosedRange<Int>, locale: Locale) -> AttributedString {
+    Measurement(value: value, unit: unit).formatted(
+        .measurement(width: .wide, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(digits)))
+            .locale(locale).attributed)
+}
+
+/// Only the unit from `inflected`, for a caption under its number.
+private func unitWord(in text: AttributedString) -> String {
+    text.runs.filter { $0.measurement == .unit }
+        .map { String(text[$0.range].characters) }.joined()
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
+extension OdometerUnit {
+    private var length: UnitLength { self == .miles ? .miles : .kilometers }
+
+    /// "74,019 miles", whole units.
+    public func text(for value: Double, locale: Locale = .current) -> String {
+        String(inflected(value.rounded(.towardZero), length, digits: 0...0, locale: locale).characters)
+    }
+
+    /// "miles", in the form that follows `value`.
+    public func word(for value: Double, locale: Locale = .current) -> String {
+        unitWord(in: inflected(value.rounded(.towardZero), length, digits: 0...0, locale: locale))
+    }
+}
+
+extension FuelUnit {
+    /// "12.4 gallons", in the form the language asks for.
+    public func text(for value: Double, digits: ClosedRange<Int> = 0...1, locale: Locale = .current) -> String {
+        guard let formatted = systemText(for: value, digits: digits, locale: locale) else {
+            return "\(value.formatted(.number.precision(.fractionLength(digits)).locale(locale))) \(displayName.asInlineUnit)"
+        }
+        return Self.withoutCountry(String(formatted.characters))
+    }
+
+    /// "gallons", in the form that follows `value`.
+    public func word(for value: Double, digits: ClosedRange<Int> = 0...1, locale: Locale = .current) -> String {
+        guard let formatted = systemText(for: value, digits: digits, locale: locale) else { return displayName.asInlineUnit }
+        return Self.withoutCountry(unitWord(in: formatted))
+    }
+
+    /// The system's gallons are used only where grammar needs them. Elsewhere
+    /// they read worse than the app's own word ("US gallons" in British
+    /// English, "195/ጋሎን" in Amharic). kWh and kg don't inflect.
+    private func systemText(for value: Double, digits: ClosedRange<Int>, locale: Locale) -> AttributedString? {
+        switch self {
+        case .liters: return inflected(value, UnitVolume.liters, digits: digits, locale: locale)
+        case .gallons where ["ru", "uk", "ar", "sw"].contains(locale.language.languageCode?.identifier ?? ""):
+            return inflected(value, UnitVolume.gallons, digits: digits, locale: locale)
+        default: return nil
+        }
+    }
+
+    /// Russian adds "амер." to a US gallon; the app's gallons are never marked.
+    private static func withoutCountry(_ text: String) -> String {
+        text.replacingOccurrences(of: "амер. ", with: "").replacingOccurrences(of: "амер.\u{00A0}", with: "")
+    }
+}
+
 public enum OdometerUnit: String, Codable, CaseIterable, Identifiable {
     case miles = "Miles"
     case kilometers = "Kilometers"

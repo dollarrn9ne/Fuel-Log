@@ -100,7 +100,7 @@ struct MonthlyReportView: View {
     }
 
     private var distanceUnitName: String {
-        vehicle.odometerUnit.displayName.asInlineUnit
+        milesDriven.map { vehicle.odometerUnit.word(for: $0) } ?? vehicle.odometerUnit.displayName.asInlineUnit
     }
 
     /// Every stop this month that has a saved place - fuel or charging, and now

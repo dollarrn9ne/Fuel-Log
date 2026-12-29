@@ -181,7 +181,7 @@ enum VehicleFacts {
 
     static func odometerText(for vehicle: Vehicle) -> String? {
         guard let odometer = vehicle.lastOdometer else { return nil }
-        return "\(Int(odometer).formatted()) \(vehicle.odometerUnit.displayName.asInlineUnit)"
+        return vehicle.odometerUnit.text(for: odometer)
     }
 
     static func efficiencyText(for vehicle: Vehicle) -> String? {
@@ -198,7 +198,7 @@ enum VehicleFacts {
         let name = status.schedule.name
         if status.isDue { return String(localized: "\(name) is due now.") }
         if let remaining = status.remainingDistance, remaining > 0 {
-            let distance = "\(Int(remaining).formatted()) \(vehicle.odometerUnit.displayName.asInlineUnit)"
+            let distance = vehicle.odometerUnit.text(for: remaining)
             return String(localized: "\(name) is due in \(distance).")
         }
         if let dueDate = status.dueDate {

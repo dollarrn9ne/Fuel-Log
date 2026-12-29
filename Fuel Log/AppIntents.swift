@@ -450,7 +450,7 @@ struct GetFuelSpendIntent: AppIntent {
         if summary.entryCount == 0 {
             spoken = String(localized: "Nothing was logged for \(name) \(when).")
         } else if summary.chargeCount == 0 {
-            let volume = "\(VehicleFacts.volume(summary.fuelVolume)) \(resolvedVehicle.fuelUnit.displayName.asInlineUnit)"
+            let volume = resolvedVehicle.fuelUnit.text(for: summary.fuelVolume)
             spoken = String(localized: "You spent \(total) on fuel for \(name) \(when), across \(summary.fillUpCount) fill-ups and \(volume).")
         } else if summary.fillUpCount == 0 {
             let energy = "\(VehicleFacts.volume(summary.energyKWh)) kWh"
@@ -476,7 +476,7 @@ struct GetFuelSpendIntent: AppIntent {
             spoken += " " + sentence
         }
 
-        let card = FuelSpendSnippetView(vehicleName: name, periodName: period.displayName, summary: summary, currencyCode: resolvedVehicle.currencyRaw, fuelUnitName: resolvedVehicle.fuelUnit.displayName.asInlineUnit, budgets: budgets)
+        let card = FuelSpendSnippetView(vehicleName: name, periodName: period.displayName, summary: summary, currencyCode: resolvedVehicle.currencyRaw, fuelUnitName: resolvedVehicle.fuelUnit.word(for: summary.fuelVolume), budgets: budgets)
         return .result(value: summary.totalCost, dialog: "\(spoken)", view: card)
     }
 }
@@ -529,7 +529,7 @@ struct GetLastFillUpIntent: AppIntent {
         let cost = VehicleFacts.currency(last.totalCost, for: resolvedVehicle)
         let amount = last.unit == .kwh
             ? "\(VehicleFacts.volume(last.volume)) kWh"
-            : "\(VehicleFacts.volume(last.volume)) \(resolvedVehicle.fuelUnit.displayName.asInlineUnit)"
+            : resolvedVehicle.fuelUnit.text(for: last.volume)
         let place = last.location?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 
         let sentence: String

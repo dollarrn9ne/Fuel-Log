@@ -321,7 +321,7 @@ struct AddFillUpView: View {
               let vol = enteredVolumeInVehicleUnit,
               vehicle.isSuspiciouslySmallFullTank(volume: vol, excluding: editingFillUp?.id),
               let usual = vehicle.usualFullTankVolume(excluding: editingFillUp?.id) else { return nil }
-        let unit = vehicle.fuelUnit.displayName.asInlineUnit
+        let unit = vehicle.fuelUnit.word(for: vol, digits: 1...1)
         return String(format: String(localized: "%.1f %@ is much less than this vehicle's usual full tank (about %.1f). If you didn't fill it all the way, mark it as a partial fill so MPG isn't thrown off."), locale: .current, vol, unit, usual)
     }
 

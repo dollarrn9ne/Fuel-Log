@@ -288,8 +288,8 @@ struct TripRow: View {
     /// The trip's length in its vehicle's unit ("250 miles"). A trip with no
     /// vehicle has no unit to name, so it keeps the generic wording.
     private func distanceText(_ dist: Double) -> Text {
-        if let unit = trip.vehicle?.odometerUnit.displayName.asInlineUnit {
-            return Text(verbatim: "\(Int(dist).formatted()) \(unit)")
+        if let unit = trip.vehicle?.odometerUnit {
+            return Text(verbatim: unit.text(for: dist))
         }
         return Text("\(Int(dist).formatted()) distance")
     }
@@ -314,7 +314,11 @@ struct TripDetailView: View {
         return (f + s).sorted { $0.date > $1.date }
     }
     var totalTripCost: Double { relevantEvents.map(\.cost).reduce(0, +) }
-    var vehicleDistanceUnit: String { if let tv = trip.vehicle { return tv.odometerUnit.displayName.asInlineUnit }; return allFillUps.first?.vehicle?.odometerUnit.displayName.asInlineUnit ?? String(localized: "distance") }
+    /// The caption under the trip's distance, in the form that follows it.
+    var vehicleDistanceUnit: String {
+        guard let unit = trip.vehicle?.odometerUnit ?? allFillUps.first?.vehicle?.odometerUnit else { return String(localized: "distance") }
+        return derivedDistance.map { unit.word(for: $0) } ?? unit.displayName.asInlineUnit
+    }
 
     /// Total fuel logged during the trip, used for the trip efficiency figure.
     var tripFuelVolume: Double {
