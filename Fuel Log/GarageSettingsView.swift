@@ -208,6 +208,9 @@ private struct GarageVehicleLabel: View {
                     }
                 }
                 Text(verbatim: details).font(.subheadline).foregroundStyle(.secondary)
+                if let plate = vehicle.licensePlate, !plate.isEmpty {
+                    Text(verbatim: plate).font(.subheadline).foregroundStyle(.secondary)
+                }
             }
             Spacer(minLength: 0)
         }

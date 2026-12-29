@@ -67,6 +67,7 @@ struct AddFillUpView: View {
     @State private var pricePerUnitStr: String = ""
     @State private var totalCostStr: String = ""
     @State private var isFullTank: Bool = true
+    @State private var missedPrevious = false
     // EV charging session details (charge mode only).
     @State private var chargerType: ChargerType?
     @State private var startSoCStr: String = ""
@@ -112,6 +113,11 @@ struct AddFillUpView: View {
     enum FillUpFocus { case odometer, volume, price, totalCost }
     @FocusState private var focusedField: FillUpFocus?
     @State private var recentEdits: [FillUpFocus] = []
+
+    /// Another fill-up or charge of the same kind comes before this one.
+    private var hasEarlierLog: Bool {
+        (vehicle.fillUps ?? []).contains { $0.id != editingFillUp?.id && $0.date < date && ($0.unit == .kwh) == isChargeMode }
+    }
 
     var locationSuggestions: [LocationSuggestion] {
         LocationSuggestion.ranked(saved: savedLocationsForThisLog, nearby: nearbyLocations, query: locationName, userLocation: locationManager.location)
@@ -497,6 +503,19 @@ struct AddFillUpView: View {
                         }
                     }
                 }
+                // Nothing can be missing before a vehicle's very first log.
+                if hasEarlierLog || missedPrevious {
+                    Toggle(isOn: $missedPrevious) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(isChargeMode ? "Missed a Charge Before This" : "Missed a Fill-Up Before This")
+                            if missedPrevious {
+                                Text("Economy starts fresh from here, so the gap can't skew it.")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
             }
             if isChargeMode {
                 Section("Charging Session") {
@@ -608,6 +627,7 @@ struct AddFillUpView: View {
                 pricePerUnitStr = priceFieldText(f.pricePerUnit)
                 totalCostStr = String(format: "%.2f", f.totalCost)
                 isFullTank = f.isFullTank
+                missedPrevious = f.missedPrevious
                 chargerType = f.chargerType
                 if let v = f.startSoC { startSoCStr = formatNumber(v) }
                 if let v = f.endSoC { endSoCStr = formatNumber(v) }
@@ -868,7 +888,7 @@ struct AddFillUpView: View {
         if let f = editingFillUp {
             f.ratePlanName = savedPlanName
             f.offPeakKWh = savedOffPeakKWh
-            f.date = date; f.odometer = odo; f.volume = finalVol; f.pricePerUnit = finalPPU; f.isFullTank = isChargeMode ? true : isFullTank; f.notes = finalNotes; f.receiptData = finalReceiptData
+            f.date = date; f.odometer = odo; f.volume = finalVol; f.pricePerUnit = finalPPU; f.isFullTank = isChargeMode ? true : isFullTank; f.missedPrevious = missedPrevious; f.notes = finalNotes; f.receiptData = finalReceiptData
             f.fuelGrade = finalGrade
             f.customGradeLabel = finalGradeLabel
             f.chargerType = isChargeMode ? chargerType : nil
@@ -885,6 +905,7 @@ struct AddFillUpView: View {
             let newLoc = resolveLocation(named: finalLocationName, latitude: latitude, longitude: longitude)
             let newFillUp = FillUp(date: date, odometer: odo, volume: finalVol, pricePerUnit: finalPPU, isFullTank: isChargeMode ? true : isFullTank, notes: finalNotes, unit: isChargeMode ? .kwh : vehicle.fuelUnit, grade: finalGrade, vehicle: vehicle, location: newLoc, receiptData: finalReceiptData, chargerType: isChargeMode ? chargerType : nil, startSoC: isChargeMode ? startSoCValue : nil, endSoC: isChargeMode ? endSoCValue : nil, durationMinutes: isChargeMode ? durationMinutesValue : nil, sessionFee: (isChargeMode && fee > 0) ? fee : nil, ratePlanName: savedPlanName, offPeakKWh: savedOffPeakKWh)
             newFillUp.customGradeLabel = finalGradeLabel
+            newFillUp.missedPrevious = missedPrevious
             modelContext.insert(newFillUp)
             if vehicle.fillUps == nil { vehicle.fillUps = [] }
             vehicle.fillUps?.append(newFillUp)

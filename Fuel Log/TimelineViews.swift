@@ -652,6 +652,11 @@ struct FlightyStatBox: View {
 // MARK: - Timeline Row
 struct TimelineRow: View {
     let event: VehicleEvent
+    /// Events compare equal by id, so SwiftUI saw nothing to redraw after an
+    /// edit. Observing the record covers its own edits; observing the vehicle
+    /// covers a neighbour's, which can change this row's economy.
+    @ObservedObject private var record: NSManagedObject
+    @ObservedObject private var owner: NSManagedObject
     let isFirst: Bool
     let isLast: Bool
     let previousOdometer: Double?
@@ -659,7 +664,23 @@ struct TimelineRow: View {
     /// Liquid Glass looks right over the dashboard's map/sheet, but washes out on
     /// flat pages like the trip detail. Those callers set this to false.
     var useGlassBackground: Bool = true
-    
+
+    init(event: VehicleEvent, isFirst: Bool, isLast: Bool, previousOdometer: Double?, distanceUnit: String, useGlassBackground: Bool = true) {
+        self.event = event
+        self.isFirst = isFirst
+        self.isLast = isLast
+        self.previousOdometer = previousOdometer
+        self.distanceUnit = distanceUnit
+        self.useGlassBackground = useGlassBackground
+        let record: NSManagedObject
+        switch event {
+        case .fillUp(let fillUp): record = fillUp
+        case .service(let service): record = service
+        }
+        self.record = record
+        owner = event.vehicle ?? record
+    }
+
     var dateAndTypeText: String {
         var parts = [event.date.formatted(date: .abbreviated, time: .omitted)]
         switch event {
@@ -963,7 +984,7 @@ struct RecordReadOnlyDetailView: View {
                 Section("Log Information") { LabeledContent("Location", value: event.title); LabeledContent("Date", value: event.date.formatted(date: .abbreviated, time: .shortened)); LabeledContent("Cost", value: event.cost.formatted(.currency(code: event.vehicle?.currencyRaw ?? "USD"))); if let odo = event.odometer { LabeledContent("Odometer", value: "\(Int(odo).formatted())") } }
                 switch event {
                 case .fillUp(let f):
-                    Section("Fuel Details") { LabeledContent("Volume", value: "\(f.volume) \(f.unit.displayName)"); if let gradeName = f.effectiveGradeName { LabeledContent("Fuel Grade", value: gradeName) };LabeledContent("Price per Unit", value: f.pricePerUnit.formatted(.currency(code: event.vehicle?.currencyRaw ?? "USD"))); if f.isFullTank { LabeledContent("Fill Type", value: "Full Tank") } }
+                    Section("Fuel Details") { LabeledContent("Volume", value: "\(f.volume) \(f.unit.displayName)"); if let gradeName = f.effectiveGradeName { LabeledContent("Fuel Grade", value: gradeName) };LabeledContent("Price per Unit", value: f.pricePerUnit.formatted(.currency(code: event.vehicle?.currencyRaw ?? "USD"))); if f.isFullTank { LabeledContent("Fill Type", value: "Full Tank") }; if f.missedPrevious { Label(f.unit == .kwh ? "A charge before this one wasn't logged" : "A fill-up before this one wasn't logged", systemImage: "questionmark.circle").foregroundStyle(.secondary) } }
                     if f.unit == .kwh, f.chargerType != nil || f.startSoC != nil || f.durationMinutes != nil || (f.sessionFee ?? 0) > 0 || f.ratePlanName != nil {
                         Section("Charging Session") {
                             if let charger = f.chargerType { LabeledContent("Charger Type", value: charger.displayName) }

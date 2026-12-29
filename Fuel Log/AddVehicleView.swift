@@ -126,6 +126,12 @@ struct AddVehicleView: View {
     @State private var batteryCapacityStr: String = ""
     @State private var usesAdBlue: Bool = false
     @State private var vin: String = ""
+    @State private var licensePlate: String = ""
+    @State private var purchasePriceStr: String = ""
+    @State private var currentValueStr: String = ""
+    @State private var hasPurchaseDate = false
+    @State private var purchaseDate: Date = .now
+    @State private var showingPurchase = false
     @State private var adBlueCapacityStr: String = ""
     @State private var maintenanceIntervalStr: String = "5000"
     @State private var maintenanceIntervalMonthsStr: String = "6"
@@ -166,6 +172,9 @@ struct AddVehicleView: View {
             // editing one so nothing already filled in is hidden.
             Section {
                 DisclosureGroup("More Details", isExpanded: $showingMoreDetails) {
+                    FormTextField(title: "License Plate", placeholder: "Optional", text: $licensePlate)
+                        .textInputAutocapitalization(.characters)
+                        .autocorrectionDisabled()
                     FormTextField(title: "VIN", placeholder: "17 characters (optional)", text: $vin)
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
@@ -238,6 +247,18 @@ struct AddVehicleView: View {
                     .padding(.vertical, 8)
                 }
             }
+            Section {
+                DisclosureGroup("Purchase and Value", isExpanded: $showingPurchase) {
+                    FormTextField(title: "Purchase Price", placeholder: "\(currency.rawValue)", text: $purchasePriceStr, keyboardType: .decimalPad)
+                    FormTextField(title: "Current Value", placeholder: "\(currency.rawValue)", text: $currentValueStr, keyboardType: .decimalPad)
+                    Toggle("Purchase Date", isOn: $hasPurchaseDate)
+                    if hasPurchaseDate {
+                        DatePicker("Bought On", selection: $purchaseDate, in: ...Date.now, displayedComponents: .date)
+                    }
+                }
+            } footer: {
+                if showingPurchase { Text("The value lost since you bought it is part of what the vehicle costs to own.") }
+            }
         }
         .formTitle(editingVehicle == nil ? Text("Add Vehicle") : Text("Edit Vehicle"))
         .toolbar {
@@ -248,6 +269,11 @@ struct AddVehicleView: View {
             if let v = editingVehicle {
                 showingMoreDetails = true
                 name = v.name; make = v.make; model = v.model; vin = v.vin ?? ""
+                licensePlate = v.licensePlate ?? ""
+                if let price = v.purchasePrice { purchasePriceStr = Self.moneyText(price) }
+                if let value = v.currentValue { currentValueStr = Self.moneyText(value) }
+                if let date = v.purchaseDate { hasPurchaseDate = true; purchaseDate = date }
+                showingPurchase = v.purchasePrice != nil || v.currentValue != nil || v.purchaseDate != nil
                 if let y = v.year { yearStr = "\(y)" };
                 fuelType = v.fuelType; odometerUnit = v.odometerUnit; fuelUnit = v.fuelUnit; efficiencyUnit = v.efficiencyUnit; currency = v.currency; maintenanceIntervalStr = "\(Int(v.maintenanceInterval))"; maintenanceIntervalMonthsStr = "\(Int(v.maintenanceIntervalMonths))"
                 if let cap = v.tankCapacity { tankCapacityStr = "\(cap)" }
@@ -290,6 +316,20 @@ struct AddVehicleView: View {
         }
     }
     
+    /// Whole amounts without a trailing ".0", in the region's own decimals.
+    private static func moneyText(_ amount: Double) -> String {
+        amount.formatted(.number.grouping(.never).precision(.fractionLength(0...2)))
+    }
+
+    /// Plate and purchase figures; an emptied field clears the stored value.
+    private func applyDetails(to vehicle: Vehicle) {
+        let plate = licensePlate.trimmingCharacters(in: .whitespacesAndNewlines)
+        vehicle.licensePlate = plate.isEmpty ? nil : plate
+        vehicle.purchasePrice = Double(purchasePriceStr.decimalNormalized)
+        vehicle.currentValue = Double(currentValueStr.decimalNormalized)
+        vehicle.purchaseDate = hasPurchaseDate ? purchaseDate : nil
+    }
+
     /// A range extender's battery is EV-sized (i3 REx: 33 kWh), a plug-in hybrid's small.
     private var batteryCapacityField: some View {
         FormTextField(title: "Capacity (kWh)", placeholder: fuelType == .rangeExtender ? "e.g., 33" : "e.g., 8.8", text: $batteryCapacityStr, keyboardType: .decimalPad)
@@ -337,6 +377,7 @@ struct AddVehicleView: View {
             v.usesAdBlue = finalUsesAdBlue
             v.adBlueCapacity = parsedAdBlueCapacity
             v.vin = finalVIN
+            applyDetails(to: v)
             v.defaultFuelGrade = defaultGrade
             v.customGradeLabel = finalGradeLabel
             v.photoData = photoData
@@ -348,6 +389,7 @@ struct AddVehicleView: View {
             newVehicle.usesAdBlue = finalUsesAdBlue
             newVehicle.adBlueCapacity = parsedAdBlueCapacity
             newVehicle.vin = finalVIN
+            applyDetails(to: newVehicle)
             newVehicle.defaultFuelGrade = defaultGrade
             newVehicle.customGradeLabel = finalGradeLabel
             newVehicle.photoData = photoData

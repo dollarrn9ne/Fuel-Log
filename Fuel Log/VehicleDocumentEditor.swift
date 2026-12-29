@@ -9,7 +9,6 @@
 //
 
 import SwiftUI
-import PhotosUI
 import CoreData
 import FuelLogShared
 
@@ -25,12 +24,7 @@ struct VehicleDocumentEditor: View {
     @State private var expiryDate: Date
     @State private var reminderDays: Int
     @State private var notes: String
-    @State private var photo: UIImage?
-    @State private var photoPickerItem: PhotosPickerItem?
-    @State private var isScanning = false
-    @State private var isTargetingDrop = false
-    @State private var showingScannerUnavailable = false
-    @State private var showingPhoto = false
+    @State private var attachment: PhotoAttachment
     @State private var confirmingDelete = false
 
     /// Reminder windows on offer. A stored value outside this list (an
@@ -47,7 +41,7 @@ struct VehicleDocumentEditor: View {
         _expiryDate = State(initialValue: document?.expiryDate ?? (Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now))
         _reminderDays = State(initialValue: document.map { Int($0.reminderDays) } ?? 30)
         _notes = State(initialValue: document?.notes ?? "")
-        _photo = State(initialValue: document?.photoData.flatMap(UIImage.init(data:)))
+        _attachment = State(initialValue: PhotoAttachment(data: document?.photoData))
     }
 
     private var isNew: Bool { document == nil }
@@ -80,7 +74,13 @@ struct VehicleDocumentEditor: View {
                 } footer: {
                     Text("Also marks the document on the dashboard from then on, and again on the day it expires.")
                 }
-                photoSection
+                PhotoAttachmentSection(
+                    attachment: attachment,
+                    title: "Photo",
+                    scanTitle: "Scan Document",
+                    footer: "Stored with the document and synced with iCloud, so the policy or certificate is on hand when you need it.",
+                    photoLabel: "Document photo"
+                )
                 Section("Notes") {
                     TextField("Policy number, provider, where the original is…", text: $notes, axis: .vertical)
                         .lineLimit(3...6)
@@ -105,107 +105,8 @@ struct VehicleDocumentEditor: View {
             } message: {
                 Text("Its photo and reminders go with it. This cannot be undone.")
             }
-            .fullScreenCover(isPresented: $isScanning) {
-                DocumentScanner(scannedImage: $photo)
-                    .ignoresSafeArea()
-            }
-            .fullScreenCover(isPresented: $showingPhoto) {
-                if let photo { DocumentPhotoViewer(image: photo, title: name.isEmpty ? kind.displayName : name) }
-            }
-            .alert("Scanner Unavailable", isPresented: $showingScannerUnavailable) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text("Document scanning requires a physical device with a camera. It isn't available in the Simulator.")
-            }
-            .onChange(of: photoPickerItem) { _, newItem in
-                Task {
-                    if let data = try? await newItem?.loadTransferable(type: Data.self), let image = UIImage(data: data) {
-                        await MainActor.run { photo = image }
-                    }
-                    photoPickerItem = nil
-                }
-            }
+            .photoAttachmentPresentations(attachment, title: name.isEmpty ? kind.displayName : name)
         }
-    }
-
-    // MARK: Photo
-
-    /// The receipt section's layout: a preview with a remove button once
-    /// there is a photo, otherwise scan and pick rows; both take a drop.
-    @ViewBuilder private var photoSection: some View {
-        Section {
-            if let photo {
-                ZStack(alignment: .topTrailing) {
-                    Button { showingPhoto = true } label: {
-                        Image(uiImage: photo)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(maxHeight: 220)
-                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Document photo")
-                    .accessibilityHint("Shows it full screen")
-
-                    Button { self.photo = nil } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .font(.title)
-                            .foregroundStyle(.red)
-                            .background(Color(.systemBackground).clipShape(Circle()))
-                            .padding(8)
-                    }
-                    .accessibilityLabel("Remove Photo")
-                }
-                .onDrop(of: [.image], isTargeted: $isTargetingDrop) { handleDrop($0) }
-            } else {
-                VStack(spacing: 12) {
-                    Button {
-                        #if targetEnvironment(simulator)
-                        showingScannerUnavailable = true
-                        #else
-                        isScanning = true
-                        #endif
-                    } label: {
-                        HStack {
-                            Image(systemName: "doc.viewfinder").font(.title2)
-                            Text("Scan Document").fontWeight(.semibold)
-                            Spacer()
-                        }
-                        .padding(.vertical, 6)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .iPhoneOnly()
-                    Divider().iPhoneOnly()
-                    PhotosPicker(selection: $photoPickerItem, matching: .images, photoLibrary: .shared()) {
-                        HStack {
-                            Image(systemName: "photo.on.rectangle").font(.title2)
-                            Text("Choose Photo").fontWeight(.semibold)
-                            Spacer()
-                        }
-                        .padding(.vertical, 6)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-                .onDrop(of: [.image], isTargeted: $isTargetingDrop) { handleDrop($0) }
-            }
-        } header: {
-            Text("Photo")
-        } footer: {
-            Text("Stored with the document and synced with iCloud, so the policy or certificate is on hand when you need it.")
-        }
-        .listRowBackground(isTargetingDrop ? Color.accentColor.opacity(0.15) : Color(uiColor: .secondarySystemGroupedBackground))
-    }
-
-    private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
-        guard let provider = providers.first, provider.canLoadObject(ofClass: UIImage.self) else { return false }
-        _ = provider.loadObject(ofClass: UIImage.self) { image, _ in
-            guard let image = image as? UIImage else { return }
-            DispatchQueue.main.async { photo = image }
-        }
-        return true
     }
 
     // MARK: Saving
@@ -224,9 +125,7 @@ struct VehicleDocumentEditor: View {
     private func save() {
         guard let context = vehicle.managedObjectContext else { dismiss(); return }
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        // Documents are photographed at full camera resolution; a long
-        // edge of 1600 px keeps text legible and the CloudKit asset small.
-        let photoData = photo.map { Self.downscaled($0, maxDimension: 1600) }?.jpegData(compressionQuality: 0.7)
+        let photoData = attachment.storedData
         if let document {
             document.kind = kind
             document.name = trimmedName
@@ -258,45 +157,6 @@ struct VehicleDocumentEditor: View {
         }
         if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
             SmartRemindersManager.shared.updateReminders(for: vehicle)
-        }
-    }
-
-    /// Scales the image down so its longer side is at most `maxDimension`
-    /// points; smaller images come back unchanged.
-    static func downscaled(_ image: UIImage, maxDimension: CGFloat) -> UIImage {
-        let longest = max(image.size.width, image.size.height)
-        guard longest > maxDimension, longest > 0 else { return image }
-        let scale = maxDimension / longest
-        let size = CGSize(width: (image.size.width * scale).rounded(), height: (image.size.height * scale).rounded())
-        let format = UIGraphicsImageRendererFormat.default()
-        format.scale = 1
-        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: size))
-        }
-    }
-}
-
-/// The document photo on its own, pinch-zoomable, with a Done button.
-private struct DocumentPhotoViewer: View {
-    @Environment(\.dismiss) private var dismiss
-    let image: UIImage
-    let title: String
-
-    var body: some View {
-        NavigationStack {
-            ScrollView([.horizontal, .vertical]) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .containerRelativeFrame([.horizontal, .vertical])
-                    .accessibilityLabel("Document photo")
-            }
-            .background(Color(.systemBackground))
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-            }
         }
     }
 }

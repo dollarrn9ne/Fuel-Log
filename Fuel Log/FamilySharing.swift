@@ -391,6 +391,8 @@ final class FamilySharing {
                 trip.category = clone
             } else {
                 let clone = TripCategory(name: category.name)
+                clone.mileageRate = category.mileageRate
+                clone.mileageRateUnitRaw = category.mileageRateUnitRaw
                 context.insert(clone, alongside: vehicle)
                 categoryClones[category] = clone
                 clones += 1

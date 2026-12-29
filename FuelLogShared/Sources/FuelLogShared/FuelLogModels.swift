@@ -226,7 +226,9 @@ public class Vehicle: NSManagedObject {
     /// - Parameter name: the fuel's display name, or nil for every fuel together.
     ///   Named rather than a `FuelGrade`, because two custom fuels are both stored
     ///   as `.other` and matching on the case alone averaged them together.
-    public func averageEfficiency(forGradeNamed name: String?) -> Double? {
+    /// - Parameter interval: only tanks finished inside it count (its end is
+    ///   exclusive); a tank started before still counts whole. Nil means all.
+    public func averageEfficiency(forGradeNamed name: String?, in interval: DateInterval? = nil) -> Double? {
         let sorted = (fillUps ?? []).sorted { $0.date < $1.date }
         guard sorted.count >= 2 else { return nil }
         let measuredKind = efficiencyUnit.energyKind
@@ -248,7 +250,7 @@ public class Vehicle: NSManagedObject {
             volumeSinceLastFull += fill.volume
             if let name, fill.effectiveGradeName != name { segmentMatchesGrade = false }
             if fill.isFullTank {
-                if let prevOdo = lastFullOdo, odo > prevOdo, segmentMatchesGrade {
+                if let prevOdo = lastFullOdo, odo > prevOdo, segmentMatchesGrade, interval.map({ fill.date >= $0.start && fill.date < $0.end }) ?? true {
                     dist += (odo - prevOdo)
                     vol += volumeSinceLastFull
                 }

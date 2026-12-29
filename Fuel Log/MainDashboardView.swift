@@ -198,6 +198,7 @@ struct MainDashboardView: View {
     @State private var showingSettings = false
     @State private var showingAddVehicle = false
     @State private var showingCharts = false
+    @State private var showingExpenses = false
     @State private var showingMonthlyReport = false
     @State private var monthlyReportMonth = Date()
     @State private var eventToEdit: VehicleEvent?
@@ -718,7 +719,7 @@ struct MainDashboardView: View {
         } : nil, clusterWidth: sheetIconClusterWidth(proxy), screenHeight: fullHeight(proxy), duoBookModePortrait: isDuoBookModePortrait(proxy), onMeasureBookMode: isDuoBookModePortrait(proxy) ? { height, inset in
             if abs(inset - measuredBookModeInset) > 0.5 { measuredBookModeInset = inset }
             if let height, abs(height - (measuredBookModeHeight ?? -100)) > 0.5 { measuredBookModeHeight = height }
-        } : nil, relocatedColumnNeedsManualInset: trailingClusterWidth(proxy) == 0, hidesInlineIcons: isLeadingSplitViewPane(proxy), leadingPaneIconColumn: isLeadingSplitViewPane(proxy), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
+        } : nil, relocatedColumnNeedsManualInset: trailingClusterWidth(proxy) == 0, hidesInlineIcons: isLeadingSplitViewPane(proxy), leadingPaneIconColumn: isLeadingSplitViewPane(proxy), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingExpenses: $showingExpenses, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
             .presentationDetents(middleDetent(proxy).map { [restingDetent(proxy), $0, .large] } ?? [restingDetent(proxy), .large], selection: $sheetDetent)
             .presentationDragIndicator(.visible).presentationBackgroundInteraction(.enabled(upThrough: middleDetent(proxy) ?? restingDetent(proxy))).interactiveDismissDisabled()
             .presentationBackground { panelBackground(in: Rectangle()) }
@@ -1238,7 +1239,7 @@ struct MainDashboardView: View {
     }
 
     private func sidePanel(_ proxy: GeometryProxy) -> some View {
-        DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), hidesInlineIcons: usesDuoSidePanelChrome, isSidePanelLayout: usesDuoSidePanelChrome, duoLeadingSheetWidth: leadingSheetWidth(proxy), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
+        DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), hidesInlineIcons: usesDuoSidePanelChrome, isSidePanelLayout: usesDuoSidePanelChrome, duoLeadingSheetWidth: leadingSheetWidth(proxy), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingExpenses: $showingExpenses, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
             .frame(width: panelContentWidth(proxy))
             .frame(maxHeight: .infinity)
             .background(alignment: .leading) {
@@ -1317,7 +1318,7 @@ struct MainDashboardView: View {
     /// group uses a `Spacer()` to anchor near the bottom instead, with its
     /// own small margin.
     private func sidePanelIconColumn(_ proxy: GeometryProxy) -> some View {
-        let content = DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), hidesInlineIcons: true, showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
+        let content = DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), hidesInlineIcons: true, showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingExpenses: $showingExpenses, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
         // Centred within the reserved column, plus the same
         // reservedColumnRightMargin correction as the outer display's
         // version of this math - a left-hugging formula was tried here to
@@ -1469,7 +1470,7 @@ struct MainDashboardView: View {
         let width = min(preferred, available)
         return VStack(spacing: 0) {
             bottomCardPullBar(full: full)
-            DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
+            DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingExpenses: $showingExpenses, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
         }
             .frame(width: width, height: full * cardHeightFraction)
             .background { panelBackground(in: cardShape, frosted: true) }
@@ -1875,6 +1876,7 @@ struct DashboardSheetContent: View {
     @Binding var showingSettings: Bool
     @Binding var showingAddVehicle: Bool
     @Binding var showingCharts: Bool
+    @Binding var showingExpenses: Bool
     @Binding var showingMonthlyReport: Bool
     @Binding var monthlyReportMonth: Date
     @Binding var eventToEdit: VehicleEvent?
@@ -2060,30 +2062,11 @@ struct DashboardSheetContent: View {
                     if iconRowIsRelocated { budgetCard }
 
                     if !(vehicle.fillUps?.isEmpty ?? true) || !(vehicle.services?.isEmpty ?? true) {
-                        Button {
-                            showingCharts = true
-                        } label: {
-                            HStack {
-                                Image(systemName: "chart.xyaxis.line")
-                                    .font(.title3.weight(.bold))
-                                    .foregroundStyle(Color.accentColor)
-                                    .frame(width: 24)
-                                Text("View Trends & Charts")
-                                    .font(.headline.weight(.bold))
-                                    .foregroundColor(.primary)
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.caption.weight(.bold))
-                                    .foregroundColor(.secondary)
-                            }
-                            .padding()
-                            .applyLiquidGlassOrBackground(cornerRadius: 16)
-                            .hoverEffect(.highlight)
-                        }
-                        .buttonStyle(.pressFeedback)
-                        .padding(.horizontal, 24)
-                        .padding(.bottom, 24)
+                        linkRow("View Trends & Charts", icon: "chart.xyaxis.line") { showingCharts = true }
+                            .padding(.bottom, 12)
                     }
+                    linkRow("Expenses", icon: "creditcard.fill") { showingExpenses = true }
+                        .padding(.bottom, 24)
 
                     HStack {
                         Image(systemName: "magnifyingglass").foregroundColor(.secondary).accessibilityHidden(true)
@@ -2273,6 +2256,7 @@ struct DashboardSheetContent: View {
         .fullScreenCover(isPresented: $showingCharts) {
             VehicleChartsView(vehicle: vehicle, closeAsIcon: leadingPaneIconColumn)
         }
+        .sheet(isPresented: $showingExpenses) { NavigationStack { ExpensesView(vehicle: vehicle) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         // Menu commands that open one of this view's presentations.
         .onChange(of: sheetMenuCommands.pending) { _, command in
             switch command {
@@ -2300,6 +2284,30 @@ struct DashboardSheetContent: View {
     /// a vertical column fits in the header's own corner regardless of how
     /// tall the sheet is.
     private var iconRowIsRelocated: Bool { clusterWidth > 0 }
+
+    /// A full-width card that opens one of the dashboard's screens.
+    private func linkRow(_ title: LocalizedStringKey, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Image(systemName: icon)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 24)
+                Text(title)
+                    .font(.headline.weight(.bold))
+                    .foregroundColor(.primary)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundColor(.secondary)
+            }
+            .padding()
+            .applyLiquidGlassOrBackground(cornerRadius: 16)
+            .hoverEffect(.highlight)
+        }
+        .buttonStyle(.pressFeedback)
+        .padding(.horizontal, 24)
+    }
 
     @ViewBuilder private var budgetCard: some View {
         if selectedLogTab != .service, vehicle.hasBudget, showsBudgetOnDashboard {

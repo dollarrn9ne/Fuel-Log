@@ -87,6 +87,7 @@ struct MonthlyReportView: View {
 
     private var totalFuelCost: Double { monthFillUps.map(\.totalCost).reduce(0, +) }
     private var totalVolume: Double { monthFillUps.map(\.volume).reduce(0, +) }
+    private var expenseCost: Double { vehicle.expenseCost(in: DateInterval(start: startOfMonth, end: startOfNextMonth)) }
     private var serviceCost: Double { monthServices.map(\.cost).reduce(0, +) }
 
     private var avgPricePerUnit: Double? {
@@ -167,6 +168,15 @@ struct MonthlyReportView: View {
                         FlightyStatBox(value: serviceLoggingEnabled ? (serviceCost > 0 ? serviceCost.formatted(.currency(code: currencyCode)) : "-") : "", unit: serviceLoggingEnabled ? String(localized: "service cost") : "", alignment: .trailing)
                     }
 
+                    // Parking, insurance and the like, and what the month came
+                    // to; left out while there are none.
+                    if expenseCost > 0 {
+                        HStack(spacing: 12) {
+                            FlightyStatBox(value: expenseCost.formatted(.currency(code: currencyCode)), unit: String(localized: "expenses"), alignment: .leading)
+                            FlightyStatBox(value: (totalFuelCost + (serviceLoggingEnabled ? serviceCost : 0) + expenseCost).formatted(.currency(code: currencyCode)), unit: String(localized: "in total"), alignment: .trailing)
+                        }
+                    }
+
                     if !monthFillUps.isEmpty {
                         Text("FUEL STOPS").font(.caption.weight(.bold)).foregroundStyle(.secondary)
                         ForEach(monthFillUps) { fillUp in
@@ -244,6 +254,11 @@ struct MonthlyReportsView: View {
                 ContentUnavailableView("No Reports Yet", systemImage: "clock.arrow.circlepath", description: Text("Your monthly reports will appear here after you log fuel or services."))
             } else {
                 List {
+                    Section {
+                        NavigationLink(destination: YearReviewView(vehicle: vehicle)) {
+                            Label("Year in Review", systemImage: "sparkles.rectangle.stack")
+                        }
+                    }
                     Section("Monthly Reports") {
                         ForEach(monthsWithData) { report in
                             NavigationLink(destination: MonthlyReportView(month: report.date, vehicle: vehicle)) {

@@ -38,6 +38,9 @@ private struct TaxRecord {
     let vehicleName: String
     /// Localized description for the PDF only; the CSV keeps `description`.
     var pdfDescription: String? = nil
+    /// A trip's distance at its category's mileage rate. Kept apart from
+    /// `cost`: it is a deduction or a reimbursement, not money spent.
+    var mileageValue: Double? = nil
 }
 
 struct TaxReportConfigView: View {
@@ -68,6 +71,7 @@ struct TaxReportConfigView: View {
         for v in vehicles {
             for f in v.fillUps ?? [] { years.insert(calendar.component(.year, from: f.date)) }
             for s in v.services ?? [] { years.insert(calendar.component(.year, from: s.date)) }
+            for e in v.expenses ?? [] { for date in e.paymentDates() { years.insert(calendar.component(.year, from: date)) } }
             for t in v.trips ?? [] { years.insert(calendar.component(.year, from: t.startDate)) }
         }
         let filtered = years.filter { $0 > 1900 }
@@ -117,6 +121,12 @@ struct TaxReportConfigView: View {
                 }
             }
             
+            Section {
+                NavigationLink { MileageRatesView() } label: { Label("Mileage Rates", systemImage: "road.lanes") }
+            } footer: {
+                Text("With a rate, the report also works out what your trips are worth.")
+            }
+
             Section("Export Format") {
                 Picker("Format", selection: $exportFormat) {
                     ForEach(TaxExportFormat.allCases) { format in
@@ -237,6 +247,26 @@ struct TaxReportConfigView: View {
                 allRecords.append((s.date, record))
             }
             
+            for e in vehicle.expenses ?? [] {
+                // A repeating cost is one entry; the report lists each payment.
+                for date in e.paymentDates() where shouldInclude(date, calendar: calendar) {
+                    let record = TaxRecord(
+                        date: date,
+                        kind: "Expense",
+                        category: e.category.rawValue,
+                        description: e.name.isEmpty ? e.category.rawValue : e.name,
+                        startOdometer: "",
+                        endOdometer: "",
+                        distance: "",
+                        cost: e.amount,
+                        notes: e.notes,
+                        vehicleName: escapedVehicleName,
+                        pdfDescription: e.title
+                    )
+                    allRecords.append((date, record))
+                }
+            }
+
             for t in vehicle.trips ?? [] {
                 guard shouldInclude(t.startDate, calendar: calendar) else { continue }
                 let startOdo = t.startOdometer?.odometerString ?? ""
@@ -252,7 +282,8 @@ struct TaxReportConfigView: View {
                     distance: dist,
                     cost: 0,
                     notes: t.name,
-                    vehicleName: escapedVehicleName
+                    vehicleName: escapedVehicleName,
+                    mileageValue: t.mileageValue
                 )
                 allRecords.append((t.startDate, record))
             }
@@ -288,13 +319,13 @@ struct TaxReportConfigView: View {
     }
     
     private func makeCSV(records: [TaxRecord], dateFormatter: DateFormatter) -> String {
-        var csvString = "Date,Type,Vehicle,Category,Description,Start Odometer,End Odometer,Distance,Cost,Notes\n"
+        var csvString = "Date,Type,Vehicle,Category,Description,Start Odometer,End Odometer,Distance,Cost,Notes,Mileage Value\n"
         for record in records {
             let dateStr = dateFormatter.string(from: record.date)
             let desc = record.description.replacingOccurrences(of: "\"", with: "\"\"")
             let notes = record.notes.replacingOccurrences(of: "\"", with: "\"\"")
             let cost = record.cost > 0 ? "\(record.cost)" : ""
-            let row = "\"\(dateStr)\",\"\(record.kind)\",\"\(record.vehicleName)\",\"\(record.category)\",\"\(desc)\",\"\(record.startOdometer)\",\"\(record.endOdometer)\",\"\(record.distance)\",\"\(cost)\",\"\(notes)\"\n"
+            let row = "\"\(dateStr)\",\"\(record.kind)\",\"\(record.vehicleName)\",\"\(record.category)\",\"\(desc)\",\"\(record.startOdometer)\",\"\(record.endOdometer)\",\"\(record.distance)\",\"\(cost)\",\"\(notes)\",\"\(record.mileageValue.map { String(format: "%.2f", $0) } ?? "")\"\n"
             csvString.append(row)
         }
         return csvString
@@ -336,6 +367,15 @@ struct TaxReportConfigView: View {
             (String(localized: "Total Expenses: \(costFormatter.string(from: NSNumber(value: totalCost)) ?? "\(totalCost)")")).draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
             y += 16
             (String(localized: "Total Distance: \(Int(totalDistance)) \(distanceUnit) • \(records.count) records")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
+            // What the trips are worth, per category, so each figure can go
+            // on its own line of a return or a claim.
+            let claims = Dictionary(grouping: records.filter { $0.mileageValue != nil }, by: \.category)
+            for (category, trips) in claims.sorted(by: { $0.key < $1.key }) {
+                y += 16
+                let worth = trips.reduce(0) { $0 + ($1.mileageValue ?? 0) }
+                let worthText = costFormatter.string(from: NSNumber(value: worth)) ?? "\(worth)"
+                (String(localized: "Mileage Value, \(category): \(worthText)")).draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
+            }
             y += 28
             
             func drawRow(_ text: String, at x: CGFloat, width: CGFloat, align: NSTextAlignment, attrs: [NSAttributedString.Key: Any]) {
@@ -386,7 +426,7 @@ struct TaxReportConfigView: View {
                 
                 drawRow(df.string(from: record.date), at: 40, width: 75, align: .left, attrs: cellAttrs)
                 drawRow(pdfKind(record.kind), at: 115, width: 55, align: .left, attrs: cellAttrs)
-                drawRow(pdfCategory(record.category), at: 170, width: 60, align: .left, attrs: cellAttrs)
+                drawRow(record.kind == "Expense" ? ExpenseCategory(rawValue: record.category)?.displayName ?? pdfCategory(record.category) : pdfCategory(record.category), at: 170, width: 60, align: .left, attrs: cellAttrs)
                 drawRow(truncatedDesc, at: 230, width: 150, align: .left, attrs: cellAttrs)
                 drawRow(odoText, at: 380, width: 62, align: .right, attrs: cellAttrs)
                 drawRow(costText, at: 442, width: 130, align: .right, attrs: cellAttrs)

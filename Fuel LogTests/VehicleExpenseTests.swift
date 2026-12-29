@@ -141,3 +141,69 @@ struct VehicleExpenseTests {
         #expect(try context.count(of: GasLocation.self) == 0)
     }
 }
+
+@MainActor
+struct OwnershipCostTests {
+    private func day(_ year: Int, _ month: Int, _ day: Int) -> Date {
+        Calendar(identifier: .gregorian).date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
+    }
+
+    private func year(_ year: Int) -> DateInterval { DateInterval(start: day(year, 1, 1), end: day(year + 1, 1, 1)) }
+
+    @Test("The total adds every kind of cost, and never a loan on top of the value lost")
+    func total() throws {
+        let context = try TestStore.makeContext()
+        let car = Vehicle(name: "Car")
+        context.insert(car)
+        car.addFillUp(in: context, date: day(2025, 12, 1), odometer: 1_000, volume: 10, price: 3)
+        car.addFillUp(in: context, date: day(2026, 6, 1), odometer: 2_000, volume: 10, price: 4)
+        context.insert(VehicleExpense(date: day(2026, 1, 10), amount: 300, category: .finance, repeats: .monthly, repeatEndDate: day(2026, 3, 20), vehicle: car))
+        context.insert(VehicleExpense(date: day(2026, 2, 1), amount: 60, category: .parking, vehicle: car))
+
+        let now = day(2026, 7, 1)
+        let withoutValue = OwnershipCost(vehicle: car, interval: year(2026), now: now)
+        #expect(withoutValue.total == 40 + 900 + 60)
+        #expect(withoutValue.skippedLoanPayments == 0)
+        #expect(withoutValue.distance == 1_000, "measured from December's reading")
+        #expect(withoutValue.perDistance == 1)
+        #expect(withoutValue.items.map(\.kind) == [.expense(.finance), .expense(.parking), .fuel])
+
+        car.purchasePrice = 20_000; car.currentValue = 18_000; car.purchaseDate = day(2025, 7, 1)
+        let withValue = OwnershipCost(vehicle: car, interval: nil, now: now)
+        #expect(withValue.skippedLoanPayments == 900)
+        #expect(withValue.total == 70 + 60 + 2_000)
+        // 181 of the 365 days since the purchase fall in 2026.
+        let share = try #require(car.depreciation(in: year(2026), now: now))
+        #expect(abs(share - 2_000 * 181 / 365) < 1)
+    }
+
+    @Test("A running year is compared with the same part of the other one")
+    func comparableYears() throws {
+        let calendar = Calendar(identifier: .gregorian)
+        let this = try #require(calendar.dateInterval(of: .year, for: day(2026, 3, 1)))
+        let last = try #require(calendar.dateInterval(of: .year, for: day(2025, 3, 1)))
+        let part = YearReview.comparable(last, to: this, now: day(2026, 3, 1), calendar: calendar)
+        #expect(part.start == last.start)
+        #expect(calendar.dateComponents([.month, .day], from: part.end) == DateComponents(month: 3, day: 2))
+        #expect(YearReview.comparable(last, to: this, now: day(2027, 3, 1), calendar: calendar) == last)
+    }
+
+    @Test("A year adds up its months, repeating costs included")
+    func yearReview() throws {
+        let context = try TestStore.makeContext()
+        let car = Vehicle(name: "Car")
+        context.insert(car)
+        car.addFillUp(in: context, date: day(2026, 1, 5), odometer: 1_000, volume: 10, price: 4)
+        car.addFillUp(in: context, date: day(2026, 2, 5), odometer: 1_300, volume: 10, price: 3)
+        context.insert(VehicleExpense(date: day(2026, 1, 1), amount: 50, category: .insurance, repeats: .monthly, vehicle: car))
+        let calendar = Calendar(identifier: .gregorian)
+        let interval = try #require(calendar.dateInterval(of: .year, for: day(2026, 1, 1)))
+        let review = YearReview(vehicle: car, interval: interval, includesServices: true, now: day(2026, 3, 15), calendar: calendar)
+        #expect(review.monthlyCosts.count == 12)
+        #expect(Array(review.monthlyCosts.prefix(4)) == [90, 80, 50, 0])
+        #expect(review.total == 220)
+        #expect(review.distance == 300)
+        #expect(abs((review.efficiency ?? 0) - 30) < 0.01)
+        #expect(review.cheapestFill?.pricePerUnit == 3)
+    }
+}

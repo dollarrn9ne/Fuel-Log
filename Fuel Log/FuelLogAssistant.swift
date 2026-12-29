@@ -319,6 +319,7 @@ struct VehiclesTool: Tool {
         let badge = [v.year.map(String.init), v.make, v.model].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " ")
         lines.append("\(v.name)\(badge.isEmpty ? "" : " (\(badge))")\(isShown ? ", currently shown on the dashboard" : ""): \(v.fuelType.displayName); fuel unit \(v.fuelUnit.displayName.lowercased()); distance in \(dist); economy in \(v.efficiencyUnit.displayName); currency \(cur).")
         var facts: [String] = []
+        if let plate = v.licensePlate, !plate.isEmpty { facts.append("license plate \(plate)") }
         if let vin = v.vin, !vin.isEmpty { facts.append("VIN \(vin)") }
         if let tank = v.tankCapacity { facts.append(v.fuelType == .electric ? "battery \(ToolText.qty(tank)) kWh" : "tank \(ToolText.qty(tank)) \(v.fuelUnit.displayName.lowercased())") }
         if let battery = v.batteryCapacity { facts.append("battery \(ToolText.qty(battery)) kWh") }
@@ -326,6 +327,12 @@ struct VehiclesTool: Tool {
         if let price = v.purchasePrice { facts.append("purchase price \(ToolText.money(price, cur))") }
         if let value = v.currentValue { facts.append("current value \(ToolText.money(value, cur))") }
         if !facts.isEmpty { lines.append("Details: " + facts.joined(separator: "; ") + ".") }
+        let year = ReportPeriod.thisYear.dateInterval()
+        let costs = OwnershipCost(vehicle: v, interval: year, includesServices: ServiceLogging.isEnabled)
+        if !(v.expenses ?? []).isEmpty {
+            let parts = costs.items.map { "\($0.kind.title) \(ToolText.money($0.amount, cur))" }.joined(separator: ", ")
+            lines.append("Total cost this year: \(ToolText.money(costs.total, cur)) (\(parts)).")
+        }
         for budget in v.budgetProgresses() {
             let scope = budget.kind == .fuel ? "fuel" : "charging"
             let counts = budget.kind == .fuel ? "fuel fill-ups only" : "charging sessions only"

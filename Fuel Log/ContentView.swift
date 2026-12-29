@@ -498,6 +498,7 @@ struct ContentView: View {
         modelContext.insert(f2, alongside: vehicle)
         modelContext.insert(f3, alongside: vehicle)
         vehicle.fillUps = [f1, f2, f3]
+        f1.missedPrevious = true
         
         let s1 = ServiceRecord(date: cal.date(byAdding: .day, value: -40, to: now)!, odometer: 14800, type: .oilChange, cost: 89.99, notes: "Synthetic oil change and tire rotation", vehicle: vehicle, location: GasLocation(name: "Toyota Dealership", latitude: 37.3, longitude: -122.0))
         modelContext.insert(s1, alongside: vehicle)
@@ -508,6 +509,22 @@ struct ContentView: View {
         let t1 = Trip(name: "Weekend Getaway", startDate: cal.date(byAdding: .day, value: -14, to: now)!, endDate: cal.date(byAdding: .day, value: -12, to: now)!, startOdometer: 15550, endOdometer: 15800, category: cat, vehicle: vehicle)
         modelContext.insert(t1, alongside: vehicle)
         vehicle.trips = [t1]
+
+        vehicle.licensePlate = "7ABC123"
+        vehicle.purchasePrice = 32_000; vehicle.currentValue = 27_500
+        vehicle.purchaseDate = cal.date(byAdding: .month, value: -20, to: now)
+        let costs: [(Int, Double, ExpenseCategory, String, ExpenseRepeat?)] = [
+            (-420, 118, .insurance, "", .monthly), (-9, 24, .parking, "Airport Parking", nil), (-16, 7.25, .tolls, "", nil),
+            (-31, 18, .carWash, "", nil), (-200, 312, .registration, "", .yearly),
+        ]
+        for (days, amount, category, name, repeats) in costs {
+            modelContext.insert(VehicleExpense(date: cal.date(byAdding: .day, value: days, to: now)!, amount: amount, category: category, name: name, repeats: repeats, vehicle: vehicle), alongside: vehicle)
+        }
+        // A few fill-ups last year, for the year-over-year figures.
+        for (index, days) in [-400, -388, -376].enumerated() {
+            let fill = FillUp(date: cal.date(byAdding: .day, value: days, to: now)!, odometer: 9_000 + Double(index) * 340, volume: 11.4, pricePerUnit: 3.99, unit: .gallons, vehicle: vehicle, location: costco)
+            modelContext.insert(fill, alongside: vehicle)
+        }
         
         try? modelContext.save()
         lastSelectedVehicleID = vehicle.id.uuidString
