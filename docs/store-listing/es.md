@@ -81,6 +81,7 @@ Un nuevo icono
 • Veinte diseños planos se unen al selector: Contador, Medidor, Recibo y Precio, en cinco colores cada uno. Los iconos anteriores siguen en Ajustes › Apariencia.
 
 Además
+• Añade, edita, archiva o elimina vehículos en Ajustes › Garaje. El menú de vehículos del panel ahora solo cambia de vehículo, y las sesiones de carga se inician desde el botón Cargar.
 • Las pantallas de bienvenida y de Novedades ahora son un viaje por carretera: desplázate y un cochecito azul va conduciendo de parada en parada.
 • El aviso de repostajes pendientes de revisión ahora indica el vehículo al que corresponden.
 • Los trayectos muestran su distancia en millas o kilómetros.

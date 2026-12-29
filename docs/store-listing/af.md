@@ -74,6 +74,7 @@ Skakels vir gasbestuurders
 • Twintig plat ontwerpe sluit by die ikoonkieser aan: Teller, Meter, Kwitansie en Prys, elk in vyf kleure. Die vroeëre ikone is steeds in Instellings › Voorkoms.
 
 Ook
+• Voeg voertuie by, wysig, argiveer of vee dit uit in Instellings › Garage. Die voertuigkieslys op die paneelbord wissel nou net tussen voertuie, en laaisessies begin by die Laai-knoppie.
 • Die verwelkomingskerm en die Wat is nuut-skerm is nou ’n padtog: blaai af, en ’n klein blou karretjie ry van halte tot halte.
 • Die banier vir vulbeurte wat op jou hersiening wag, noem nou die voertuig waarvoor hulle is.
 • Ritte wys hul afstand in myl of kilometer.

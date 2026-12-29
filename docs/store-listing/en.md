@@ -90,6 +90,7 @@ A New App Icon
 • Twenty flat designs join the picker: Counter, Meter, Receipt and Price, in five colors each. The earlier icons are still in Settings › Appearance.
 
 Also
+• Add, edit, archive or delete vehicles in Settings › Garage. The vehicle menu on the dashboard now only switches vehicles, and charging sessions start from the Charge button.
 • The welcome and What's New screens are now a road trip: scroll, and a little blue car drives from stop to stop.
 • The banner for fill-ups waiting for your review names the vehicle they are for.
 • Trips show their distance in miles or kilometers.

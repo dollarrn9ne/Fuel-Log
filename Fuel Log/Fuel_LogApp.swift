@@ -58,10 +58,10 @@ final class MenuCommandBus: ObservableObject {
     enum Command: Equatable {
         case showFuelLogs, showServiceLogs
         case toggleSatellite
-        case showCharts, showTrips, showSettings, showArchivedVehicles
+        case showCharts, showTrips, showSettings
         case nextVehicle, previousVehicle
         /// Handled by opening Settings with `pendingSettingsAction` set.
-        case exportBackup, exportCSV, importCSV, taxReport, serviceReport
+        case exportBackup, exportCSV, importCSV, taxReport, serviceReport, showArchivedVehicles
     }
 
     /// The export and import flows are @State inside SettingsView, with their
@@ -70,7 +70,7 @@ final class MenuCommandBus: ObservableObject {
     /// just to reach it from a menu, the command opens Settings and leaves this
     /// for SettingsView to pick up as it appears.
     enum SettingsAction: Equatable {
-        case exportBackup, exportCSV, importCSV, taxReport, serviceReport
+        case exportBackup, exportCSV, importCSV, taxReport, serviceReport, showGarage
     }
 
     @Published var pending: Command?
@@ -84,6 +84,7 @@ final class MenuCommandBus: ObservableObject {
         case .importCSV: return .importCSV
         case .taxReport: return .taxReport
         case .serviceReport: return .serviceReport
+        case .showArchivedVehicles: return .showGarage
         default: return nil
         }
     }

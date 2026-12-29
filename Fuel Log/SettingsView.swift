@@ -103,13 +103,14 @@ struct SettingsView: View {
     
     /// Settings categories, shown as the iPad sidebar.
     private enum SettingsSection: String, CaseIterable, Identifiable {
-        case assistant, appearance, backup, security, notifications, budget, maintenance, documents, reports, charging, transfer, sharing, danger, whatsNew, about
+        case assistant, garage, appearance, backup, security, notifications, budget, maintenance, documents, reports, charging, transfer, sharing, danger, whatsNew, about
 
         var id: String { rawValue }
 
         var title: String {
             switch self {
             case .assistant: return String(localized: "Ask Fuel Log")
+            case .garage: return String(localized: "Garage")
             case .appearance: return String(localized: "Appearance")
             case .backup: return String(localized: "Backup & Restore")
             case .security: return String(localized: "Security")
@@ -130,6 +131,7 @@ struct SettingsView: View {
         var icon: String {
             switch self {
             case .assistant: return "apple.intelligence"
+            case .garage: return "door.garage.closed"
             case .appearance: return "paintbrush.fill"
             case .backup: return "arrow.triangle.2.circlepath"
             case .security: return "lock.fill"
@@ -151,6 +153,7 @@ struct SettingsView: View {
         var tileColor: Color {
             switch self {
             case .assistant: return .indigo
+            case .garage: return .blue
             case .appearance: return .purple
             case .backup: return .blue
             case .security: return .green
@@ -172,6 +175,7 @@ struct SettingsView: View {
         /// groups its own rows: how the app looks and behaves, day-to-day
         /// features, your data, then the one-way door and About.
         static let phoneGroups: [[SettingsSection]] = [
+            [.garage],
             [.assistant],
             [.appearance, .notifications, .security],
             [.budget, .maintenance, .documents, .charging, .sharing],
@@ -206,6 +210,7 @@ struct SettingsView: View {
             case .exportBackup: return .backup
             case .exportCSV, .importCSV: return .transfer
             case .taxReport, .serviceReport: return .reports
+            case .showGarage: return .garage
             }
         }
     }
@@ -246,6 +251,7 @@ struct SettingsView: View {
             case .importCSV: showingImportSourcePicker = true
             case .taxReport: showingTaxReportSheet = true
             case .serviceReport: if serviceLoggingEnabled { showingServiceReportSheet = true }
+            case .showGarage: break
             }
         }
         .fileExporter(isPresented: $showFileExporter, document: csvDocument, contentType: .commaSeparatedText, defaultFilename: exportFilename) { result in
@@ -526,6 +532,7 @@ struct SettingsView: View {
     private func sectionPage(for section: SettingsSection) -> some View {
         switch section {
         case .assistant: assistantPage
+        case .garage: GarageSettingsView()
         case .about: AboutView()
         case .whatsNew: WhatsNewHistoryView()
         case .charging: RatePlansView()
@@ -557,7 +564,7 @@ struct SettingsView: View {
         case .backup: backupSection
         case .security: securitySection
         case .notifications: notificationsSection
-        case .budget, .maintenance, .documents: EmptyView()
+        case .garage, .budget, .maintenance, .documents: EmptyView()
         case .reports: reportsSection
         case .charging: chargingSection
         case .transfer: transferSection

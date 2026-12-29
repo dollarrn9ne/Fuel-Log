@@ -74,6 +74,7 @@ Aikoni Mpya ya Programu
 • Miundo ishirini bapa inaongezwa kwenye kichaguzi: Kaunta, Kipimo, Risiti na Bei, kila mmoja kwa rangi tano. Aikoni za awali bado ziko katika Mipangilio › Mwonekano.
 
 Pia
+• Ongeza, hariri, hifadhi kwenye kumbukumbu au futa magari katika Mipangilio › Gereji. Menyu ya gari kwenye dashibodi sasa hubadilisha magari tu, na vipindi vya kuchaji huanza kutoka kwenye kitufe cha Chaji.
 • Skrini za Karibu na Mapya sasa ni safari ya burudani: telezesha, na gari dogo la buluu linaendeshwa kutoka kituo hadi kituo.
 • Bango la kujaza mafuta kunakosubiri ukaguzi wako hutaja gari ambalo kunahusu.
 • Safari huonyesha umbali wake kwa maili au kilomita.

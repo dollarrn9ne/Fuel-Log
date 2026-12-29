@@ -81,6 +81,7 @@ Neues App-Symbol
 • Zwanzig flache Designs kommen in die Auswahl: „Zählwerk“, „Anzeige“, „Beleg“ und „Preis“, jeweils in fünf Farben. Die früheren Symbole finden Sie weiterhin unter Einstellungen › Erscheinungsbild.
 
 Außerdem
+• Fahrzeuge hinzufügen, bearbeiten, archivieren oder löschen Sie jetzt unter Einstellungen › Garage. Das Fahrzeugmenü im Dashboard wechselt nur noch das Fahrzeug, und Ladevorgänge starten Sie über die Taste „Laden“.
 • Der Begrüßungsbildschirm und „Neu in dieser Version“ sind jetzt ein Roadtrip: Beim Scrollen fährt ein kleines blaues Auto von Stopp zu Stopp.
 • Das Banner für Tankstopps, die auf Ihre Prüfung warten, nennt das Fahrzeug, zu dem sie gehören.
 • Fahrten zeigen ihre Strecke in Meilen oder Kilometern an.

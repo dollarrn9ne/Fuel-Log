@@ -194,14 +194,11 @@ struct MainDashboardView: View {
     @State private var showingAddService = false
     @State private var showingTrips = false
     @State private var showingSettings = false
-    @State private var showingArchivedVehicles = false
     @State private var showingAddVehicle = false
-    @State private var showingDeleteConfirmation = false
     @State private var showingCharts = false
     @State private var showingMonthlyReport = false
     @State private var monthlyReportMonth = Date()
     @State private var eventToEdit: VehicleEvent?
-    @State private var vehicleToEdit: Vehicle?
 
     /// Where the dashboard content sits relative to the map.
     private enum DashboardLayout { case bottomSheet, sidePanel, bottomPanel }
@@ -719,7 +716,7 @@ struct MainDashboardView: View {
         } : nil, clusterWidth: sheetIconClusterWidth(proxy), screenHeight: fullHeight(proxy), duoBookModePortrait: isDuoBookModePortrait(proxy), onMeasureBookMode: isDuoBookModePortrait(proxy) ? { height, inset in
             if abs(inset - measuredBookModeInset) > 0.5 { measuredBookModeInset = inset }
             if let height, abs(height - (measuredBookModeHeight ?? -100)) > 0.5 { measuredBookModeHeight = height }
-        } : nil, relocatedColumnNeedsManualInset: trailingClusterWidth(proxy) == 0, hidesInlineIcons: isLeadingSplitViewPane(proxy), leadingPaneIconColumn: isLeadingSplitViewPane(proxy), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingArchivedVehicles: $showingArchivedVehicles, showingAddVehicle: $showingAddVehicle, showingDeleteConfirmation: $showingDeleteConfirmation, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit, vehicleToEdit: $vehicleToEdit)
+        } : nil, relocatedColumnNeedsManualInset: trailingClusterWidth(proxy) == 0, hidesInlineIcons: isLeadingSplitViewPane(proxy), leadingPaneIconColumn: isLeadingSplitViewPane(proxy), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
             .presentationDetents(middleDetent(proxy).map { [restingDetent(proxy), $0, .large] } ?? [restingDetent(proxy), .large], selection: $sheetDetent)
             .presentationDragIndicator(.visible).presentationBackgroundInteraction(.enabled(upThrough: middleDetent(proxy) ?? restingDetent(proxy))).interactiveDismissDisabled()
             .presentationBackground { panelBackground(in: Rectangle()) }
@@ -1238,7 +1235,7 @@ struct MainDashboardView: View {
     }
 
     private func sidePanel(_ proxy: GeometryProxy) -> some View {
-        DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), hidesInlineIcons: usesDuoSidePanelChrome, isSidePanelLayout: usesDuoSidePanelChrome, duoLeadingSheetWidth: leadingSheetWidth(proxy), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingArchivedVehicles: $showingArchivedVehicles, showingAddVehicle: $showingAddVehicle, showingDeleteConfirmation: $showingDeleteConfirmation, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit, vehicleToEdit: $vehicleToEdit)
+        DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), hidesInlineIcons: usesDuoSidePanelChrome, isSidePanelLayout: usesDuoSidePanelChrome, duoLeadingSheetWidth: leadingSheetWidth(proxy), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
             .frame(width: panelContentWidth(proxy))
             .frame(maxHeight: .infinity)
             .background(alignment: .leading) {
@@ -1317,7 +1314,7 @@ struct MainDashboardView: View {
     /// group uses a `Spacer()` to anchor near the bottom instead, with its
     /// own small margin.
     private func sidePanelIconColumn(_ proxy: GeometryProxy) -> some View {
-        let content = DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), hidesInlineIcons: true, showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingArchivedVehicles: $showingArchivedVehicles, showingAddVehicle: $showingAddVehicle, showingDeleteConfirmation: $showingDeleteConfirmation, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit, vehicleToEdit: $vehicleToEdit)
+        let content = DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), hidesInlineIcons: true, showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
         // Centred within the reserved column, plus the same
         // reservedColumnRightMargin correction as the outer display's
         // version of this math - a left-hugging formula was tried here to
@@ -1469,7 +1466,7 @@ struct MainDashboardView: View {
         let width = min(preferred, available)
         return VStack(spacing: 0) {
             bottomCardPullBar(full: full)
-            DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingArchivedVehicles: $showingArchivedVehicles, showingAddVehicle: $showingAddVehicle, showingDeleteConfirmation: $showingDeleteConfirmation, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit, vehicleToEdit: $vehicleToEdit)
+            DashboardSheetContent(colorScheme: _colorScheme, vehicle: vehicle, allVehicles: allVehicles, events: timelineEvents, onSelectVehicle: onSelectVehicle, newReportMonth: newReportMonth, onAcknowledgeReport: onAcknowledgeReport, selectedLogTab: $selectedLogTab, sheetDetent: .constant(.large), showingAddFillUp: $showingAddFillUp, fillUpEntryMode: $fillUpEntryMode, showingAddService: $showingAddService, showingTrips: $showingTrips, showingSettings: $showingSettings, showingAddVehicle: $showingAddVehicle, showingCharts: $showingCharts, showingMonthlyReport: $showingMonthlyReport, monthlyReportMonth: $monthlyReportMonth, eventToEdit: $eventToEdit)
         }
             .frame(width: width, height: full * cardHeightFraction)
             .background { panelBackground(in: cardShape, frosted: true) }
@@ -1863,14 +1860,11 @@ struct DashboardSheetContent: View {
     @Binding var showingAddService: Bool
     @Binding var showingTrips: Bool
     @Binding var showingSettings: Bool
-    @Binding var showingArchivedVehicles: Bool
     @Binding var showingAddVehicle: Bool
-    @Binding var showingDeleteConfirmation: Bool
     @Binding var showingCharts: Bool
     @Binding var showingMonthlyReport: Bool
     @Binding var monthlyReportMonth: Date
     @Binding var eventToEdit: VehicleEvent?
-    @Binding var vehicleToEdit: Vehicle?
     @State private var vehicleShareItem: VehicleShareItem?
     /// Borrower fill-ups awaiting review (see BorrowerReviewBanner).
     @State private var showingPendingReview = false
@@ -2208,12 +2202,9 @@ struct DashboardSheetContent: View {
         .sheet(isPresented: $showingAddService) { NavigationStack { AddServiceView(vehicle: vehicle) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(item: $eventToEdit) { ev in NavigationStack { switch ev { case .fillUp(let f): AddFillUpView(vehicle: vehicle, editingFillUp: f); case .service(let s): AddServiceView(vehicle: vehicle, editingService: s) } }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(isPresented: $showingAddVehicle) { NavigationStack { AddVehicleView() }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
-        .sheet(item: $vehicleToEdit) { v in NavigationStack { AddVehicleView(editingVehicle: v) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
-        .sheet(isPresented: $showingArchivedVehicles) { ArchivedVehiclesView().roomySheetOnPad() }
         .sheet(item: $vehicleShareItem) { item in ActivityView(activityItems: [item.url]) }
         .sheet(isPresented: $showingPendingReview) { NavigationStack { PendingSubmissionsView() }.roomySheetOnPad() }
         .sheet(item: $sharedLinks.pending) { link in NavigationStack { AppClipFuelEntryView(descriptor: link.descriptor) }.roomySheetOnPad() }
-        .alert("Delete \(vehicle.name)?", isPresented: $showingDeleteConfirmation) { Button("Cancel", role: .cancel) {}; Button("Delete", role: .destructive) { deleteVehicle() } } message: { Text("This will permanently delete this vehicle and all logs.") }
         .sheet(isPresented: $showingMonthlyReport) { NavigationStack { MonthlyReportView(month: monthlyReportMonth, vehicle: vehicle, isModal: true) }.roomySheetOnPad() }
         // A pop-up sheet rather than a full-screen cover on real iPad/phone:
         // Settings' sections are short (often a single toggle or picker),
@@ -2254,7 +2245,6 @@ struct DashboardSheetContent: View {
             case .showCharts: showingCharts = true
             case .showTrips: showingTrips = true
             case .showSettings: showingSettings = true
-            case .showArchivedVehicles: showingArchivedVehicles = true
             default:
                 // Export and report flows live in Settings; open it and let it
                 // pick the action up as it appears.
@@ -2596,9 +2586,10 @@ struct DashboardSheetContent: View {
             // in the sheet's own animation, which is what made the old one
             // stutter. The system also owns the selection tick and dismissal.
             Menu {
-                // Two groups rather than four: every Section adds a divider and
-                // its own padding, which is what made the menu feel airy. An
-                // unlabelled Picker also avoids reserving space for a header.
+                // Switching only (requested directly): editing, archiving and
+                // deleting live in Settings > Garage, and charging sessions
+                // start from the Charge button. An unlabelled Picker avoids
+                // reserving space for a header.
                 Picker("", selection: Binding(
                     get: { vehicle.id },
                     set: { onSelectVehicle($0) }
@@ -2614,25 +2605,6 @@ struct DashboardSheetContent: View {
                     }
                 }
                 .labelsHidden()
-
-                if vehicle.fuelType.canCharge {
-                    Section {
-                        if charging.isCharging(vehicle) {
-                            Button {
-                                if let session = charging.finish() { chargeToLog = session }
-                            } label: { Label("Finish Charging", systemImage: "stop.circle.fill") }
-                        } else if charging.activeSession == nil {
-                            Button { showingStartCharging = true } label: { Label("Start Charging Session", systemImage: "bolt.car.fill") }
-                        }
-                    }
-                }
-
-                Section {
-                    Button { vehicleToEdit = vehicle } label: { Label("Edit Vehicle...", systemImage: "pencil") }
-                    Button { archiveCurrentVehicle() } label: { Label("Archive Vehicle", systemImage: "archivebox") }
-                    Button { showingArchivedVehicles = true } label: { Label("Archived Vehicles", systemImage: "tray.full") }
-                    Button(role: .destructive) { showingDeleteConfirmation = true } label: { Label("Delete Vehicle", systemImage: "trash") }
-                }
             } label: {
                 // Where the four icons sit inline beside the name, the chevron goes
                 // under it: beside it, it cost the name enough width to be cut
@@ -2689,7 +2661,7 @@ struct DashboardSheetContent: View {
             .fontDesign(.rounded)
             .macPlainMenuButton()
             .accessibilityLabel(Text(vehicle.name))
-            .accessibilityHint(Text("Switch or manage vehicles"))
+            .accessibilityHint(Text("Switch vehicles"))
     }
 
     /// A single quick-action icon button, shared by `quickIconButtons`
@@ -2849,16 +2821,21 @@ struct DashboardSheetContent: View {
     }
     
     @ViewBuilder private var fuelQuickAction: some View {
-        if vehicle.fuelType.logsFuelAndCharging {
+        if vehicle.fuelType.logsFuelAndCharging || offersChargingSession {
             Menu {
                 // A range extender runs on its battery first, so charging leads;
                 // a plug-in hybrid is a petrol car first.
-                if vehicle.fuelType == .rangeExtender {
+                if vehicle.fuelType == .electric {
+                    logChargeButton
+                } else if vehicle.fuelType == .rangeExtender {
                     logChargeButton
                     logFuelButton
                 } else {
                     logFuelButton
                     logChargeButton
+                }
+                if offersChargingSession {
+                    Section { chargingSessionButton }
                 }
             } label: {
                 fuelPillLabel
@@ -2877,6 +2854,22 @@ struct DashboardSheetContent: View {
             }
             .buttonStyle(.pressFeedback)
             .accessibilityIdentifier("QuickAddFuel")
+        }
+    }
+
+    /// A session can start when nothing is charging, and finish on the vehicle
+    /// that is; while another vehicle charges there is nothing to offer.
+    private var offersChargingSession: Bool {
+        vehicle.fuelType.canCharge && (charging.activeSession == nil || charging.isCharging(vehicle))
+    }
+
+    @ViewBuilder private var chargingSessionButton: some View {
+        if charging.isCharging(vehicle) {
+            Button {
+                if let session = charging.finish() { chargeToLog = session }
+            } label: { Label("Finish Charging", systemImage: "stop.circle.fill") }
+        } else {
+            Button { showingStartCharging = true } label: { Label("Start Charging Session", systemImage: "timer") }
         }
     }
 
@@ -3049,22 +3042,6 @@ struct DashboardSheetContent: View {
             .accessibilityAction(named: "Delete") { deleteEvent(event) }
     }
     
-    /// Archives the current vehicle and moves to another, if there is one.
-    private func archiveCurrentVehicle() {
-        vehicle.isArchived = true
-        try? modelContext.save()
-        if let next = allVehicles.first(where: { $0.id != vehicle.id }) {
-            onSelectVehicle(next.id)
-        }
-    }
-
-    private func deleteVehicle() {
-        let vehicleID = vehicle.id
-        modelContext.delete(vehicle)
-        try? modelContext.save()
-        SmartRemindersManager.shared.removeReminders(forVehicleID: vehicleID)
-    }
-
     private func deleteEvent(_ event: VehicleEvent) {
         switch event { 
         case .fillUp(let f): 

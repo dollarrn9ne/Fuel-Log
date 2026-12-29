@@ -26,26 +26,8 @@ import AppIntents
 import LocalAuthentication
 import FuelLogShared
 
-// MARK: - Archived Vehicles View
-struct ArchivedVehiclesView: View {
-    @Environment(\.managedObjectContext) private var modelContext
-    @Environment(\.dismiss) private var dismiss
-    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)]) private var vehiclesResults: FetchedResults<Vehicle>
-    private var vehicles: [Vehicle] { Array(vehiclesResults) }
-
-    var body: some View {
-        NavigationStack {
-            List(vehicles.filter { $0.isArchived }) { vehicle in
-                NavigationLink(destination: ArchivedVehicleDetailView(vehicle: vehicle)) { Text(vehicle.name).font(.headline) }
-                .swipeActions(edge: .trailing) { Button("Unarchive") { vehicle.isArchived = false; try? modelContext.save() }.tint(.blue) }
-                .macContextMenu { Button("Unarchive") { vehicle.isArchived = false; try? modelContext.save() } }
-            }
-            .navigationTitle("Archived Vehicles").toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
-            .overlay { if vehicles.filter({ $0.isArchived }).isEmpty { ContentUnavailableView("No Archived Vehicles", systemImage: "archivebox") } }
-        }
-    }
-}
-
+// MARK: - Archived Vehicle Logs
+/// An archived vehicle's logs, read-only; opened from Settings > Garage.
 struct ArchivedVehicleDetailView: View {
     @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss

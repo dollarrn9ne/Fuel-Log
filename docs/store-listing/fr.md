@@ -81,6 +81,7 @@ Une nouvelle icône d’app
 • Vingt designs plats rejoignent aussi le sélecteur : Compteur, Afficheur, Reçu et Prix, en cinq couleurs chacun. Les anciennes icônes restent dans Réglages › Apparence.
 
 Et aussi
+• Ajoutez, modifiez, archivez ou supprimez des véhicules dans Réglages › Garage. Le menu des véhicules du tableau de bord sert désormais uniquement à changer de véhicule, et les sessions de recharge démarrent depuis le bouton Recharge.
 • Les écrans de bienvenue et des nouveautés deviennent un road trip : faites défiler, et une petite voiture bleue roule d’étape en étape.
 • Le bandeau des pleins en attente de votre vérification indique désormais le véhicule concerné.
 • Les trajets affichent leur distance en miles ou en kilomètres.
