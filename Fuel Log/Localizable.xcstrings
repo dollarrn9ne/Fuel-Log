@@ -4552,19 +4552,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld vulbeurt deur ’n lener wag in Fuel Log."
+                  "value" : "%lld vulbeurt deur ’n gasbestuurder wag in Fuel Log."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld vulbeurte deur leners wag in Fuel Log."
+                  "value" : "%lld vulbeurte deur gasbestuurders wag in Fuel Log."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld vulbeurte deur leners wag in Fuel Log."
+                  "value" : "%lld vulbeurte deur gasbestuurders wag in Fuel Log."
                 }
               }
             }
@@ -4576,19 +4576,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld የተበዳሪ ነዳጅ መሙላት በFuel Log ውስጥ ይጠብቃል።"
+                  "value" : "%lld የእንግዳ ነዳጅ መሙላት በFuel Log ውስጥ ይጠብቃል።"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld የተበዳሪ ነዳጅ መሙላቶች በFuel Log ውስጥ ይጠብቃሉ።"
+                  "value" : "%lld የእንግዳ ነዳጅ መሙላቶች በFuel Log ውስጥ ይጠብቃሉ።"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld የተበዳሪ ነዳጅ መሙላቶች በFuel Log ውስጥ ይጠብቃሉ።"
+                  "value" : "%lld የእንግዳ ነዳጅ መሙላቶች በFuel Log ውስጥ ይጠብቃሉ።"
                 }
               }
             }
@@ -4690,19 +4690,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld repostaje de un prestatario espera en Fuel Log."
+                  "value" : "%lld repostaje de un invitado espera en Fuel Log."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld repostajes de prestatarios esperan en Fuel Log."
+                  "value" : "%lld repostajes de invitados esperan en Fuel Log."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld repostajes de prestatarios esperan en Fuel Log."
+                  "value" : "%lld repostajes de invitados esperan en Fuel Log."
                 }
               }
             }
@@ -4792,31 +4792,31 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправки від позичальників чекають у Fuel Log."
+                  "value" : "%lld заправки від гостей чекають у Fuel Log."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправок від позичальників чекають у Fuel Log."
+                  "value" : "%lld заправок від гостей чекають у Fuel Log."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправка від позичальника чекає у Fuel Log."
+                  "value" : "%lld заправка від гостя чекає у Fuel Log."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправки від позичальників чекають у Fuel Log."
+                  "value" : "%lld заправки від гостей чекають у Fuel Log."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправок від позичальників чекають у Fuel Log."
+                  "value" : "%lld заправок від гостей чекають у Fuel Log."
                 }
               }
             }
@@ -4832,19 +4832,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld vulbeurt van 'n lener om te hersien"
+                  "value" : "%lld vulbeurt van ’n gasbestuurder om te hersien"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld vulbeurte van leners om te hersien"
+                  "value" : "%lld vulbeurte van gasbestuurders om te hersien"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld vulbeurte van leners om te hersien"
+                  "value" : "%lld vulbeurte van gasbestuurders om te hersien"
                 }
               }
             }
@@ -4856,19 +4856,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "ለመገምገም %lld የተበዳሪ ነዳጅ መሙላት"
+                  "value" : "ለመገምገም %lld የእንግዳ ነዳጅ መሙላት"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "ለመገምገም %lld የተበዳሪ ነዳጅ መሙላቶች"
+                  "value" : "ለመገምገም %lld የእንግዳ ነዳጅ መሙላቶች"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "ለመገምገም %lld የተበዳሪ ነዳጅ መሙላቶች"
+                  "value" : "ለመገምገም %lld የእንግዳ ነዳጅ መሙላቶች"
                 }
               }
             }
@@ -4970,19 +4970,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld repostaje de un prestatario por revisar"
+                  "value" : "%lld repostaje de un invitado por revisar"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld repostajes de prestatarios por revisar"
+                  "value" : "%lld repostajes de invitados por revisar"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld repostajes de prestatarios por revisar"
+                  "value" : "%lld repostajes de invitados por revisar"
                 }
               }
             }
@@ -5072,31 +5072,31 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправки від позичальників для перевірки"
+                  "value" : "%lld заправки від гостей для перевірки"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправок від позичальників для перевірки"
+                  "value" : "%lld заправок від гостей для перевірки"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправка від позичальника для перевірки"
+                  "value" : "%lld заправка від гостя для перевірки"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправки від позичальників для перевірки"
+                  "value" : "%lld заправки від гостей для перевірки"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "machine_translated",
-                  "value" : "%lld заправок від позичальників для перевірки"
+                  "value" : "%lld заправок від гостей для перевірки"
                 }
               }
             }
@@ -10409,13 +10409,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "'n Lener het 'n vulbeurt vir %@ aangeteken. Maak Fuel Log oop om dit by te voeg."
+            "value" : "’n Gasbestuurder het ’n vulbeurt vir %@ aangeteken. Maak Fuel Log oop om dit by te voeg."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ተበዳሪ ለ%@ ነዳጅ መሙላት መዝግቧል። ለመጨመር Fuel Log ይክፈቱ።"
+            "value" : "እንግዳ ለ%@ ነዳጅ መሙላት መዝግቧል። ለመጨመር Fuel Log ይክፈቱ።"
           }
         },
         "ar" : {
@@ -10433,7 +10433,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Un prestatario registró un repostaje para %@. Abre Fuel Log para añadirlo."
+            "value" : "Un invitado registró un repostaje para %@. Abre Fuel Log para añadirlo."
           }
         },
         "fr" : {
@@ -10451,7 +10451,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заёмщик записал заправку для «%@». Откройте Fuel Log, чтобы добавить её."
+            "value" : "Новая заправка от взявшего авто: «%@». Откройте Fuel Log, чтобы добавить её."
           }
         },
         "sw" : {
@@ -10463,7 +10463,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Позичальник записав заправку для %@. Відкрийте Fuel Log, щоб додати її."
+            "value" : "Гість записав заправку для %@. Відкрийте Fuel Log, щоб додати її."
           }
         }
       }
@@ -10475,13 +10475,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "’n Lener het ’n vulbeurt vir %@ aangeteken. Tik om dit te aanvaar of te verwerp."
+            "value" : "’n Gasbestuurder het ’n vulbeurt vir %@ aangeteken. Tik om dit te aanvaar of te verwerp."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ተበዳሪ ነዳጅ መሙላት መዝግቧል (ተሽከርካሪ፦ %@)። ለመቀበል ወይም ለመጣል ይንኩ።"
+            "value" : "እንግዳ ነዳጅ መሙላት መዝግቧል (ተሽከርካሪ፦ %@)። ለመቀበል ወይም ለመጣል ይንኩ።"
           }
         },
         "ar" : {
@@ -10499,7 +10499,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Un prestatario registró un repostaje para %@. Toca para aceptarlo o descartarlo."
+            "value" : "Un invitado registró un repostaje para %@. Toca para aceptarlo o descartarlo."
           }
         },
         "fr" : {
@@ -10517,7 +10517,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заёмщик записал заправку. Автомобиль: %@. Коснитесь, чтобы принять или отклонить её."
+            "value" : "Новая заправка от взявшего авто. Автомобиль: %@. Коснитесь, чтобы принять или отклонить её."
           }
         },
         "sw" : {
@@ -10529,7 +10529,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Позичальник записав заправку для авто: %@. Торкніться, щоб прийняти або відхилити її."
+            "value" : "Гість записав заправку для авто: %@. Торкніться, щоб прийняти або відхилити її."
           }
         }
       }
@@ -10541,13 +10541,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "'n Lener het 'n vulbeurt aangeteken. Tik om dit te aanvaar of te verwerp."
+            "value" : "’n Gasbestuurder het ’n vulbeurt aangeteken. Tik om dit te aanvaar of te verwerp."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ተበዳሪ ነዳጅ መሙላት መዝግቧል። ለመቀበል ወይም ለመጣል ይንኩ።"
+            "value" : "እንግዳ ነዳጅ መሙላት መዝግቧል። ለመቀበል ወይም ለመጣል ይንኩ።"
           }
         },
         "ar" : {
@@ -10565,7 +10565,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Un prestatario registró un repostaje. Toca para aceptarlo o descartarlo."
+            "value" : "Un invitado registró un repostaje. Toca para aceptarlo o descartarlo."
           }
         },
         "fr" : {
@@ -10583,7 +10583,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заёмщик записал заправку. Коснитесь, чтобы принять или отклонить её."
+            "value" : "Новая заправка от взявшего авто. Коснитесь, чтобы принять или отклонить её."
           }
         },
         "sw" : {
@@ -10595,7 +10595,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Позичальник записав заправку. Торкніться, щоб прийняти або відхилити її."
+            "value" : "Гість записав заправку. Торкніться, щоб прийняти або відхилити її."
           }
         }
       }
@@ -18123,13 +18123,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Leners se Vulbeurte"
+            "value" : "Vulbeurte van gasbestuurders"
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የተበዳሪ ነዳጅ መሙላቶች"
+            "value" : "የእንግዳ ነዳጅ መሙላቶች"
           }
         },
         "ar" : {
@@ -18147,7 +18147,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Repostajes del prestatario"
+            "value" : "Repostajes de invitados"
           }
         },
         "fr" : {
@@ -18177,7 +18177,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заправки позичальників"
+            "value" : "Заправки гостей"
           }
         }
       }
@@ -18189,13 +18189,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lenerskakels"
+            "value" : "Skakels vir gasbestuurders"
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የተበዳሪ አገናኞች"
+            "value" : "የእንግዳ አገናኞች"
           }
         },
         "ar" : {
@@ -18213,7 +18213,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Enlaces de prestatarios"
+            "value" : "Enlaces de invitados"
           }
         },
         "fr" : {
@@ -18243,7 +18243,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Посилання для позичальників"
+            "value" : "Посилання для гостей"
           }
         }
       }
@@ -18253,13 +18253,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lenerskakels maak in die app oop"
+            "value" : "Skakels vir gasbestuurders maak in die app oop"
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "የተበዳሪ አገናኞች በመተግበሪያው ውስጥ ይከፈታሉ"
+            "value" : "የእንግዳ አገናኞች በመተግበሪያው ውስጥ ይከፈታሉ"
           }
         },
         "ar" : {
@@ -18277,7 +18277,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Los enlaces de prestatarios se abren en la app"
+            "value" : "Los enlaces de invitados se abren en la app"
           }
         },
         "fr" : {
@@ -34315,13 +34315,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Vulbeurte wat 'n lener deur jou deelskakel aanteken, bereik nou jou rekening met die graad, wie dit aangeteken het en 'n kaartspeld, en wag dat jy dit aanvaar. Gedeelde voertuie wys wanneer Fuel Log laas gekontroleer het."
+            "value" : "Vulbeurte wat ’n gasbestuurder deur jou deelskakel aanteken, bereik nou jou rekening met die graad, wie dit aangeteken het en ’n kaartspeld, en wag dat jy dit aanvaar. Gedeelde voertuie wys wanneer Fuel Log laas gekontroleer het."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ተበዳሪ በማጋሪያ አገናኝዎ በኩል የሚመዘግበው ነዳጅ መሙላት አሁን ከደረጃው፣ ማን እንደመዘገበው እና ከካርታ ምልክት ጋር ወደ መለያዎ ይደርሳል፣ እና እርስዎ እስኪቀበሉት ይጠብቃል። የተጋሩ ተሽከርካሪዎች Fuel Log መጨረሻ መቼ እንደፈተሸ ያሳያል።"
+            "value" : "እንግዳ በማጋሪያ አገናኝዎ በኩል የሚመዘግበው ነዳጅ መሙላት አሁን ከደረጃው፣ ማን እንደመዘገበው እና ከካርታ ምልክት ጋር ወደ መለያዎ ይደርሳል፣ እና እርስዎ እስኪቀበሉት ይጠብቃል። የተጋሩ ተሽከርካሪዎች Fuel Log መጨረሻ መቼ እንደፈተሸ ያሳያል።"
           }
         },
         "ar" : {
@@ -34339,7 +34339,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Los repostajes que un prestatario registra con tu enlace para compartir ahora llegan a tu cuenta con el grado, quién lo registró y un pin en el mapa, y esperan a que los aceptes. Vehículos compartidos muestra cuándo comprobó Fuel Log por última vez."
+            "value" : "Los repostajes que un invitado registra con tu enlace para compartir ahora llegan a tu cuenta con el grado, quién lo registró y un pin en el mapa, y esperan a que los aceptes. Vehículos compartidos muestra cuándo comprobó Fuel Log por última vez."
           }
         },
         "fr" : {
@@ -34369,7 +34369,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Заправки, які позичальник записує через ваше посилання для спільного доступу, тепер потрапляють до вашого облікового запису з маркою пального, іменем автора запису та міткою на карті й чекають на ваше схвалення. У «Спільних авто» показано, коли Fuel Log востаннє перевіряв оновлення."
+            "value" : "Заправки, які гість записує через ваше посилання для спільного доступу, тепер потрапляють до вашого облікового запису з маркою пального, іменем автора запису та міткою на карті й чекають на ваше схвалення. У «Спільних авто» показано, коли Fuel Log востаннє перевіряв оновлення."
           }
         }
       }
@@ -37117,13 +37117,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log kyk vir nuwe vulbeurte wanneer dit oopmaak, elke 20 sekondes gedurende die eerste paar minute, daarna elke paar minute, en die oomblik wanneer ’n lener een instuur. Met Hersien Voor Byvoeg aan wag elkeen vir jou om dit te aanvaar; af gaan dit direk in die logboek in."
+            "value" : "Fuel Log kyk vir nuwe vulbeurte wanneer dit oopmaak, elke 20 sekondes gedurende die eerste paar minute, daarna elke paar minute, en die oomblik wanneer ’n gasbestuurder een instuur. Met Hersien Voor Byvoeg aan wag elkeen vir jou om dit te aanvaar; af gaan dit direk in die logboek in."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log አዲስ ነዳጅ መሙላቶችን ሲከፈት፣ በመጀመሪያዎቹ ጥቂት ደቂቃዎች በየ20 ሰከንዱ፣ ከዚያ በኋላ በየጥቂት ደቂቃው፣ እና ተበዳሪ በላከ ቅጽበት ይፈትሻል። \"ከመጨመር በፊት ገምግም\" ሲበራ እያንዳንዱ እርስዎ እስኪቀበሉት ይጠብቃል፤ ሲጠፋ በቀጥታ ወደ መዝገቡ ይገባል።"
+            "value" : "Fuel Log አዲስ ነዳጅ መሙላቶችን ሲከፈት፣ በመጀመሪያዎቹ ጥቂት ደቂቃዎች በየ20 ሰከንዱ፣ ከዚያ በኋላ በየጥቂት ደቂቃው፣ እና እንግዳ በላከ ቅጽበት ይፈትሻል። \"ከመጨመር በፊት ገምግም\" ሲበራ እያንዳንዱ እርስዎ እስኪቀበሉት ይጠብቃል፤ ሲጠፋ በቀጥታ ወደ መዝገቡ ይገባል።"
           }
         },
         "ar" : {
@@ -37141,7 +37141,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log busca nuevos repostajes al abrirse, cada 20 segundos durante los primeros minutos, cada un par de minutos después y en cuanto un prestatario envía uno. Con Revisar antes de añadir activado, cada uno espera a que lo aceptes; desactivado, pasa directamente al registro."
+            "value" : "Fuel Log busca nuevos repostajes al abrirse, cada 20 segundos durante los primeros minutos, cada un par de minutos después y en cuanto un invitado envía uno. Con Revisar antes de añadir activado, cada uno espera a que lo aceptes; desactivado, pasa directamente al registro."
           }
         },
         "fr" : {
@@ -37171,7 +37171,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Fuel Log перевіряє нові заправки під час відкриття, кожні 20 секунд протягом перших хвилин, далі раз на кілька хвилин і щойно позичальник надсилає заправку. Якщо «Перевіряти перед додаванням» увімкнено, кожна заправка чекає на ваше підтвердження; якщо вимкнено, вона одразу потрапляє в журнал."
+            "value" : "Fuel Log перевіряє нові заправки під час відкриття, кожні 20 секунд протягом перших хвилин, далі раз на кілька хвилин і щойно гість надсилає заправку. Якщо «Перевіряти перед додаванням» увімкнено, кожна заправка чекає на ваше підтвердження; якщо вимкнено, вона одразу потрапляє в журнал."
           }
         }
       }
@@ -55207,6 +55207,70 @@
         }
       }
     },
+    "New Welcome Screens" : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nuwe verwelkomingskerms"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "አዳዲስ የእንኳን ደህና መጡ ማያ ገጾች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "شاشات ترحيب جديدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Neue Begrüßungsbildschirme"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nuevas pantallas de bienvenida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nouveaux écrans de bienvenue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Novas Telas de Boas-Vindas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Новые экраны приветствия"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skrini Mpya za Karibu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Нові екрани привітання"
+          }
+        }
+      }
+    },
     "next %lld kWh %@" : {
       "comment" : "\"First 300 kWh 0.12\"",
       "isCommentAutoGenerated" : true,
@@ -55542,13 +55606,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Geen lenerskakels"
+            "value" : "Geen skakels vir gasbestuurders"
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ምንም የተበዳሪ አገናኞች የሉም"
+            "value" : "ምንም የእንግዳ አገናኞች የሉም"
           }
         },
         "ar" : {
@@ -55566,7 +55630,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Sin enlaces de prestatarios"
+            "value" : "Sin enlaces de invitados"
           }
         },
         "fr" : {
@@ -55596,7 +55660,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Немає посилань для позичальників"
+            "value" : "Немає посилань для гостей"
           }
         }
       }
@@ -72375,13 +72439,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Deel 'n voertuigskakel sodat 'n lener vulbeurte vanaf 'n App Clip kan aanteken sonder om die app te installeer."
+            "value" : "Deel ’n voertuigskakel sodat ’n gasbestuurder vulbeurte vanaf ’n App Clip kan aanteken sonder om die app te installeer."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ተበዳሪ መተግበሪያውን ሳይጭን ከApp Clip ነዳጅ መሙላቶችን እንዲመዘግብ የተሽከርካሪ አገናኝ ያጋሩ።"
+            "value" : "እንግዳ መተግበሪያውን ሳይጭን ከApp Clip ነዳጅ መሙላቶችን እንዲመዘግብ የተሽከርካሪ አገናኝ ያጋሩ።"
           }
         },
         "ar" : {
@@ -72399,7 +72463,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Comparte el enlace de un vehículo para que un prestatario pueda registrar repostajes desde un App Clip sin instalar la app."
+            "value" : "Comparte el enlace de un vehículo para que un invitado pueda registrar repostajes desde un App Clip sin instalar la app."
           }
         },
         "fr" : {
@@ -72429,7 +72493,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Надішліть посилання на авто, щоб позичальник міг записувати заправки через App Clip, не встановлюючи застосунок."
+            "value" : "Надішліть посилання на авто, щоб гість міг записувати заправки через App Clip, не встановлюючи застосунок."
           }
         }
       }
@@ -80942,6 +81006,70 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Авто, яке потрібно використати. Залиште порожнім, щоб узяти авто з панелі."
+          }
+        }
+      }
+    },
+    "The welcome and What's New screens are now a road trip: scroll, and a little blue car drives from stop to stop." : {
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die verwelkomingskerm en die Wat is nuut-skerm is nou ’n padtog: blaai af, en ’n klein blou karretjie ry van halte tot halte."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "የእንኳን ደህና መጡ እና የአዲስ ነገር ማያ ገጾች አሁን የመዝናኛ ጉዞ ሆነዋል፦ ወደ ታች ሲያንሸራትቱ ትንሽ ሰማያዊ መኪና ከአንዱ ማቆሚያ ወደ ሌላው ትጓዛለች።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "أصبحت شاشتا الترحيب و«الجديد» رحلة برية: مرّر، وستنتقل سيارة زرقاء صغيرة من محطة إلى أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der Begrüßungsbildschirm und „Neu in dieser Version“ sind jetzt ein Roadtrip: Beim Scrollen fährt ein kleines blaues Auto von Stopp zu Stopp."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Las pantallas de bienvenida y de Novedades ahora son un viaje por carretera: desplázate y un cochecito azul va conduciendo de parada en parada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les écrans de bienvenue et des nouveautés deviennent un road trip : faites défiler, et une petite voiture bleue roule d’étape en étape."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "As telas de boas-vindas e de Novidades agora são uma viagem de carro: role e um carrinho azul vai de parada em parada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Экраны приветствия и «Что нового» теперь устроены как поездка: прокручивайте, и маленькая синяя машинка едет от остановки к остановке."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skrini za Karibu na Mapya sasa ni safari ya burudani: telezesha, na gari dogo la buluu linaendeshwa kutoka kituo hadi kituo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Екрани привітання та «Що нового» тепер схожі на подорож: гортайте, і маленьке синє авто їде від зупинки до зупинки."
           }
         }
       }

@@ -65,7 +65,7 @@ Vinniger voertuigopstelling
 • ’n Voertuig byvoeg begin met die noodsaaklikste, en die res wag onder Meer besonderhede.
 • Met ’n leë garage kan jy dadelik ’n rugsteun herstel of by ’n gedeelde voertuig aansluit.
 
-Lenerskakels
+Skakels vir gasbestuurders
 • As ’n ander Fuel Log-gebruiker ’n skakel met jou deel terwyl jy hul voertuig leen, maak die vulbeurtvorm nou reg in jou app oop.
 • Vul enige twee van volume, prys en totaal in, en die vorm bereken die derde een.
 
@@ -74,6 +74,7 @@ Lenerskakels
 • Twintig plat ontwerpe sluit by die ikoonkieser aan: Teller, Meter, Kwitansie en Prys, elk in vyf kleure. Die vroeëre ikone is steeds in Instellings › Voorkoms.
 
 Ook
+• Die verwelkomingskerm en die Wat is nuut-skerm is nou ’n padtog: blaai af, en ’n klein blou karretjie ry van halte tot halte.
 • Die banier vir vulbeurte wat op jou hersiening wag, noem nou die voertuig waarvoor hulle is.
 • Ritte wys hul afstand in myl of kilometer.
 • Lang vormtitels word nie meer afgesny nie, en die eerste-keer-skerms is in al tien tale vertaal.

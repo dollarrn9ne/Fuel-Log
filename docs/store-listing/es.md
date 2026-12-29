@@ -72,7 +72,7 @@ Alta de vehículos más rápida
 • Añadir un vehículo empieza por lo esencial, y el resto espera en Más detalles.
 • Con el garaje vacío, puedes restaurar una copia de seguridad o unirte a un vehículo compartido al instante.
 
-Enlaces de prestatarios
+Enlaces de invitados
 • Si otra persona que usa Fuel Log te comparte un enlace mientras le tomas prestado el vehículo, el formulario de repostaje ahora se abre directamente en tu app.
 • Introduce dos cualquiera entre volumen, precio y total, y el formulario calcula el tercero.
 
@@ -81,6 +81,7 @@ Un nuevo icono
 • Veinte diseños planos se unen al selector: Contador, Medidor, Recibo y Precio, en cinco colores cada uno. Los iconos anteriores siguen en Ajustes › Apariencia.
 
 Además
+• Las pantallas de bienvenida y de Novedades ahora son un viaje por carretera: desplázate y un cochecito azul va conduciendo de parada en parada.
 • El aviso de repostajes pendientes de revisión ahora indica el vehículo al que corresponden.
 • Los trayectos muestran su distancia en millas o kilómetros.
 • Los títulos largos de las pantallas de entrada ya no se cortan, y las pantallas del primer arranque están traducidas a los diez idiomas.

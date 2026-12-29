@@ -81,6 +81,7 @@ Une nouvelle icône d’app
 • Vingt designs plats rejoignent aussi le sélecteur : Compteur, Afficheur, Reçu et Prix, en cinq couleurs chacun. Les anciennes icônes restent dans Réglages › Apparence.
 
 Et aussi
+• Les écrans de bienvenue et des nouveautés deviennent un road trip : faites défiler, et une petite voiture bleue roule d’étape en étape.
 • Le bandeau des pleins en attente de votre vérification indique désormais le véhicule concerné.
 • Les trajets affichent leur distance en miles ou en kilomètres.
 • Les longs titres d’écrans de saisie ne sont plus coupés, et les écrans du premier lancement sont traduits dans les dix langues.

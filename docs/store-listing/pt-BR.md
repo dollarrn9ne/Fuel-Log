@@ -81,6 +81,7 @@ Um Novo Ícone do App
 • Vinte designs planos entram no seletor: Contador, Medidor, Recibo e Preço, em cinco cores cada. Os ícones anteriores continuam em Ajustes › Aparência.
 
 Também
+• As telas de boas-vindas e de Novidades agora são uma viagem de carro: role e um carrinho azul vai de parada em parada.
 • O aviso de abastecimentos aguardando sua revisão agora mostra o nome do veículo a que se referem.
 • As viagens mostram a distância em milhas ou quilômetros.
 • Títulos longos das telas de cadastro não são mais cortados, e as telas do primeiro uso estão traduzidas nos dez idiomas.

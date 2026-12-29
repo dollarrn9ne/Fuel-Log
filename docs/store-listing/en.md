@@ -90,6 +90,7 @@ A New App Icon
 • Twenty flat designs join the picker: Counter, Meter, Receipt and Price, in five colors each. The earlier icons are still in Settings › Appearance.
 
 Also
+• The welcome and What's New screens are now a road trip: scroll, and a little blue car drives from stop to stop.
 • The banner for fill-ups waiting for your review names the vehicle they are for.
 • Trips show their distance in miles or kilometers.
 • Long form titles are no longer cut off, and the first-launch screens are translated into all ten languages.
