@@ -318,8 +318,12 @@ final class CarPlayController: NSObject {
             let day = thisYear ? date.formatted(.dateTime.month(.abbreviated).day()) : date.formatted(date: .abbreviated, time: .omitted)
             visited = String(localized: "You paid \(price(paid)) on \(day)")
         }
+        // CarPlay reuses one panel for every station's details, and without a
+        // summary leaves the previous station's on it. So there always is one.
+        let distance = detail(for: station, showsPrice: false)
+        let detailSummary = visited ?? (distance.isEmpty ? " " : distance)
         let point = CPPointOfInterest(location: item, title: station.name, subtitle: detail(for: station, showsPrice: visited == nil), summary: visited,
-                                      detailTitle: station.name, detailSubtitle: station.address ?? detail(for: station), detailSummary: visited, pinImage: nil)
+                                      detailTitle: station.name, detailSubtitle: station.address ?? detail(for: station), detailSummary: detailSummary, pinImage: nil)
         point.primaryButton = CPTextButton(title: String(localized: "Directions"), textStyle: .normal) { [weak self] _ in
             // Through the scene, so Maps opens on the car's screen.
             guard let url = station.directionsURL else { return }
