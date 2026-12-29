@@ -76,7 +76,7 @@ struct GarageSettingsView: View {
 
     // MARK: Rows
 
-    /// Tapping edits; the button at the end holds everything else, so nothing
+    /// Tapping edits; the button at the end archives or deletes, so nothing
     /// depends on knowing to swipe (swiping works too).
     private func activeRow(_ vehicle: Vehicle) -> some View {
         HStack(spacing: 8) {
@@ -86,7 +86,6 @@ struct GarageSettingsView: View {
             .buttonStyle(.plain)
             .accessibilityHint("Edit Vehicle")
             actionsMenu(for: vehicle) {
-                Button { vehicleToEdit = vehicle } label: { Label("Edit Vehicle...", systemImage: "pencil") }
                 Button { archive(vehicle) } label: { Label("Archive Vehicle", systemImage: "archivebox") }
             }
         }

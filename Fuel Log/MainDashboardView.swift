@@ -1879,6 +1879,7 @@ struct DashboardSheetContent: View {
         }
     }
     @State private var showingStartCharging = false
+    @State private var isVehicleListOpen = false
     private var sharing: FamilySharing { FamilySharing.shared }
     /// The ended charging session being logged; drives an item sheet so the
     /// form always opens in charge mode with this session's values.
@@ -1952,6 +1953,18 @@ struct DashboardSheetContent: View {
         VStack(spacing: 0) {
             headerBar
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measuredHeaderHeight = $0 }
+            // A sibling of the header and the scrolling content, so neither
+            // measurement behind the pill's stops includes it: opening it
+            // slides the content down without moving the pill or the map.
+            if isVehicleListOpen, allVehicles.count > 1 {
+                VehicleSwitchList(vehicles: allVehicles, selectedID: vehicle.id) { id in
+                    toggleVehicleList()
+                    if id != vehicle.id { onSelectVehicle(id) }
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 16)
+                .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
+            }
             ScrollView {
                 // No extra trailing inset needed for relocatedIconRow here,
                 // on any row - this content's own `.padding(.horizontal, 24)`
@@ -2580,32 +2593,18 @@ struct DashboardSheetContent: View {
         .padding(.horizontal, 24).padding(.top, 24).padding(.bottom, 16)
     }
 
+    private func toggleVehicleList() {
+        withAnimation(reduceMotion ? nil : .snappy) { isVehicleListOpen.toggle() }
+    }
+
+    /// The vehicle's name. With more than one vehicle it opens the list under
+    /// the header, the same way the budget card opens in place.
     private var vehicleMenuLabel: some View {
-            // A system Menu rather than a hand-rolled overlay: it renders outside
-            // the sheet, so it needs no room made for it and can't be caught up
-            // in the sheet's own animation, which is what made the old one
-            // stutter. The system also owns the selection tick and dismissal.
-            Menu {
-                // Switching only (requested directly): editing, archiving and
-                // deleting live in Settings > Garage, and charging sessions
-                // start from the Charge button. An unlabelled Picker avoids
-                // reserving space for a header.
-                Picker("", selection: Binding(
-                    get: { vehicle.id },
-                    set: { onSelectVehicle($0) }
-                )) {
-                    ForEach(allVehicles) { v in
-                        // A vehicle someone shared with this user is marked;
-                        // sharing itself is managed in Settings > Shared Vehicles.
-                        if sharing.isShared(v) {
-                            Label(v.name, systemImage: "person.2.fill").tag(v.id)
-                        } else {
-                            Text(v.name).tag(v.id)
-                        }
-                    }
-                }
-                .labelsHidden()
-            } label: {
+            // Opens in place rather than as a system menu (requested directly,
+            // to match the budget card). It only switches vehicles: editing,
+            // archiving and deleting live in Settings > Garage.
+            let canSwitch = allVehicles.count > 1
+            return Button { toggleVehicleList() } label: {
                 // Where the four icons sit inline beside the name, the chevron goes
                 // under it: beside it, it cost the name enough width to be cut
                 // short ("Post-Erase T..."). Where the icons are relocated or
@@ -2629,7 +2628,9 @@ struct DashboardSheetContent: View {
                 // Single line, shrinking a long name to fit rather than
                 // wrapping it - wrapping pushed the header taller and
                 // crowded the row below it.
-                let chevron = Image(systemName: "chevron.down").font(.subheadline.weight(.bold)).foregroundColor(.secondary).accessibilityHidden(true)
+                let chevron = Image(systemName: "chevron.down").font(.subheadline.weight(.bold)).foregroundColor(.secondary)
+                    .rotationEffect(.degrees(isVehicleListOpen ? 180 : 0))
+                    .accessibilityHidden(true)
                 // At accessibility text sizes a single shrunk line still
                 // truncated ("Prius Pri..."), so the name may take two lines
                 // there; the pill's height is measured, not fixed.
@@ -2641,7 +2642,7 @@ struct DashboardSheetContent: View {
                     nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
                         .overlay(alignment: .bottomLeading) {
                             HStack(spacing: 6) {
-                                chevron
+                                if canSwitch { chevron }
                                 if let sharedBadge { sharedBadge }
                             }
                             .padding(.top, 2)
@@ -2650,18 +2651,23 @@ struct DashboardSheetContent: View {
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         nameText.lineLimit(nameLines).minimumScaleFactor(0.75).allowsTightening(true)
-                        chevron
+                        if canSwitch { chevron }
                         if let sharedBadge { sharedBadge }
                     }
                 }
             }
-            // The app is rounded throughout, so ask for it here too. UIKit draws
-            // system menu rows and may ignore this; if the menu still renders in
-            // the default face, that's the platform's call, not a missing setting.
+            .buttonStyle(.plain)
             .fontDesign(.rounded)
-            .macPlainMenuButton()
+            // Takes in the chevron, which hangs below the name.
+            .contentShape(Rectangle().inset(by: -10))
+            .allowsHitTesting(canSwitch)
+            // The last other vehicle can go while the list is open.
+            .onChange(of: canSwitch) { _, canSwitch in if !canSwitch { isVehicleListOpen = false } }
             .accessibilityLabel(Text(vehicle.name))
-            .accessibilityHint(Text("Switch vehicles"))
+            .accessibilityHint(canSwitch ? Text("Switch vehicles") : Text(verbatim: ""))
+            .accessibilityValue(canSwitch ? (isVehicleListOpen ? Text("Expanded") : Text("Collapsed")) : Text(verbatim: ""))
+            .accessibilityRemoveTraits(canSwitch ? [] : .isButton)
+            .accessibilityAddTraits(canSwitch ? [] : .isHeader)
     }
 
     /// A single quick-action icon button, shared by `quickIconButtons`
@@ -3061,6 +3067,73 @@ struct DashboardSheetContent: View {
         if UserDefaults.standard.bool(forKey: "smartRemindersEnabled") {
             SmartRemindersManager.shared.updateReminders(for: vehicle)
         }
+    }
+}
+
+/// The vehicles to switch between, opened under the dashboard's vehicle name.
+/// Same card as the monthly budgets (`FuelBudgetCard`).
+private struct VehicleSwitchList: View {
+    let vehicles: [Vehicle]
+    let selectedID: UUID
+    let onSelect: (UUID) -> Void
+    @ScaledMetric(relativeTo: .body) private var rowHeight: CGFloat = 44
+    /// More than this scrolls, with half a row showing that there is more.
+    private static let visibleRows: CGFloat = 4.5
+
+    var body: some View {
+        Group {
+            if CGFloat(vehicles.count) > Self.visibleRows {
+                ScrollView { rows }.frame(height: rowHeight * Self.visibleRows)
+            } else {
+                rows
+            }
+        }
+        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var rows: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(vehicles.enumerated()), id: \.element.objectID) { index, vehicle in
+                if index > 0 { Divider().padding(.leading, 16) }
+                row(vehicle)
+            }
+        }
+    }
+
+    private func row(_ vehicle: Vehicle) -> some View {
+        let isSelected = vehicle.id == selectedID
+        return Button { onSelect(vehicle.id) } label: {
+            HStack(spacing: 8) {
+                Text(verbatim: vehicle.name)
+                    .font(.body.weight(isSelected ? .bold : .medium))
+                    .foregroundStyle(.primary)
+                    .multilineTextAlignment(.leading)
+                // Marks a vehicle shared with someone; sharing itself is
+                // managed in Settings > Shared Vehicles.
+                if FamilySharing.shared.isShared(vehicle) {
+                    Image(systemName: "person.2.fill")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(Text("Shared"))
+                }
+                Spacer(minLength: 8)
+                if isSelected {
+                    Image(systemName: "checkmark")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.accentColor)
+                        .accessibilityHidden(true)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .frame(minHeight: rowHeight)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .hoverEffect(.highlight)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
