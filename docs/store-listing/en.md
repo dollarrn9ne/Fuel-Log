@@ -71,40 +71,26 @@ Fuel Log speaks English, Spanish, German, French, Brazilian Portuguese, Ukrainia
 
 Made in California, by a Ukrainian. If Fuel Log is useful to you, a rating or a small tip in the app helps keep the lights on.
 
-## What's New (4000) — version 2027.1.1
+## What's New (4000) — version 2027.2.1
 
-Family Sharing
-• Share a vehicle with another iCloud user who has Fuel Log. You both see and edit its fill-ups, services and trips, live, and nothing leaves iCloud. Start from Settings › Shared Vehicles; the owner can make it read-only, stop sharing or add more cars to the same share.
-• Get a notification when someone you share a vehicle with logs a fill-up or a service.
-• Tell the people you share with who you are: Settings › Shared Vehicles › Your Name.
+Fuel Log on Your Mac
+• The whole app in its own Mac window, with menus, keyboard shortcuts and widgets.
+• Your vehicles and logs arrive through iCloud, just like on your iPhone and iPad.
 
-Apple Watch
-• Your fuel economy, this month's spend, the next service and a running charge, on your wrist.
-• Log a fill-up, a charge or a service from the watch, with the station picked from where you are.
-• Complications for every watch face.
+A New App Icon
+• The fuel pump is redrawn in layers of glass, on the iPhone, iPad, Mac and Apple Watch.
+• Twenty flat designs join the picker: Counter, Meter, Receipt and Price, in five colors each. The earlier icons are still in Settings › Appearance.
 
-New vehicle types
-• Hydrogen fuel-cell cars, logged in kilograms, with mi/kg, km/kg or kg/100 km and a CO₂ estimate counted where the hydrogen is made.
-• Range extenders like the BMW i3 REx: charges come first, petrol when the generator runs, and charging and fuel economy never mix.
-
-Budgets, documents and CO₂
-• A monthly budget per vehicle, separately for fuel and for charging: slim bars on the dashboard that open to the amounts with a tap (or hide them in Settings › Appearance), a widget and the watch, with optional alerts at 90 % and when you go over.
-• Insurance, registration and inspection documents with their expiry dates and a photo of each; Fuel Log reminds you before one lapses.
-• Trends & Charts estimates the CO₂ behind your fuel and charging, month by month, with a grid intensity you can set for your region.
-
-Widgets and Siri
-• Start or stop a charge and log a service straight from the widgets.
-• Siri learns when you open a vehicle or start a charge and can suggest it next time; the Maintenance and Charging widgets move up the Smart Stack when they matter.
-
-Map
-• Choose how many stops the map shows: all of them or the last 10, 25 or 50. Press and hold the recenter control, or set it in Settings › Appearance.
-• Pick a pin style: circles, markers or the classic iOS pins, with red for fuel, green for charging and orange for service.
+Borrower Links
+• If you have Fuel Log, a link to a borrowed car now opens the fill-up form right in the app.
+• Enter any two of volume, price and total, and the form works out the third.
 
 Also
-• Your theme, map style, alerts and other preferences carry over to your other devices through iCloud, and come back with a local backup.
-• Report a Problem in About sends the developer an email with the app and device details, and attaches the latest crash report when there is one.
-• Four new languages: Arabic, Swahili, Afrikaans and Amharic, plus a native-speaker review of all the others.
-• Plug-in hybrids: Trends & Charts no longer adds kWh to gallons in Total Volume and Avg Price.
+• Adding a vehicle starts with the essentials, and the rest waits under More Details.
+• With an empty garage, you can restore a backup or join a shared vehicle straight away.
+• The banner for fill-ups waiting for your review names the vehicle they are for.
+• Trips show their distance in miles or kilometers.
+• Long form titles are no longer cut off, and the first-launch screens are translated into all ten languages.
 
 ## App Clip card subtitle (56)
 
