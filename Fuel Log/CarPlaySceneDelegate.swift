@@ -121,9 +121,20 @@ final class CarPlayController: NSObject {
     // MARK: Log Fuel
 
     private func row(_ title: String, _ detail: String?, icon: String, opensPicker: Bool = true, action: @escaping () -> Void) -> CPListItem {
-        let item = CPListItem(text: title, detailText: detail, image: UIImage(systemName: icon), accessoryImage: nil, accessoryType: opensPicker ? .disclosureIndicator : .none)
+        let item = CPListItem(text: title, detailText: detail, image: Self.icon(icon), accessoryImage: nil, accessoryType: opensPicker ? .disclosureIndicator : .none)
         item.handler = { _, completion in action(); completion() }
         return item
+    }
+
+    /// Symbols differ in width, and the car starts each row's text right after
+    /// its icon. On a square of one size the text lines up.
+    private static func icon(_ name: String) -> UIImage? {
+        guard let symbol = UIImage(systemName: name) else { return nil }
+        let side = max(26, symbol.size.width, symbol.size.height)
+        return UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { _ in
+            symbol.draw(at: CGPoint(x: (side - symbol.size.width) / 2, y: (side - symbol.size.height) / 2))
+        }
+        .withRenderingMode(.alwaysTemplate)
     }
 
     private func reloadForm() {
@@ -158,7 +169,7 @@ final class CarPlayController: NSObject {
     }
 
     private func price(_ value: Double) -> String {
-        value.formatted(.currency(code: vehicle?.currencyRaw ?? "USD").precision(.fractionLength(0...3)))
+        CarPlayFuelDraft.priceText(value, currencyCode: vehicle?.currencyRaw ?? "USD")
     }
 
     private func pickVolume() {
@@ -243,6 +254,8 @@ final class CarPlayController: NSObject {
             IntentDonations.fillUpLogged(fill, vehicle: vehicle)
             startNewDraft()
             reloadLists()
+            // The station now has a newer price.
+            show(CarPlayStation.ranked(stations, for: vehicle, from: here))
             alert(String(localized: "Fill-Up Saved"))
         } catch {
             context.rollback()
@@ -290,12 +303,12 @@ final class CarPlayController: NSObject {
         }
     }
 
-    private func detail(for station: CarPlayStation) -> String {
+    private func detail(for station: CarPlayStation, showsPrice: Bool = true) -> String {
         var parts: [String] = []
         if let distance = station.distance {
             parts.append(Measurement(value: distance, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road)))
         }
-        if let paid = station.lastPrice, let vehicle { parts.append("\(price(paid)) / \(vehicle.fuelUnit.abbreviation)") }
+        if showsPrice, let paid = station.lastPrice, let vehicle { parts.append("\(price(paid)) / \(vehicle.fuelUnit.abbreviation)") }
         return parts.joined(separator: " · ")
     }
 
@@ -309,9 +322,12 @@ final class CarPlayController: NSObject {
         item.name = station.name
         var visited: String?
         if let paid = station.lastPrice, let date = station.lastVisit {
-            visited = String(localized: "You paid \(price(paid)) on \(date.formatted(date: .abbreviated, time: .omitted))")
+            // The list has room for one short line: no year unless it's an older one.
+            let thisYear = Calendar.current.isDate(date, equalTo: .now, toGranularity: .year)
+            let day = thisYear ? date.formatted(.dateTime.month(.abbreviated).day()) : date.formatted(date: .abbreviated, time: .omitted)
+            visited = String(localized: "You paid \(price(paid)) on \(day)")
         }
-        let point = CPPointOfInterest(location: item, title: station.name, subtitle: detail(for: station), summary: visited,
+        let point = CPPointOfInterest(location: item, title: station.name, subtitle: detail(for: station, showsPrice: visited == nil), summary: visited,
                                       detailTitle: station.name, detailSubtitle: station.address ?? detail(for: station), detailSummary: visited, pinImage: nil)
         point.primaryButton = CPTextButton(title: String(localized: "Directions"), textStyle: .normal) { [weak self] _ in
             // Through the scene, so Maps opens on the car's screen.

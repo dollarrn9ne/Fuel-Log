@@ -102,6 +102,27 @@ struct CarPlayTests {
         #expect(ranked[0].directionsURL?.absoluteString.contains("daddr=37.4,-122") == true)
     }
 
+    @Test("A fill-up belongs to one of two stations on the same corner")
+    func neighbors() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context)
+        let arco = GasLocation(name: "ARCO", latitude: 37.4002, longitude: -122)
+        context.insert(arco)
+        car.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 1_000, volume: 10, price: 4.419).location = arco
+        // Sinclair is nearer to the logged spot, but the name decides.
+        let found = [CarPlayStation(name: "Sinclair", latitude: 37.4001, longitude: -122), CarPlayStation(name: "ARCO", latitude: 37.4005, longitude: -122)]
+        let ranked = CarPlayStation.ranked(found, for: car, from: nil)
+        #expect(ranked.first { $0.name == "ARCO" }?.lastPrice == 4.419)
+        #expect(ranked.first { $0.name == "Sinclair" }?.lastPrice == nil)
+    }
+
+    @Test("Prices keep the currency's digits", arguments: [
+        ("USD", 4.1, "$4.10"), ("USD", 4.0, "$4.00"), ("USD", 4.419, "$4.419"), ("JPY", 172.0, "¥172"),
+    ])
+    func priceText(currency: String, value: Double, text: String) {
+        #expect(CarPlayFuelDraft.priceText(value, currencyCode: currency, locale: Locale(identifier: "en_US")) == text)
+    }
+
     @Test("Electric and archived cars aren't offered; a full tank's range is")
     func garage() throws {
         let context = try TestStore.makeContext()

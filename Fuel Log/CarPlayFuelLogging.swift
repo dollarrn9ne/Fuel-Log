@@ -111,6 +111,16 @@ struct CarPlayFuelDraft {
         return unit == .liters ? [0.1, 0.01, 0.001] : [0.1, 0.01]
     }
 
+    /// With all of the currency's own digits ($4.10, not $4.1), and up to
+    /// three where a pump shows them.
+    static func priceText(_ value: Double, currencyCode: String, locale: Locale = .current) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = currencyCode
+        let digits = formatter.maximumFractionDigits
+        return value.formatted(.currency(code: currencyCode).precision(.fractionLength(digits...max(digits, 3))).locale(locale))
+    }
+
     func odometerPicker(for vehicle: Vehicle, now: Date = .now) -> CarPlayNumberPicker {
         let last = vehicle.dashboardOdometer(vehicle.lastOdometer, on: now) ?? 0
         return CarPlayNumberPicker(suggestion: last, steps: [100, 10, 1], minimum: last.rounded(.down))
@@ -161,20 +171,38 @@ struct CarPlayStation: Equatable {
     /// Nearest first, each with what this vehicle last paid there.
     static func ranked(_ stations: [CarPlayStation], for vehicle: Vehicle, from origin: CLLocation?) -> [CarPlayStation] {
         let fills = (vehicle.fillUps ?? []).filter { $0.unit != .kwh && $0.location != nil }.sorted { $0.date > $1.date }
-        return stations.map { station in
+        // Two stations can face each other across a corner, so a logged place
+        // belongs to one of them only: the one with its name, else the nearest.
+        var lastFills: [Int: FillUp] = [:]
+        var seen = Set<NSManagedObjectID>()
+        for fill in fills {
+            guard let place = fill.location, place.hasCoordinates, seen.insert(place.objectID).inserted,
+                  let index = owner(of: place, among: stations), lastFills[index] == nil else { continue }
+            lastFills[index] = fill
+        }
+        return stations.enumerated().map { index, station in
             var station = station
-            let here = CLLocation(latitude: station.latitude, longitude: station.longitude)
-            station.distance = origin?.distance(from: here)
-            let last = fills.first { fill in
-                guard let place = fill.location, place.hasCoordinates else { return false }
-                return here.distance(from: CLLocation(latitude: place.latitude, longitude: place.longitude)) <= sameForecourtMeters
-            }
+            station.distance = origin?.distance(from: CLLocation(latitude: station.latitude, longitude: station.longitude))
+            let last = lastFills[index]
             station.lastPrice = last.flatMap { $0.pricePerUnit > 0 ? $0.pricePerUnit(in: vehicle.fuelUnit) : nil }
             station.lastVisit = last?.date
             return station
         }
         .sorted { ($0.distance ?? .infinity, $0.name) < ($1.distance ?? .infinity, $1.name) }
         .prefix(maximumCount).map { $0 }
+    }
+
+    private static func owner(of place: GasLocation, among stations: [CarPlayStation]) -> Int? {
+        let spot = CLLocation(latitude: place.latitude, longitude: place.longitude)
+        let close = stations.indices
+            .map { (index: $0, distance: spot.distance(from: CLLocation(latitude: stations[$0].latitude, longitude: stations[$0].longitude))) }
+            .filter { $0.distance <= sameForecourtMeters }
+            .sorted { $0.distance < $1.distance }
+        let named = close.first {
+            let name = stations[$0.index].name
+            return !place.name.isEmpty && (name.localizedStandardContains(place.name) || place.name.localizedStandardContains(name))
+        }
+        return (named ?? close.first)?.index
     }
 
     /// Where this vehicle has filled up before, latest first: what the map
@@ -207,8 +235,14 @@ struct CarPlayStation: Equatable {
         return items.compactMap { item in
             guard let name = item.name else { return nil }
             let place = item.placemark
-            return CarPlayStation(name: name, latitude: place.coordinate.latitude, longitude: place.coordinate.longitude, address: place.title)
+            return CarPlayStation(name: name, latitude: place.coordinate.latitude, longitude: place.coordinate.longitude, address: address(of: place))
         }
+    }
+
+    /// Without the country, which only takes up a line in the car.
+    private static func address(of place: MKPlacemark) -> String? {
+        guard let title = place.title, let country = place.country, title.hasSuffix(", \(country)") else { return place.title }
+        return String(title.dropLast(country.count + 2))
     }
 
     /// Opens directions on the car's screen.
