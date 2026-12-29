@@ -37,6 +37,7 @@ struct VehicleCSVDetails: Codable {
     var monthlyBudget: Double?
     var monthlyChargingBudget: Double?
     var isArchived: Bool?
+    var licensePlate: String?
 
     init(vehicle v: Vehicle) {
         make = v.make; model = v.model; year = v.year
@@ -49,7 +50,7 @@ struct VehicleCSVDetails: Codable {
         maintenanceSchedulesJSON = v.maintenanceSchedulesJSON
         purchaseDate = v.purchaseDate; purchasePrice = v.purchasePrice; currentValue = v.currentValue
         monthlyBudget = v.monthlyBudget; monthlyChargingBudget = v.monthlyChargingBudget
-        isArchived = v.isArchived
+        isArchived = v.isArchived; licensePlate = v.licensePlate
     }
 
     /// The single CSV field holding these details.
@@ -95,6 +96,7 @@ struct VehicleCSVDetails: Codable {
         if let monthlyBudget { v.monthlyBudget = monthlyBudget }
         if let monthlyChargingBudget { v.monthlyChargingBudget = monthlyChargingBudget }
         if let isArchived { v.isArchived = isArchived }
+        if let licensePlate { v.licensePlate = licensePlate }
     }
 }
 
@@ -117,20 +119,40 @@ class CSVImporter: ObservableObject {
     /// Index of the last column of a native export: a `Vehicle` row's settings as JSON
     /// (columns 1-18 are the logs, 19-20 a stop's coordinates).
     static let vehicleDetailsColumn = 20
+    /// Trailing columns added 2026-12-28; older files simply end before them.
+    static let missedPreviousColumn = 21, expenseNameColumn = 22, repeatColumn = 23, repeatEndColumn = 24
 
     /// Existing vehicles a file's `Vehicle` rows filled in during the current import.
     /// Counted as imported work, so a file that only completes a vehicle isn't
     /// reported as "Nothing Imported".
     private var vehiclesCompleted = 0
 
-    /// Fill-ups, services and (non-placeholder) trips currently stored.
+    /// One expense as a line of the app's own CSV, ending with a newline. A
+    /// repeating cost is a single line; its payments are worked out, not stored.
+    static func exportRow(for expense: VehicleExpense, vehicleName: String, dateFormatter: DateFormatter) -> String {
+        var fields = Array(repeating: "", count: repeatEndColumn + 1)
+        fields[0] = vehicleName
+        fields[1] = "Expense"
+        fields[2] = dateFormatter.string(from: expense.date)
+        fields[3] = expense.odometer?.odometerString ?? ""
+        fields[4] = String(expense.amount)
+        fields[5] = expense.categoryRaw
+        fields[7] = expense.notes
+        fields[expenseNameColumn] = expense.name
+        fields[repeatColumn] = expense.repeatRaw ?? ""
+        fields[repeatEndColumn] = expense.repeatEndDate.map { dateFormatter.string(from: $0) } ?? ""
+        return fields.map { "\"\($0.replacingOccurrences(of: "\"", with: "\"\""))\"" }.joined(separator: ",") + "\n"
+    }
+
+    /// Fill-ups, services, expenses and (non-placeholder) trips currently stored.
     /// Compared before and after an import to count what it actually added.
     private func recordCount(_ modelContext: NSManagedObjectContext) -> Int {
         let fillUps = (try? modelContext.count(of: FillUp.self)) ?? 0
         let services = (try? modelContext.count(of: ServiceRecord.self)) ?? 0
         let trips = ((try? modelContext.fetch(Trip.self)) ?? []).filter { !$0.name.hasPrefix("Since Day One") }.count
         let vehicles = (try? modelContext.count(of: Vehicle.self)) ?? 0
-        return fillUps + services + trips + vehicles
+        let expenses = (try? modelContext.count(of: VehicleExpense.self)) ?? 0
+        return fillUps + services + trips + vehicles + expenses
     }
 
     /// Returns how many records the import added. Zero means nothing matched
@@ -296,7 +318,11 @@ class CSVImporter: ObservableObject {
                 let energyPrice = vol > 0 ? max(0, cost - (fee ?? 0)) / vol : 0
 
                 if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
-                    modelContext.insert(FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: fee == nil ? pricePerUnit : energyPrice, isFullTank: true, notes: notesStr, unit: unit, grade: grade, vehicle: vehicle, location: loc, chargerType: charger, startSoC: startSoC, endSoC: endSoC, durationMinutes: minutes, sessionFee: fee, ratePlanName: planName, offPeakKWh: offPeak), alongside: vehicle)
+                    // Files from before partial fills were exported leave the column empty.
+                    let isFull = row.count <= 17 || row[17] != "0"
+                    let fill = FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: fee == nil ? pricePerUnit : energyPrice, isFullTank: isFull, notes: notesStr, unit: unit, grade: grade, vehicle: vehicle, location: loc, chargerType: charger, startSoC: startSoC, endSoC: endSoC, durationMinutes: minutes, sessionFee: fee, ratePlanName: planName, offPeakKWh: offPeak)
+                    fill.missedPrevious = field(row, Self.missedPreviousColumn) == "1"
+                    modelContext.insert(fill, alongside: vehicle)
                 }
             } else if recordType == "Service" {
                 let type = ServiceType(rawValue: detailsStr) ?? .general
@@ -304,6 +330,14 @@ class CSVImporter: ObservableObject {
                     let fluidVolume = row.count > 16 ? Double(row[16]) : nil
                     let fullFlag: Bool? = row.count > 17 && !row[17].isEmpty ? row[17] == "1" : nil
                     modelContext.insert(ServiceRecord(date: date, odometer: odo ?? 0, type: type, cost: cost, notes: notesStr, vehicle: vehicle, location: loc, volume: fluidVolume, filledToFull: fullFlag), alongside: vehicle)
+                }
+            } else if recordType == "Expense" {
+                let name = field(row, Self.expenseNameColumn)
+                if !(vehicle.expenses ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.categoryRaw == detailsStr && $0.name == name && $0.amount == cost }) {
+                    let expense = VehicleExpense(date: date, amount: cost, category: .other, name: name, notes: notesStr, odometer: odo, repeats: ExpenseRepeat(rawValue: field(row, Self.repeatColumn)), repeatEndDate: parseFlexibleDate(field(row, Self.repeatEndColumn)), vehicle: vehicle)
+                    // Raw, so a kind added by a later version survives the trip.
+                    if !detailsStr.isEmpty { expense.categoryRaw = detailsStr }
+                    modelContext.insert(expense, alongside: vehicle)
                 }
             }
         }
@@ -388,6 +422,7 @@ class CSVImporter: ObservableObject {
         let totalCol = header.firstIndex(of: "total cost")
         let notesCol = columnIndex(in: header, matching: ["notes", "note"]) ?? columnIndex(in: header, matching: ["tags"])
         let partialCol = columnIndex(in: header, matching: ["partial"])
+        let missedCol = columnIndex(in: header, matching: ["missed"])
         let filledUpCol = header.firstIndex(where: { $0 == "filled up" || $0 == "filled_up" })
         let latCol = columnIndex(in: header, matching: ["latitude"])
         let lonCol = columnIndex(in: header, matching: ["longitude", "long"])
@@ -444,7 +479,9 @@ class CSVImporter: ObservableObject {
             }
 
             if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
-                modelContext.insert(FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: price, isFullTank: isFull, notes: notes, unit: unit, vehicle: vehicle, location: loc), alongside: vehicle)
+                let fill = FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: price, isFullTank: isFull, notes: notes, unit: unit, vehicle: vehicle, location: loc)
+                fill.missedPrevious = field(row, filledUpCol).lowercased() == "reset" || ["1", "yes", "true"].contains(field(row, missedCol).lowercased())
+                modelContext.insert(fill, alongside: vehicle)
             }
         }
         try? modelContext.save()
@@ -504,6 +541,7 @@ class CSVImporter: ObservableObject {
         let odoCol = columnIndex(in: logHeader, matching: ["odo"])
         let volCol = columnIndex(in: logHeader, matching: ["fuel"])
         let fullCol = columnIndex(in: logHeader, matching: ["full"])
+        let missedCol = columnIndex(in: logHeader, matching: ["missed"])
         let priceCol = columnIndex(in: logHeader, matching: ["price"])
         let latCol = columnIndex(in: logHeader, matching: ["lat"])
         let lonCol = columnIndex(in: logHeader, matching: ["long"])
@@ -541,7 +579,9 @@ class CSVImporter: ObservableObject {
             }
             let notes = field(row, notesCol)
             if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
-                modelContext.insert(FillUp(date: date, odometer: Double(field(row, odoCol)), volume: vol, pricePerUnit: pricePerUnit, isFullTank: isFull, notes: notes, unit: fuelUnit, vehicle: vehicle, location: loc), alongside: vehicle)
+                let fill = FillUp(date: date, odometer: Double(field(row, odoCol)), volume: vol, pricePerUnit: pricePerUnit, isFullTank: isFull, notes: notes, unit: fuelUnit, vehicle: vehicle, location: loc)
+                fill.missedPrevious = ["1", "yes", "true"].contains(field(row, missedCol).lowercased())
+                modelContext.insert(fill, alongside: vehicle)
             }
         }
         try? modelContext.save()

@@ -76,6 +76,22 @@ struct BackupVehicle: Codable {
     var trips: [BackupTrip]
     /// Optional so backups written before vehicle documents still decode.
     var documents: [BackupDocument]?
+    /// Optional so backups written before expenses and plates still decode.
+    var expenses: [BackupExpense]?
+    var licensePlate: String?
+}
+
+struct BackupExpense: Codable {
+    var id: UUID
+    var date: Date
+    var amount: Double
+    var categoryRaw: String
+    var name: String
+    var notes: String
+    var odometer: Double?
+    var repeatRaw: String?
+    var repeatEndDate: Date?
+    var receiptData: Data?
 }
 
 struct BackupDocument: Codable {
@@ -111,6 +127,8 @@ struct BackupFillUp: Codable {
     var sessionFee: Double?
     var ratePlanName: String?
     var offPeakKWh: Double?
+    /// Optional so older backups still decode.
+    var missedPrevious: Bool?
 }
 
 struct BackupService: Codable {
@@ -136,6 +154,9 @@ struct BackupGasLocation: Codable {
 struct BackupTripCategory: Codable {
     var id: UUID
     var name: String
+    /// Optional so older backups still decode.
+    var mileageRate: Double?
+    var mileageRateUnitRaw: String?
 }
 
 struct BackupTrip: Codable {
@@ -219,7 +240,7 @@ enum FullBackup {
                                      locationID: f.location?.id, receiptData: f.receiptData,
                                      chargerTypeRaw: f.chargerTypeRaw, startSoC: f.startSoC, endSoC: f.endSoC,
                                      durationMinutes: f.durationMinutes, sessionFee: f.sessionFee,
-                                     ratePlanName: f.ratePlanName, offPeakKWh: f.offPeakKWh)
+                                     ratePlanName: f.ratePlanName, offPeakKWh: f.offPeakKWh, missedPrevious: f.missedPrevious)
                     },
                     services: (v.services ?? []).sorted { $0.date < $1.date }.map { s in
                         BackupService(id: s.id, date: s.date, odometer: s.odometer, typeRaw: s.typeRaw, cost: s.cost,
@@ -232,11 +253,17 @@ enum FullBackup {
                     documents: v.documentsByExpiry.map { d in
                         BackupDocument(id: d.id, kindRaw: d.kindRaw, name: d.name, expiryDate: d.expiryDate,
                                        notes: d.notes, reminderDays: Int(d.reminderDays), photoData: d.photoData)
-                    }
+                    },
+                    expenses: (v.expenses ?? []).sorted { $0.date < $1.date }.map { e in
+                        BackupExpense(id: e.id, date: e.date, amount: e.amount, categoryRaw: e.categoryRaw, name: e.name,
+                                      notes: e.notes, odometer: e.odometer, repeatRaw: e.repeatRaw,
+                                      repeatEndDate: e.repeatEndDate, receiptData: e.receiptData)
+                    },
+                    licensePlate: v.licensePlate
                 )
             },
             gasLocations: gasLocations.map { BackupGasLocation(id: $0.id, name: $0.name, latitude: $0.latitude, longitude: $0.longitude) },
-            tripCategories: categories.map { BackupTripCategory(id: $0.id, name: $0.name) },
+            tripCategories: categories.map { BackupTripCategory(id: $0.id, name: $0.name, mileageRate: $0.mileageRate, mileageRateUnitRaw: $0.mileageRateUnitRaw) },
             ratePlans: RatePlanStore.load(),
             settings: SettingsSync.backupSnapshot()
         )
@@ -343,6 +370,8 @@ enum FullBackup {
         if let plans = envelope.ratePlans { RatePlanStore.replaceAll(plans) }
         for c in envelope.tripCategories {
             let object = TripCategory(id: c.id, name: c.name)
+            object.mileageRate = c.mileageRate
+            object.mileageRateUnitRaw = c.mileageRateUnitRaw
             context.insert(object)
             categories[c.id] = object
         }
@@ -372,6 +401,7 @@ enum FullBackup {
             object.usesAdBlue = vehicle.usesAdBlue ?? false
             object.adBlueCapacity = vehicle.adBlueCapacity
             object.vin = vehicle.vin
+            object.licensePlate = vehicle.licensePlate
             context.insert(object)
 
             for fillUp in vehicle.fillUps {
@@ -388,6 +418,7 @@ enum FullBackup {
                     ratePlanName: fillUp.ratePlanName, offPeakKWh: fillUp.offPeakKWh
                 )
                 restoredFillUp.customGradeLabel = fillUp.customGradeLabel
+                restoredFillUp.missedPrevious = fillUp.missedPrevious ?? false
                 context.insert(restoredFillUp)
             }
             for service in vehicle.services {
@@ -411,6 +442,17 @@ enum FullBackup {
                     expiryDate: document.expiryDate, notes: document.notes, reminderDays: document.reminderDays,
                     photoData: document.photoData, vehicle: object
                 ))
+            }
+            for expense in vehicle.expenses ?? [] {
+                let restored = VehicleExpense(
+                    id: expense.id, date: expense.date, amount: expense.amount, category: .other, name: expense.name,
+                    notes: expense.notes, odometer: expense.odometer, repeatEndDate: expense.repeatEndDate,
+                    receiptData: expense.receiptData, vehicle: object
+                )
+                // Raw values, so a kind this version doesn't know survives.
+                restored.categoryRaw = expense.categoryRaw
+                restored.repeatRaw = expense.repeatRaw
+                context.insert(restored)
             }
         }
 

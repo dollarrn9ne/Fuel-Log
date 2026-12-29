@@ -24,15 +24,18 @@ struct CoreDataModelParityTests {
     static let swiftDataVersionHashes: [String: String] = [
         // 2026-12-15: monthlyBudget, then monthlyChargingBudget added (optional doubles); stores migrate lightly.
         // 2026-12-16: the `documents` to-many relationship (vehicle documents) changed the hash again.
-        "Vehicle": "f8dc2080e8c60d23a8039139b9e97dd128401e780e40827aa89e986316fc238b",
-        "FillUp": "7a4f9a7ff2a15eac54ed70cfe6636eb4784a17812caaffafeda556cd63a8af12",
+        // 2026-12-28: licensePlate and the `expenses` relationship; missedPrevious on FillUp; mileage rate on TripCategory.
+        "Vehicle": "985baef447d36882d4ef16483cc2454a1b75f204bf33ec2a86ce64bd1beda454",
+        "FillUp": "65cac06ba1977084ea4e843694d85a6b4706b2f7d3a1a211321a18c57d8a00b3",
         "ServiceRecord": "4551c2a2a2508b45e9bbe5639cd47e356d1c4f8c54ba042989bfa72026c5e660",
         "GasLocation": "c3630a915a0324376bfabdb3b892a94c85f1f08c444f0724f86b523ee4df28e5",
         "Trip": "0e25d9df0a476118a2638ac4bb258eb2f04ab2564e3fbd4098b962d6ea2c5364",
-        "TripCategory": "bf54b718579e3e3920e38dbd5cec7e68df07a5076ab2b118208a72a7e65359f8",
+        "TripCategory": "3163dbabb9d16ee7f440ef9327784f2ba2416319f3d8777842f4f45c954a938b",
         "ShareToken": "d7738c424468ab1214bd6f556ca0248dee6d38fa729ca27e38b3eb40192499d5",
         // 2026-12-16: new entity for document expiry reminders (additive; CloudKit gets CD_VehicleDocument).
         "VehicleDocument": "a7c4b376278703b15ac3cc95b14c05cd58ec2417403ce0621e488a848aefb66c",
+        // 2026-12-28: new entity for parking, tolls, insurance and the like (additive; CloudKit gets CD_VehicleExpense).
+        "VehicleExpense": "d964536b4eb79cc0ed31c627f125246c48a3a1966c68b47b5e4ade56c8c11ee6",
     ]
 
     @Test("Every entity version hash matches the SwiftData-derived model")
@@ -108,7 +111,7 @@ struct CoreDataModelParityTests {
     }
 
     @Test("A deleted, saved object still reads its non-optional attributes without trapping")
-    func deletedObjectReadsSafely() throws {
+    @MainActor func deletedObjectReadsSafely() throws {
         // SwiftUI compares the previous rows while a list animates a deletion,
         // so `id`, `date` and `name` on a gone object must return defaults.
         let context = try FuelLogPersistence(mode: .inMemory).viewContext

@@ -714,7 +714,7 @@ struct TimelineRow: View {
     }
     
     var tripEfficiencyText: String? {
-        if case .fillUp(let f) = event, let odo = event.odometer, let prev = previousOdometer, odo > prev, f.isFullTank {
+        if case .fillUp(let f) = event, let odo = event.odometer, let prev = previousOdometer, odo > prev, f.isFullTank, !f.missedPrevious {
             let dist = odo - prev
             let vol = f.volume
             guard vol > 0 else { return nil }

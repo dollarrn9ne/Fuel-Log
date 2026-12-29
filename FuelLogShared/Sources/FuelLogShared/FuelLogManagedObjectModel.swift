@@ -34,6 +34,7 @@ public enum FuelLogManagedObjectModel {
     public static let tripCategoryEntityName = "TripCategory"
     public static let shareTokenEntityName = "ShareToken"
     public static let vehicleDocumentEntityName = "VehicleDocument"
+    public static let vehicleExpenseEntityName = "VehicleExpense"
 
     /// Swift classes the entities map to.
     static let managedObjectClassNames: [String: String] = [
@@ -45,6 +46,7 @@ public enum FuelLogManagedObjectModel {
         tripCategoryEntityName: NSStringFromClass(TripCategory.self),
         shareTokenEntityName: NSStringFromClass(ShareToken.self),
         vehicleDocumentEntityName: NSStringFromClass(VehicleDocument.self),
+        vehicleExpenseEntityName: NSStringFromClass(VehicleExpense.self),
     ]
 
     /// Entity description from the shared model, for the convenience
@@ -68,6 +70,7 @@ public enum FuelLogManagedObjectModel {
         let category = NSEntityDescription(name: tripCategoryEntityName)
         let shareToken = NSEntityDescription(name: shareTokenEntityName)
         let document = NSEntityDescription(name: vehicleDocumentEntityName)
+        let expense = NSEntityDescription(name: vehicleExpenseEntityName)
 
         // Vehicle
         vehicle.properties = [
@@ -102,6 +105,8 @@ public enum FuelLogManagedObjectModel {
             // Added 2026-12-15 (split budgets): the charging target for EVs and
             // plug-in hybrids; monthlyBudget stays the fuel one.
             .double("monthlyChargingBudget", optional: true),
+            // Added 2026-12-28.
+            .string("licensePlate", optional: true),
         ]
 
         // FillUp
@@ -123,6 +128,8 @@ public enum FuelLogManagedObjectModel {
             .double("sessionFee", optional: true),
             .string("ratePlanName", optional: true),
             .double("offPeakKWh", optional: true),
+            // Added 2026-12-28: fuel bought before this fill-up was never logged.
+            .bool("missedPrevious", default: false),
             .binary("receiptData", optional: true, external: true),
         ]
 
@@ -161,6 +168,10 @@ public enum FuelLogManagedObjectModel {
         category.properties = [
             .uuid("id"),
             .string("name", default: ""),
+            // Added 2026-12-28: what a mile or kilometre of this kind of trip
+            // is worth, and which of the two the rate is for.
+            .double("mileageRate", optional: true),
+            .string("mileageRateUnitRaw", optional: true),
         ]
 
         // ShareToken (relay sharing for App Clip borrowers; no relationships)
@@ -187,6 +198,22 @@ public enum FuelLogManagedObjectModel {
             .binary("photoData", optional: true, external: true),
         ]
 
+        // VehicleExpense. Added 2026-12-28 (parking, tolls, insurance...): a new
+        // entity, so additive like VehicleDocument; CloudKit gains a
+        // CD_VehicleExpense record type (deploy it to Production before release).
+        expense.properties = [
+            .uuid("id"),
+            .date("date"),
+            .double("amount", default: 0),
+            .string("categoryRaw", default: "Other"),
+            .string("name", default: ""),
+            .string("notes", default: ""),
+            .double("odometer", optional: true),
+            .string("repeatRaw", optional: true),
+            .date("repeatEndDate", optional: true),
+            .binary("receiptData", optional: true, external: true),
+        ]
+
         // Relationships. SwiftData's `@Relationship(deleteRule: .cascade)` on the
         // to-many side becomes cascade on that side and nullify on the to-one
         // inverse; `.nullify` is nullify on both.
@@ -194,11 +221,12 @@ public enum FuelLogManagedObjectModel {
         link(toMany: vehicle, "services", cascade: true, toOne: service, "vehicle")
         link(toMany: vehicle, "trips", cascade: true, toOne: trip, "vehicle")
         link(toMany: vehicle, "documents", cascade: true, toOne: document, "vehicle")
+        link(toMany: vehicle, "expenses", cascade: true, toOne: expense, "vehicle")
         link(toMany: location, "fillUps", cascade: false, toOne: fillUp, "location")
         link(toMany: location, "services", cascade: false, toOne: service, "location")
         link(toMany: category, "trips", cascade: false, toOne: trip, "category")
 
-        let entities = [vehicle, fillUp, service, location, trip, category, shareToken, document]
+        let entities = [vehicle, fillUp, service, location, trip, category, shareToken, document, expense]
         for entity in entities {
             if let className = managedObjectClassNames[entity.name ?? ""] {
                 entity.managedObjectClassName = className

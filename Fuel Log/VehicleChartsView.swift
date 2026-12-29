@@ -100,6 +100,7 @@ struct VehicleChartsView: View {
         var volumeSinceLastFull: Double = 0
         for fill in sorted {
             if fill.unit.energyKind != measuredKind { continue }
+            if fill.missedPrevious { lastFullOdo = nil; volumeSinceLastFull = 0 }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if fill.isFullTank {

@@ -109,6 +109,7 @@ public class Vehicle: NSManagedObject {
     /// Vehicle Identification Number, entered by hand. Optional so existing
     /// vehicles (and older synced records) simply have none.
     @NSManaged public var vin: String?
+    @NSManaged public var licensePlate: String?
 
     /// The vehicle's main service schedule (oil changes; any service for an
     /// EV): distance and months between services. Kept as two plain fields
@@ -157,6 +158,11 @@ public class Vehicle: NSManagedObject {
     public var trips: [Trip]? {
         get { toManyArray(forKey: "trips") }
         set { setToManyArray(newValue, forKey: "trips") }
+    }
+    /// Parking, tolls, insurance and other running costs; see `VehicleExpense`.
+    public var expenses: [VehicleExpense]? {
+        get { toManyArray(forKey: "expenses") }
+        set { setToManyArray(newValue, forKey: "expenses") }
     }
     /// Insurance, registration and the like; see `VehicleDocument`.
     public var documents: [VehicleDocument]? {
@@ -235,6 +241,9 @@ public class Vehicle: NSManagedObject {
         for fill in sorted {
             // Only mix fill-ups whose energy type matches the efficiency unit.
             if fill.unit.energyKind != measuredKind { continue }
+            // Fuel bought in between was never logged, so the distance up to
+            // here can't be matched to a volume: start measuring afresh.
+            if fill.missedPrevious { lastFullOdo = nil; volumeSinceLastFull = 0; segmentMatchesGrade = true }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if let name, fill.effectiveGradeName != name { segmentMatchesGrade = false }
@@ -275,6 +284,7 @@ public class Vehicle: NSManagedObject {
         var volumeSinceLastFull: Double = 0
         for fill in sorted {
             if fill.unit.energyKind != measuredKind { continue }
+            if fill.missedPrevious { lastFullOdo = nil; volumeSinceLastFull = 0 }
             guard let odo = fill.odometer else { continue }
             volumeSinceLastFull += fill.volume
             if fill.isFullTank {
@@ -627,6 +637,9 @@ public class FillUp: NSManagedObject {
     @NSManaged public var volume: Double
     @NSManaged public var pricePerUnit: Double
     @NSManaged public var isFullTank: Bool
+    /// The fill-up before this one was never logged. Economy isn't measured
+    /// across the gap (see `Vehicle.averageEfficiency`); costs are unaffected.
+    @NSManaged public var missedPrevious: Bool
     public var notes: String {
         get { stringValue(forKey: "notes") }
         set { setValue(newValue, forKey: "notes") }
@@ -1157,6 +1170,19 @@ public class TripCategory: NSManagedObject {
         get { toManyArray(forKey: "trips") }
         set { setToManyArray(newValue, forKey: "trips") }
     }
+    /// What one mile or kilometre of this kind of trip is worth, for tax or
+    /// reimbursement. Nil means these trips aren't claimed.
+    public var mileageRate: Double? {
+        get { optionalValue(forKey: "mileageRate") }
+        set { setOptionalValue(newValue, forKey: "mileageRate") }
+    }
+    @NSManaged public var mileageRateUnitRaw: String?
+    /// The distance `mileageRate` is for. Stored, since cars in miles and in
+    /// kilometres can share a category.
+    public var mileageRateUnit: OdometerUnit {
+        get { mileageRateUnitRaw.flatMap { OdometerUnit(rawValue: $0) } ?? .miles }
+        set { mileageRateUnitRaw = newValue.rawValue }
+    }
 
     public convenience init(id: UUID = UUID(), name: String) { self.init(entity: FuelLogManagedObjectModel.entity(named: "TripCategory"), insertInto: nil); self.id = id; self.name = name }
 }
@@ -1194,6 +1220,21 @@ public class Trip: NSManagedObject {
     public var distance: Double? {
         guard let s = startOdometer, let e = endOdometer, e >= s else { return nil }
         return e - s
+    }
+
+    /// The trip's distance times its category's rate, in the vehicle's
+    /// currency; nil without a distance or a rate.
+    public var mileageValue: Double? {
+        guard let distance, let category, let rate = category.mileageRate, rate > 0 else { return nil }
+        let unit = vehicle?.odometerUnit ?? category.mileageRateUnit
+        let kilometresPerMile = 1.609344
+        let inRateUnit: Double
+        switch (unit, category.mileageRateUnit) {
+        case (.miles, .kilometers): inRateUnit = distance * kilometresPerMile
+        case (.kilometers, .miles): inRateUnit = distance / kilometresPerMile
+        default: inRateUnit = distance
+        }
+        return inRateUnit * rate
     }
 
     public convenience init(id: UUID = UUID(), name: String, startDate: Date = .now, endDate: Date = .now, startOdometer: Double? = nil, endOdometer: Double? = nil, category: TripCategory? = nil, vehicle: Vehicle? = nil) {
@@ -1253,3 +1294,4 @@ extension GasLocation: Identifiable {}
 extension Trip: Identifiable {}
 extension TripCategory: Identifiable {}
 extension ShareToken: Identifiable {}
+extension VehicleExpense: Identifiable {}

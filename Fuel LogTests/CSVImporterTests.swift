@@ -53,6 +53,7 @@ struct CSVImporterTests {
         #expect(fills[1].notes == "top up")
 
         #expect(fills[2].isFullTank, "Reset counts as a full tank")
+        #expect(fills.map(\.missedPrevious) == [false, false, true], "Reset means the fill-up before it was missed")
         #expect(fills[2].location === fills[0].location, "the same brand reuses one station record")
     }
 
