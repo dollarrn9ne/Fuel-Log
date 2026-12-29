@@ -239,7 +239,7 @@ private struct ExpenseRow: View {
             }
             Spacer(minLength: 0)
             if !typeSize.isAccessibilitySize { amount }
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)

@@ -2298,7 +2298,7 @@ struct DashboardSheetContent: View {
                     .font(.headline.weight(.bold))
                     .foregroundColor(.primary)
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.bold))
                     .foregroundColor(.secondary)
             }

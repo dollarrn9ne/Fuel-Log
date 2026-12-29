@@ -115,7 +115,7 @@ struct SelectedEventCard: View {
                 Image(systemName: event.icon).foregroundStyle(event.color)
                 Text(event.title).font(.headline)
                 Spacer()
-                Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundColor(.secondary)
+                Image(systemName: "chevron.forward").font(.caption.weight(.bold)).foregroundColor(.secondary)
             }
             HStack {
                 Text(event.date, style: .date)

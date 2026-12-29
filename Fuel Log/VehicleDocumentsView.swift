@@ -61,7 +61,7 @@ private struct VehicleDocumentsSection: View {
                     HStack {
                         DocumentRow(document: document)
                         Spacer()
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.tertiary)
                             .accessibilityHidden(true)

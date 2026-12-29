@@ -92,7 +92,7 @@ private struct VehicleSchedulesSection: View {
                     HStack {
                         scheduleRow(schedule, enabled: schedule.isEnabled)
                         Spacer()
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.tertiary)
                             .accessibilityHidden(true)

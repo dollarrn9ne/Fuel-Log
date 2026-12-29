@@ -101,7 +101,7 @@ private struct TireSetRow: View {
             }
             Spacer(minLength: 0)
             if !typeSize.isAccessibilitySize { distance.fixedSize() }
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)

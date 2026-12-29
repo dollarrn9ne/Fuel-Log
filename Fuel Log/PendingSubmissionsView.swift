@@ -147,7 +147,7 @@ struct BorrowerReviewBanner: View {
                     Text(subtitle).font(.body).foregroundStyle(.white.opacity(0.85))
                 }
                 Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(.white.opacity(0.8))
+                Image(systemName: "chevron.forward").foregroundStyle(.white.opacity(0.8))
             }
             .padding()
             .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
