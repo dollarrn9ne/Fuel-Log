@@ -20,13 +20,16 @@ struct CarPlayNumberPicker {
     /// Coarsest first, such as [1, 0.1].
     let steps: [Double]
     let minimum: Double
+    /// What every number ends on besides the steps: 0.009 for a US pump price.
+    let ending: Double
     private(set) var base: Double
     private(set) var stepIndex = 0
 
     /// Starts so that `suggestion` is among the first ten, with smaller ones
     /// above it unless they are ruled out by `minimum`.
-    init(suggestion: Double, steps: [Double], minimum: Double = 0) {
+    init(suggestion: Double, steps: [Double], minimum: Double = 0, ending: Double = 0) {
         self.steps = steps
+        self.ending = ending
         self.minimum = max(0, minimum)
         let coarse = steps[0]
         let start = Self.floored(suggestion, to: coarse) - 4 * coarse
@@ -48,8 +51,9 @@ struct CarPlayNumberPicker {
         (0..<10).map { base + Double($0) * step }.filter { $0 + step > minimum + 1e-9 && (!isLastStep || $0 >= minimum - 1e-9) }
     }
 
-    /// The last number an option stands for: 9 covers 9.0 to 9.9.
-    func upperEnd(of option: Double) -> Double { isLastStep ? option : option + step - (steps.last ?? step) }
+    /// The first number an option stands for, and the last: 9 covers 9.0 to 9.9.
+    func lowerEnd(of option: Double) -> Double { option + ending }
+    func upperEnd(of option: Double) -> Double { (isLastStep ? option : option + step - (steps.last ?? step)) + ending }
 
     mutating func page(up: Bool) {
         guard stepIndex == 0 else { return }
@@ -60,7 +64,8 @@ struct CarPlayNumberPicker {
     mutating func choose(_ option: Double) -> Double? {
         guard !isLastStep else {
             let scale = 1 / (steps.last ?? 1)
-            return (option * scale).rounded() / scale
+            let picked = (option * scale).rounded() / scale
+            return ending == 0 ? picked : ((picked + ending) * 1_000).rounded() / 1_000
         }
         base = option
         stepIndex += 1
@@ -98,7 +103,15 @@ struct CarPlayFuelDraft {
     func pricePicker(for vehicle: Vehicle) -> CarPlayNumberPicker {
         let unit = unit(for: vehicle)
         let suggestion = station?.lastPrice ?? lastFill(of: vehicle)?.pricePerUnit(in: unit) ?? 1
-        return CarPlayNumberPicker(suggestion: suggestion, steps: Self.priceSteps(currencyCode: vehicle.currencyRaw, unit: unit))
+        return CarPlayNumberPicker(suggestion: suggestion, steps: Self.priceSteps(currencyCode: vehicle.currencyRaw, unit: unit),
+                                   ending: endsInNineTenths(for: vehicle) ? 0.009 : 0)
+    }
+
+    /// American pumps price a gallon to nine tenths of a cent: $4.419. Not
+    /// LPG, which is sold in whole cents.
+    private func endsInNineTenths(for vehicle: Vehicle) -> Bool {
+        let isLPG = usesSecondFuel ? vehicle.secondFuel == .lpg : vehicle.fuelType == .lpg
+        return vehicle.currencyRaw == "USD" && unit(for: vehicle) == .gallons && !isLPG
     }
 
     /// Yen has no cents, and a liter of fuel in Europe is priced to the tenth

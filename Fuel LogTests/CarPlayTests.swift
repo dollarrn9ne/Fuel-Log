@@ -54,6 +54,22 @@ struct CarPlayTests {
         #expect(result == target)
     }
 
+    @Test("A US gallon is priced to nine tenths of a cent, LPG and liters aren't")
+    func nineTenths() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context)
+        car.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 1_000, volume: 10, price: 4.419)
+        var picker = CarPlayFuelDraft().pricePicker(for: car)
+        let dimes = picker.options[4]
+        #expect(abs(picker.lowerEnd(of: dimes) - 4.409) < 1e-9 && abs(picker.upperEnd(of: dimes) - 4.499) < 1e-9)
+        #expect(picker.choose(dimes) == nil)
+        #expect(picker.choose(picker.options[1]) == 4.419)
+        car.fuelType = .lpg
+        #expect(CarPlayFuelDraft().pricePicker(for: car).ending == 0)
+        car.fuelType = .gas; car.fuelUnit = .liters
+        #expect(CarPlayFuelDraft().pricePicker(for: car).ending == 0)
+    }
+
     @Test("The odometer can't be set below the last reading")
     func odometer() throws {
         let context = try TestStore.makeContext()

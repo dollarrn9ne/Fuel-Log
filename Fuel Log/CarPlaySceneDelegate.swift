@@ -120,21 +120,12 @@ final class CarPlayController: NSObject {
 
     // MARK: Log Fuel
 
+    /// Icons are symbols, which the car colors itself, and all in a circle:
+    /// a row's text starts right after its icon, so equal widths line it up.
     private func row(_ title: String, _ detail: String?, icon: String, opensPicker: Bool = true, action: @escaping () -> Void) -> CPListItem {
-        let item = CPListItem(text: title, detailText: detail, image: Self.icon(icon), accessoryImage: nil, accessoryType: opensPicker ? .disclosureIndicator : .none)
+        let item = CPListItem(text: title, detailText: detail, image: UIImage(systemName: icon), accessoryImage: nil, accessoryType: opensPicker ? .disclosureIndicator : .none)
         item.handler = { _, completion in action(); completion() }
         return item
-    }
-
-    /// Symbols differ in width, and the car starts each row's text right after
-    /// its icon. On a square of one size the text lines up.
-    private static func icon(_ name: String) -> UIImage? {
-        guard let symbol = UIImage(systemName: name) else { return nil }
-        let side = max(26, symbol.size.width, symbol.size.height)
-        return UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { _ in
-            symbol.draw(at: CGPoint(x: (side - symbol.size.width) / 2, y: (side - symbol.size.height) / 2))
-        }
-        .withRenderingMode(.alwaysTemplate)
     }
 
     private func reloadForm() {
@@ -147,22 +138,22 @@ final class CarPlayController: NSObject {
         let choose = String(localized: "Choose")
         var rows: [CPListItem] = []
         if let second = vehicle.secondFuel {
-            rows.append(row(String(localized: "Tank"), draft.usesSecondFuel ? second.displayName : vehicle.fuelType.displayName, icon: "fuelpump.fill", opensPicker: false) { [weak self] in
+            rows.append(row(String(localized: "Tank"), draft.usesSecondFuel ? second.displayName : vehicle.fuelType.displayName, icon: "fuelpump.circle.fill", opensPicker: false) { [weak self] in
                 // The other tank has its own size, unit and price.
                 self?.draft.usesSecondFuel.toggle(); self?.draft.volume = nil; self?.draft.pricePerUnit = nil
                 self?.reloadForm()
             })
         }
         rows.append(row(String(localized: "Station"), draft.station?.name ?? String(localized: "Optional"), icon: "mappin.circle.fill") { [weak self] in self?.pickStation() })
-        rows.append(row(String(localized: "Volume"), draft.volume.map { unit.text(for: $0, digits: 1...1) } ?? choose, icon: "drop.fill") { [weak self] in self?.pickVolume() })
-        rows.append(row(String(localized: "Price"), draft.pricePerUnit.map { "\(price($0)) / \(unit.abbreviation)" } ?? choose, icon: "tag.fill") { [weak self] in self?.pickPrice() })
+        rows.append(row(String(localized: "Volume"), draft.volume.map { unit.text(for: $0, digits: 1...1) } ?? choose, icon: "drop.circle.fill") { [weak self] in self?.pickVolume() })
+        rows.append(row(String(localized: "Price"), draft.pricePerUnit.map { "\(price($0)) / \(unit.abbreviation)" } ?? choose, icon: "tag.circle.fill") { [weak self] in self?.pickPrice() })
         rows.append(row(String(localized: "Full Tank"), draft.isFullTank ? String(localized: "Yes") : String(localized: "No"), icon: draft.isFullTank ? "checkmark.circle.fill" : "circle", opensPicker: false) { [weak self] in
             self?.draft.isFullTank.toggle()
             self?.reloadForm()
         })
         rows.append(row(String(localized: "Odometer"), draft.odometer.map { vehicle.odometerUnit.text(for: $0) } ?? String(localized: "Optional"), icon: "gauge.with.dots.needle.50percent") { [weak self] in self?.pickOdometer() })
 
-        let save = row(String(localized: "Save Fill-Up"), draft.total?.formatted(.currency(code: vehicle.currencyRaw)), icon: "square.and.arrow.down.fill", opensPicker: false) { [weak self] in self?.save() }
+        let save = row(String(localized: "Save Fill-Up"), draft.total?.formatted(.currency(code: vehicle.currencyRaw)), icon: "arrow.down.circle.fill", opensPicker: false) { [weak self] in self?.save() }
         save.isEnabled = draft.canSave
         rows.append(save)
         form.updateSections([CPListSection(items: rows, header: vehicle.name, sectionIndexTitle: nil)])
@@ -205,7 +196,7 @@ final class CarPlayController: NSObject {
             }
         }
         var items = picker.options.map { option in
-            let label = picker.isLastStep ? text(option) : "\(text(option)) – \(text(picker.upperEnd(of: option)))"
+            let label = picker.isLastStep ? text(picker.lowerEnd(of: option)) : "\(text(picker.lowerEnd(of: option))) – \(text(picker.upperEnd(of: option)))"
             let item = CPListItem(text: label, detailText: nil)
             item.handler = { [weak self, weak list] _, completion in
                 defer { completion() }
@@ -230,13 +221,13 @@ final class CarPlayController: NSObject {
         let list = CPListTemplate(title: String(localized: "Station"), sections: [])
         // One row is for clearing the choice, and some cars show twelve.
         var items = stations.prefix(CarPlayStation.maximumCount - 1).map { station in
-            row(station.name, detail(for: station), icon: "fuelpump.fill", opensPicker: false) { [weak self] in
+            row(station.name, detail(for: station), icon: "fuelpump.circle.fill", opensPicker: false) { [weak self] in
                 self?.draft.station = station
                 self?.reloadForm()
                 self?.interface.popTemplate(animated: true, completion: nil)
             }
         }
-        items.append(row(String(localized: "None"), nil, icon: "mappin.slash", opensPicker: false) { [weak self] in
+        items.append(row(String(localized: "None"), nil, icon: "xmark.circle.fill", opensPicker: false) { [weak self] in
             self?.draft.station = nil
             self?.reloadForm()
             self?.interface.popTemplate(animated: true, completion: nil)
