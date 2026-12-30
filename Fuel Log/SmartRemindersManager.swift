@@ -15,12 +15,27 @@ final class SmartRemindersManager: Sendable {
     /// vehicle is gone, so they would otherwise still fire.
     func removeReminders(forVehicleID id: UUID) {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: ["maint_\(id.uuidString)", "adblue_\(id.uuidString)"])
+        center.removePendingNotificationRequests(withIdentifiers: ["maint_\(id.uuidString)", "adblue_\(id.uuidString)", "milestoneBirthday_\(id.uuidString)"])
         let documentPrefix = "doc_\(id.uuidString)_"
         center.getPendingNotificationRequests { requests in
             let stale = requests.map(\.identifier).filter { $0.hasPrefix(documentPrefix) }
             if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
         }
+    }
+
+    /// Every pending service, AdBlue and document reminder, for all vehicles.
+    /// Other notifications (the monthly recap, a car's birthday, a charge
+    /// that is about to finish) have their own switches and stay.
+    func removeAllReminders() {
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { requests in
+            let ours = requests.map(\.identifier).filter(Self.isReminder)
+            if !ours.isEmpty { center.removePendingNotificationRequests(withIdentifiers: ours) }
+        }
+    }
+
+    nonisolated static func isReminder(_ identifier: String) -> Bool {
+        ["maint_", "adblue_", "doc_"].contains { identifier.hasPrefix($0) }
     }
 
     func updateReminders(for vehicle: Vehicle) {

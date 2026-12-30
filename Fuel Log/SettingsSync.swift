@@ -67,6 +67,8 @@ final class SettingsSyncEngine {
         "showsBudgetOnDashboard": .bool,
         BudgetAlerts.enabledKey: .bool,
         "smartRemindersEnabled": .bool,
+        RecapAlerts.enabledKey: .bool,
+        MilestoneAlerts.enabledKey: .bool,
         SharedActivityNotifier.enabledKey: .bool,
         "liveActivityEnabled": .bool,
         MapPinStyle.storageKey: .string,
@@ -85,7 +87,7 @@ final class SettingsSyncEngine {
     /// takes effect here once this device allows notifications; until then it
     /// stays off locally (and is retried at the next launch).
     static let notificationKeys: Set<String> = [
-        "smartRemindersEnabled", BudgetAlerts.enabledKey, SharedActivityNotifier.enabledKey,
+        "smartRemindersEnabled", BudgetAlerts.enabledKey, SharedActivityNotifier.enabledKey, RecapAlerts.enabledKey, MilestoneAlerts.enabledKey,
     ]
 
     /// Prefix in iCloud, so settings never collide with rate plans or purchases.
@@ -233,8 +235,12 @@ enum SettingsSync {
             if remindersOn {
                 for vehicle in vehicles { SmartRemindersManager.shared.updateReminders(for: vehicle) }
             } else if keys.contains("smartRemindersEnabled") {
-                UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+                SmartRemindersManager.shared.removeAllReminders()
             }
+        }
+        if keys.contains(RecapAlerts.enabledKey) { RecapAlerts.refresh(vehicles: vehicles) }
+        if keys.contains(MilestoneAlerts.enabledKey) {
+            if MilestoneAlerts.isEnabled { MilestoneAlerts.turnedOn(vehicles: vehicles) } else { MilestoneAlerts.turnedOff() }
         }
         if keys.contains(ServiceLogging.storageKey) {
             AppDelegate.installShortcutItems()

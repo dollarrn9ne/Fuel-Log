@@ -60,6 +60,9 @@ enum Milestones {
         stride(from: 0, to: all.count, by: perPage).map { Array(all[$0..<min($0 + perPage, all.count)]) }
     }
 
+    /// The anniversaries of the purchase that get a stamp.
+    static let birthdayYears = [25, 20, 15, 10, 5, 1]
+
     /// Personal bests need a few tanks before "best" means anything.
     static let fillsForABest = 5
 
@@ -382,8 +385,9 @@ enum Milestones {
                 milestone.needsSetup = true
                 return milestone
             }
-            let years = calendar.dateComponents([.year], from: bought, to: now).year ?? 0
-            let tier = [25, 20, 15, 10, 5, 1].first { $0 <= years } ?? 1
+            // From the morning of the day, whatever time the purchase was saved with.
+            let years = calendar.dateComponents([.year], from: calendar.startOfDay(for: bought), to: now).year ?? 0
+            let tier = Milestones.birthdayYears.first { $0 <= years } ?? 1
             var milestone = Milestone(kind: .birthday, value: Double(tier), variant: String(tier), goal: 12)
             milestone.current = Double(calendar.dateComponents([.month], from: bought, to: now).month ?? 0)
             if years >= tier, let day = calendar.date(byAdding: .year, value: tier, to: bought) { milestone.reached = .init(date: day) }

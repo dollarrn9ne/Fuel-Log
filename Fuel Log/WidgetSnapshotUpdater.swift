@@ -14,6 +14,8 @@ enum WidgetSnapshotUpdater {
         // Clip relay), which makes it the one place to notice a budget
         // crossing without any background work.
         BudgetAlerts.check(vehicles: vehicles)
+        RecapAlerts.refresh(vehicles: vehicles)
+        MilestoneAlerts.refresh(vehicles: vehicles)
         let mapped = vehicles.filter { !$0.isArchived }.map { makeVehicle($0) }
         let selectedID = UUID(uuidString: lastSelectedVehicleID) ?? mapped.first?.id
         let snapshot = FuelLogWidgetSnapshot(lastSelectedVehicleID: selectedID, vehicles: mapped)

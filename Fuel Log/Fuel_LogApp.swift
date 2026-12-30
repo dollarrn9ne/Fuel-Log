@@ -133,6 +133,20 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         [.banner, .list, .sound]
     }
 
+    /// A tapped recap or milestone opens its page; everything else just opens
+    /// the app, as before.
+    ///
+    /// Not the `async` form: that one reports back from a background thread,
+    /// and UIKit, which takes the app's snapshot right then, crashes.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
+        let isTap = response.actionIdentifier == UNNotificationDefaultActionIdentifier
+        let destination = isTap ? NotificationRoute.destination(from: response.notification.request.content.userInfo) : nil
+        DispatchQueue.main.async {
+            if let destination { NotificationRoute.shared.pending = destination }
+            completionHandler()
+        }
+    }
+
     nonisolated func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
         await SharedLoggingImporter.shared.importNow()
         return .newData

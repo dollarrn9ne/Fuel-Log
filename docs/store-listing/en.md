@@ -109,6 +109,7 @@ A New App Icon
 • Twenty flat designs join the picker: Counter, Meter, Receipt and Price, in five colors each. The earlier icons are still in Settings › Appearance.
 
 Also
+• Optional alerts for your monthly recap and for milestones reached with Siri or CarPlay, in Settings › Notifications.
 • Log LPG and CNG, and cars with a second tank. Each fuel gets its own economy.
 • Keep summer and winter tires in Settings › Maintenance Schedules and see how far each set has gone.
 • Enter the trip meter instead of the odometer, mark a missed fill-up, or record a replaced odometer.

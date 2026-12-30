@@ -343,6 +343,38 @@ final class FunctionTourTests: XCTestCase {
         sleep(2); picture("carded")
     }
 
+    /// Switch on, leave the app, tap the banner, land on the page.
+    private func followNotification(_ kind: String, title: String, lands: String) {
+        start(["-DebugNotify", kind])
+        openSettings("Notifications")
+        let toggle = app.switches["Monthly Recap"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        // The switch itself; the row's middle doesn't turn it.
+        func flip() { toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap(); sleep(1) }
+        if toggle.value as? String == "1" { flip() }
+        flip()
+        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = board.buttons["Allow"]
+        if allow.waitForExistence(timeout: 3) { allow.tap() }
+        sleep(1); picture("switches")
+        XCUIDevice.shared.press(.home)
+        let banner = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
+        XCTAssertTrue(banner.waitForExistence(timeout: 20), "the banner")
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); shot.name = "\(shortName)-banner"; shot.lifetime = .keepAlways; add(shot)
+        banner.tap()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        // Settings was left open: the page waits for it to be closed.
+        sleep(1)
+        goBack()
+        tap("Close")
+        see(lands)
+        sleep(1); picture("landed")
+    }
+
+    func test24Recap() { followNotification("month", title: "is ready", lands: "Here's how") }
+    func test24Milestones() { followNotification("milestones", title: "is ready", lands: "Page 1 of 3") }
+    func test24YearRecap() { followNotification("year", title: "is ready", lands: "Year in Review") }
+
     func test09Months() {
         start()
         tap("TripsButton")

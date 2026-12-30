@@ -93,6 +93,8 @@ struct YearReview {
 
 struct YearReviewView: View {
     @ObservedObject var vehicle: Vehicle
+    /// The year to open with, by its first day; this one unless given.
+    var startsWith: Date? = nil
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
     @State private var yearStart: Date?
     @State private var otherStart: Date?
@@ -105,7 +107,7 @@ struct YearReviewView: View {
 
     var body: some View {
         let years = YearReview.years(for: vehicle)
-        let year = years.first { $0.start == yearStart } ?? years.first
+        let year = years.first { $0.start == yearStart ?? startsWith } ?? years.first
         if let year {
             let others = years.filter { $0.start != year.start }
             // The year before, unless another one was picked.

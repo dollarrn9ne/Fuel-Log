@@ -192,6 +192,7 @@ struct MilestonesTests {
     @Test("Each milestone is news once; a car that arrives with a history isn't")
     func seen() throws {
         let defaults = try #require(UserDefaults(suiteName: "milestones-test-\(UUID())"))
+        let cloud = try #require(UserDefaults(suiteName: "milestones-cloud-\(UUID())"))
         let context = try TestStore.makeContext()
         let first = car(context), second = car(context)
         func all(_ car: Vehicle) -> [Milestone] { Milestones.all(for: car, includesServices: true, now: day(2026, 12, 30)) }
@@ -199,15 +200,21 @@ struct MilestonesTests {
             car.addFillUp(in: context, date: day(2026, 1, 1), odometer: 1_000, volume: 10)
             car.addFillUp(in: context, date: day(2026, 2, 1), odometer: 1_300, volume: 10)
         }
-        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults).map(\.kind) == [.firstStamp], "waiting after the update")
-        MilestoneSeen.markSeen(all(first), for: first, defaults: defaults)
-        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults).isEmpty)
-        #expect(MilestoneSeen.new(all(second), for: second, defaults: defaults).isEmpty, "already introduced, so its past isn't news")
+        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults, cloud: cloud).map(\.kind) == [.firstStamp], "waiting after the update")
+        MilestoneSeen.markSeen(all(first), for: first, defaults: defaults, cloud: cloud)
+        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults, cloud: cloud).isEmpty)
+        #expect(MilestoneSeen.new(all(second), for: second, defaults: defaults, cloud: cloud).isEmpty, "already introduced, so its past isn't news")
         first.addFillUp(in: context, date: day(2026, 6, 1), odometer: 11_500, volume: 10)
-        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults).map(\.kind) == [.logged])
+        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults, cloud: cloud).map(\.kind) == [.logged])
         let new = car(context)
         new.addFillUp(in: context, date: day(2026, 7, 1), odometer: 10, volume: 10)
-        #expect(MilestoneSeen.new(all(new), for: new, defaults: defaults).map(\.kind) == [.firstStamp], "a new car's first log is")
+        #expect(MilestoneSeen.new(all(new), for: new, defaults: defaults, cloud: cloud).map(\.kind) == [.firstStamp], "a new car's first log is")
+    
+        // The other device: nothing local, but iCloud knows.
+        let iPad = try #require(UserDefaults(suiteName: "milestones-ipad-\(UUID())"))
+        MilestoneSeen.markSeen(all(first), for: first, defaults: defaults, cloud: cloud)
+        #expect(MilestoneSeen.new(all(first), for: first, defaults: iPad, cloud: cloud).isEmpty)
+        #expect(MilestoneSeen.isIntroduced(defaults: iPad, cloud: cloud))
     }
 
     @Test("Shared pictures render and the wording never names the place")

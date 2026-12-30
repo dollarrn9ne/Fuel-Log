@@ -205,6 +205,11 @@ struct ContentView: View {
         .task(id: spotlightSignature) {
             await VehicleSpotlightIndexer.reindex(vehicles)
         }
+        // A tapped notification: show its vehicle; the dashboard opens the page.
+        .onChange(of: NotificationRoute.shared.pending, initial: true) { _, destination in
+            guard let id = destination?.vehicle else { return }
+            if unarchivedVehicles.contains(where: { $0.id == id }) { lastSelectedVehicleID = id.uuidString } else { NotificationRoute.shared.pending = nil }
+        }
         .onChange(of: widgetDataSignature) {
             WidgetSnapshotUpdater.update(from: modelContext, lastSelectedVehicleID: lastSelectedVehicleID)
         }

@@ -1902,6 +1902,7 @@ struct DashboardSheetContent: View {
     /// Milestones reached but not shown yet (see MilestoneNews).
     @State private var milestoneNews: [Milestone] = []
     @State private var milestoneStamping: MilestoneStamping?
+    @State private var yearToReview: ReviewedYear?
     private var charging: ChargingSessionCoordinator { ChargingSessionCoordinator.shared }
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
@@ -2276,6 +2277,18 @@ struct DashboardSheetContent: View {
         .fullScreenCover(isPresented: $showingCharts) {
             VehicleChartsView(vehicle: vehicle, closeAsIcon: leadingPaneIconColumn)
         }
+        .sheet(item: $yearToReview) { year in
+            NavigationStack {
+                YearReviewView(vehicle: vehicle, startsWith: year.start)
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { yearToReview = nil } } }
+            }
+            .roomySheetOnPad()
+        }
+        // A tapped recap or milestone notification. Waits while a form or
+        // another page is open, so nothing half-entered is lost.
+        .onChange(of: NotificationRoute.shared.pending, initial: true) { openNotification() }
+        .onChange(of: vehicle.id) { openNotification() }
+        .onChange(of: isPresenting) { openNotification() }
         // Menu commands that open one of this view's presentations.
         .onChange(of: sheetMenuCommands.pending) { _, command in
             switch command {
@@ -2303,6 +2316,47 @@ struct DashboardSheetContent: View {
     /// a vertical column fits in the header's own corner regardless of how
     /// tall the sheet is.
     private var iconRowIsRelocated: Bool { clusterWidth > 0 }
+
+    /// Something of this view's own is open over the dashboard.
+    private var isPresenting: Bool {
+        showingAddFillUp || showingAddService || showingAddVehicle || showingStartCharging || showingSettings || showingTrips || showingCharts
+            || showingMonthlyReport || showingPendingReview || chargeToLog != nil || eventToEdit != nil || vehicleShareItem != nil
+            || milestoneStamping != nil || yearToReview != nil || sharedLinks.pending != nil
+    }
+
+    private struct ReviewedYear: Identifiable { let start: Date; var id: Date { start } }
+
+    private func openNotification() {
+        guard let destination = NotificationRoute.shared.pending, destination.vehicle == vehicle.id else { return }
+        guard !isPresenting else {
+            // Pages that only show something make way. Settings, Trips and the
+            // forms stay: something may be half entered there, so the page
+            // opens once they are closed.
+            showingCharts = false
+            showingMonthlyReport = false
+            yearToReview = nil
+            milestoneStamping = nil
+            return
+        }
+        Task {
+            // Lets a page that is just closing get out of the way first.
+            try? await Task.sleep(for: .seconds(0.6))
+            guard NotificationRoute.shared.pending == destination, destination.vehicle == vehicle.id, !isPresenting else { return }
+            NotificationRoute.shared.pending = nil
+            switch destination {
+            case .monthlyReport(_, let month):
+                onAcknowledgeReport()
+                monthlyReportMonth = month
+                showingMonthlyReport = true
+            case .yearInReview(_, let year):
+                onAcknowledgeReport()
+                yearToReview = ReviewedYear(start: year)
+            case .milestones:
+                let new = MilestoneSeen.new(Milestones.all(for: vehicle), for: vehicle).map(\.id)
+                milestoneStamping = MilestoneStamping(ids: new.count <= MilestoneNews.mostToStamp ? new : [])
+            }
+        }
+    }
 
     /// A full-width card that opens one of the dashboard's screens.
     private func linkRow(_ title: LocalizedStringKey, icon: String, action: @escaping () -> Void) -> some View {

@@ -38,7 +38,7 @@ struct MilestoneNews: ViewModifier {
             .onReceive(NotificationCenter.default.publisher(for: .NSManagedObjectContextDidSave)) { _ in if !isLogging { refresh() } }
             .onChange(of: isLogging) { wasLogging, isLogging in
                 guard wasLogging, !isLogging else { return }
-                let wasIntroduced = UserDefaults.standard.bool(forKey: MilestoneSeen.introducedKey)
+                let wasIntroduced = MilestoneSeen.isIntroduced()
                 let known = Set(news.map(\.id))
                 refresh()
                 let fresh = news.filter { !known.contains($0.id) }

@@ -37,6 +37,8 @@ struct SettingsView: View {
     @AppStorage("mapGroupsNearbyStops") private var mapGroupsNearbyStops = true
     @AppStorage("showsBudgetOnDashboard") private var showsBudgetOnDashboard = true
     @AppStorage(Milestones.enabledKey) private var milestonesEnabled = true
+    @AppStorage(RecapAlerts.enabledKey) private var monthlyRecapEnabled = false
+    @AppStorage(MilestoneAlerts.enabledKey) private var milestoneAlertsEnabled = false
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
     @AppStorage(PriceEntry.centsKey) private var priceEntryInCents: Bool = false
@@ -775,7 +777,7 @@ struct SettingsView: View {
                                 }
                             }
                         } else {
-                            UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+                            SmartRemindersManager.shared.removeAllReminders()
                         }
                     }
                 // Shown whether or not the toggle is on, so the person can
@@ -795,6 +797,32 @@ struct SettingsView: View {
                 Text("When a fill-up or charge takes a vehicle past nine tenths of a monthly budget, and again when it goes over. Checked as you save, so nothing runs in the background.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                Toggle("Monthly Recap", isOn: $monthlyRecapEnabled)
+                    .onChange(of: monthlyRecapEnabled) { _, isEnabled in
+                        guard isEnabled else { return RecapAlerts.refresh(vehicles: vehicles) }
+                        SmartRemindersManager.shared.requestPermission { granted in
+                            Task { @MainActor in
+                                if granted { RecapAlerts.refresh(vehicles: vehicles) } else { monthlyRecapEnabled = false }
+                            }
+                        }
+                    }
+                Text("On the morning of the 1st, a look back at the month before, if anything was logged in it. In January it covers the whole year.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if milestonesEnabled {
+                    Toggle("Milestone Alerts", isOn: $milestoneAlertsEnabled)
+                        .onChange(of: milestoneAlertsEnabled) { _, isEnabled in
+                            guard isEnabled else { return MilestoneAlerts.turnedOff() }
+                            SmartRemindersManager.shared.requestPermission { granted in
+                                Task { @MainActor in
+                                    if granted { MilestoneAlerts.turnedOn(vehicles: vehicles) } else { milestoneAlertsEnabled = false }
+                                }
+                            }
+                        }
+                    Text("For stamps you didn't see land: from Siri, a widget, CarPlay or someone who shares the vehicle, and on its birthday.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 Toggle("New Log Alerts", isOn: $sharedLogAlertsEnabled)
                     .onChange(of: sharedLogAlertsEnabled) { _, isEnabled in
                         guard isEnabled else { return }
