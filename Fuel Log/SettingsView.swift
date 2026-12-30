@@ -831,6 +831,7 @@ struct SettingsView: View {
     private var transferSection: some View {
         Section(header: sectionHeader("Import & Export")) {
                 Text("Import data from another app, or export your data to use in another app.").font(.caption).foregroundStyle(.secondary)
+                Text("The CSV leaves out photos, receipts, PDFs, and home charging rates. To keep those too, use Local Backup under Backup & Restore.").font(.caption).foregroundStyle(.secondary)
                 Picker("CSV Text Encoding", selection: $selectedEncoding) { ForEach(ExportEncoding.allCases) { enc in Text(enc.rawValue).tag(enc) } }
                 
                 Button { showingExportVehiclePicker = true } label: { Label("Export Vehicle Data (CSV)", systemImage: "square.and.arrow.up") }
