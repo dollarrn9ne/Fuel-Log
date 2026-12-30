@@ -139,19 +139,26 @@ struct CarPlayTests {
         #expect(CarPlayFuelDraft.priceText(value, currencyCode: currency, locale: Locale(identifier: "en_US")) == text)
     }
 
-    @Test("Electric and archived cars aren't offered; a full tank's range is")
+    @Test("Archived cars aren't offered; a full tank's or battery's range is")
     func garage() throws {
         let context = try TestStore.makeContext()
         let car = gasCar(in: context)
-        context.insert(Vehicle(name: "EV", fuelType: .electric, fuelUnit: .kwh, efficiencyUnit: .miPerKWh))
+        let ev = Vehicle(name: "EV", fuelType: .electric, fuelUnit: .kwh, efficiencyUnit: .miPerKWh, tankCapacity: 75)
+        context.insert(ev)
         let old = Vehicle(name: "Old")
         old.isArchived = true
         context.insert(old)
-        #expect(CarPlayGarage.vehicles(in: context).map(\.name) == ["Car"])
+        #expect(CarPlayGarage.vehicles(in: context).map(\.name) == ["Car", "EV"])
         #expect(CarPlayGarage.fullTankRange(of: car) == nil)
         car.addFillUp(in: context, date: TestStore.date(2026, 1, 1), odometer: 1_000, volume: 10)
         car.addFillUp(in: context, date: TestStore.date(2026, 1, 8), odometer: 1_300, volume: 10)
         #expect(abs((CarPlayGarage.fullTankRange(of: car) ?? 0) - 435) < 0.01)
+        for (day, odometer) in [(1, 1_000.0), (8, 1_200.0)] {
+            context.insert(FillUp(date: TestStore.date(2026, 1, day), odometer: odometer, volume: 50, pricePerUnit: 0.2, unit: .kwh, vehicle: ev))
+        }
+        #expect(abs((CarPlayGarage.fullTankRange(of: ev) ?? 0) - 300) < 0.01, "4 mi/kWh on 75 kWh")
+        ev.fuelType = .plugInHybrid
+        #expect(CarPlayGarage.fullTankRange(of: ev) == nil)
     }
 
     @Test("Fuel logged without an odometer counts toward the next reading")

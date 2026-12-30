@@ -2,11 +2,11 @@
 //  CarPlaySceneDelegate.swift
 //  Fuel Log
 //
-//  Fuel Log in the car, as a CarPlay fueling app: stations around with what
-//  you last paid there, logging a fill-up without typing, and which car you
-//  are driving. Apple's rules shape it: at most three screens deep, only fuel
-//  stations on the map, no maintenance, and never a word about picking up
-//  the iPhone.
+//  Fuel Log in the car, as a CarPlay fueling and EV charging app: stations or
+//  chargers around with what you last paid there, logging without typing, and
+//  which car you are driving. Apple's rules shape it: at most three screens
+//  deep, fuel stations and chargers never on one map, no maintenance, and
+//  never a word about picking up the iPhone.
 //
 
 #if !targetEnvironment(macCatalyst)
@@ -38,28 +38,34 @@ final class CarPlayController: NSObject {
 
     private var vehicle: Vehicle?
     private var draft = CarPlayFuelDraft()
-    private var stations: [CarPlayStation] = []
+    private var charge = CarPlayChargeDraft()
+    /// Which of the two the form logs; only a plug-in hybrid has the choice.
+    private var logsCharge = false
+    private var charging: ChargingSessionCoordinator { .shared }
 
     private let location = CLLocationManager()
     private var here: CLLocation?
-    private var searchedRegion: MKCoordinateRegion?
-    private var searchTask: Task<Void, Never>?
     private var lastSearch: Date = .distantPast
 
-    private let map = CPPointOfInterestTemplate(title: String(localized: "Fuel Stations"), pointsOfInterest: [], selectedIndex: NSNotFound)
+    private let fuelMap = CarPlayMap(title: String(localized: "Fuel Stations"), tabTitle: String(localized: "Stations"), icon: "mappin.and.ellipse", charging: false)
+    private let chargerMap = CarPlayMap(title: String(localized: "Chargers"), tabTitle: String(localized: "Chargers"), icon: "ev.charger.fill", charging: true)
     private let form = CPListTemplate(title: String(localized: "Log Fuel"), sections: [])
     private let garage = CPListTemplate(title: String(localized: "Garage"), sections: [])
-    private lazy var tabs = CPTabBarTemplate(templates: [map, form, garage])
+    private lazy var tabs = CPTabBarTemplate(templates: [fuelMap.template, form, garage])
 
     init(interface: CPInterfaceController, scene: CPTemplateApplicationScene) {
         self.interface = interface
         self.scene = scene
         context = try? FuelLogContainer.viewContext()
         super.init()
-        map.tabTitle = String(localized: "Stations"); map.tabImage = UIImage(systemName: "mappin.and.ellipse")
         form.tabTitle = String(localized: "Log Fuel"); form.tabImage = UIImage(systemName: "fuelpump.fill")
         garage.tabTitle = String(localized: "Garage"); garage.tabImage = UIImage(systemName: "car.fill")
-        map.pointOfInterestDelegate = self
+        for map in [fuelMap, chargerMap] {
+            map.regionChanged = { [weak self, weak map] region in
+                guard let self, let map, self.mayLocate, map.isFarFromLastSearch(region) else { return }
+                self.search(map, in: region)
+            }
+        }
         location.delegate = self
         location.desiredAccuracy = kCLLocationAccuracyHundredMeters
     }
@@ -74,20 +80,64 @@ final class CarPlayController: NSObject {
     func refresh() {
         let vehicles = context.map(CarPlayGarage.vehicles(in:)) ?? []
         let current = CarPlayGarage.current(among: vehicles)
-        if current !== vehicle { select(current) } else { reloadLists() }
+        if current !== vehicle { select(current) } else { adoptFinishedSession(); reloadLists() }
         findStations()
     }
 
     private func select(_ newVehicle: Vehicle?) {
         vehicle = newVehicle
+        logsCharge = newVehicle?.fuelType == .electric
         startNewDraft()
+        startNewCharge()
+        updateTabs()
         reloadLists()
+    }
+
+    /// The maps this vehicle has a use for, each on a tab of its own.
+    private var maps: [CarPlayMap] {
+        guard let type = vehicle?.fuelType else { return [fuelMap] }
+        if type == .electric { return [chargerMap] }
+        guard type.canCharge else { return [fuelMap] }
+        // Where a car shows only three tabs, the map follows what is logged.
+        return CPTabBarTemplate.maximumTabCount >= 4 ? [fuelMap, chargerMap] : [logsCharge ? chargerMap : fuelMap]
+    }
+
+    private func updateTabs() {
+        form.tabTitle = logsCharge ? String(localized: "Log Charge") : String(localized: "Log Fuel")
+        form.tabImage = UIImage(systemName: logsCharge ? "bolt.fill" : "fuelpump.fill")
+        tabs.updateTemplates(maps.map(\.template) + [form, garage])
+    }
+
+    private func log(charge: Bool) {
+        guard charge != logsCharge else { return }
+        logsCharge = charge
+        updateTabs()
+        reloadForm()
+        findStations(force: maps.count == 1)
     }
 
     private func startNewDraft() {
         draft = CarPlayFuelDraft()
         // Goes on with the tank filled last, like the form on the iPhone.
         draft.usesSecondFuel = (vehicle?.fillUps ?? []).filter { $0.unit != .kwh }.max { $0.date < $1.date }?.isSecondFuel ?? false
+    }
+
+    private func startNewCharge() {
+        charge = CarPlayChargeDraft()
+        if let last = (vehicle?.fillUps ?? []).filter({ $0.unit == .kwh }).max(by: { $0.date < $1.date })?.chargerType { charge.type = last }
+        adoptFinishedSession()
+    }
+
+    /// A session stopped here, on the iPhone or by Siri and not logged yet.
+    /// One the iPhone has dealt with meanwhile is let go of.
+    private func adoptFinishedSession() {
+        guard let vehicle else { return }
+        let pending = charging.pendingLog.flatMap { $0.vehicleID == vehicle.id ? $0 : nil }
+        guard pending?.id != charge.session?.id else { return }
+        charge.session = pending
+        charge.kWh = nil
+        if let type = pending?.chargerType, charge.station == nil { charge.type = type }
+        if let price = pending?.pricePerKWh { charge.pricePerKWh = price }
     }
 
     private func reloadLists() {
@@ -101,7 +151,7 @@ final class CarPlayController: NSObject {
         let vehicles = context.map(CarPlayGarage.vehicles(in:)) ?? []
         guard !vehicles.isEmpty else {
             garage.updateSections([])
-            garage.emptyViewTitleVariants = [String(localized: "No vehicles that take fuel")]
+            garage.emptyViewTitleVariants = [String(localized: "No Vehicles")]
             return
         }
         garage.updateSections([CPListSection(items: vehicles.prefix(CPListTemplate.maximumItemCount).map { vehicle in
@@ -131,9 +181,20 @@ final class CarPlayController: NSObject {
     private func reloadForm() {
         guard let vehicle else {
             form.updateSections([])
-            form.emptyViewTitleVariants = [String(localized: "No vehicles that take fuel")]
+            form.emptyViewTitleVariants = [String(localized: "No Vehicles")]
             return
         }
+        var rows = logsCharge ? chargeRows(for: vehicle) : fuelRows(for: vehicle)
+        if vehicle.fuelType.logsFuelAndCharging {
+            rows.insert(row(String(localized: "Type"), logsCharge ? String(localized: "Charge") : String(localized: "Fuel"), icon: "arrow.left.arrow.right.circle.fill", opensPicker: false) { [weak self] in
+                guard let self else { return }
+                self.log(charge: !self.logsCharge)
+            }, at: 0)
+        }
+        form.updateSections([CPListSection(items: rows, header: vehicle.name, sectionIndexTitle: nil)])
+    }
+
+    private func fuelRows(for vehicle: Vehicle) -> [CPListItem] {
         let unit = draft.unit(for: vehicle)
         let choose = String(localized: "Choose")
         var rows: [CPListItem] = []
@@ -156,7 +217,56 @@ final class CarPlayController: NSObject {
         let save = row(String(localized: "Save Fill-Up"), draft.total?.formatted(.currency(code: vehicle.currencyRaw)), icon: "arrow.down.circle.fill", opensPicker: false) { [weak self] in self?.save() }
         save.isEnabled = draft.canSave
         rows.append(save)
-        form.updateSections([CPListSection(items: rows, header: vehicle.name, sectionIndexTitle: nil)])
+        return rows
+    }
+
+    private func chargeRows(for vehicle: Vehicle) -> [CPListItem] {
+        let choose = String(localized: "Choose"), optional = String(localized: "Optional")
+        var rows = [
+            row(String(localized: "Charger"), charge.station?.name ?? optional, icon: "mappin.circle.fill") { [weak self] in self?.pickStation() },
+            row(String(localized: "Charger Type"), charge.type.displayName, icon: "bolt.circle.fill", opensPicker: false) { [weak self] in
+                self?.charge.chooseNextType()
+                self?.reloadForm()
+            },
+            sessionRow(for: vehicle),
+            row(String(localized: "Energy"), charge.kWh.map { FuelUnit.kwh.text(for: $0, digits: 1...1) } ?? choose, icon: "battery.100percent.circle.fill") { [weak self] in self?.pickEnergy() },
+            row(String(localized: "Price"), charge.pricePerKWh.map { "\(price($0)) / \(FuelUnit.kwh.abbreviation)" } ?? choose, icon: "tag.circle.fill") { [weak self] in self?.pickChargePrice() },
+            row(String(localized: "Odometer"), charge.odometer.map { vehicle.odometerUnit.text(for: $0) } ?? optional, icon: "gauge.with.dots.needle.50percent") { [weak self] in self?.pickOdometer() },
+        ]
+        let save = row(String(localized: "Save Charge"), charge.total?.formatted(.currency(code: vehicle.currencyRaw)), icon: "arrow.down.circle.fill", opensPicker: false) { [weak self] in self?.saveCharge() }
+        save.isEnabled = charge.canSave
+        rows.append(save)
+        return rows
+    }
+
+    /// Starts and stops the same charging session as the iPhone and Siri do,
+    /// with its Live Activity. Once stopped it shows how long it took.
+    private func sessionRow(for vehicle: Vehicle) -> CPListItem {
+        if let active = charging.activeSession {
+            let isThisCar = active.vehicleID == vehicle.id
+            let since = active.startDate.formatted(date: .omitted, time: .shortened)
+            let stop = row(String(localized: "Stop Charging"), isThisCar ? since : active.vehicleName, icon: "stop.circle.fill", opensPicker: false) { [weak self] in
+                guard let self else { return }
+                self.charging.finish()
+                self.adoptFinishedSession()
+                self.reloadForm()
+            }
+            stop.isEnabled = isThisCar
+            return stop
+        }
+        if let finished = charge.session {
+            let time = Duration.seconds(finished.estimate().elapsedMinutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+            let took = row(String(localized: "Duration"), time, icon: "clock.fill", opensPicker: false) {}
+            took.isEnabled = false
+            return took
+        }
+        return row(String(localized: "Start Charging"), nil, icon: "play.circle.fill", opensPicker: false) { [weak self] in
+            guard let self, let vehicle = self.vehicle, self.charging.activeSession == nil else { return }
+            let plan = self.charge.type == .home ? RatePlan.bestMatch(in: RatePlanStore.load(), on: .now, vehicleID: vehicle.id) : nil
+            self.charging.start(vehicle: vehicle, chargerType: self.charge.type, powerKW: self.charge.sessionPowerKW, startSoC: nil,
+                                pricePerKWh: self.charge.pricePerKWh ?? self.charge.station?.lastPrice, ratePlanName: plan?.name)
+            self.reloadForm()
+        }
     }
 
     private func price(_ value: Double) -> String {
@@ -176,7 +286,20 @@ final class CarPlayController: NSObject {
 
     private func pickOdometer() {
         guard let vehicle else { return }
-        pick(String(localized: "Odometer"), draft.odometerPicker(for: vehicle), text: { vehicle.odometerUnit.text(for: $0) }) { [weak self] in self?.draft.odometer = $0 }
+        pick(String(localized: "Odometer"), draft.odometerPicker(for: vehicle), text: { vehicle.odometerUnit.text(for: $0) }) { [weak self] in
+            guard let self else { return }
+            if self.logsCharge { self.charge.odometer = $0 } else { self.draft.odometer = $0 }
+        }
+    }
+
+    private func pickEnergy() {
+        guard let vehicle else { return }
+        pick(String(localized: "Energy"), charge.energyPicker(for: vehicle), text: { FuelUnit.kwh.text(for: $0, digits: 1...1) }) { [weak self] in self?.charge.kWh = $0 }
+    }
+
+    private func pickChargePrice() {
+        guard let vehicle else { return }
+        pick(String(localized: "Price"), charge.pricePicker(for: vehicle), text: { [weak self] in self?.price($0) ?? "" }) { [weak self] in self?.charge.pricePerKWh = $0 }
     }
 
     /// One pushed list that narrows the number down in place, so picking three
@@ -218,20 +341,18 @@ final class CarPlayController: NSObject {
     }
 
     private func pickStation() {
-        let list = CPListTemplate(title: String(localized: "Station"), sections: [])
-        // One row is for clearing the choice, and some cars show twelve.
-        var items = stations.prefix(CarPlayStation.maximumCount - 1).map { station in
-            row(station.name, detail(for: station), icon: "fuelpump.circle.fill", opensPicker: false) { [weak self] in
-                self?.draft.station = station
-                self?.reloadForm()
-                self?.interface.popTemplate(animated: true, completion: nil)
-            }
+        let charging = logsCharge
+        func choose(_ station: CarPlayStation?) {
+            if charging { if let vehicle { charge.choose(station, for: vehicle) } } else { draft.station = station }
+            reloadForm()
+            interface.popTemplate(animated: true, completion: nil)
         }
-        items.append(row(String(localized: "None"), nil, icon: "xmark.circle.fill", opensPicker: false) { [weak self] in
-            self?.draft.station = nil
-            self?.reloadForm()
-            self?.interface.popTemplate(animated: true, completion: nil)
-        })
+        let list = CPListTemplate(title: charging ? String(localized: "Charger") : String(localized: "Station"), sections: [])
+        // One row is for clearing the choice, and some cars show twelve.
+        var items = (charging ? chargerMap : fuelMap).stations.prefix(CarPlayStation.maximumCount - 1).map { station in
+            row(station.name, detail(for: station, charging: charging), icon: charging ? "bolt.circle.fill" : "fuelpump.circle.fill", opensPicker: false) { choose(station) }
+        }
+        items.append(row(String(localized: "None"), nil, icon: "xmark.circle.fill", opensPicker: false) { choose(nil) })
         list.updateSections([CPListSection(items: items)])
         interface.pushTemplate(list, animated: true, completion: nil)
     }
@@ -246,8 +367,34 @@ final class CarPlayController: NSObject {
             startNewDraft()
             reloadLists()
             // The station now has a newer price.
-            show(CarPlayStation.ranked(stations, for: vehicle, from: here))
+            show(CarPlayStation.ranked(fuelMap.stations, for: vehicle, from: here), on: fuelMap)
             alert(String(localized: "Fill-Up Saved"))
+        } catch {
+            context.rollback()
+            reloadForm()
+            alert(String(localized: "Couldn't Save"))
+        }
+    }
+
+    private func saveCharge() {
+        guard let vehicle, let context else { return }
+        guard !charge.isAlreadyLogged(for: vehicle) else {
+            charging.consumePending()
+            startNewCharge()
+            reloadLists()
+            return alert(String(localized: "Already Logged"))
+        }
+        do {
+            guard let saved = try charge.insert(for: vehicle, in: context) else { return }
+            if vehicle.fillUps == nil { vehicle.fillUps = [] }
+            try finishLogging(for: vehicle, in: context)
+            IntentDonations.fillUpLogged(saved, vehicle: vehicle)
+            // Takes back the form the iPhone may have opened for the session.
+            if charge.session != nil { charging.consumePending() }
+            startNewCharge()
+            reloadLists()
+            show(CarPlayStation.ranked(chargerMap.stations, for: vehicle, from: here, charging: true), on: chargerMap)
+            alert(String(localized: "Charge Saved"))
         } catch {
             context.rollback()
             reloadForm()
@@ -273,42 +420,53 @@ final class CarPlayController: NSObject {
         // Apple asks for no more than one refresh a minute.
         guard force || Date.now.timeIntervalSince(lastSearch) > 60 else { return }
         lastSearch = .now
-        guard let vehicle else { show([]); return }
+        guard let vehicle else { return maps.forEach { show([], on: $0) } }
         if mayLocate {
             location.requestLocation()
         } else {
-            show(CarPlayStation.ranked(CarPlayStation.logged(for: vehicle), for: vehicle, from: nil))
+            showLogged(for: vehicle)
         }
     }
 
-    private func search(in region: MKCoordinateRegion) {
+    private func showLogged(for vehicle: Vehicle) {
+        for map in maps {
+            show(CarPlayStation.ranked(CarPlayStation.logged(for: vehicle, charging: map.charging), for: vehicle, from: here, charging: map.charging), on: map)
+        }
+    }
+
+    private func search(_ map: CarPlayMap, in region: MKCoordinateRegion) {
         guard let vehicle else { return }
-        searchedRegion = region
-        searchTask?.cancel()
-        searchTask = Task { [weak self] in
-            let found = await CarPlayStation.search(for: vehicle, in: region)
-            guard !Task.isCancelled, let self, self.vehicle === vehicle else { return }
+        let charging = map.charging
+        map.search(in: region) { [weak self, weak map] in
+            let found = charging ? await CarPlayStation.searchChargers(in: region) : await CarPlayStation.search(for: vehicle, in: region)
+            guard !Task.isCancelled, let self, let map, self.vehicle === vehicle else { return }
             let origin = self.here ?? CLLocation(latitude: region.center.latitude, longitude: region.center.longitude)
             // Out of coverage the search finds nothing; the log still knows some.
-            self.show(CarPlayStation.ranked(found.isEmpty ? CarPlayStation.logged(for: vehicle) : found, for: vehicle, from: origin))
+            let stations = found.isEmpty ? CarPlayStation.logged(for: vehicle, charging: charging) : found
+            self.show(CarPlayStation.ranked(stations, for: vehicle, from: origin, charging: charging), on: map)
         }
     }
 
-    private func detail(for station: CarPlayStation, showsPrice: Bool = true) -> String {
+    private func distanceText(_ station: CarPlayStation) -> String {
+        station.distance.map { Measurement(value: $0, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road)) } ?? ""
+    }
+
+    private func detail(for station: CarPlayStation, charging: Bool, showsPrice: Bool = true) -> String {
         var parts: [String] = []
-        if let distance = station.distance {
-            parts.append(Measurement(value: distance, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road)))
+        if station.distance != nil { parts.append(distanceText(station)) }
+        if showsPrice, let paid = station.lastPrice, let vehicle {
+            let unit = charging ? FuelUnit.kwh : vehicle.fuelUnit
+            parts.append("\(price(paid)) / \(unit.abbreviation)")
         }
-        if showsPrice, let paid = station.lastPrice, let vehicle { parts.append("\(price(paid)) / \(vehicle.fuelUnit.abbreviation)") }
+        if let charger = station.charger, let vehicle, let capacity = charger.capacity(charger.type(for: vehicle)) { parts.append(capacity) }
         return parts.joined(separator: " · ")
     }
 
-    private func show(_ found: [CarPlayStation]) {
-        stations = found
-        map.setPointsOfInterest(found.map(point(for:)), selectedIndex: NSNotFound)
+    private func show(_ found: [CarPlayStation], on map: CarPlayMap) {
+        map.show(found, as: found.map { point(for: $0, charging: map.charging) })
     }
 
-    private func point(for station: CarPlayStation) -> CPPointOfInterest {
+    private func point(for station: CarPlayStation, charging: Bool) -> CPPointOfInterest {
         let item = MKMapItem(placemark: MKPlacemark(coordinate: station.coordinate))
         item.name = station.name
         var visited: String?
@@ -320,18 +478,28 @@ final class CarPlayController: NSObject {
         }
         // CarPlay reuses one panel for every station's details, and without a
         // summary leaves the previous station's on it. So there always is one.
-        let distance = detail(for: station, showsPrice: false)
-        let detailSummary = visited ?? (distance.isEmpty ? " " : distance)
-        let point = CPPointOfInterest(location: item, title: station.name, subtitle: detail(for: station, showsPrice: visited == nil), summary: visited,
-                                      detailTitle: station.name, detailSubtitle: station.address ?? detail(for: station), detailSummary: detailSummary, pinImage: nil)
+        let distance = distanceText(station)
+        var facts: [String] = []
+        if let charger = station.charger {
+            if !charger.open { facts.append(String(localized: "Temporarily Closed")) }
+            facts += charger.capacityLines
+            facts.append(([charger.network].compactMap { $0 } + [charger.plugNames.joined(separator: ", ")]).filter { !$0.isEmpty }.joined(separator: " · "))
+            if let pricing = charger.pricing, pricing.count <= 60 { facts.append(pricing) }
+        }
+        facts.append(visited ?? distance)
+        let summary = facts.filter { !$0.isEmpty }.joined(separator: "\n")
+        let detailSummary = summary.isEmpty ? " " : summary
+        let point = CPPointOfInterest(location: item, title: station.name, subtitle: detail(for: station, charging: charging, showsPrice: visited == nil), summary: visited,
+                                      detailTitle: station.name, detailSubtitle: station.address ?? distanceText(station), detailSummary: detailSummary, pinImage: nil)
         point.primaryButton = CPTextButton(title: String(localized: "Directions"), textStyle: .normal) { [weak self] _ in
             // Through the scene, so Maps opens on the car's screen.
             guard let url = station.directionsURL else { return }
             self?.scene?.open(url, options: nil, completionHandler: nil)
         }
-        point.secondaryButton = CPTextButton(title: String(localized: "Log Fuel"), textStyle: .confirm) { [weak self] _ in
+        point.secondaryButton = CPTextButton(title: charging ? String(localized: "Log Charge") : String(localized: "Log Fuel"), textStyle: .confirm) { [weak self] _ in
             guard let self else { return }
-            self.draft.station = station
+            if charging { if let vehicle = self.vehicle { self.charge.choose(station, for: vehicle) } } else { self.draft.station = station }
+            self.log(charge: charging)
             self.reloadForm()
             self.tabs.select(self.form)
         }
@@ -339,14 +507,46 @@ final class CarPlayController: NSObject {
     }
 }
 
-extension CarPlayController: CPPointOfInterestTemplateDelegate {
-    func pointOfInterestTemplate(_ pointOfInterestTemplate: CPPointOfInterestTemplate, didChangeMapRegion region: MKCoordinateRegion) {
-        // Showing results moves the map too, which mustn't start the next
-        // search; only a map moved well away from the last one does.
-        guard mayLocate, let searched = searchedRegion else { return }
-        let moved = abs(region.center.latitude - searched.center.latitude) > searched.span.latitudeDelta / 2
+/// One map tab with its list: fuel stations or chargers, never both.
+@MainActor
+final class CarPlayMap: NSObject, CPPointOfInterestTemplateDelegate {
+    let charging: Bool
+    let template: CPPointOfInterestTemplate
+    var regionChanged: ((MKCoordinateRegion) -> Void)?
+    private(set) var stations: [CarPlayStation] = []
+    private var searchedRegion: MKCoordinateRegion?
+    private var task: Task<Void, Never>?
+
+    init(title: String, tabTitle: String, icon: String, charging: Bool) {
+        self.charging = charging
+        template = CPPointOfInterestTemplate(title: title, pointsOfInterest: [], selectedIndex: NSNotFound)
+        super.init()
+        template.tabTitle = tabTitle
+        template.tabImage = UIImage(systemName: icon)
+        template.pointOfInterestDelegate = self
+    }
+
+    func show(_ stations: [CarPlayStation], as points: [CPPointOfInterest]) {
+        self.stations = stations
+        template.setPointsOfInterest(points, selectedIndex: NSNotFound)
+    }
+
+    func search(in region: MKCoordinateRegion, work: @escaping () async -> Void) {
+        searchedRegion = region
+        task?.cancel()
+        task = Task { await work() }
+    }
+
+    /// Showing results moves the map too, which mustn't start the next
+    /// search; only a map moved well away from the last one does.
+    func isFarFromLastSearch(_ region: MKCoordinateRegion) -> Bool {
+        guard let searched = searchedRegion else { return false }
+        return abs(region.center.latitude - searched.center.latitude) > searched.span.latitudeDelta / 2
             || abs(region.center.longitude - searched.center.longitude) > searched.span.longitudeDelta / 2
-        if moved { search(in: region) }
+    }
+
+    func pointOfInterestTemplate(_ pointOfInterestTemplate: CPPointOfInterestTemplate, didChangeMapRegion region: MKCoordinateRegion) {
+        regionChanged?(region)
     }
 }
 
@@ -355,14 +555,15 @@ extension CarPlayController: CLLocationManagerDelegate {
         guard let latest = locations.last else { return }
         Task { @MainActor in
             here = latest
-            search(in: MKCoordinateRegion(center: latest.coordinate, latitudinalMeters: 8_000, longitudinalMeters: 8_000))
+            let region = MKCoordinateRegion(center: latest.coordinate, latitudinalMeters: 8_000, longitudinalMeters: 8_000)
+            maps.forEach { search($0, in: region) }
         }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         Task { @MainActor in
-            guard let vehicle, stations.isEmpty else { return }
-            show(CarPlayStation.ranked(CarPlayStation.logged(for: vehicle), for: vehicle, from: here))
+            guard let vehicle, maps.allSatisfy({ $0.stations.isEmpty }) else { return }
+            showLogged(for: vehicle)
         }
     }
 }

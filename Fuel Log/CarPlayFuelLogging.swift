@@ -143,17 +143,7 @@ struct CarPlayFuelDraft {
     @MainActor
     func insert(for vehicle: Vehicle, in context: NSManagedObjectContext, now: Date = .now) throws -> FillUp? {
         guard canSave, let volume, let pricePerUnit else { return nil }
-        var location: GasLocation?
-        if let station {
-            // Only stations in the vehicle's share zone; see FamilySharing.
-            let saved = FamilySharing.shared.compatibleLocations(for: vehicle, from: try context.fetch(GasLocation.self))
-            location = GasLocation.matching(name: station.name, latitude: station.latitude, longitude: station.longitude, in: saved)
-            if location == nil {
-                let created = GasLocation(name: station.name, latitude: station.latitude, longitude: station.longitude)
-                context.insert(created, alongside: vehicle)
-                location = created
-            }
-        }
+        let location = try station?.location(for: vehicle, in: context)
         let fill = FillUp(date: now, odometer: vehicle.totalOdometer(odometer, on: now), volume: volume, pricePerUnit: pricePerUnit, isFullTank: isFullTank,
                           unit: unit(for: vehicle), grade: usesSecondFuel ? vehicle.secondFuel : vehicle.defaultFuelGrade, vehicle: vehicle, location: location)
         context.insert(fill, alongside: vehicle)
@@ -161,7 +151,7 @@ struct CarPlayFuelDraft {
     }
 }
 
-/// A fuel station on the CarPlay map or in its list.
+/// A fuel station or a charger on its CarPlay map or in a list.
 struct CarPlayStation: Equatable {
     let name: String
     let latitude: Double
@@ -171,6 +161,19 @@ struct CarPlayStation: Equatable {
     /// From this vehicle's own log.
     var lastPrice: Double?
     var lastVisit: Date?
+    /// Plugs and power, where the charger database has them.
+    var charger: EVCharger?
+
+    /// The place in the log, made if the vehicle hasn't been here before.
+    @MainActor
+    func location(for vehicle: Vehicle, in context: NSManagedObjectContext) throws -> GasLocation {
+        // Only stations in the vehicle's share zone; see FamilySharing.
+        let saved = FamilySharing.shared.compatibleLocations(for: vehicle, from: try context.fetch(GasLocation.self))
+        if let known = GasLocation.matching(name: name, latitude: latitude, longitude: longitude, in: saved) { return known }
+        let created = GasLocation(name: name, latitude: latitude, longitude: longitude)
+        context.insert(created, alongside: vehicle)
+        return created
+    }
 
     var coordinate: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
 
@@ -182,8 +185,8 @@ struct CarPlayStation: Equatable {
     private static let sameForecourtMeters: CLLocationDistance = 80
 
     /// Nearest first, each with what this vehicle last paid there.
-    static func ranked(_ stations: [CarPlayStation], for vehicle: Vehicle, from origin: CLLocation?) -> [CarPlayStation] {
-        let fills = (vehicle.fillUps ?? []).filter { $0.unit != .kwh && $0.location != nil }.sorted { $0.date > $1.date }
+    static func ranked(_ stations: [CarPlayStation], for vehicle: Vehicle, from origin: CLLocation?, charging: Bool = false) -> [CarPlayStation] {
+        let fills = (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging && $0.location != nil }.sorted { $0.date > $1.date }
         // Two stations can face each other across a corner, so a logged place
         // belongs to one of them only: the one with its name, else the nearest.
         var lastFills: [Int: FillUp] = [:]
@@ -193,16 +196,16 @@ struct CarPlayStation: Equatable {
                   let index = owner(of: place, among: stations), lastFills[index] == nil else { continue }
             lastFills[index] = fill
         }
-        return stations.enumerated().map { index, station in
+        let ranked = stations.enumerated().map { index, station in
             var station = station
             station.distance = origin?.distance(from: CLLocation(latitude: station.latitude, longitude: station.longitude))
             let last = lastFills[index]
-            station.lastPrice = last.flatMap { $0.pricePerUnit > 0 ? $0.pricePerUnit(in: vehicle.fuelUnit) : nil }
+            station.lastPrice = last.flatMap { $0.pricePerUnit > 0 ? $0.pricePerUnit(in: charging ? .kwh : vehicle.fuelUnit) : nil }
             station.lastVisit = last?.date
             return station
         }
         .sorted { ($0.distance ?? .infinity, $0.name) < ($1.distance ?? .infinity, $1.name) }
-        .prefix(maximumCount).map { $0 }
+        return charging ? usable(ranked, by: vehicle) : Array(ranked.prefix(maximumCount))
     }
 
     private static func owner(of place: GasLocation, among stations: [CarPlayStation]) -> Int? {
@@ -220,12 +223,12 @@ struct CarPlayStation: Equatable {
 
     /// Where this vehicle has filled up before, latest first: what the map
     /// shows when the app may not use the location.
-    static func logged(for vehicle: Vehicle) -> [CarPlayStation] {
+    static func logged(for vehicle: Vehicle, charging: Bool = false) -> [CarPlayStation] {
         var seen = Set<NSManagedObjectID>()
-        return (vehicle.fillUps ?? []).filter { $0.unit != .kwh }.sorted { $0.date > $1.date }.compactMap { fill in
+        return (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging }.sorted { $0.date > $1.date }.compactMap { fill in
             guard let place = fill.location, place.hasCoordinates, seen.insert(place.objectID).inserted else { return nil }
             return CarPlayStation(name: place.name, latitude: place.latitude, longitude: place.longitude,
-                                  lastPrice: fill.pricePerUnit > 0 ? fill.pricePerUnit(in: vehicle.fuelUnit) : nil, lastVisit: fill.date)
+                                  lastPrice: fill.pricePerUnit > 0 ? fill.pricePerUnit(in: charging ? .kwh : vehicle.fuelUnit) : nil, lastVisit: fill.date)
         }
         .prefix(maximumCount).map { $0 }
     }
@@ -244,8 +247,11 @@ struct CarPlayStation: Equatable {
         }
         request.resultTypes = .pointOfInterest
         request.region = region
-        let items = (try? await MKLocalSearch(request: request).start())?.mapItems ?? []
-        return items.compactMap { item in
+        return stations(from: (try? await MKLocalSearch(request: request).start())?.mapItems ?? [])
+    }
+
+    static func stations(from items: [MKMapItem]) -> [CarPlayStation] {
+        items.compactMap { item in
             guard let name = item.name else { return nil }
             let place = item.placemark
             return CarPlayStation(name: name, latitude: place.coordinate.latitude, longitude: place.coordinate.longitude, address: address(of: place))
@@ -269,11 +275,9 @@ struct CarPlayStation: Equatable {
 /// Which vehicles CarPlay offers, and what it says about them.
 @MainActor
 enum CarPlayGarage {
-    /// Everything that takes fuel. Electric cars are left out: Fuel Log's
-    /// CarPlay permission is for fueling, and charging is a separate one.
     static func vehicles(in context: NSManagedObjectContext) -> [Vehicle] {
         ((try? context.fetch(Vehicle.self)) ?? [])
-            .filter { !$0.isArchived && $0.fuelType != .electric }
+            .filter { !$0.isArchived }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
@@ -283,12 +287,12 @@ enum CarPlayGarage {
         return vehicles.first { $0.id.uuidString == selected } ?? vehicles.first
     }
 
-    /// How far a full tank goes. Not for plug-ins, whose economy includes the
-    /// miles driven on the battery.
+    /// How far a full tank or battery goes. Not for plug-in hybrids, whose
+    /// economy includes the miles driven on the other one.
     static func fullTankRange(of vehicle: Vehicle) -> Double? {
-        guard !vehicle.fuelType.canCharge, vehicle.secondFuel == nil,
+        guard !vehicle.fuelType.logsFuelAndCharging, vehicle.secondFuel == nil,
               let tank = vehicle.usualFullTankVolume(),
-              let energy = TripEnergy.options(for: vehicle).first(where: { $0.kind == .main }),
+              let energy = TripEnergy.options(for: vehicle).first(where: { [.main, .electricity].contains($0.kind) }),
               let efficiency = energy.averageEfficiency(of: vehicle) else { return nil }
         let used = energy.amount(distance: 100, odometerUnit: vehicle.odometerUnit, efficiency: efficiency)
         return used > 0 ? tank / used * 100 : nil
@@ -300,7 +304,7 @@ enum CarPlayGarage {
         if let range = fullTankRange(of: vehicle) {
             // To the nearest ten: it is an estimate and should look like one.
             let distance = vehicle.odometerUnit.text(for: (range / 10).rounded() * 10)
-            parts.append(String(localized: "\(distance) on a full tank"))
+            parts.append(vehicle.fuelType == .electric ? String(localized: "\(distance) on a full charge") : String(localized: "\(distance) on a full tank"))
         }
         return parts.isEmpty ? vehicle.fuelType.displayName : parts.joined(separator: " · ")
     }

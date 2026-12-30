@@ -10,6 +10,8 @@
 	</array>
 	<!-- Device debug builds only. No iCloud backups and no settings sync, so a
 	     test on a personal iPhone can't reach the owner's real iCloud data. -->
+	<key>com.apple.developer.carplay-charging</key>
+	<true/>
 	<key>com.apple.developer.carplay-fueling</key>
 	<true/>
 	<key>com.apple.developer.icloud-container-environment</key>

@@ -2204,7 +2204,12 @@ struct DashboardSheetContent: View {
         .sheet(item: $chargeToLog) { session in NavigationStack { AddFillUpView(vehicle: vehicle, entryMode: .charge, prefill: charging.prefill(for: session)) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         // A session ended elsewhere (Live Activity link, Siri, a relaunch) is
         // waiting to be logged: open the form for it once this vehicle shows.
-        .onChange(of: charging.pendingLog) { _, pending in surfacePendingCharge(pending) }
+        .onChange(of: charging.pendingLog) { _, pending in
+            // Logged from the car while this form was open for it: a second
+            // save would record the charge twice.
+            if pending == nil { chargeToLog = nil }
+            surfacePendingCharge(pending)
+        }
         .onAppear { surfacePendingCharge(charging.pendingLog) }
         .sheet(isPresented: $showingStartCharging) { NavigationStack { StartChargingView(vehicle: vehicle) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .alert("Sharing Failed", isPresented: Binding(get: { sharing.lastError != nil }, set: { if !$0 { sharing.lastError = nil } })) {
