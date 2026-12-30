@@ -52,6 +52,12 @@ struct CarPlayChargingTests {
         #expect(CarPlayStation.ranked(fast + [slow[0]], for: car, from: origin, charging: true).map(\.name) == ["S0"])
     }
 
+    @Test("A place found by both searches is shown once")
+    func unique() {
+        let found = [charger("EVgo"), charger("EVgo", milesAway: 0.01), charger("EVgo", milesAway: 2), charger("Other")]
+        #expect(CarPlayStation.unique(found).map(\.name) == ["EVgo", "EVgo", "Other"])
+    }
+
     @Test("Fuel and charging at one place keep their own prices")
     func prices() throws {
         let context = try TestStore.makeContext()

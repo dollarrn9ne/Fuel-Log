@@ -86,9 +86,28 @@ extension CarPlayStation {
     static func searchChargers(in region: MKCoordinateRegion) async -> [CarPlayStation] {
         let known = await EVCharger.fetch(around: region.center)
         guard known.isEmpty else { return known.map(CarPlayStation.init) }
-        let request = MKLocalPointsOfInterestRequest(coordinateRegion: region)
-        request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.evCharger])
-        return stations(from: (try? await MKLocalSearch(request: request).start())?.mapItems ?? [])
+        let chargersOnly = MKPointOfInterestFilter(including: [.evCharger])
+        // Complete, but only within half a mile, whatever region is asked for.
+        let near = MKLocalPointsOfInterestRequest(coordinateRegion: region)
+        near.pointOfInterestFilter = chargersOnly
+        // Reaches for miles, and lets gas stations and parking through.
+        let wide = MKLocalSearch.Request()
+        wide.naturalLanguageQuery = "EV Charging Station"
+        wide.pointOfInterestFilter = chargersOnly
+        wide.resultTypes = .pointOfInterest
+        wide.region = region
+        async let nearby = MKLocalSearch(request: near).start()
+        async let farther = MKLocalSearch(request: wide).start()
+        let items = ((try? await nearby)?.mapItems ?? []) + ((try? await farther)?.mapItems ?? [])
+        return unique(stations(from: items.filter { $0.pointOfInterestCategory == .evCharger }))
+    }
+
+    /// Without the places both searches found.
+    static func unique(_ stations: [CarPlayStation]) -> [CarPlayStation] {
+        stations.reduce(into: []) { kept, station in
+            let here = CLLocation(latitude: station.latitude, longitude: station.longitude)
+            if !kept.contains(where: { $0.name == station.name && here.distance(from: CLLocation(latitude: $0.latitude, longitude: $0.longitude)) < 30 }) { kept.append(station) }
+        }
     }
 
     /// The twelve to show out of all that were found, nearest first. Fast
