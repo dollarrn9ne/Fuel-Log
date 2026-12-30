@@ -325,26 +325,46 @@ public class Vehicle: NSManagedObject {
     /// Fill-ups that aren't full tanks, have no odometer, or whose energy type
     /// doesn't match the efficiency unit (a plug-in's charges) get no entry.
     public func segmentEfficiencies() -> [UUID: Double] {
+        Dictionary(tankSegments().map { ($0.fill.id, $0.efficiency) }, uniquingKeysWith: { _, last in last })
+    }
+
+    /// One stretch between two full tanks (see `segmentEfficiencies`).
+    public struct TankSegment {
+        /// The full tank that ended it.
+        public let fill: FillUp
+        public let distance: Double
+        /// In the vehicle's efficiency unit.
+        public let efficiency: Double
+        /// Driven without topping up along the way.
+        public let isSingleTank: Bool
+    }
+
+    /// Every measured stretch, oldest first.
+    public func tankSegments() -> [TankSegment] {
         let sorted = (fillUps ?? []).sorted(by: FillUp.isEarlier)
         let measuredKind = efficiencyUnit.energyKind
-        var result: [UUID: Double] = [:]
+        var result: [TankSegment] = []
         var lastFullOdo: Double? = nil
         var volumeSinceLastFull: Double = 0
+        var stops = 0
         var previous: FillUp? = nil
         for fill in sorted {
-            if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0 }
+            if fill.startsNewMeasurement(after: previous, measuring: measuredKind) { lastFullOdo = nil; volumeSinceLastFull = 0; stops = 0 }
             if fill.unit != .kwh { previous = fill }
             if fill.unit.energyKind != measuredKind { continue }
             // A log without a reading can't end a stretch, but its fuel was
             // burned on it, so it counts toward the next one that does.
             volumeSinceLastFull += fill.volume(in: fuelUnit)
+            stops += 1
             guard let odo = fill.odometer else { continue }
             if fill.isFullTank {
                 if let prevOdo = lastFullOdo, odo > prevOdo, volumeSinceLastFull > 0 {
-                    result[fill.id] = EfficiencyConverter.convert(distance: odo - prevOdo, odometerUnit: odometerUnit, volume: volumeSinceLastFull, fuelUnit: fuelUnit, to: efficiencyUnit)
+                    let efficiency = EfficiencyConverter.convert(distance: odo - prevOdo, odometerUnit: odometerUnit, volume: volumeSinceLastFull, fuelUnit: fuelUnit, to: efficiencyUnit)
+                    result.append(TankSegment(fill: fill, distance: odo - prevOdo, efficiency: efficiency, isSingleTank: stops == 1))
                 }
                 lastFullOdo = odo
                 volumeSinceLastFull = 0
+                stops = 0
             }
         }
         return result
