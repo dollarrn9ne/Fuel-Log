@@ -90,6 +90,17 @@ struct MilestonesView: View {
         .onAppear(perform: load)
         .onReceive(NotificationCenter.default.publisher(for: .NSManagedObjectContextDidSave)) { _ in load() }
         .task { await stampAll() }
+        #if DEBUG
+        // `-DebugTurnPages YES`: turns forward twice and back, for the Mac,
+        // where nothing can click the buttons for a check.
+        .task {
+            guard UserDefaults.standard.bool(forKey: "DebugTurnPages") else { return }
+            for step in [1, 1, -1] { try? await Task.sleep(for: .seconds(4)); book.turn(step) }
+            // Impatient tapping, each turn before the last one has ended.
+            try? await Task.sleep(for: .seconds(3))
+            for step in [-1, 1, 1, -1, 1, -1, -1, 1] { try? await Task.sleep(for: .milliseconds(180)); book.turn(step) }
+        }
+        #endif
         .task(id: book.reachedCount) {
             let reached = book.pages.joined().filter(\.isReached)
             sharePicture = reached.isEmpty ? nil : MilestonePicture.render(.all(reached, of: book.total), vehicle: vehicle, locale: locale, layoutDirection: layoutDirection)
@@ -110,6 +121,9 @@ struct MilestonesView: View {
             Group {
                 if reduceMotion {
                     FadingMilestonePages(book: book, vehicle: vehicle)
+                } else if MacWording.isMac {
+                    // The page curl leaves streaks on a Mac.
+                    SlidingMilestonePages(book: book, vehicle: vehicle)
                 } else {
                     MilestonePageCurl(book: book, vehicle: vehicle, isSpread: isSpread, isRightToLeft: layoutDirection == .rightToLeft)
                         // The spine is fixed when the pages are made.
@@ -387,13 +401,17 @@ private struct MilestonePageCurl: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: UIPageViewController, context: Context) {
         context.coordinator.parent = self
         _ = book.pages.count
-        if context.coordinator.shown != book.page { context.coordinator.show(book.page, in: controller, animated: true) }
+        // Read here, so that turning a page updates this view.
+        if context.coordinator.shown != book.page { context.coordinator.catchUp(controller) }
     }
 
     @MainActor
     final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
         var parent: MilestonePageCurl
         var shown = -1
+        /// A turn is under way. Starting another one before it ends leaves the
+        /// pager blank, so the next waits (see `catchUp`).
+        private var isTurning = false
         private var controllers: [Int: UIViewController] = [:]
 
         init(_ parent: MilestonePageCurl) { self.parent = parent }
@@ -417,9 +435,27 @@ private struct MilestonePageCurl: UIViewControllerRepresentable {
             if parent.isRightToLeft { visible.reverse() }
             guard visible.count == (parent.isSpread ? 2 : 1) else { return }
             let isForward = (number > shown) != parent.isRightToLeft
-            pager.setViewControllers(visible, direction: isForward ? .forward : .reverse, animated: animated && shown >= 0)
+            let animates = animated && shown >= 0
             shown = number
+            isTurning = animates
+            pager.setViewControllers(visible, direction: isForward ? .forward : .reverse, animated: animates) { [weak self, weak pager] _ in
+                guard animates else { return }
+                // On the next pass: from inside its own completion the pager
+                // ignores a new turn.
+                DispatchQueue.main.async {
+                    self?.isTurning = false
+                    if let pager { self?.catchUp(pager) }
+                }
+            }
         }
+
+        /// Goes to the page asked for last, once nothing is turning.
+        func catchUp(_ pager: UIPageViewController) {
+            guard !isTurning, shown != parent.book.page else { return }
+            show(parent.book.page, in: pager, animated: true)
+        }
+
+        func pageViewController(_ pager: UIPageViewController, willTransitionTo pending: [UIViewController]) { isTurning = true }
 
         func pageViewController(_ pager: UIPageViewController, viewControllerBefore page: UIViewController) -> UIViewController? {
             controller(page.view.tag + (parent.isRightToLeft ? 1 : -1))
@@ -430,14 +466,42 @@ private struct MilestonePageCurl: UIViewControllerRepresentable {
         }
 
         func pageViewController(_ pager: UIPageViewController, didFinishAnimating finished: Bool, previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
-            guard completed, let first = pager.viewControllers?.map(\.view.tag).min() else { return }
-            shown = first
-            parent.book.page = first
+            isTurning = false
+            if completed, let first = pager.viewControllers?.map(\.view.tag).min() {
+                shown = first
+                parent.book.page = first
+            } else {
+                catchUp(pager)
+            }
         }
 
         func pageViewController(_ pager: UIPageViewController, spineLocationFor orientation: UIInterfaceOrientation) -> UIPageViewController.SpineLocation {
             pager.spineLocation
         }
+    }
+}
+
+/// On the Mac: pages slide, with a trackpad swipe or the buttons.
+private struct SlidingMilestonePages: View {
+    let book: MilestoneBook
+    let vehicle: Vehicle
+
+    var body: some View {
+        let count = book.pages.count
+        ScrollView(.horizontal) {
+            LazyHStack(spacing: 0) {
+                // A pair always has two pages, the last one blank if need be.
+                ForEach(0..<(book.isSpread ? count + count % 2 : count), id: \.self) { number in
+                    MilestonePage(book: book, number: number, vehicle: vehicle)
+                        .containerRelativeFrame(.horizontal, count: book.pagesShown, spacing: 0)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.paging)
+        .scrollIndicators(.hidden)
+        .scrollPosition(id: Binding(get: { book.page }, set: { if let page = $0 { book.show(page) } }), anchor: .leading)
+        .animation(.snappy(duration: 0.4), value: book.page)
     }
 }
 
