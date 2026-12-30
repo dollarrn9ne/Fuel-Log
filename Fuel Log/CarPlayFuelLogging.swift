@@ -184,8 +184,10 @@ struct CarPlayStation: Equatable {
     /// its name differently ("Costco Gasoline" and "Costco").
     private static let sameForecourtMeters: CLLocationDistance = 80
 
-    /// Nearest first, each with what this vehicle last paid there.
-    static func ranked(_ stations: [CarPlayStation], for vehicle: Vehicle, from origin: CLLocation?, charging: Bool = false) -> [CarPlayStation] {
+    /// Nearest to the car first, each with what this vehicle last paid there.
+    /// Only so many fit: they are the ones around `center`, which is somewhere
+    /// else than the car once the driver moved the map.
+    static func ranked(_ stations: [CarPlayStation], for vehicle: Vehicle, from origin: CLLocation?, around center: CLLocation? = nil, charging: Bool = false) -> [CarPlayStation] {
         let fills = (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging && $0.location != nil }.sorted { FillUp.isEarlier($1, $0) }
         // Two stations can face each other across a corner, so a logged place
         // belongs to one of them only: the one with its name, else the nearest.
@@ -204,8 +206,12 @@ struct CarPlayStation: Equatable {
             station.lastVisit = last?.date
             return station
         }
-        .sorted { ($0.distance ?? .infinity, $0.name) < ($1.distance ?? .infinity, $1.name) }
-        return charging ? usable(ranked, by: vehicle) : Array(ranked.prefix(maximumCount))
+        func nearestFirst(_ stations: [CarPlayStation], to place: CLLocation?) -> [CarPlayStation] {
+            stations.map { ($0, place?.distance(from: CLLocation(latitude: $0.latitude, longitude: $0.longitude)) ?? .infinity) }
+                .sorted { ($0.1, $0.0.name) < ($1.1, $1.0.name) }.map(\.0)
+        }
+        let closest = nearestFirst(ranked, to: center ?? origin)
+        return nearestFirst(charging ? usable(closest, by: vehicle) : Array(closest.prefix(maximumCount)), to: origin)
     }
 
     private static func owner(of place: GasLocation, among stations: [CarPlayStation]) -> Int? {

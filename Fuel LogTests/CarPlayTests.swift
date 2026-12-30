@@ -208,10 +208,10 @@ struct CarPlayTests {
         follower.startFollowing(now: later)
         #expect(follower.carMoved(to: Self.citrusHeights, isReading: false, now: later.addingTimeInterval(1)) == .search)
         follower.searching(around: Self.citrusHeights, now: later.addingTimeInterval(1))
-        let moved1 = follower.mapMoved(to: Self.bayArea, visibleMeters: 10_000, car: Self.citrusHeights, now: later.addingTimeInterval(2))
+        let moved1 = follower.mapMoved(to: Self.bayArea, visibleMeters: 10_000, stationsInView: 0, car: Self.citrusHeights, now: later.addingTimeInterval(2))
         #expect(!moved1)
         follower.showed(now: later.addingTimeInterval(3))
-        let moved2 = follower.mapMoved(to: Self.bayArea, visibleMeters: 10_000, car: Self.citrusHeights, now: later.addingTimeInterval(4))
+        let moved2 = follower.mapMoved(to: Self.bayArea, visibleMeters: 10_000, stationsInView: 0, car: Self.citrusHeights, now: later.addingTimeInterval(4))
         #expect(!moved2)
         #expect(!follower.isBrowsing(now: later.addingTimeInterval(4)))
         #expect(follower.searchedAt === Self.citrusHeights)
@@ -239,18 +239,21 @@ struct CarPlayTests {
         let start = Date(timeIntervalSince1970: 1_000_000), home = Self.citrusHeights
         follower.searching(around: home, now: start)
         follower.showed(now: start)
-        let moved3 = follower.mapMoved(to: east(home, 2), visibleMeters: 10_000, car: home, now: start.addingTimeInterval(20))
+        let moved3 = follower.mapMoved(to: east(home, 2), visibleMeters: 10_000, stationsInView: 0, car: home, now: start.addingTimeInterval(20))
         #expect(!moved3)
-        let moved4 = follower.mapMoved(to: east(home, 40), visibleMeters: 10_000, car: home, now: start.addingTimeInterval(20))
+        let moved4 = follower.mapMoved(to: east(home, 40), visibleMeters: 10_000, stationsInView: 0, car: home, now: start.addingTimeInterval(20))
         #expect(moved4)
         follower.searching(around: east(home, 40), now: start.addingTimeInterval(20))
         #expect(follower.carMoved(to: east(home, 5), isReading: false, now: start.addingTimeInterval(120)) == .none, "the driver is looking elsewhere")
         // The map's own location button brings it back.
-        let moved5 = follower.mapMoved(to: home, visibleMeters: 10_000, car: home, now: start.addingTimeInterval(130))
+        let moved5 = follower.mapMoved(to: home, visibleMeters: 10_000, stationsInView: 0, car: home, now: start.addingTimeInterval(130))
         #expect(moved5)
         #expect(!follower.isBrowsing(now: start.addingTimeInterval(130)))
+        // Zooming in where stations already show isn't a move.
+        let moved7 = follower.mapMoved(to: east(home, 5), visibleMeters: 1_000, stationsInView: 4, car: home, now: start.addingTimeInterval(135))
+        #expect(!moved7)
         // Or time does.
-        let moved6 = follower.mapMoved(to: east(home, 80), visibleMeters: 10_000, car: home, now: start.addingTimeInterval(140))
+        let moved6 = follower.mapMoved(to: east(home, 80), visibleMeters: 10_000, stationsInView: 0, car: home, now: start.addingTimeInterval(140))
         #expect(moved6)
         #expect(follower.carMoved(to: home, isReading: false, now: start.addingTimeInterval(500)) == .search)
     }
@@ -268,5 +271,22 @@ struct CarPlayTests {
         }
         #expect(CarPlayStation.logged(for: car, near: Self.citrusHeights).prefix(3).map(\.name) == ["S0", "S1", "S2"])
         #expect(CarPlayStation.logged(for: car).first?.name == "S19")
+    }
+
+    /// Seen in CarPlay Simulator on 2026-12-30: the map was moved to Folsom,
+    /// and the stations that came were the ones nearest the car.
+    @Test("With the map moved, the twelve shown are the ones there, with their distance from the car")
+    func elsewhere() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context), home = Self.citrusHeights, folsom = east(home, 20)
+        // One every kilometer, from the car to beyond Folsom.
+        let found = (0..<30).map { index -> CarPlayStation in
+            let spot = east(home, Double(index))
+            return CarPlayStation(name: "S\(index)", latitude: spot.coordinate.latitude, longitude: spot.coordinate.longitude)
+        }
+        let shown = CarPlayStation.ranked(found, for: car, from: home, around: folsom)
+        #expect(shown.count == 12 && shown.allSatisfy { ($0.distance ?? 0) > 13_000 })
+        #expect(shown.map { $0.distance ?? 0 } == shown.map { $0.distance ?? 0 }.sorted())
+        #expect(CarPlayStation.ranked(found, for: car, from: home).first?.name == "S0")
     }
 }

@@ -24,25 +24,28 @@ struct CarPlayMapFollower {
     static let reorderAfterMeters: CLLocationDistance = 800
     /// A map the driver moved elsewhere is left alone this long.
     static let browsingLasts: TimeInterval = 5 * 60
-    /// Showing stations, or opening the app, moves the map by itself. What it
-    /// reports within this time isn't the driver's doing.
-    static let mapSettles: TimeInterval = 5
+    /// Coming back to the front, the map still shows the last place, and says
+    /// so. Until stations around the car are on it, at most this long, what it
+    /// reports isn't the driver's doing.
+    static let mapCatchesUp: TimeInterval = 15
+    /// With this many of the stations shown still in view, the driver only
+    /// zoomed or nudged the map, or it moved by itself to fit them.
+    static let enoughInView = 3
 
     private(set) var searchedAt: CLLocation?
     private var orderedAt: CLLocation?
     private var lastRefresh = Date.distantPast
-    private var settledAfter = Date.distantPast
+    private var ignoresMapUntil = Date.distantPast
     private var browsingSince: Date?
 
     private static func meters(_ a: CLLocation, _ b: CLLocation) -> CLLocationDistance { a.distance(from: b) }
 
     func isBrowsing(now: Date = .now) -> Bool { browsingSince.map { now.timeIntervalSince($0) < Self.browsingLasts } ?? false }
 
-    /// The app came to the front or the driver asked for stations nearby: the
-    /// car is what counts again, and the map may still show the last place.
+    /// The app came to the front: the car is what counts again.
     mutating func startFollowing(now: Date = .now) {
         browsingSince = nil
-        settledAfter = now.addingTimeInterval(Self.mapSettles)
+        ignoresMapUntil = now.addingTimeInterval(Self.mapCatchesUp)
     }
 
     /// - Parameter isReading: a station's details are open. Refreshing would
@@ -54,16 +57,17 @@ struct CarPlayMapFollower {
         return Self.meters(car, orderedAt ?? searchedAt) >= Self.reorderAfterMeters ? .reorder : .none
     }
 
-    /// The map now shows another area. True when the driver moved it there and
+    /// The map came to rest on an area. True when the driver moved it there and
     /// it is worth searching.
-    mutating func mapMoved(to center: CLLocation, visibleMeters: CLLocationDistance, car: CLLocation?, now: Date = .now) -> Bool {
-        guard now >= settledAfter, let searchedAt else { return false }
-        // Back at the car, by hand or with the map's own button.
+    mutating func mapMoved(to center: CLLocation, visibleMeters: CLLocationDistance, stationsInView: Int, car: CLLocation?, now: Date = .now) -> Bool {
+        guard now >= ignoresMapUntil, let searchedAt else { return false }
+        // Back at the car, by hand or with the map's own arrow.
         if let car, Self.meters(center, car) < Self.searchAfterMeters {
             browsingSince = nil
             return Self.meters(car, searchedAt) >= Self.searchAfterMeters
         }
-        guard Self.meters(center, searchedAt) > max(Self.searchAfterMeters, visibleMeters / 2) else { return false }
+        guard stationsInView < Self.enoughInView,
+              Self.meters(center, searchedAt) > max(Self.searchAfterMeters, visibleMeters / 2) else { return false }
         browsingSince = now
         return true
     }
@@ -72,7 +76,6 @@ struct CarPlayMapFollower {
         searchedAt = center
         orderedAt = center
         lastRefresh = now
-        settledAfter = max(settledAfter, now.addingTimeInterval(Self.mapSettles))
     }
 
     mutating func reordered(around car: CLLocation, now: Date = .now) {
@@ -80,8 +83,8 @@ struct CarPlayMapFollower {
         lastRefresh = now
     }
 
-    /// Stations are on the map, which moves to fit them.
-    mutating func showed(now: Date = .now) { settledAfter = now.addingTimeInterval(Self.mapSettles) }
+    /// Stations are on the map, which moves to fit them: it has caught up.
+    mutating func showed(now: Date = .now) { ignoresMapUntil = min(ignoresMapUntil, now.addingTimeInterval(2)) }
 
     /// Nothing came back, out of coverage perhaps: try again at the next chance.
     mutating func foundNothing() { searchedAt = nil }

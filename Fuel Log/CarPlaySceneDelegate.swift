@@ -69,14 +69,10 @@ final class CarPlayController: NSObject {
                 guard let self, let map, self.mayLocate else { return }
                 let center = CLLocation(latitude: region.center.latitude, longitude: region.center.longitude)
                 let height = region.span.latitudeDelta * 111_000
-                guard map.follower.mapMoved(to: center, visibleMeters: height, car: self.here) else { return }
+                guard map.follower.mapMoved(to: center, visibleMeters: height, stationsInView: map.stations(in: region), car: self.here) else { return }
                 self.log.info("map moved, searching at \(center.coordinate.latitude, privacy: .private), \(center.coordinate.longitude, privacy: .private)")
                 self.search(map, in: region)
             }
-            map.template.trailingNavigationBarButtons = [CPBarButton(title: String(localized: "Near Me")) { [weak self, weak map] _ in
-                guard let self, let map else { return }
-                self.searchNearby(map)
-            }]
         }
         tabs.delegate = self
         location.delegate = self
@@ -457,18 +453,6 @@ final class CarPlayController: NSObject {
         followCar()
     }
 
-    /// The driver asked, so neither the minute's pause nor a map moved
-    /// elsewhere matters.
-    private func searchNearby(_ map: CarPlayMap) {
-        guard mayLocate, let vehicle else { return }
-        map.follower.startFollowing()
-        guard let here else {
-            showLogged(for: vehicle)
-            return location.startUpdatingLocation()
-        }
-        search(map, around: here)
-    }
-
     private func carMoved(to car: CLLocation) {
         for map in maps {
             switch map.follower.carMoved(to: car, isReading: map.isReading) {
@@ -499,12 +483,13 @@ final class CarPlayController: NSObject {
         map.search { [weak self, weak map] in
             let found = charging ? await CarPlayStation.searchChargers(in: region) : await CarPlayStation.search(for: vehicle, in: region)
             guard !Task.isCancelled, let self, let map, self.vehicle === vehicle else { return }
-            let origin = self.here ?? CLLocation(latitude: region.center.latitude, longitude: region.center.longitude)
+            let center = CLLocation(latitude: region.center.latitude, longitude: region.center.longitude)
+            let origin = self.here ?? center
             // Out of coverage the search finds nothing; the log still knows some.
             if found.isEmpty { map.follower.foundNothing() }
             self.log.info("\(charging ? "chargers" : "stations", privacy: .public): \(found.count) found")
-            let stations = found.isEmpty ? CarPlayStation.logged(for: vehicle, charging: charging, near: origin) : found
-            self.show(CarPlayStation.ranked(stations, for: vehicle, from: origin, charging: charging), on: map)
+            let stations = found.isEmpty ? CarPlayStation.logged(for: vehicle, charging: charging, near: center) : found
+            self.show(CarPlayStation.ranked(stations, for: vehicle, from: origin, around: center, charging: charging), on: map)
         }
     }
 
@@ -578,6 +563,7 @@ final class CarPlayMap: NSObject, CPPointOfInterestTemplateDelegate {
     private(set) var stations: [CarPlayStation] = []
     var follower = CarPlayMapFollower()
     private var task: Task<Void, Never>?
+    private var settling: Task<Void, Never>?
     /// A station's details are open.
     var isReading: Bool { template.selectedIndex != NSNotFound && template.pointsOfInterest.indices.contains(template.selectedIndex) }
 
@@ -600,8 +586,20 @@ final class CarPlayMap: NSObject, CPPointOfInterestTemplateDelegate {
         task = Task { await work() }
     }
 
+    func stations(in region: MKCoordinateRegion) -> Int {
+        stations.count {
+            abs($0.latitude - region.center.latitude) <= region.span.latitudeDelta / 2 && abs($0.longitude - region.center.longitude) <= region.span.longitudeDelta / 2
+        }
+    }
+
+    /// Called again and again while the map moves; only where it stops counts.
     func pointOfInterestTemplate(_ pointOfInterestTemplate: CPPointOfInterestTemplate, didChangeMapRegion region: MKCoordinateRegion) {
-        regionChanged?(region)
+        settling?.cancel()
+        settling = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(700))
+            guard !Task.isCancelled else { return }
+            self?.regionChanged?(region)
+        }
     }
 }
 
