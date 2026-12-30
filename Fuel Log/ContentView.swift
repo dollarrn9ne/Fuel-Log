@@ -47,6 +47,9 @@ struct ContentView: View {
     /// fresh install). Differs from the running version after an update.
     @AppStorage("lastSeenWhatsNewVersion") private var lastSeenWhatsNewVersion: String = ""
     @State private var showingWhatsNew = false
+    #if DEBUG
+    @State private var debugPage: DebugPage?
+    #endif
     
     @State private var showingAddVehicle = false
     @StateObject private var quickActionManager = QuickActionManager.shared
@@ -254,6 +257,9 @@ struct ContentView: View {
         )) { link in
             NavigationStack { AppClipFuelEntryView(descriptor: link.descriptor) }
         }
+        #if DEBUG
+        .sheet(item: $debugPage) { debugPageView($0).frame(minWidth: 620, minHeight: 640) }
+        #endif
         .onOpenURL { url in
             if url.scheme == "https" {
                 handleSharedLink(url)
@@ -309,6 +315,31 @@ struct ContentView: View {
     }
 
     #if DEBUG
+    private struct DebugPage: Identifiable { let id: String }
+
+    /// `fuellog://debug/page/expenses` and so on: pages a level down, which
+    /// can't be clicked to on the Mac without a scripting permission.
+    @ViewBuilder
+    private func debugPageView(_ page: DebugPage) -> some View {
+        if let vehicle = unarchivedVehicles.first(where: { $0.id.uuidString == lastSelectedVehicleID }) ?? unarchivedVehicles.first {
+            NavigationStack {
+                switch page.id {
+                case "expenses": ExpensesView(vehicle: vehicle)
+                case "addExpense": ExpenseEditor(vehicle: vehicle, expense: nil)
+                case "tires": TireSetsView(vehicle: vehicle)
+                case "year": YearReviewView(vehicle: vehicle)
+                case "calculator": TripCostCalculatorView(vehicle: vehicle)
+                case "months": MonthlyReportsView(vehicle: vehicle)
+                case "rates": MileageRatesView()
+                case "editVehicle": AddVehicleView(editingVehicle: vehicle)
+                case "charge": AddFillUpView(vehicle: vehicle, entryMode: .charge)
+                case "startCharging": StartChargingView(vehicle: vehicle)
+                default: Text(verbatim: page.id)
+                }
+            }
+        }
+    }
+
     private func handleDebugURL(_ url: URL) {
         let name = url.lastPathComponent
         let commands: [String: MenuCommandBus.Command] = [
@@ -329,6 +360,8 @@ struct ContentView: View {
             components.path = "/"
             components.percentEncodedQuery = URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedQuery
             if let link = components.url { handleSharedLink(link) }
+        } else if url.path.hasPrefix("/page/") {
+            debugPage = DebugPage(id: name)
         } else if name == "skipWelcome" {
             hasSeenSplash = true
             lastSeenWhatsNewVersion = ReleaseNotes.currentVersion
@@ -477,11 +510,17 @@ struct ContentView: View {
         // Skip splash screen
         UserDefaults.standard.set(true, forKey: "hasSeenSplash")
         
-        let existingCount = (try? modelContext.count(of: Vehicle.self)) ?? 0
-        guard existingCount == 0 else { return }
+        // Only beside cars the UI tests made themselves, never beside real ones.
+        let existing = Set(((try? modelContext.fetch(Vehicle.self)) ?? []).map(\.name))
+        if existing.contains("2024 Toyota RAV4") {
+            if let sample = ((try? modelContext.fetch(Vehicle.self)) ?? []).first(where: { $0.name == "2024 Toyota RAV4" }), !sample.isArchived { lastSelectedVehicleID = sample.id.uuidString }
+            return
+        }
+        guard existing.isSubset(of: ["First Car", "Test EV", "Session EV"]) else { return }
         
         let vehicle = Vehicle(name: "2024 Toyota RAV4", make: "Toyota", model: "RAV4", year: 2024)
         modelContext.insert(vehicle)
+        lastSelectedVehicleID = vehicle.id.uuidString
         
         let now = Date()
         let cal = Calendar.current

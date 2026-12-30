@@ -293,13 +293,36 @@ struct TripsListView: View {
 }
 
 struct TripRow: View {
+    /// "Dec 14 – 16, 2026": short enough for one line on every iPhone.
+    static func dates(of trip: Trip) -> String {
+        guard trip.endDate > trip.startDate else { return trip.startDate.formatted(date: .abbreviated, time: .omitted) }
+        return (trip.startDate..<trip.endDate).formatted(date: .abbreviated, time: .omitted)
+    }
+
     @ObservedObject var trip: Trip
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack { Text(trip.name).font(.headline.weight(.bold)); Spacer(); if let v = trip.vehicle { Text(v.name).font(.caption.weight(.heavy)).padding(.horizontal, 8).padding(.vertical, 4).background(Color.blue.opacity(0.2), in: Capsule()) }; if let cat = trip.category { Text(cat.name).font(.caption.weight(.heavy)).padding(.horizontal, 8).padding(.vertical, 4).background(Color.secondary.opacity(0.2), in: Capsule()) } }
-            HStack { Image(systemName: "clock").accessibilityHidden(true); if trip.startDate == .distantPast { Text("All Time") } else { Text(trip.startDate, style: .date); Text("-"); if trip.endDate == .distantFuture { Text("Present") } else { Text(trip.endDate, style: .date) } } }.font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+            // In one line where it fits; iPads show this list in a narrow column.
+            ViewThatFits(in: .horizontal) {
+                HStack { title.lineLimit(1); Spacer(); labels }
+                VStack(alignment: .leading, spacing: 6) { title; labels }
+            }
+            HStack { Image(systemName: "clock").accessibilityHidden(true); if trip.startDate == .distantPast { Text("All Time") } else if trip.endDate == .distantFuture { Text(trip.startDate, format: .dateTime.year().month(.abbreviated).day()); Text("-"); Text("Present") } else { Text(verbatim: Self.dates(of: trip)) } }.font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
             if let dist = trip.distance, dist > 0 { HStack { Image(systemName: "point.topleft.down.curvedto.point.bottomright.up").accessibilityHidden(true); distanceText(dist).monospacedDigit(); if let worth = trip.mileageValue { Text(verbatim: "· " + worth.formatted(.currency(code: trip.vehicle?.currencyRaw ?? "USD"))).monospacedDigit().foregroundStyle(.secondary) } }.font(.caption.weight(.heavy)) }
         }.padding(.vertical, 4)
+    }
+
+    private var title: some View { Text(trip.name).font(.headline.weight(.bold)) }
+
+    private var labels: some View {
+        HStack {
+            if let vehicle = trip.vehicle { label(vehicle.name, color: .blue) }
+            if let category = trip.category { label(category.name, color: .secondary) }
+        }
+    }
+
+    private func label(_ text: String, color: Color) -> some View {
+        Text(text).font(.caption.weight(.heavy)).lineLimit(1).padding(.horizontal, 8).padding(.vertical, 4).background(color.opacity(0.2), in: Capsule())
     }
 
     /// The trip's length in its vehicle's unit ("250 miles"). A trip with no

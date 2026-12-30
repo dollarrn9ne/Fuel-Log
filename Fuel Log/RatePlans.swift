@@ -446,7 +446,7 @@ struct RatePlansView: View {
                     RatePlanStore.delete(ids: Set(offsets.map { plans[$0].id }))
                 }
             } footer: {
-                Text("Plans are saved on this device. Charges already logged keep the price they were saved with if a plan changes later.")
+                Text("Plans sync to your other devices through iCloud. Charges already logged keep the price they were saved with if a plan changes later.")
             }
         }
         .navigationTitle("Home Charging Rates")

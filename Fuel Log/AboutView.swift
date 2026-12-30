@@ -170,7 +170,7 @@ struct AboutView: View {
             Spacer(minLength: 0)
 
             VStack(spacing: 6) {
-                Text("@Motosung, 2026")
+                Text(verbatim: "@Motosung, \(Calendar.current.component(.year, from: .now))")
                 Text(appVersion)
             }
             .font(.subheadline)

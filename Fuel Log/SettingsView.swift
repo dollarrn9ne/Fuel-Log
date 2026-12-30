@@ -777,7 +777,7 @@ struct SettingsView: View {
                     }
                 // Shown whether or not the toggle is on, so the person can
                 // read what they would be turning on.
-                Text("Fuel Log reminds you when your next service is due; whichever comes first: distance (e.g., 5,000 mi) or time (e.g., 6 months). For diesels that track AdBlue / DEF, Fuel Log also reminds you when it should be running low. Documents (Settings > Documents) remind you before they expire and on the day. All predictions run privately, on-device.")
+                Text("Fuel Log reminds you when your next service is due; whichever comes first: distance (e.g., 5,000 mi) or time (e.g., 6 months). For diesels that track AdBlue / DEF, Fuel Log also reminds you when it should be running low. Documents (Settings > Expenses & Documents) remind you before they expire and on the day. All predictions run privately, on-device.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Toggle("Budget Alerts", isOn: $budgetAlertsEnabled)
@@ -804,10 +804,13 @@ struct SettingsView: View {
                 Text("Get a notification when someone you share a vehicle with logs a fill-up or service.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Toggle("Fill-Up Live Activity", isOn: $liveActivityEnabled)
-                Text("While you enter a fill-up, the running total appears on the lock screen and Dynamic Island. Turn off to stop starting new Live Activities.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                // A Mac has neither a Lock Screen activity nor a Dynamic Island.
+                if !MacWording.isMac {
+                    Toggle("Fill-Up Live Activity", isOn: $liveActivityEnabled)
+                    Text("While you enter a fill-up, the running total appears on the lock screen and Dynamic Island. Turn off to stop starting new Live Activities.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
         }
     }
 

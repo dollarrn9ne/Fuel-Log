@@ -253,7 +253,7 @@ struct StartChargingView: View {
                 HStack {
                     Text("Power")
                     Spacer()
-                    TextField("kW", text: $powerText)
+                    TextField("Power", text: $powerText, prompt: Text(verbatim: "0"))
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)
@@ -269,7 +269,7 @@ struct StartChargingView: View {
                 HStack {
                     Text("Starting Charge")
                     Spacer()
-                    TextField("%", text: $startSoCText)
+                    TextField("Starting Charge", text: $startSoCText, prompt: Text(verbatim: "0"))
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 90)

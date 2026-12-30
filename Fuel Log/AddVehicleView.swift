@@ -202,7 +202,7 @@ struct AddVehicleView: View {
             // Everything that can wait: closed for a new vehicle, open when
             // editing one so nothing already filled in is hidden.
             Section {
-                DisclosureGroup("More Details", isExpanded: $showingMoreDetails) {
+                DisclosureGroup(isExpanded: $showingMoreDetails) {
                     FormTextField(title: "License Plate", placeholder: "Optional", text: $licensePlate)
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
@@ -276,6 +276,9 @@ struct AddVehicleView: View {
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
+                } label: {
+                    // The Mac sets the arrow right against the label.
+                    Text("More Details").padding(.leading, MacWording.isMac ? 6 : 0)
                 }
             }
             // Only for a car with a history; a new one just starts counting.
@@ -294,13 +297,16 @@ struct AddVehicleView: View {
                 }
             }
             Section {
-                DisclosureGroup("Purchase and Value", isExpanded: $showingPurchase) {
+                DisclosureGroup(isExpanded: $showingPurchase) {
                     FormTextField(title: "Purchase Price", placeholder: "\(currency.rawValue)", text: $purchasePriceStr, keyboardType: .decimalPad)
                     FormTextField(title: "Current Value", placeholder: "\(currency.rawValue)", text: $currentValueStr, keyboardType: .decimalPad)
                     Toggle("Purchase Date", isOn: $hasPurchaseDate)
                     if hasPurchaseDate {
                         DatePicker("Bought On", selection: $purchaseDate, in: ...Date.now, displayedComponents: .date)
                     }
+                } label: {
+                    // The Mac sets the arrow right against the label.
+                    Text("Purchase and Value").padding(.leading, MacWording.isMac ? 6 : 0)
                 }
             } footer: {
                 if showingPurchase { Text("The value lost since you bought it is part of what the vehicle costs to own.") }

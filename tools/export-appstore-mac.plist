@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Used after archiving Release for Mac Catalyst. It only exports, it never uploads. Delete the archive and its
+     build folder afterwards and never open that copy: a release build syncs with the owner's real iCloud data. -->
+<dict>
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>destination</key>
+	<string>export</string>
+	<key>teamID</key>
+	<string>6LB8V99SS9</string>
+	<key>signingStyle</key>
+	<string>manual</string>
+	<key>signingCertificate</key>
+	<string>Apple Distribution</string>
+	<key>installerSigningCertificate</key>
+	<string>3rd Party Mac Developer Installer</string>
+	<key>iCloudContainerEnvironment</key>
+	<string>Production</string>
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>Motosung.Fuel-Log</key>
+		<string>Fuel Log Mac App Store</string>
+		<key>Motosung.Fuel-Log.Widget</key>
+		<string>Fuel Log Widget Mac App Store</string>
+	</dict>
+</dict>
+</plist>
