@@ -28,7 +28,7 @@ REGISTRE EM SEGUNDOS
 
 VEJA QUANTO CUSTA
 • Estacionamento, pedágios, seguro e outras despesas, somados a combustível, serviços e desvalorização, com um custo por distância.
-• Uma retrospectiva do ano.
+• Retrospectiva e marcos.
 • Consumo por abastecimento em MPG, L/100 km, km/L, kWh ou kg por distância, medido a partir do último tanque cheio para que reabastecimentos parciais não distorçam o resultado.
 • Gasto mensal, preço por unidade ao longo do tempo e distância percorrida, em gráficos que você pode restringir a qualquer período.
 • Orçamento mensal por veículo, para combustível e recarga, com alertas opcionais.
@@ -80,6 +80,10 @@ Quanto seu carro realmente custa
 • Registre estacionamento, pedágios, seguro e outras despesas, e deixe as mensais ou anuais se repetirem sozinhas.
 • Veja um total com combustível, serviços e a desvalorização do carro, e quanto custa cada milha ou quilômetro.
 
+Marcos
+• Cada veículo coleciona selos pelo que alcançou: 100.000 milhas, o melhor tanque, um ano inteiro de registros e mais.
+• Eles vêm dos registros que você já tem, então alguns podem estar esperando. Toque em um para ver a história dele ou compartilhe como imagem.
+
 Retrospectiva do ano
 • Distância, gastos e consumo de qualquer ano, comparados mês a mês com outro. Compartilhe o resumo como imagem.
 
@@ -101,6 +105,7 @@ Também
 • Informe o hodômetro parcial em vez do hodômetro, marque um abastecimento que faltou ou registre um hodômetro substituído.
 • A calculadora de custo de viagem usa seu próprio consumo e o último preço, e funciona para carros elétricos, híbridos plug-in, a hidrogênio e a gás.
 • Defina um valor de reembolso por distância para viagens de trabalho, e o relatório fiscal calcula quanto elas valem.
+• O CSV agora inclui também pneus, documentos, viagens e hodômetros substituídos, e os relatórios mantêm a moeda e a unidade de cada veículo.
 • Anexe um PDF a um abastecimento, serviço, despesa ou documento e adicione a placa do veículo.
 • Adicione, edite, arquive ou exclua veículos em Ajustes › Garagem. O menu de veículos no painel agora só alterna entre veículos, e as sessões de recarga começam pelo botão Recarga.
 • As telas de boas-vindas e de Novidades agora são uma viagem de carro: role e um carrinho azul vai de parada em parada.

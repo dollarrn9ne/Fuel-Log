@@ -26,7 +26,7 @@ LOG IN SEKONDES
 
 SIEN WAT DIT KOS
 • Parkering, tolgelde, versekering en ander uitgawes, een keer of herhalend, saam met brandstof, dienste en waardeverlies vir een totaal en ’n koste per myl of kilometer.
-• ’n Jaar in oorsig, vergelyk met enige ander jaar.
+• ’n Jaar in oorsig, en stempels vir elke mylpaal.
 • Brandstofverbruik per vulbeurt in MPG, L/100 km, km/L of kWh per afstand, gemeet vanaf die laaste volle tenk sodat bysitvulbeurte dit nooit skeeftrek nie.
 • Maandelikse bestee, totale koste, prys per eenheid oor tyd en afstand gery, in grafieke wat jy tot enige tydperk kan beperk.
 • Tuislaai-tariefplanne, insluitend spits- en buitespitstye, getrapte en seisoenale pryse, sodat ’n laaisessie by die huis outomaties geprys word.
@@ -83,6 +83,10 @@ Wat jou motor werklik kos
 • Teken parkering, tolgelde, versekering en ander uitgawes aan, en laat maandelikse of jaarlikse een vanself herhaal.
 • Sien een totaal met brandstof, dienste en die waarde wat jou motor verloor, en wat elke myl of kilometer kos.
 
+Mylpale
+• Elke voertuig versamel stempels vir wat dit bereik het: 100 000 myl, sy beste tenk, ’n volle jaar se aantekeninge en meer.
+• Hulle kom uit die aantekeninge wat jy reeds het, so sommige wag dalk al vir jou. Tik op een vir sy storie, of deel dit as ’n prent.
+
 Jaar in oorsig
 • Afstand, bestee en verbruik vir enige jaar, maand vir maand met ’n ander een vergelyk. Deel die opsomming as ’n prent.
 
@@ -96,6 +100,7 @@ Ook
 • Voer die ritteller in plaas van die odometer in, merk ’n vulbeurt wat jy gemis het, of teken ’n vervangde odometer aan.
 • Die ritkoste-sakrekenaar vul jou eie verbruik en nuutste prys in, en werk vir elektriese, inprop-, waterstof- en gasaangedrewe motors.
 • Stel ’n kilometertarief vir sakeritte, en die belastingverslag bereken wat dit werd is.
+• Die CSV-uitvoer bevat nou ook bande, dokumente, ritte en vervangde odometers, en verslae hou elke voertuig se eie geldeenheid en eenheid.
 • Heg ’n PDF aan ’n vulbeurt, diens, uitgawe of dokument, en voeg jou nommerplaat by.
 • Voeg voertuie by, wysig, argiveer of vee dit uit in Instellings › Garage. Die voertuigkieslys op die paneelbord wissel nou net tussen voertuie, en laaisessies begin by die Laai-knoppie.
 • Die verwelkomingskerm en die Wat is nuut-skerm is nou ’n padtog: blaai af, en ’n klein blou karretjie ry van halte tot halte.

@@ -27,7 +27,7 @@ IN SEKUNDEN ERFASST
 • Starten Sie einen Ladevorgang und verfolgen Sie ihn auf dem Sperrbildschirm und in der Dynamic Island: Dauer, geschätzte kWh, Kosten und Ladeende.
 
 SEHEN, WAS ES KOSTET
-• Parken, Maut, Versicherung und mehr, auch wiederkehrend, samt Wertverlust in einer Gesamtsumme, plus Jahresrückblick und Reifensätze.
+• Parken, Maut, Versicherung und mehr, auch wiederkehrend, samt Wertverlust, plus Jahresrückblick, Meilensteine, Reifensätze.
 • Verbrauch pro Tankstopp in MPG, l/100 km, km/l, kWh oder kg pro Strecke, gemessen ab dem letzten vollen Tank, damit Nachtanken nichts verfälscht.
 • Monatliche Ausgaben, Preis pro Einheit im Zeitverlauf und gefahrene Strecke, in Diagrammen für jeden Zeitraum, dazu ein Monatsrückblick.
 • Ein Monatsbudget pro Fahrzeug, getrennt für Kraftstoff und fürs Laden, mit optionalen Hinweisen, bevor Sie es überschreiten.
@@ -78,6 +78,10 @@ Was Ihr Auto wirklich kostet
 • Erfassen Sie Parken, Maut, Versicherung und weitere Ausgaben, und lassen Sie monatliche oder jährliche von selbst wiederkehren.
 • Sehen Sie eine Gesamtsumme mit Kraftstoff, Services und dem Wertverlust Ihres Autos, dazu die Kosten pro Meile oder Kilometer.
 
+Meilensteine
+• Jedes Fahrzeug sammelt Stempel für das, was es erreicht hat: 100.000 Meilen, seine beste Füllung, ein ganzes Jahr an Einträgen und mehr.
+• Sie entstehen aus den Einträgen, die Sie bereits haben, daher warten vielleicht schon einige auf Sie. Tippen Sie auf einen Stempel für seine Geschichte oder teilen Sie ihn als Bild.
+
 Jahresrückblick
 • Strecke, Ausgaben und Verbrauch für jedes Jahr, Monat für Monat mit einem anderen verglichen. Teilen Sie die Zusammenfassung als Bild.
 
@@ -99,6 +103,7 @@ Außerdem
 • Geben Sie den Tageskilometerzähler statt des Kilometerstands ein, markieren Sie einen verpassten Tankstopp oder erfassen Sie einen ersetzten Kilometerzähler.
 • Der Fahrtkostenrechner übernimmt Ihren eigenen Verbrauch und den letzten Preis und funktioniert für Elektro-, Plug-in-, Wasserstoff- und Gasfahrzeuge.
 • Legen Sie einen Kilometersatz für Geschäftsfahrten fest, und der Steuerbericht berechnet, was sie wert sind.
+• Der CSV-Export enthält jetzt auch Reifen, Dokumente, Fahrten und ersetzte Kilometerzähler, und die Berichte behalten Währung und Einheit des jeweiligen Fahrzeugs.
 • Hängen Sie ein PDF an einen Tankstopp, Service, eine Ausgabe oder ein Dokument an, und tragen Sie Ihr Kennzeichen ein.
 • Fahrzeuge hinzufügen, bearbeiten, archivieren oder löschen Sie jetzt unter Einstellungen › Garage. Das Fahrzeugmenü im Dashboard wechselt nur noch das Fahrzeug, und Ladevorgänge starten Sie über die Taste „Laden“.
 • Der Begrüßungsbildschirm und „Neu in dieser Version“ sind jetzt ein Roadtrip: Beim Scrollen fährt ein kleines blaues Auto von Stopp zu Stopp.

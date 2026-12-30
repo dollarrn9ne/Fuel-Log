@@ -28,6 +28,7 @@ REGISTRA EN SEGUNDOS
 
 DESCUBRE CUÁNTO TE CUESTA
 • Peajes, aparcamiento, seguro y otros gastos, junto al combustible y los servicios.
+• Resumen anual y hitos.
 • Consumo por repostaje en MPG, L/100 km, km/L, kWh o kg por distancia, medido desde el último depósito lleno para que los repostajes parciales no lo falseen.
 • Gasto mensual, precio por unidad y distancia recorrida, en gráficos que puedes acotar a cualquier periodo, y un resumen cada mes.
 • Presupuesto mensual por vehículo, para combustible y carga, con avisos opcionales antes de pasarte.
@@ -78,6 +79,10 @@ Lo que de verdad cuesta tu coche
 • Registra aparcamiento, peajes, seguro y otros gastos, y deja que los mensuales o anuales se repitan solos.
 • Consulta un total con el combustible, los servicios y el valor que pierde tu coche, y lo que cuesta cada milla o kilómetro.
 
+Hitos
+• Cada vehículo reúne sellos por lo que ha logrado: 100.000 millas, su mejor lleno, un año entero de registros y más.
+• Salen de los registros que ya tienes, así que puede haber alguno esperando. Toca uno para ver su historia o compártelo como imagen.
+
 Resumen del año
 • Distancia, gasto y consumo de cualquier año, comparados con otro mes a mes. Comparte el resumen como imagen.
 
@@ -99,6 +104,7 @@ Además
 • Introduce el cuentakilómetros parcial en lugar del total, marca un repostaje que te saltaste o registra un cuentakilómetros sustituido.
 • La calculadora de coste del viaje usa tu propio consumo y el último precio, y sirve para coches eléctricos, híbridos enchufables, de hidrógeno y de gas.
 • Fija una tarifa por kilometraje para los viajes de trabajo, y el informe fiscal calcula cuánto valen.
+• La exportación a CSV incluye también neumáticos, documentos, viajes y cuentakilómetros sustituidos, y los informes mantienen la moneda y la unidad de cada vehículo.
 • Adjunta un PDF a un repostaje, un servicio, un gasto o un documento, y añade tu matrícula.
 • Añade, edita, archiva o elimina vehículos en Ajustes › Garaje. El menú de vehículos del panel ahora solo cambia de vehículo, y las sesiones de carga se inician desde el botón Cargar.
 • Las pantallas de bienvenida y de Novedades ahora son un viaje por carretera: desplázate y un cochecito azul va conduciendo de parada en parada.

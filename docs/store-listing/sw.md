@@ -26,7 +26,7 @@ REKODI KWA SEKUNDE CHACHE
 
 ONA INAGHARIMU KIASI GANI
 • Maegesho, ushuru wa barabara, bima na gharama nyingine, mara moja au zinazojirudia, zikiongezwa kwenye mafuta, huduma na thamani iliyopotea kwa jumla moja na gharama kwa maili au kilomita.
-• Mapitio ya mwaka, yakilinganishwa na mwaka mwingine wowote.
+• Mapitio ya mwaka, na mihuri kwa kila hatua muhimu.
 • Matumizi ya mafuta kwa kila kujaza katika MPG, L/100 km, km/L au kWh kwa umbali, yakipimwa tangu tanki lililojaa mara ya mwisho ili kuongeza kidogo kusiyapotoshe kamwe.
 • Matumizi ya kila mwezi, gharama jumla, bei kwa kila kipimo kwa muda na umbali uliosafiri, katika chati unazoweza kuzipunguza hadi kipindi chochote.
 • Mipango ya viwango vya kuchaji nyumbani, ikiwa ni pamoja na bei za nyakati za kilele na zisizo za kilele, za ngazi na za kimsimu, ili kuchaji nyumbani kupangiwe bei kiotomatiki.
@@ -74,6 +74,10 @@ Gari Lako Linagharimu Kiasi Gani Hasa
 • Rekodi maegesho, ushuru wa barabara, bima na gharama nyingine, na uache za kila mwezi au kila mwaka zijirudie zenyewe.
 • Ona jumla moja pamoja na mafuta, huduma na thamani ambayo gari lako hupoteza, na kila maili au kilomita inagharimu kiasi gani.
 
+Hatua Muhimu
+• Kila gari hukusanya mihuri kwa kile ambacho limefikia: maili 100,000, tanki lake bora, mwaka mzima wa rekodi na zaidi.
+• Mihuri hutokana na rekodi ulizo nazo tayari, kwa hivyo mingine inaweza kuwa inakusubiri. Gusa muhuri kuona hadithi yake, au kuushiriki kama picha.
+
 Mapitio ya Mwaka
 • Umbali, matumizi na ufanisi wa mwaka wowote, ukilinganishwa na mwingine mwezi kwa mwezi. Shiriki muhtasari kama picha.
 
@@ -95,6 +99,7 @@ Pia
 • Weka kipimo cha safari badala ya odomita, weka alama kujaza mafuta ulikokosa, au rekodi odomita iliyobadilishwa.
 • Kikokotoo cha gharama ya safari hujaza ufanisi wako mwenyewe na bei ya hivi karibuni, na hufanya kazi kwa magari ya umeme, ya plug-in, ya hidrojeni na ya gesi.
 • Weka kiwango kwa maili au kilomita kwa safari za kikazi, na ripoti ya kodi itahesabu thamani yake.
+• CSV sasa ina pia matairi, hati, safari na odomita zilizobadilishwa, na ripoti huhifadhi sarafu na kipimo cha kila gari.
 • Ambatisha PDF kwenye kujaza mafuta, huduma, gharama au hati, na uongeze nambari ya usajili.
 • Ongeza, hariri, hifadhi kwenye kumbukumbu au futa magari katika Mipangilio › Gereji. Menyu ya gari kwenye dashibodi sasa hubadilisha magari tu, na vipindi vya kuchaji huanza kutoka kwenye kitufe cha Chaji.
 • Skrini za Karibu na Mapya sasa ni safari ya burudani: telezesha, na gari dogo la buluu linaendeshwa kutoka kituo hadi kituo.

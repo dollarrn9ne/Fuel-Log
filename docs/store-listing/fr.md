@@ -28,7 +28,7 @@ SAISIE EN QUELQUES SECONDES
 
 VOYEZ CE QUE ÇA COÛTE
 • Stationnement, péages, assurance et autres dépenses, avec carburant, entretiens et perte de valeur dans un seul total.
-• Un bilan de l’année, comparé à une autre.
+• Un bilan de l’année et des tampons pour chaque jalon.
 • Consommation à chaque plein en MPG, L/100 km, km/L, kWh ou kg par distance, mesurée depuis le dernier plein complet pour que les compléments ne la faussent pas.
 • Dépenses mensuelles, prix à l’unité et distance parcourue, dans des graphiques sur la période de votre choix.
 • Un budget mensuel par véhicule, pour le carburant et pour la recharge, avec alertes facultatives avant dépassement.
@@ -80,6 +80,10 @@ Ce que votre voiture vous coûte vraiment
 • Enregistrez stationnement, péages, assurance et autres dépenses, et laissez les dépenses mensuelles ou annuelles se répéter toutes seules.
 • Voyez un seul total avec le carburant, les entretiens et la valeur que perd votre voiture, et ce que coûte chaque mile ou kilomètre.
 
+Jalons
+• Chaque véhicule collectionne des tampons pour ce qu’il a accompli : 100 000 miles, son meilleur plein, une année complète d’enregistrements et plus encore.
+• Ils sont tirés des enregistrements que vous avez déjà, donc certains vous attendent peut-être. Touchez-en un pour son histoire, ou partagez-le sous forme d’image.
+
 Bilan de l’année
 • Distance, dépenses et consommation pour n’importe quelle année, comparées mois par mois à une autre. Partagez le résumé sous forme d’image.
 
@@ -101,6 +105,7 @@ Et aussi
 • Saisissez le compteur journalier au lieu du compteur kilométrique, signalez un plein oublié ou indiquez un compteur remplacé.
 • Le calculateur de coût de trajet reprend votre propre consommation et le dernier prix, et fonctionne pour les voitures électriques, hybrides rechargeables, à hydrogène et au gaz.
 • Définissez un taux kilométrique pour les trajets professionnels, et le rapport fiscal calcule ce qu’ils valent.
+• Le CSV contient désormais aussi les pneus, les documents, les trajets et les compteurs remplacés, et les rapports fiscaux et d’entretien conservent la devise et l’unité propres à chaque véhicule.
 • Joignez un PDF à un plein, un entretien, une dépense ou un document, et ajoutez votre plaque d’immatriculation.
 • Ajoutez, modifiez, archivez ou supprimez des véhicules dans Réglages › Garage. Le menu des véhicules du tableau de bord sert désormais uniquement à changer de véhicule, et les sessions de recharge démarrent depuis le bouton Recharge.
 • Les écrans de bienvenue et des nouveautés deviennent un road trip : faites défiler, et une petite voiture bleue roule d’étape en étape.
