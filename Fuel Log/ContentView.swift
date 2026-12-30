@@ -334,6 +334,7 @@ struct ContentView: View {
                 case "editVehicle": AddVehicleView(editingVehicle: vehicle)
                 case "charge": AddFillUpView(vehicle: vehicle, entryMode: .charge)
                 case "startCharging": StartChargingView(vehicle: vehicle)
+                case "whatsNew": WhatsNewHistoryView()
                 default: Text(verbatim: page.id)
                 }
             }

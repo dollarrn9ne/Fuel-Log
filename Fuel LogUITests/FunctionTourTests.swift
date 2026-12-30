@@ -303,6 +303,16 @@ final class FunctionTourTests: XCTestCase {
         }
     }
 
+    func test11bWelcomeAgain() {
+        start()
+        openSettings("What's New")
+        tap("Show Welcome Screen")
+        sleep(2); picture("welcome")
+        XCTAssertGreaterThan(scrollToFind("Continue").frame.maxY, app.frame.height * 0.8, "it fills the screen")
+        tap("Continue")
+        see("Show Welcome Screen")
+    }
+
     func test12Budget() {
         start()
         openSettings("Fuel Budget")

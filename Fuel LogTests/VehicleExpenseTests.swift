@@ -206,4 +206,21 @@ struct OwnershipCostTests {
         #expect(abs((review.efficiency ?? 0) - 30) < 0.01)
         #expect(review.cheapestFill?.pricePerUnit == 3)
     }
+
+    @Test("The year's map has each place once, services when shown, and only that year")
+    func yearMap() throws {
+        let context = try TestStore.makeContext()
+        let car = Vehicle(name: "Car")
+        context.insert(car)
+        let shell = GasLocation(name: "Shell", latitude: 37.4, longitude: -122), garage = GasLocation(name: "Garage", latitude: 37.3, longitude: -122), old = GasLocation(name: "Old", latitude: 36, longitude: -121)
+        [shell, garage, old].forEach(context.insert)
+        for month in 1...3 { context.insert(FillUp(date: TestStore.date(2026, month, 5), volume: 10, pricePerUnit: 4, vehicle: car, location: shell)) }
+        context.insert(FillUp(date: TestStore.date(2026, 4, 5), volume: 10, pricePerUnit: 4, vehicle: car))
+        context.insert(FillUp(date: TestStore.date(2025, 4, 5), volume: 10, pricePerUnit: 4, vehicle: car, location: old))
+        context.insert(ServiceRecord(date: TestStore.date(2026, 5, 5), odometer: 1_000, type: .oilChange, cost: 50, vehicle: car, location: garage))
+        let year = DateInterval(start: TestStore.date(2026, 1, 1, hour: 0), end: TestStore.date(2027, 1, 1, hour: 0))
+        let review = YearReview(vehicle: car, interval: year, includesServices: true)
+        #expect(review.mapEvents.count == 2 && review.stopsWithoutLocation == 1)
+        #expect(YearReview(vehicle: car, interval: year, includesServices: false).mapEvents.count == 1)
+    }
 }

@@ -1055,7 +1055,9 @@ struct WhatsNewHistoryView: View {
         }
         .navigationTitle("What's New")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $replaying) { note in
+        // As large as it was after the update: a sheet over the Settings sheet
+        // is a small box on the Mac and iPad.
+        .fullScreenCover(item: $replaying) { note in
             WhatsNewView(note: note, showsThanks: true) { replaying = nil }
         }
     }

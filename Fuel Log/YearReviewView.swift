@@ -8,6 +8,7 @@
 
 import SwiftUI
 import Charts
+import MapKit
 import FuelLogShared
 
 /// The figures for one vehicle over a year or the part of one being compared.
@@ -22,6 +23,10 @@ struct YearReview {
     let monthlyCosts: [Double]
     let topStation: (name: String, visits: Int)?
     let cheapestFill: FillUp?
+    /// The year's places, one pin for each however often it was visited.
+    let mapEvents: [VehicleEvent]
+    /// Fill-ups and services that have no place to show.
+    let stopsWithoutLocation: Int
 
     var total: Double { spend.totalCost + serviceCost + otherCost }
     var hasData: Bool { spend.entryCount > 0 || serviceCost > 0 || otherCost > 0 }
@@ -37,6 +42,15 @@ struct YearReview {
         let services = includesServices ? (vehicle.services ?? []).filter { interval.containsExclusive($0.date) } : []
         serviceCost = services.reduce(0) { $0 + $1.cost }
         otherCost = vehicle.expenseCost(in: interval, now: now)
+
+        let stops = (fills.map(VehicleEvent.fillUp) + services.map(VehicleEvent.service)).sorted { $0.date > $1.date }
+        let placed = stops.filter { ($0.coordinate?.latitude ?? 0) != 0 || ($0.coordinate?.longitude ?? 0) != 0 }
+        var seen = Set<String>()
+        mapEvents = placed.filter { event in
+            guard let place = event.coordinate else { return false }
+            return seen.insert("\(event.icon)|\(place.latitude)|\(place.longitude)").inserted
+        }
+        stopsWithoutLocation = stops.count - placed.count
         distance = vehicle.distanceDriven(in: interval)
         efficiency = vehicle.averageEfficiency(forGradeNamed: nil, in: interval)
 
@@ -83,6 +97,7 @@ struct YearReviewView: View {
     @State private var yearStart: Date?
     @State private var otherStart: Date?
     @State private var sharePicture: Image?
+    @State private var mapPosition: MapCameraPosition = .automatic
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.displayScale) private var displayScale
 
@@ -114,6 +129,21 @@ struct YearReviewView: View {
                     .listRowInsets(EdgeInsets())
             }
 
+            if !review.mapEvents.isEmpty {
+                Section {
+                    FlightPathMap(events: review.mapEvents, showLines: false, mapStyle: .standard, bottomPadding: 0, selectedItemID: .constant(nil), position: $mapPosition,
+                                  minDistance: 1500, reservesRoomForAnnotationLabels: true, clustersNearbyStops: true)
+                        // A year of its own, so the map frames that year's places.
+                        .id(year.start)
+                        .frame(height: 300)
+                        .listRowInsets(EdgeInsets())
+                } footer: {
+                    if review.stopsWithoutLocation > 0 {
+                        Text("\(review.stopsWithoutLocation) stops have no saved location, so they aren't on the map.")
+                    }
+                }
+            }
+
             if review.hasData {
                 Section("Highlights") { highlights(review) }
             }
@@ -135,6 +165,7 @@ struct YearReviewView: View {
             }
         }
         .formTitle(Text("Year in Review"))
+        .onChange(of: year.start) { mapPosition = .automatic }
         .toolbar {
             if review.hasData, let sharePicture {
                 ToolbarItem(placement: .primaryAction) {
