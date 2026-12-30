@@ -49,6 +49,7 @@ COMPARTILHE UM CARRO
 
 EM TODO LUGAR QUE VOCÊ OLHA
 • Apple Watch: o gasto do mês, o consumo e o próximo serviço no pulso, registro rápido e complicações para todos os mostradores.
+• CarPlay: postos e carregadores.
 • Widgets na Tela de Início, na Tela Bloqueada, no StandBy e na Central de Controle, incluindo botões para iniciar uma recarga ou registrar um serviço.
 • Siri: pergunte quanto gastou, qual é o seu consumo, qual foi o último abastecimento ou se a manutenção está em dia; registre um abastecimento ou uma recarga por voz.
 • Pergunte ao Fuel Log: pergunte sobre o seu histórico em linguagem natural e receba a resposta a partir do seu próprio registro, no seu aparelho.
@@ -69,6 +70,11 @@ Feito na Califórnia, por um ucraniano. Se o Fuel Log é útil para você, uma a
 O Fuel Log no seu Mac
 • O app inteiro em uma janela própria no Mac, com menus, atalhos de teclado e widgets.
 • Seus veículos e registros chegam pelo iCloud, como no iPhone e no iPad.
+
+O Fuel Log no CarPlay
+• Encontre postos e carregadores perto de você com o que você pagou lá da última vez, e veja o trajeto.
+• Registre um abastecimento ou uma recarga sem digitar, e inicie ou pare uma sessão de recarga.
+• Nos EUA e no Canadá, os carregadores também mostram os plugues e a potência.
 
 Quanto seu carro realmente custa
 • Registre estacionamento, pedágios, seguro e outras despesas, e deixe as mensais ou anuais se repetirem sozinhas.

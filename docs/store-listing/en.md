@@ -58,6 +58,7 @@ SHARE A CAR
 
 EVERYWHERE YOU LOOK
 • Apple Watch: this month's spend, fuel economy and the next service on your wrist, quick logging, and complications for every watch face.
+• CarPlay: fuel stations and EV chargers nearby, and logging without typing.
 • Home Screen, Lock Screen, StandBy and Control Center widgets, including buttons to start a charge or log a service.
 • Siri: ask what you spent, your fuel economy, your last fill-up or whether maintenance is due; log a fill-up or a charge by voice.
 • Ask Fuel Log: ask about your history in plain language and get an answer from your own log, on your device.
@@ -68,7 +69,6 @@ YOUR DATA, YOUR WAY
 • Switching from another app? Import a CSV export from other fuel and mileage apps, and export your own log to a spreadsheet any time. Your data is never locked in.
 • Full backup to iCloud or a file, with restore on a new device.
 • App Lock with Face ID, Touch ID or your passcode.
-• Pick your map pin style, theme and app icon.
 
 Fuel Log speaks English, Spanish, German, French, Brazilian Portuguese, Ukrainian, Russian, Arabic, Swahili, Afrikaans and Amharic. It is accessible with VoiceOver, Dynamic Type and Reduce Motion.
 
@@ -79,6 +79,11 @@ Made in California, by a Ukrainian. If Fuel Log is useful to you, a rating or a 
 Fuel Log on Your Mac
 • The whole app in its own Mac window, with menus, keyboard shortcuts and widgets.
 • Your vehicles and logs arrive through iCloud, just like on your iPhone and iPad.
+
+Fuel Log in CarPlay
+• Find fuel stations and chargers near you with what you last paid there, and get directions.
+• Log a fill-up or a charge without typing, and start or stop a charging session.
+• In the US and Canada, chargers also show their plugs and power.
 
 What Your Car Really Costs
 • Log parking, tolls, insurance and other expenses, and let monthly or yearly ones repeat by themselves.

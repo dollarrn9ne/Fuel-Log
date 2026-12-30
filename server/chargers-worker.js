@@ -27,13 +27,14 @@ export default {
     if (!place) return reply({ error: "place" }, 400);
 
     const cache = caches.default;
-    const key = new Request(`${url.origin}/v1/nearby?lat=${place.lat}&lon=${place.lon}`);
+    // Raise "answers" when they change, or old ones stay for up to a day.
+    const key = new Request(`${url.origin}/v1/nearby?lat=${place.lat}&lon=${place.lon}&answers=2`);
     const cached = await cache.match(key);
     if (cached) return cached;
 
     const query = new URLSearchParams({
       latitude: place.lat, longitude: place.lon, radius: RADIUS_MILES,
-      fuel_type: "ELEC", status: "E,T", access: "public", limit: 200,
+      fuel_type: "ELEC", country: "all", status: "E,T", access: "public", limit: 200,
     });
     let answer;
     try {

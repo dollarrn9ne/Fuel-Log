@@ -47,6 +47,7 @@ COMPARTE UN COCHE
 
 EN TODOS LOS SITIOS
 • Apple Watch: el gasto de este mes, el consumo y el próximo servicio en la muñeca, registro rápido y complicaciones para cualquier esfera.
+• CarPlay: gasolineras y cargadores.
 • Widgets en la pantalla de inicio, la pantalla bloqueada, StandBy y el Centro de control, con botones para iniciar una carga o registrar un servicio.
 • Siri: pregunta cuánto has gastado, tu consumo o si toca mantenimiento; registra un repostaje o una carga por voz.
 • Ask Fuel Log: pregunta por tu historial con tus propias palabras y recibe respuestas de tu propio registro, en tu dispositivo.
@@ -57,7 +58,6 @@ TUS DATOS, A TU MANERA
 • ¿Vienes de otra app? Importa un CSV de otras apps de combustible y kilometraje, y exporta tu registro a una hoja de cálculo cuando quieras. Tus datos nunca quedan atrapados.
 • Copia de seguridad completa en iCloud o en un archivo, y restauración en un dispositivo nuevo.
 • Bloqueo de la app con Face ID, Touch ID o tu código.
-• Elige chinchetas del mapa, tema e icono de la app.
 
 Fuel Log habla inglés, español, alemán, francés, portugués de Brasil, ucraniano, ruso, árabe, suajili, afrikáans y amhárico. Accesible con VoiceOver, Tamaño de texto dinámico y Reducir movimiento.
 
@@ -68,6 +68,11 @@ Hecha en California, por un ucraniano. Si Fuel Log te resulta útil, una valorac
 Fuel Log en tu Mac
 • Toda la app en su propia ventana del Mac, con menús, atajos de teclado y widgets.
 • Tus vehículos y registros llegan a través de iCloud, igual que en tu iPhone y tu iPad.
+
+Fuel Log en CarPlay
+• Encuentra gasolineras y cargadores cerca de ti con lo que pagaste allí la última vez, y consigue indicaciones.
+• Registra un repostaje o una carga sin escribir, e inicia o detén una sesión de carga.
+• En EE. UU. y Canadá, los cargadores también muestran sus conectores y su potencia.
 
 Lo que de verdad cuesta tu coche
 • Registra aparcamiento, peajes, seguro y otros gastos, y deja que los mensuales o anuales se repitan solos.

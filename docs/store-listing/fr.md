@@ -49,6 +49,7 @@ PARTAGEZ UNE VOITURE
 
 PARTOUT OÙ VOUS REGARDEZ
 • Apple Watch : les dépenses du mois, la consommation et le prochain entretien à votre poignet, saisie rapide et complications.
+• CarPlay : stations et bornes.
 • Widgets de l’écran d’accueil, de l’écran verrouillé, de StandBy et du centre de contrôle, avec des boutons pour lancer une recharge ou enregistrer un entretien.
 • Siri : demandez vos dépenses, votre consommation, votre dernier plein ou si un entretien est à prévoir ; enregistrez un plein ou une recharge à la voix.
 • Ask Fuel Log : posez des questions sur votre historique en langage courant, réponse tirée de votre journal, sur l’appareil.
@@ -59,7 +60,6 @@ VOS DONNÉES, À VOTRE FAÇON
 • Importez un CSV d’autres apps de carburant et exportez votre journal vers un tableur quand vous voulez.
 • Sauvegarde complète dans iCloud ou dans un fichier, avec restauration sur un nouvel appareil.
 • Verrouillage avec Face ID, Touch ID ou votre code.
-• Style des épingles, thème et icône au choix.
 
 Fuel Log parle français, anglais, espagnol, allemand, portugais du Brésil, ukrainien, russe, arabe, swahili, afrikaans et amharique. Accessible avec VoiceOver, la taille de texte dynamique et la réduction des animations.
 
@@ -70,6 +70,11 @@ Conçu en Californie, par un Ukrainien. Si Fuel Log vous est utile, une note ou 
 Fuel Log sur votre Mac
 • Toute l’app dans sa propre fenêtre Mac, avec menus, raccourcis clavier et widgets.
 • Vos véhicules et vos enregistrements arrivent via iCloud, comme sur votre iPhone et votre iPad.
+
+Fuel Log dans CarPlay
+• Trouvez des stations-service et des bornes près de vous avec ce que vous y avez payé la dernière fois, et obtenez un itinéraire.
+• Enregistrez un plein ou une recharge sans rien saisir, et lancez ou arrêtez une session de recharge.
+• Aux États-Unis et au Canada, les bornes affichent aussi leurs prises et leur puissance.
 
 Ce que votre voiture vous coûte vraiment
 • Enregistrez stationnement, péages, assurance et autres dépenses, et laissez les dépenses mensuelles ou annuelles se répéter toutes seules.

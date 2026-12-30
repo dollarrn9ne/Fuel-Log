@@ -41,7 +41,8 @@ test("the key goes out as a header, and a failure isn't cached", async () => {
   assert.equal((await good.json()).chargers.length, 1);
   assert.equal(sent.options.headers["X-Api-Key"], "secret");
   assert.ok(!sent.url.includes("secret") && sent.url.includes("latitude=37.78&"));
-  assert.deepEqual(stored, ["https://chargers.example/v1/nearby?lat=37.78&lon=-122.42"]);
+  assert.ok(sent.url.includes("country=all"), "the database leaves Canada out otherwise");
+  assert.deepEqual(stored, ["https://chargers.example/v1/nearby?lat=37.78&lon=-122.42&answers=2"]);
   globalThis.fetch = async () => new Response("", { status: 429 });
   assert.equal((await ask("/v1/nearby?lat=40&lon=-100")).status, 503);
   assert.equal(stored.length, 1);

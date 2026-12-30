@@ -43,6 +43,7 @@ SHIRIKI GARI
 • Mkopeshe mtu gari kwa kiungo: mtu anayelikopa anaweza kurekodi mafuta kupitia App Clip nyepesi bila kusakinisha chochote, nawe unakagua kila kujaza kabla halijaingia kwenye rekodi zako.
 
 POPOTE UNAPOTAZAMA
+• CarPlay: vituo vya mafuta na chaja karibu nawe pamoja na ulicholipa hapo, na kurekodi bila kuandika.
 • Wijeti za Skrini ya Kwanza, Skrini Iliyofungwa, StandBy na Kituo cha Kudhibiti za matumizi, ufanisi, odometa, matengenezo na magari yako yote kwa pamoja.
 • Siri: uliza umetumia kiasi gani, matumizi yako ya mafuta, kujaza kwako kwa mwisho au kama matengenezo yanahitajika; rekodi kipindi cha kuchaji kwa sauti.
 • Ask Fuel Log: uliza kuhusu historia yako ya mafuta, kuchaji na huduma kwa lugha ya kawaida na upate jibu kutoka kwa rekodi zako mwenyewe, kwenye kifaa chako.
@@ -63,6 +64,11 @@ Imetengenezwa California, na Mukraini. Ikiwa Fuel Log inakufaa, kukadiria au bak
 Fuel Log kwenye Mac Yako
 • Programu nzima katika dirisha lake la Mac, pamoja na menyu, njia za mkato za kibodi na wijeti.
 • Magari yako na kumbukumbu zako huwasili kupitia iCloud, kama tu kwenye iPhone na iPad yako.
+
+Fuel Log kwenye CarPlay
+• Pata vituo vya mafuta na chaja karibu nawe pamoja na ulicholipa hapo mara ya mwisho, na upate maelekezo.
+• Rekodi ujazaji wa mafuta au chaji bila kuandika, na uanze au usimamishe kipindi cha kuchaji.
+• Nchini Marekani na Kanada, chaja pia zinaonyesha plagi na nguvu zake.
 
 Gari Lako Linagharimu Kiasi Gani Hasa
 • Rekodi maegesho, ushuru wa barabara, bima na gharama nyingine, na uache za kila mwezi au kila mwaka zijirudie zenyewe.

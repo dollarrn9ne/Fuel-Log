@@ -47,6 +47,7 @@ AUTO TEILEN
 
 ÜBERALL ZUR HAND
 • Apple Watch: Ausgaben dieses Monats, Verbrauch und nächster Service am Handgelenk, schnelles Erfassen und Komplikationen für jedes Zifferblatt.
+• CarPlay: Tank- und Ladestationen, Erfassen ohne Tippen.
 • Widgets für Home-Bildschirm, Sperrbildschirm, StandBy und Kontrollzentrum, auch mit Tasten zum Starten eines Ladevorgangs oder Erfassen eines Services.
 • Siri: Fragen Sie nach Ausgaben, Verbrauch, letztem Tankstopp oder fälliger Wartung; erfassen Sie einen Tankstopp oder Ladevorgang per Sprache.
 • Ask Fuel Log: Fragen Sie in normaler Sprache nach Ihrer Historie und erhalten Sie Antworten aus Ihrem eigenen Logbuch, direkt auf dem Gerät.
@@ -57,7 +58,6 @@ IHRE DATEN, IHR WEG
 • Importieren Sie CSV-Exporte aus anderen Tank- und Fahrtenbuch-Apps und exportieren Sie Ihr Logbuch jederzeit als Tabelle.
 • Vollständige Sicherung in iCloud oder in eine Datei, mit Wiederherstellung auf einem neuen Gerät.
 • App-Sperre mit Face ID, Touch ID oder Ihrem Code.
-• Wählen Sie Kartenmarker, Design und App-Symbol.
 
 Fuel Log spricht Englisch, Spanisch, Deutsch, Französisch, brasilianisches Portugiesisch, Ukrainisch, Russisch, Arabisch, Swahili, Afrikaans und Amharisch. Barrierefrei mit VoiceOver, dynamischer Schrift und „Bewegung reduzieren“.
 
@@ -68,6 +68,11 @@ Gemacht in Kalifornien, von einem Ukrainer. Wenn Ihnen Fuel Log nützt, helfen e
 Fuel Log auf Ihrem Mac
 • Die ganze App in einem eigenen Mac-Fenster, mit Menüs, Tastaturkurzbefehlen und Widgets.
 • Ihre Fahrzeuge und Einträge kommen über iCloud an, genau wie auf Ihrem iPhone und iPad.
+
+Fuel Log in CarPlay
+• Finden Sie Tankstellen und Ladestationen in Ihrer Nähe samt dem zuletzt dort bezahlten Preis und lassen Sie sich den Weg zeigen.
+• Erfassen Sie einen Tankstopp oder Ladevorgang ohne Tippen und starten oder beenden Sie einen Ladevorgang.
+• In den USA und Kanada zeigen Ladestationen auch ihre Stecker und Leistung an.
 
 Was Ihr Auto wirklich kostet
 • Erfassen Sie Parken, Maut, Versicherung und weitere Ausgaben, und lassen Sie monatliche oder jährliche von selbst wiederkehren.

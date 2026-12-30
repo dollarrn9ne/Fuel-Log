@@ -44,6 +44,7 @@ DEEL ’N MOTOR
 • Leen ’n motor uit met ’n skakel: wie dit leen, kan brandstof log vanuit ’n ligte App Clip sonder om iets te installeer, en jy hersien elke vulbeurt voordat dit by jou logboek kom.
 
 OORAL WAAR JY KYK
+• CarPlay: brandstofstasies en laaiers vir elektriese voertuie naby jou met wat jy laas daar betaal het, en log sonder om te tik.
 • Tuisskerm-, Sluitskerm-, StandBy- en Beheersentrum-legstukke vir bestee, doeltreffendheid, kilometerteller, onderhoud en al jou voertuie gelyk.
 • Siri: vra hoeveel jy bestee het, wat jou brandstofverbruik is, wat jou laaste vulbeurt was of of onderhoud verskuldig is; log ’n laaisessie met jou stem.
 • Ask Fuel Log: vra oor jou brandstof-, laai- en diensgeskiedenis in gewone taal en kry ’n antwoord uit jou eie logboek, op jou toestel.
@@ -72,6 +73,11 @@ Vinniger voertuigopstelling
 Skakels vir gasbestuurders
 • As ’n ander Fuel Log-gebruiker ’n skakel met jou deel terwyl jy hul voertuig leen, maak die vulbeurtvorm nou reg in jou app oop.
 • Vul enige twee van volume, prys en totaal in, en die vorm bereken die derde een.
+
+Fuel Log in CarPlay
+• Vind brandstofstasies en laaiers naby jou met wat jy laas daar betaal het, en kry aanwysings.
+• Log ’n vulbeurt of ’n laaibeurt sonder om te tik, en begin of stop ’n laaisessie.
+• In die VSA en Kanada wys laaiers ook hul proppe en krag.
 
 Wat jou motor werklik kos
 • Teken parkering, tolgelde, versekering en ander uitgawes aan, en laat maandelikse of jaarlikse een vanself herhaal.
