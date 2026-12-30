@@ -100,14 +100,15 @@ Une nouvelle icône d’app
 • Vingt designs plats rejoignent aussi le sélecteur : Compteur, Afficheur, Reçu et Prix, en cinq couleurs chacun. Les anciennes icônes restent dans Réglages › Apparence.
 
 Et aussi
+• Alertes facultatives pour le récapitulatif mensuel et les jalons, dans Réglages › Notifications.
 • Enregistrez le LPG et le CNG, ainsi que les voitures à deuxième réservoir. Chaque carburant a sa propre consommation.
-• Gardez vos pneus été et hiver dans Réglages › Calendriers d’entretien et voyez la distance parcourue par chaque jeu.
+• Gardez vos pneus été et hiver dans Réglages › Calendriers d’entretien et voyez la distance de chaque jeu.
 • Saisissez le compteur journalier au lieu du compteur kilométrique, signalez un plein oublié ou indiquez un compteur remplacé.
-• Le calculateur de coût de trajet reprend votre propre consommation et le dernier prix, et fonctionne pour les voitures électriques, hybrides rechargeables, à hydrogène et au gaz.
+• Le calculateur de coût de trajet reprend votre consommation et le dernier prix, et fonctionne pour les voitures électriques, hybrides rechargeables, à hydrogène et au gaz.
 • Définissez un taux kilométrique pour les trajets professionnels, et le rapport fiscal calcule ce qu’ils valent.
-• Le CSV contient désormais aussi les pneus, les documents, les trajets et les compteurs remplacés, et les rapports fiscaux et d’entretien conservent la devise et l’unité propres à chaque véhicule.
-• Joignez un PDF à un plein, un entretien, une dépense ou un document, et ajoutez votre plaque d’immatriculation.
-• Ajoutez, modifiez, archivez ou supprimez des véhicules dans Réglages › Garage. Le menu des véhicules du tableau de bord sert désormais uniquement à changer de véhicule, et les sessions de recharge démarrent depuis le bouton Recharge.
+• Le CSV inclut aussi pneus, documents, trajets et compteurs remplacés, et les rapports fiscaux et d’entretien gardent la devise et l’unité de chaque véhicule.
+• Joignez un PDF à un plein, un entretien, une dépense ou un document, et ajoutez votre plaque.
+• Ajoutez, modifiez, archivez ou supprimez des véhicules dans Réglages › Garage. Le menu des véhicules du tableau de bord sert désormais à changer de véhicule, et les sessions de recharge démarrent depuis le bouton Recharge.
 • Les écrans de bienvenue et des nouveautés deviennent un road trip : faites défiler, et une petite voiture bleue roule d’étape en étape.
 • Le bandeau des pleins en attente de votre vérification indique désormais le véhicule concerné.
 • Les trajets affichent leur distance en miles ou en kilomètres.

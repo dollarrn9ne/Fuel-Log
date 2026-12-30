@@ -95,6 +95,7 @@ Jaar in oorsig
 • Twintig plat ontwerpe sluit by die ikoonkieser aan: Teller, Meter, Kwitansie en Prys, elk in vyf kleure. Die vroeëre ikone is steeds in Instellings › Voorkoms.
 
 Ook
+• Opsionele kennisgewings vir jou maandelikse opsomming en vir mylpale wat met Siri of CarPlay bereik is, in Instellings › Kennisgewings.
 • Teken LPG en CNG aan, en motors met ’n tweede tenk. Elke brandstof kry sy eie verbruik.
 • Hou somer- en winterbande by in Instellings › Onderhoudskedules en sien hoe ver elke stel al gery het.
 • Voer die ritteller in plaas van die odometer in, merk ’n vulbeurt wat jy gemis het, of teken ’n vervangde odometer aan.

@@ -99,6 +99,7 @@ Un nuevo icono
 • Veinte diseños planos se unen al selector: Contador, Medidor, Recibo y Precio, en cinco colores cada uno. Los iconos anteriores siguen en Ajustes › Apariencia.
 
 Además
+• Avisos opcionales de tu resumen mensual y de los hitos logrados con Siri o CarPlay, en Ajustes › Notificaciones.
 • Registra LPG y CNG, y coches con un segundo depósito. Cada combustible tiene su propio consumo.
 • Guarda los neumáticos de verano e invierno en Ajustes › Programas de mantenimiento y consulta cuánto ha recorrido cada juego.
 • Introduce el cuentakilómetros parcial en lugar del total, marca un repostaje que te saltaste o registra un cuentakilómetros sustituido.

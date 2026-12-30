@@ -100,6 +100,7 @@ Um Novo Ícone do App
 • Vinte designs planos entram no seletor: Contador, Medidor, Recibo e Preço, em cinco cores cada. Os ícones anteriores continuam em Ajustes › Aparência.
 
 Também
+• Alertas opcionais para o resumo mensal e para marcos alcançados pela Siri ou pelo CarPlay, em Ajustes › Notificações.
 • Registre LPG e CNG, e carros com um segundo tanque. Cada combustível tem o próprio consumo.
 • Cadastre pneus de verão e de inverno em Ajustes › Cronogramas de manutenção e veja quanto cada jogo já rodou.
 • Informe o hodômetro parcial em vez do hodômetro, marque um abastecimento que faltou ou registre um hodômetro substituído.

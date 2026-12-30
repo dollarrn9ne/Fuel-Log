@@ -94,6 +94,7 @@ Aikoni Mpya ya Programu
 • Miundo ishirini bapa inaongezwa kwenye kichaguzi: Kaunta, Kipimo, Risiti na Bei, kila mmoja kwa rangi tano. Aikoni za awali bado ziko katika Mipangilio › Mwonekano.
 
 Pia
+• Arifa za hiari za muhtasari wako wa kila mwezi na za hatua muhimu zilizofikiwa kwa Siri au CarPlay, katika Mipangilio › Arifa.
 • Rekodi LPG na CNG, na magari yenye tangi la pili. Kila mafuta hupata ufanisi wake.
 • Hifadhi matairi ya kiangazi na ya baridi katika Mipangilio › Ratiba za Matengenezo na uone kila seti imetembea umbali gani.
 • Weka kipimo cha safari badala ya odomita, weka alama kujaza mafuta ulikokosa, au rekodi odomita iliyobadilishwa.
