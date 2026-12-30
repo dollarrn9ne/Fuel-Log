@@ -29,6 +29,7 @@ struct CarPlayChargingTests {
         #expect(found.plugNames == ["J1772", "CCS", "NACS"] && !found.open)
         #expect(found.capacityLines.count == 2)
         #expect(found.capacityLines[0].contains("1 × 50"))
+        #expect(found.capacity(.dcFast, short: true)?.hasPrefix("1 × 50") == true)
         #expect(CarPlayStation(found).charger == found)
     }
 

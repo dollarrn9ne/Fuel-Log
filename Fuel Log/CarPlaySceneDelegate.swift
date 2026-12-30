@@ -458,7 +458,7 @@ final class CarPlayController: NSObject {
             let unit = charging ? FuelUnit.kwh : vehicle.fuelUnit
             parts.append("\(price(paid)) / \(unit.abbreviation)")
         }
-        if let charger = station.charger, let vehicle, let capacity = charger.capacity(charger.type(for: vehicle)) { parts.append(capacity) }
+        if let charger = station.charger, let vehicle, let capacity = charger.capacity(charger.type(for: vehicle), short: true) { parts.append(capacity) }
         return parts.joined(separator: " · ")
     }
 

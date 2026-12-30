@@ -42,15 +42,17 @@ struct EVCharger: Decodable, Equatable {
     }
 
     /// "DC Fast · 4 × 150 kW", for each kind the site has.
-    var capacityLines: [String] { [ChargerType.dcFast, .publicLevel2].compactMap(capacity) }
+    var capacityLines: [String] { [ChargerType.dcFast, .publicLevel2].compactMap { capacity($0) } }
 
-    func capacity(_ type: ChargerType) -> String? {
+    /// `short` leaves the kind out, for the map's narrow list.
+    func capacity(_ type: ChargerType, short: Bool = false) -> String? {
         func line(_ type: ChargerType, _ count: Int, _ power: Double?) -> String? {
             guard count > 0 else { return nil }
             guard let power else { return "\(type.displayName) (\(count.formatted()))" }
             let kilowatts = Measurement(value: power, unit: UnitPower.kilowatts)
                 .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...0))))
-            return "\(type.displayName) · \(count.formatted()) × \(kilowatts)"
+            let plugs = "\(count.formatted()) × \(kilowatts)"
+            return short ? plugs : "\(type.displayName) · \(plugs)"
         }
         return type == .dcFast ? line(type, fast, fastKW) : line(type, level2, level2KW)
     }
