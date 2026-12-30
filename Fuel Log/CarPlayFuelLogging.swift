@@ -242,21 +242,47 @@ struct CarPlayStation: Equatable {
             .sorted { $0.1 < $1.1 }.prefix(maximumCount).map(\.0)
     }
 
-    /// Fuel stations in a region. Only ever fuel: Apple's rules for a CarPlay
-    /// fueling app allow nothing else on its map.
+    /// Fuel stations in a region, or around it where they are rare. Only ever
+    /// fuel: Apple's rules for a CarPlay fueling app allow nothing else on its map.
     static func search(for vehicle: Vehicle, in region: MKCoordinateRegion) async -> [CarPlayStation] {
-        let request = MKLocalSearch.Request()
-        switch vehicle.fuelType {
-        case .hydrogen: request.naturalLanguageQuery = "Hydrogen Station"
-        case .lpg: request.naturalLanguageQuery = "LPG Autogas Station"
-        case .cng: request.naturalLanguageQuery = "CNG Station"
-        default:
-            request.naturalLanguageQuery = "Gas Station"
-            request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.gasStation])
+        var found: [CarPlayStation] = []
+        for area in widening(region) {
+            guard !Task.isCancelled else { break }
+            let request = MKLocalSearch.Request()
+            switch vehicle.fuelType {
+            case .hydrogen: request.naturalLanguageQuery = "Hydrogen Station"
+            case .lpg: request.naturalLanguageQuery = "LPG Autogas Station"
+            case .cng: request.naturalLanguageQuery = "CNG Station"
+            default:
+                request.naturalLanguageQuery = "Gas Station"
+                request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.gasStation])
+            }
+            request.resultTypes = .pointOfInterest
+            request.region = area
+            // Otherwise the region is only a hint, and Apple Maps answers with
+            // stations around the phone, however far from there it is.
+            request.regionPriority = .required
+            found = unique(found + stations(from: (try? await MKLocalSearch(request: request).start())?.mapItems ?? []))
+            if found.count >= enoughFound { break }
         }
-        request.resultTypes = .pointOfInterest
-        request.region = region
-        return stations(from: (try? await MKLocalSearch(request: request).start())?.mapItems ?? [])
+        return found
+    }
+
+    /// With fewer than this, it is worth looking farther out.
+    private static let enoughFound = 3
+
+    /// The region, then the same place with four and sixteen times the reach,
+    /// up to about a hundred miles across.
+    static func widening(_ region: MKCoordinateRegion) -> [MKCoordinateRegion] {
+        let widest = 1.5
+        var areas = [region]
+        for factor in [4.0, 16.0] {
+            guard let last = areas.last, max(last.span.latitudeDelta, last.span.longitudeDelta) < widest else { break }
+            areas.append(MKCoordinateRegion(center: region.center, span: MKCoordinateSpan(
+                latitudeDelta: max(region.span.latitudeDelta, min(region.span.latitudeDelta * factor, widest)),
+                longitudeDelta: max(region.span.longitudeDelta, min(region.span.longitudeDelta * factor, widest)))))
+        }
+        return areas
     }
 
     static func stations(from items: [MKMapItem]) -> [CarPlayStation] {

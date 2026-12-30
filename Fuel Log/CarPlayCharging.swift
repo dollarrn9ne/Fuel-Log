@@ -98,6 +98,7 @@ extension CarPlayStation {
         wide.pointOfInterestFilter = chargersOnly
         wide.resultTypes = .pointOfInterest
         wide.region = region
+        wide.regionPriority = .required
         async let nearby = MKLocalSearch(request: near).start()
         async let farther = MKLocalSearch(request: wide).start()
         let items = ((try? await nearby)?.mapItems ?? []) + ((try? await farther)?.mapItems ?? [])

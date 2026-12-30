@@ -10,6 +10,7 @@ import Testing
 import Foundation
 import CoreData
 import CoreLocation
+import MapKit
 import FuelLogShared
 @testable import Fuel_Log
 
@@ -288,5 +289,17 @@ struct CarPlayTests {
         #expect(shown.count == 12 && shown.allSatisfy { ($0.distance ?? 0) > 13_000 })
         #expect(shown.map { $0.distance ?? 0 } == shown.map { $0.distance ?? 0 }.sorted())
         #expect(CarPlayStation.ranked(found, for: car, from: home).first?.name == "S0")
+    }
+
+    @Test("Where stations are rare the search reaches farther, around the same place")
+    func widening() {
+        let spot = CLLocationCoordinate2D(latitude: 38.8, longitude: -119.95)
+        let small = MKCoordinateRegion(center: spot, span: MKCoordinateSpan(latitudeDelta: 0.07, longitudeDelta: 0.09))
+        let areas = CarPlayStation.widening(small)
+        #expect(areas.count == 3 && areas.allSatisfy { $0.center.latitude == spot.latitude && $0.center.longitude == spot.longitude })
+        #expect(areas[0].span.latitudeDelta == 0.07 && abs(areas[1].span.latitudeDelta - 0.28) < 0.001 && areas[2].span.longitudeDelta <= 1.5)
+        // A map zoomed out over a whole state is searched as it is, never smaller.
+        let state = MKCoordinateRegion(center: spot, span: MKCoordinateSpan(latitudeDelta: 6, longitudeDelta: 9))
+        #expect(CarPlayStation.widening(state).map(\.span.latitudeDelta) == [6])
     }
 }
