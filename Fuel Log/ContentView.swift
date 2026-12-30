@@ -328,6 +328,10 @@ struct ContentView: View {
                 case "addExpense": ExpenseEditor(vehicle: vehicle, expense: nil)
                 case "tires": TireSetsView(vehicle: vehicle)
                 case "year": YearReviewView(vehicle: vehicle)
+                case "milestones": MilestonesView(vehicle: vehicle)
+                case "stamping":
+                    // Every reached milestone lands again, for checks.
+                    MilestonesView(vehicle: vehicle, toStamp: Milestones.all(for: vehicle).filter(\.isReached).prefix(3).map(\.id))
                 case "calculator": TripCostCalculatorView(vehicle: vehicle)
                 case "months": MonthlyReportsView(vehicle: vehicle)
                 case "rates": MileageRatesView()
@@ -508,6 +512,10 @@ struct ContentView: View {
     private func injectMockDataIfNeeded() {
         guard CommandLine.arguments.contains("-UITestMockData") else { return }
         
+        #if DEBUG
+        if CommandLine.arguments.contains("-MilestoneSample") { return injectMilestoneSample() }
+        #endif
+
         // Skip splash screen
         UserDefaults.standard.set(true, forKey: "hasSeenSplash")
         
@@ -572,3 +580,42 @@ struct ContentView: View {
     }
 }
 
+#if DEBUG
+extension ContentView {
+    /// A plug-in with five years of logs and most milestones behind it.
+    private func injectMilestoneSample() {
+        UserDefaults.standard.set(true, forKey: "hasSeenSplash")
+        let all = (try? modelContext.fetch(Vehicle.self)) ?? []
+        if let sample = all.first(where: { $0.name == "Daily Driver" }) { lastSelectedVehicleID = sample.id.uuidString; return }
+        // Never beside real cars.
+        guard Set(all.map(\.name)).isSubset(of: ["First Car", "Test EV", "Session EV", "Widget EV", "2024 Toyota RAV4"]) else { return }
+        let calendar = Calendar.current, now = Date()
+        func ago(_ days: Int) -> Date { calendar.date(byAdding: .day, value: -days, to: now)! }
+        let car = Vehicle(name: "Daily Driver", make: "Toyota", model: "Prius Prime", year: 2021, fuelType: .plugInHybrid)
+        modelContext.insert(car)
+        car.purchaseDate = ago(2_000); car.monthlyBudget = 220
+        car.maintenanceInterval = 7_500; car.maintenanceIntervalMonths = 12
+        var odometer = 41_200.0
+        for index in 0..<190 {
+            // A road trip east halfway through, otherwise around the bay.
+            let isAway = (90..<97).contains(index)
+            let place = GasLocation(name: ["Costco Gas", "Shell", "Chevron", "Arco"][index % 4],
+                                    latitude: isAway ? 38 + Double(index - 90) * 0.4 : 37.3 + Double(index % 28) * 0.02,
+                                    longitude: isAway ? -122 + Double(index - 90) * 6.4 : -122)
+            modelContext.insert(place, alongside: car)
+            let day = ago(1_990 - index * 10)
+            odometer += 270 + Double((index * 37) % 90)
+            modelContext.insert(FillUp(date: day, odometer: odometer, volume: 5.6 + Double((index * 13) % 9) / 10, pricePerUnit: 3.19 + Double((index * 7) % 19) / 10, unit: .gallons, vehicle: car, location: place), alongside: car)
+            if index % 16 == 5 {
+                modelContext.insert(ServiceRecord(date: day, odometer: odometer, type: .oilChange, cost: 79, vehicle: car, location: place), alongside: car)
+            }
+            if index % 9 == 2 {
+                modelContext.insert(FillUp(date: day.addingTimeInterval(7_200), odometer: odometer + 20, volume: 9.5, pricePerUnit: 0.31, unit: .kwh, vehicle: car, location: place, chargerType: index > 20 ? .publicLevel2 : .home), alongside: car)
+            }
+        }
+        modelContext.insert(Trip(name: "Road Trip East", startDate: ago(1_090), endDate: ago(1_030), vehicle: car), alongside: car)
+        try? modelContext.save()
+        lastSelectedVehicleID = car.id.uuidString
+    }
+}
+#endif

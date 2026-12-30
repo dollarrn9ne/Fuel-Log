@@ -1899,6 +1899,9 @@ struct DashboardSheetContent: View {
     /// The ended charging session being logged; drives an item sheet so the
     /// form always opens in charge mode with this session's values.
     @State private var chargeToLog: ChargingSession?
+    /// Milestones reached but not shown yet (see MilestoneNews).
+    @State private var milestoneNews: [Milestone] = []
+    @State private var milestoneStamping: MilestoneStamping?
     private var charging: ChargingSessionCoordinator { ChargingSessionCoordinator.shared }
     private var importer: SharedLoggingImporter { SharedLoggingImporter.shared }
 
@@ -2030,6 +2033,15 @@ struct DashboardSheetContent: View {
                     if serviceLoggingEnabled && vehicle.isMaintenanceDue { MaintenanceAlertView(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16) }
                     // Paperwork about to run out, or already gone (Settings > Documents).
                     DocumentAlertCard(vehicle: vehicle).padding(.horizontal, 24).padding(.bottom, 16)
+                    if !milestoneNews.isEmpty {
+                        MilestoneNewsCard(news: milestoneNews, vehicle: vehicle) {
+                            milestoneStamping = MilestoneStamping(ids: milestoneNews.count <= MilestoneNews.mostToStamp ? milestoneNews.map(\.id) : [])
+                        } dismiss: {
+                            MilestoneSeen.markSeen(milestoneNews, for: vehicle)
+                            milestoneNews = []
+                        }
+                        .padding(.horizontal, 24).padding(.bottom, 16)
+                    }
                     // Fuel budget belongs with the fuel figures, so it hides on the service tab.
                     // On the Duo's outer display it goes below the log tabs instead (see below).
                     if !iconRowIsRelocated { budgetCard }
@@ -2200,6 +2212,12 @@ struct DashboardSheetContent: View {
         // MainDashboardView (see its state block for why), so they survive
         // this view being torn down and rebuilt when iPad's layout swaps
         // between the side panel and the bottom panel.
+        .modifier(MilestoneNews(vehicle: vehicle, isLogging: showingAddFillUp || showingAddService || chargeToLog != nil || eventToEdit != nil, news: $milestoneNews, stamping: $milestoneStamping))
+        .sheet(item: $milestoneStamping, onDismiss: { milestoneNews = [] }) {
+            MilestonesSheet(vehicle: vehicle, toStamp: $0.ids)
+                .presentationCompactAdaptation(.fullScreenCover)
+                .roomySheetOnPad()
+        }
         .sheet(isPresented: $showingAddFillUp) { NavigationStack { AddFillUpView(vehicle: vehicle, entryMode: fillUpEntryMode) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         .sheet(item: $chargeToLog) { session in NavigationStack { AddFillUpView(vehicle: vehicle, entryMode: .charge, prefill: charging.prefill(for: session)) }.roomySheetOnPad(duoLeadingWidth: duoLeadingSheetWidth) }
         // A session ended elsewhere (Live Activity link, Siri, a relaunch) is

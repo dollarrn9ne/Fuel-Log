@@ -6,6 +6,7 @@
 import Testing
 import Foundation
 import CoreData
+import SwiftUI
 import FuelLogShared
 @testable import Fuel_Log
 
@@ -186,5 +187,46 @@ struct MilestonesTests {
         #expect(try find(.onTheDot, car).value == 50)
         #expect(Milestones.isLucky(123_456) && !Milestones.isLucky(7_777) && !Milestones.isLucky(77_778))
         #expect(try find(.firstOilChange, car).isReached == false)
+    }
+
+    @Test("Each milestone is news once; a car that arrives with a history isn't")
+    func seen() throws {
+        let defaults = try #require(UserDefaults(suiteName: "milestones-test-\(UUID())"))
+        let context = try TestStore.makeContext()
+        let first = car(context), second = car(context)
+        func all(_ car: Vehicle) -> [Milestone] { Milestones.all(for: car, includesServices: true, now: day(2026, 12, 30)) }
+        for car in [first, second] {
+            car.addFillUp(in: context, date: day(2026, 1, 1), odometer: 1_000, volume: 10)
+            car.addFillUp(in: context, date: day(2026, 2, 1), odometer: 1_300, volume: 10)
+        }
+        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults).map(\.kind) == [.firstStamp], "waiting after the update")
+        MilestoneSeen.markSeen(all(first), for: first, defaults: defaults)
+        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults).isEmpty)
+        #expect(MilestoneSeen.new(all(second), for: second, defaults: defaults).isEmpty, "already introduced, so its past isn't news")
+        first.addFillUp(in: context, date: day(2026, 6, 1), odometer: 11_500, volume: 10)
+        #expect(MilestoneSeen.new(all(first), for: first, defaults: defaults).map(\.kind) == [.logged])
+        let new = car(context)
+        new.addFillUp(in: context, date: day(2026, 7, 1), odometer: 10, volume: 10)
+        #expect(MilestoneSeen.new(all(new), for: new, defaults: defaults).map(\.kind) == [.firstStamp], "a new car's first log is")
+    }
+
+    @Test("Shared pictures render and the wording never names the place")
+    func pictures() throws {
+        let context = try TestStore.makeContext()
+        let car = car(context)
+        let place = GasLocation(name: "Secret Corner", latitude: 40, longitude: -100)
+        context.insert(place)
+        for index in 0..<30 { car.addFillUp(in: context, date: day(2025, 1, 1).addingTimeInterval(Double(index) * 86_400 * 20), odometer: 49_000 + Double(index) * 400, volume: 10).location = place }
+        let all = Milestones.all(for: car, includesServices: true, now: day(2026, 12, 30))
+        for milestone in all {
+            let wording = MilestoneWording(milestone: milestone, vehicle: car)
+            let words = [wording.title, wording.detail, wording.stamp.top, wording.stamp.middle, wording.stamp.bottom ?? ""]
+            #expect(!words.contains { $0.contains("Secret Corner") } && !wording.title.isEmpty && !wording.detail.isEmpty)
+        }
+        #expect(all.first { $0.kind == .regular }?.place == "Secret Corner")
+        let reached = all.filter(\.isReached)
+        #expect(reached.count > 5)
+        #expect(MilestonePicture.render(.all(reached, of: all.count), vehicle: car, locale: .current, layoutDirection: .leftToRight) != nil)
+        #expect(MilestonePicture.render(.one(try #require(reached.first)), vehicle: car, locale: .current, layoutDirection: .leftToRight) != nil)
     }
 }

@@ -276,6 +276,46 @@ final class FunctionTourTests: XCTestCase {
         _ = scrollToFind("Year Over Year", partly: true)
     }
 
+    func test18Milestones() {
+        start(["-MilestoneSample"])
+        tap("TripsButton")
+        tap("Milestones", partly: true)
+        sleep(2); picture("page1")
+        // The page turns under the finger, and with the buttons.
+        let window = app.windows.firstMatch
+        window.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.82)).press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.8)))
+        sleep(2); picture("page2")
+        if app.buttons["Next Page"].firstMatch.isHittable { app.buttons["Next Page"].firstMatch.tap(); sleep(2) }
+        picture("page3")
+        if app.buttons["Previous Page"].firstMatch.isHittable { app.buttons["Previous Page"].firstMatch.tap(); sleep(2) }
+        if app.buttons["Previous Page"].firstMatch.isHittable { app.buttons["Previous Page"].firstMatch.tap(); sleep(2) }
+        tap("Six Figures")
+        sleep(1); picture("card")
+        tap("Show Fill-Up")
+        sleep(1); picture("log")
+    }
+
+    func test18bNewMilestone() {
+        start()
+        if find("milestones are waiting", partly: true) != nil {
+            picture("waiting")
+            tap("milestones are waiting", partly: true)
+            sleep(2); picture("opened")
+            tap("Close")
+        }
+        // 10,000 miles after the sample car's first log.
+        tap("QuickAddFuel")
+        type("19100", into: "Odometer (Miles)")
+        type("4.009", into: "Price / Gallons")
+        type("11", into: "Volume (Gallons)")
+        picture("form")
+        save()
+        see("Milestones")
+        usleep(300_000); picture("before")
+        sleep(1); picture("stamped")
+        sleep(2); picture("carded")
+    }
+
     func test09Months() {
         start()
         tap("TripsButton")

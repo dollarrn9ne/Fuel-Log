@@ -43,8 +43,10 @@ struct TripsListView: View {
     /// width, which pushes instead.
     @State private var selectedDestination: TripDestination?
 
+    @AppStorage(Milestones.enabledKey) private var milestonesEnabled = true
+
     enum TripDestination: Hashable {
-        case costCalculator, monthlyReports, yearReview, trip(UUID)
+        case costCalculator, monthlyReports, yearReview, milestones, trip(UUID)
     }
 
     var trips: [Trip] { allTrips.filter { $0.vehicle?.id == vehicle.id } }
@@ -126,6 +128,21 @@ struct TripsListView: View {
                             .padding(.vertical, 4)
                         }
                         .listRowBackground(Color(uiColor: .secondarySystemGroupedBackground))
+                        if milestonesEnabled {
+                            NavigationLink(destination: MilestonesView(vehicle: vehicle)) {
+                                HStack {
+                                    Image(systemName: "checkmark.seal")
+                                        .font(.title3.weight(.bold))
+                                        .foregroundStyle(Color.accentColor)
+                                        .accessibilityHidden(true)
+                                        .frame(width: 24)
+                                    Text("Milestones")
+                                        .font(.headline.weight(.bold))
+                                }
+                                .padding(.vertical, 4)
+                            }
+                            .listRowBackground(Color(uiColor: .secondarySystemGroupedBackground))
+                        }
                     }
                     Section("Trip Log") {
                         ForEach(trips) { trip in
@@ -158,6 +175,10 @@ struct TripsListView: View {
                         .tag(TripDestination.monthlyReports)
                     Label("Year in Review", systemImage: "calendar")
                         .tag(TripDestination.yearReview)
+                    if milestonesEnabled {
+                        Label("Milestones", systemImage: "checkmark.seal")
+                            .tag(TripDestination.milestones)
+                    }
                 }
                 Section("Trip Log") {
                     ForEach(trips) { trip in
@@ -196,6 +217,8 @@ struct TripsListView: View {
                     MonthlyReportsView(vehicle: vehicle)
                 case .yearReview:
                     YearReviewView(vehicle: vehicle)
+                case .milestones:
+                    MilestonesView(vehicle: vehicle)
                 case .trip(let id):
                     if let trip = trips.first(where: { $0.id == id }) {
                         TripDetailView(trip: trip)

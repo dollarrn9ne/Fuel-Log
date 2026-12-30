@@ -36,6 +36,7 @@ struct SettingsView: View {
     @AppStorage(MapPinStyle.storageKey) private var mapPinStyleRaw: String = MapPinStyle.circles.rawValue
     @AppStorage("mapGroupsNearbyStops") private var mapGroupsNearbyStops = true
     @AppStorage("showsBudgetOnDashboard") private var showsBudgetOnDashboard = true
+    @AppStorage(Milestones.enabledKey) private var milestonesEnabled = true
     @AppStorage(DistanceStatMode.storageKey) private var distanceStatMode: DistanceStatMode = .tracked
     @AppStorage(ServiceLogging.storageKey) private var serviceLoggingEnabled: Bool = true
     @AppStorage(PriceEntry.centsKey) private var priceEntryInCents: Bool = false
@@ -636,6 +637,8 @@ struct SettingsView: View {
             Picker("Distance Stat", selection: $distanceStatMode) { ForEach(DistanceStatMode.allCases) { Text($0.displayName).tag($0) } }
             Toggle("Budget on Dashboard", isOn: $showsBudgetOnDashboard)
             Group { if MacWording.isMac { Text("Shows your budget bars on the main card when a budget is set. Click the bars to see the amounts.") } else { Text("Shows your budget bars on the main card when a budget is set. Tap the bars to see the amounts.") } }.font(.caption).foregroundStyle(.secondary)
+            Toggle("Milestones", isOn: $milestonesEnabled)
+            Text("Stamps for what each vehicle has reached, worked out from its logs on this device. Find them under Trips.").font(.caption).foregroundStyle(.secondary)
             Picker("Map Pins", selection: $mapPinStyleRaw) { ForEach(MapPinStyle.allCases) { Text($0.title).tag($0.rawValue) } }
             Picker("Map Shows", selection: $mapPinScopeRaw) { ForEach(MapPinScope.allCases) { Text($0.title).tag($0.rawValue) } }
             Text("Pressing and holding the map's recenter control also changes how many stops it shows.").font(.caption).foregroundStyle(.secondary)

@@ -65,8 +65,8 @@ enum Milestones {
 
     /// Every milestone that suits this vehicle, always in the same order so a
     /// stamp keeps its place.
-    static func all(for vehicle: Vehicle, includesServices: Bool = ServiceLogging.isEnabled, now: Date = .now, calendar: Calendar = .current) -> [Milestone] {
-        Builder(vehicle: vehicle, includesServices: includesServices, now: now, calendar: calendar).build()
+    static func all(for vehicle: Vehicle, includesServices: Bool? = nil, now: Date = .now, calendar: Calendar = .current) -> [Milestone] {
+        Builder(vehicle: vehicle, includesServices: includesServices ?? ServiceLogging.isEnabled, now: now, calendar: calendar).build()
     }
 
     private struct Builder {
