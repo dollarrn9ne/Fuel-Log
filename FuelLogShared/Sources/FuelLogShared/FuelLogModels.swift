@@ -1137,14 +1137,15 @@ public extension GasLocation {
     /// logs silently inherited the first one's coordinates.
     static func matching(name: String, latitude: Double, longitude: Double, in candidates: [GasLocation]) -> GasLocation? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return candidates.first { candidate in
-            guard candidate.name.caseInsensitiveCompare(trimmed) == .orderedSame else { return false }
-            // Records from CSV import and Shortcuts carry no coordinates, so
-            // there is nothing to compare and the name has to stand on its own.
-            guard candidate.hasCoordinates, latitude != 0 || longitude != 0 else { return true }
-            let a = CLLocation(latitude: candidate.latitude, longitude: candidate.longitude)
-            return a.distance(from: CLLocation(latitude: latitude, longitude: longitude)) <= samePlaceRadiusMetres
-        }
+        let named = candidates.filter { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }
+        guard latitude != 0 || longitude != 0 else { return named.first }
+        // The station at this position comes first. Records from CSV import and
+        // Shortcuts carry no coordinates, so there is nothing to compare and the
+        // name has to stand on its own, but only when no station is really here.
+        let here = CLLocation(latitude: latitude, longitude: longitude)
+        return named.first {
+            $0.hasCoordinates && CLLocation(latitude: $0.latitude, longitude: $0.longitude).distance(from: here) <= samePlaceRadiusMetres
+        } ?? named.first { !$0.hasCoordinates }
     }
 
     var hasCoordinates: Bool { latitude != 0 || longitude != 0 }

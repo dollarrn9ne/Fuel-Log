@@ -171,8 +171,9 @@ struct ExportCompletenessTests {
         }
     }
 
-    @Test("A station without a position doesn't borrow another one's")
-    func unplacedStation() async throws {
+    // Repeated: the order stations load in is random, and it mattered once.
+    @Test("A station without a position doesn't borrow another one's", arguments: 0..<10)
+    func unplacedStation(_ run: Int) async throws {
         let source = try TestStore.makeContext(), target = try TestStore.makeContext()
         let car = Vehicle(name: "Car")
         source.insert(car)
