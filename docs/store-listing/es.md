@@ -54,7 +54,7 @@ EN TODOS LOS SITIOS
 • Acciones de Atajos para registrar y consultar informes.
 
 TUS DATOS, A TU MANERA
-• Se sincroniza entre tu iPhone, iPad y Apple Watch con tu propio iCloud. Sin cuenta, sin rastreo, sin anuncios.
+• Se sincroniza entre tu iPhone, iPad, Mac y Apple Watch con tu propio iCloud. Sin cuenta, sin rastreo, sin anuncios.
 • ¿Vienes de otra app? Importa un CSV de otras apps de combustible y kilometraje, y exporta tu registro a una hoja de cálculo cuando quieras. Tus datos nunca quedan atrapados.
 • Copia de seguridad completa en iCloud o en un archivo, y restauración en un dispositivo nuevo.
 • Bloqueo de la app con Face ID, Touch ID o tu código.

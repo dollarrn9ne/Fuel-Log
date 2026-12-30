@@ -65,7 +65,7 @@ EVERYWHERE YOU LOOK
 • Shortcuts actions for logging and reporting.
 
 YOUR DATA, YOUR WAY
-• Syncs across your iPhone, iPad and Apple Watch through your own iCloud. No account, no tracking, no ads.
+• Syncs across your iPhone, iPad, Mac and Apple Watch through your own iCloud. No account, no tracking, no ads.
 • Switching from another app? Import a CSV export from other fuel and mileage apps, and export your own log to a spreadsheet any time. Your data is never locked in.
 • Full backup to iCloud or a file, with restore on a new device.
 • App Lock with Face ID, Touch ID or your passcode.

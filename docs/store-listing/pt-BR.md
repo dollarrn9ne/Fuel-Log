@@ -55,7 +55,7 @@ EM TODO LUGAR QUE VOCÊ OLHA
 • Pergunte ao Fuel Log: pergunte sobre o seu histórico em linguagem natural e receba a resposta a partir do seu próprio registro, no seu aparelho.
 
 SEUS DADOS, DO SEU JEITO
-• Sincroniza entre iPhone, iPad e Apple Watch pelo seu próprio iCloud. Sem conta, sem rastreamento.
+• Sincroniza entre iPhone, iPad, Mac e Apple Watch pelo seu próprio iCloud. Sem conta, sem rastreamento.
 • Importe um CSV de outros apps e exporte o seu registro para uma planilha quando quiser. Seus dados nunca ficam presos.
 • Backup completo no iCloud ou em arquivo, com restauração em um novo aparelho.
 • Bloqueio do app com Face ID, Touch ID ou código.

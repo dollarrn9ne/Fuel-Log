@@ -54,7 +54,7 @@ AUTO TEILEN
 • Kurzbefehle-Aktionen zum Erfassen und für Berichte.
 
 IHRE DATEN, IHR WEG
-• Synchronisiert über Ihre iCloud zwischen iPhone, iPad und Apple Watch. Kein Konto, kein Tracking.
+• Synchronisiert über iCloud zwischen iPhone, iPad, Mac und Apple Watch. Kein Konto, kein Tracking.
 • Importieren Sie CSV-Exporte aus anderen Tank- und Fahrtenbuch-Apps und exportieren Sie Ihr Logbuch jederzeit als Tabelle.
 • Vollständige Sicherung in iCloud oder in eine Datei, mit Wiederherstellung auf einem neuen Gerät.
 • App-Sperre mit Face ID, Touch ID oder Ihrem Code.

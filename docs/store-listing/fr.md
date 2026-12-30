@@ -56,7 +56,7 @@ PARTOUT OÙ VOUS REGARDEZ
 • Actions Raccourcis pour enregistrer et consulter.
 
 VOS DONNÉES, À VOTRE FAÇON
-• Synchronisation entre iPhone, iPad et Apple Watch via votre iCloud. Pas de compte, pas de suivi.
+• Synchronisation entre iPhone, iPad, Mac et Apple Watch via votre iCloud. Pas de compte, pas de suivi.
 • Importez un CSV d’autres apps de carburant et exportez votre journal vers un tableur quand vous voulez.
 • Sauvegarde complète dans iCloud ou dans un fichier, avec restauration sur un nouvel appareil.
 • Verrouillage avec Face ID, Touch ID ou votre code.
