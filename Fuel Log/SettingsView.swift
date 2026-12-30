@@ -1273,6 +1273,8 @@ struct SharedLinksView: View {
 
     private func reshare(_ token: ShareToken) {
         guard let vehicle = vehicles.first(where: { $0.id == token.vehicleID }) else { return }
+        // A link first shared before 2027.2.1 now brings in sealed fill-ups.
+        SharedLoggingImporter.shared.registerSubscription(for: token.token)
         let descriptor = SharedVehicleDescriptor(
             token: token.token,
             vehicleID: vehicle.id,

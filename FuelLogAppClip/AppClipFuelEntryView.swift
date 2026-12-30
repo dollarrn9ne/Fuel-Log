@@ -572,7 +572,7 @@ struct AppClipFuelEntryView: View {
                 if let environment = SharedLogging.relayEnvironmentValue {
                     request.setValue(environment, forHTTPHeaderField: SharedLogging.relayEnvironmentHeader)
                 }
-                request.httpBody = try JSONSerialization.data(withJSONObject: payload.makeRelayJSON())
+                request.httpBody = try JSONSerialization.data(withJSONObject: payload.makeRelayJSON(sealed: descriptor.isSealed))
 
                 let (data, response) = try await URLSession.shared.data(for: request)
                 guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {

@@ -41,10 +41,12 @@ If someone sends you a Fuel Log link for their car, you can log a fill-up from t
 is meant for the car's owner: the date, odometer, volume, price, fuel grade, notes and station, the name you enter if
 you choose to, and your location if you allow it.
 
-It travels through our server to a database in Apple's iCloud, where the owner's app picks it up. We use it for
-nothing else. The database entry can be found only with the private code in the link, but it isn't encrypted for the
-owner alone, and it can stay there after the owner's app has picked it up. To have an entry deleted, write to us with the
-date and the name you entered.
+It is encrypted on your device with a key from the link before it is sent, so only someone who has that link, such as
+the car's owner, can read it. We don't store links, and the link isn't sent along with the entry. It travels through our server to a database in Apple's iCloud, where the owner's app picks it up. What we can
+see is when it was sent and a random code. Entries are deleted after about 30 days.
+
+Links created with a version of Fuel Log before 2027.2.1 still send the entry without this encryption. Those entries
+are used for nothing else and are deleted after about 30 days as well. Ask the owner for a new link to avoid this.
 
 ## Receipts, questions and Siri
 
@@ -78,7 +80,7 @@ Fuel Log is not directed at children, and we don't knowingly gather information 
 ## Your choices
 
 You can view, change, export and delete your log in the app at any time. Because we don't have your log, there is
-nothing of it for us to hand over or delete. For a fill-up you sent for a borrowed car, or any question, write to us.
+nothing of it for us to hand over or delete. If you have a question, write to us.
 
 ## Changes
 
@@ -86,4 +88,4 @@ If this policy changes, we will update this page and the date at the top.
 
 ## Contact
 
-fuellog@icloud.com
+imotosung@icloud.com

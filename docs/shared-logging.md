@@ -95,7 +95,8 @@ can't fully exercise it.
 ## Known tradeoffs
 
 - **One-way** by design (borrower adds; owner sees). Borrower doesn't see history.
-- **Public DB** data is low-sensitivity but world-readable; tokens are random and
-  records are deleted after import where permitted. Consider encrypting the payload
-  or adding an approve-before-import step if needed.
+- **Public DB** is world-readable, so since 2027.2.1 submissions are sealed (`SharedLoggingSeal`): the record's
+  `token` is an address derived from the link's token, the contents are AES-GCM in `notes`, other fields are empty.
+  Links without `v=2` (made by older versions) still send readable fields; the importer asks for both.
+- The relay deletes records older than 30 days (daily cron), since the owner's app mostly may not.
 - Anyone with a link can submit to that vehicle; tokens are unguessable and revocable.

@@ -3,9 +3,10 @@
 <plist version="1.0">
 <dict>
 	<!-- The App Clip does not track users and does not collect any data. A
-	     borrower's fill-up is written to the public CloudKit database keyed by
-	     the share token, read once by the vehicle's owner, and then deleted.
-	     Nothing is stored on the borrower's device. -->
+	     borrower's fill-up is encrypted with a key from the share link before
+	     it leaves the device, so only the vehicle's owner can read it, and is
+	     deleted within about 30 days. Only links made before 2027.2.1 send it
+	     readable. The borrower's name is remembered on their own device. -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>

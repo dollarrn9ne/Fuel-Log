@@ -376,18 +376,26 @@ final class SharedLoggingImporter {
         // Mac development builds stay off iCloud entirely (see
         // `FuelLogPersistence.isLocalOnlyBuild`).
         guard !FuelLogPersistence.isLocalOnlyBuild else { return }
-        let predicate = NSPredicate(format: "%K == %@", SharedLogging.Field.token, token.uuidString)
-        let subscription = CKQuerySubscription(
-            recordType: SharedLogging.recordType,
-            predicate: predicate,
-            subscriptionID: "share-\(token.uuidString)",
-            options: [.firesOnRecordCreation]
-        )
-        let info = CKSubscription.NotificationInfo()
-        info.shouldSendContentAvailable = true // silent background push
-        subscription.notificationInfo = info
         let db = database
-        Task { try? await db.save(subscription) }
+        for address in Self.addresses(for: token) {
+            let predicate = NSPredicate(format: "%K == %@", SharedLogging.Field.token, address)
+            let subscription = CKQuerySubscription(
+                recordType: SharedLogging.recordType,
+                predicate: predicate,
+                subscriptionID: "share-\(address)",
+                options: [.firesOnRecordCreation]
+            )
+            let info = CKSubscription.NotificationInfo()
+            info.shouldSendContentAvailable = true // silent background push
+            subscription.notificationInfo = info
+            Task { try? await db.save(subscription) }
+        }
+    }
+
+    /// Where a link's submissions arrive: sealed ones under an address made
+    /// from the token, those of links from before 2027.2.1 under the token.
+    private static func addresses(for token: UUID) -> [String] {
+        [SharedLoggingSeal.address(for: token).uuidString, token.uuidString]
     }
 
     func removeSubscription(for token: UUID) {
@@ -395,7 +403,9 @@ final class SharedLoggingImporter {
         // `FuelLogPersistence.isLocalOnlyBuild`).
         guard !FuelLogPersistence.isLocalOnlyBuild else { return }
         let db = database
-        Task { try? await db.deleteSubscription(withID: "share-\(token.uuidString)") }
+        for address in Self.addresses(for: token) {
+            Task { try? await db.deleteSubscription(withID: "share-\(address)") }
+        }
     }
 
     // MARK: Import
@@ -419,24 +429,25 @@ final class SharedLoggingImporter {
         guard !activeTokens.isEmpty else { return }
 
         // Query per token (CloudKit predicate `IN` support is limited).
-        var fetched: [(CKRecord.ID, CKRecord)] = []
+        var fetched: [(CKRecord.ID, CKRecord, linkToken: UUID)] = []
         var firstFailure: String?
-        for shareToken in activeTokens {
-            let predicate = NSPredicate(format: "%K == %@", SharedLogging.Field.token, shareToken.token.uuidString)
+        // The tokens are kept out of the log: they open the submissions.
+        for (linkToken, address) in activeTokens.map(\.token).flatMap({ token in Self.addresses(for: token).map { (token, $0) } }) {
+            let predicate = NSPredicate(format: "%K == %@", SharedLogging.Field.token, address)
             let query = CKQuery(recordType: SharedLogging.recordType, predicate: predicate)
             do {
                 let response = try await database.records(matching: query)
-                sharedImportLog.log("importNow: token \(shareToken.token.uuidString, privacy: .public) -> \(response.matchResults.count) match(es)")
+                sharedImportLog.log("importNow: \(response.matchResults.count) match(es)")
                 for (recordID, result) in response.matchResults {
                     switch result {
                     case .success(let record):
-                        fetched.append((recordID, record))
+                        fetched.append((recordID, record, linkToken))
                     case .failure(let error):
                         sharedImportLog.error("importNow: record fetch failed: \(error.localizedDescription, privacy: .public)")
                     }
                 }
             } catch {
-                sharedImportLog.error("importNow: query failed for token \(shareToken.token.uuidString, privacy: .public): \(error.localizedDescription, privacy: .public)")
+                sharedImportLog.error("importNow: query failed: \(error.localizedDescription, privacy: .public)")
                 if firstFailure == nil { firstFailure = Self.describe(error) }
                 continue
             }
@@ -475,8 +486,8 @@ final class SharedLoggingImporter {
         // Applied this run, so a failed save can undo exactly these.
         var appliedSubmissions: [(recordID: CKRecord.ID, submissionID: String)] = []
 
-        for (recordID, record) in fetched {
-            guard let payload = FuelSubmissionPayload(record: record) else {
+        for (recordID, record, linkToken) in fetched {
+            guard let payload = FuelSubmissionPayload(record: record, linkToken: linkToken) else {
                 sharedImportLog.error("importNow: record \(recordID.recordName, privacy: .public) failed to decode into a payload")
                 continue
             }

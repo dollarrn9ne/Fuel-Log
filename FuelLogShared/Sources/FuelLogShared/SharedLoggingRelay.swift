@@ -9,7 +9,9 @@ import CloudKit
 // self-contained description of the vehicle (so the clip needs no local data).
 // The clip submits a `FuelSubmission` record to the container's PUBLIC database
 // tagged with that token; the owner's app fetches submissions for its tokens,
-// imports them, and deletes the public record.
+// imports them, and deletes the public record where it may. Since 2027.2.1 the
+// submission is sealed (SharedLoggingSeal), so nobody else can read it there,
+// and the relay deletes what is older than 30 days.
 
 public enum SharedLogging {
     /// The app's CloudKit container. Pinned explicitly rather than relying on
@@ -67,6 +69,8 @@ public enum SharedLogging {
         public static let currency = "currency"
         /// The vehicle's default fuel grade, so the clip can preselect it.
         public static let grade = "grade"
+        /// "2" when the owner's app can open sealed submissions.
+        public static let version = "v"
     }
 
     /// Field keys on the CloudKit `FuelSubmission` record.
@@ -111,6 +115,9 @@ public struct SharedVehicleDescriptor: Sendable, Equatable {
     public var currencyRaw: String
     /// The owner's default grade for this vehicle, preselected in the clip.
     public var defaultGradeRaw: String?
+    /// False only for a link made by a version that can't open sealed
+    /// submissions; those still have to travel readable.
+    public private(set) var isSealed = true
 
     public init(
         token: UUID,
@@ -160,6 +167,7 @@ public struct SharedVehicleDescriptor: Sendable, Equatable {
             URLQueryItem(name: SharedLogging.LinkKey.odometerUnit, value: odometerUnitRaw),
             URLQueryItem(name: SharedLogging.LinkKey.currency, value: currencyRaw)
         ]
+        if isSealed { items.append(URLQueryItem(name: SharedLogging.LinkKey.version, value: "2")) }
         if !make.isEmpty { items.append(URLQueryItem(name: SharedLogging.LinkKey.make, value: make)) }
         if !model.isEmpty { items.append(URLQueryItem(name: SharedLogging.LinkKey.model, value: model)) }
         if let year { items.append(URLQueryItem(name: SharedLogging.LinkKey.year, value: String(year))) }
@@ -195,6 +203,7 @@ public struct SharedVehicleDescriptor: Sendable, Equatable {
         self.odometerUnitRaw = value(SharedLogging.LinkKey.odometerUnit) ?? OdometerUnit.miles.rawValue
         self.currencyRaw = value(SharedLogging.LinkKey.currency) ?? Currency.usd.rawValue
         self.defaultGradeRaw = value(SharedLogging.LinkKey.grade)
+        self.isSealed = (value(SharedLogging.LinkKey.version).flatMap { Int($0) } ?? 1) >= 2
     }
 }
 
@@ -281,7 +290,16 @@ public extension FuelSubmissionPayload {
     /// JSON float (e.g. "...000.0"), so this must be a genuine Int64 rather
     /// than a whole-number Double, which JSONSerialization can still emit
     /// with a trailing ".0".
-    func makeRelayJSON() -> [String: Any] {
+    ///
+    /// Sealed, it carries only an address, the time of sending and a locked
+    /// box; the other fields the relay insists on are left empty.
+    func makeRelayJSON(sealed: Bool) throws -> [String: Any] {
+        guard !sealed else {
+            let sent = Int64((submittedAt.timeIntervalSince1970 * 1000).rounded())
+            let address = SharedLoggingSeal.address(for: token).uuidString
+            return ["token": address, "vehicleID": address, "date": sent, "volume": 0, "pricePerUnit": 0, "isFullTank": true, "unitRaw": "",
+                    "notes": try SharedLoggingSeal.seal(self), "locationName": "", "submittedAt": sent, "clientSubmissionID": clientSubmissionID]
+        }
         var dict: [String: Any] = [
             "token": token.uuidString,
             "vehicleID": vehicleID.uuidString,
@@ -336,9 +354,14 @@ public extension FuelSubmissionPayload {
         return record
     }
 
-    /// Reconstructs a submission from a fetched CKRecord. Returns nil if the
-    /// record is missing required fields.
-    init?(record: CKRecord) {
+    /// Reconstructs a submission for the link with `linkToken` from a fetched
+    /// CKRecord. Returns nil if it is missing required fields or can't be opened.
+    init?(record: CKRecord, linkToken: UUID) {
+        if let notes = record[SharedLogging.Field.notes] as? String, notes.hasPrefix(SharedLoggingSeal.prefix) {
+            guard let opened = SharedLoggingSeal.open(notes, token: linkToken) else { return nil }
+            self = opened
+            return
+        }
         guard let tokenString = record[SharedLogging.Field.token] as? String, let token = UUID(uuidString: tokenString),
               let vehicleString = record[SharedLogging.Field.vehicleID] as? String, let vehicleID = UUID(uuidString: vehicleString),
               let date = record[SharedLogging.Field.date] as? Date,
