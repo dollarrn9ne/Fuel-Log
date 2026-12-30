@@ -440,10 +440,10 @@ struct FlightyStatsGrid: View {
     /// `Vehicle.segmentEfficiencies()`), so all three agree.
     private var lastFillUpEfficiency: Double? {
         let segments = vehicle.segmentEfficiencies()
-        return (vehicle.fillUps ?? []).sorted { $0.date > $1.date }.lazy.compactMap { segments[$0.id] }.first
+        return (vehicle.fillUps ?? []).sorted { FillUp.isEarlier($1, $0) }.lazy.compactMap { segments[$0.id] }.first
     }
 
-    private var lastFillUp: FillUp? { (vehicle.fillUps ?? []).max { $0.date < $1.date } }
+    private var lastFillUp: FillUp? { (vehicle.fillUps ?? []).max(by: FillUp.isEarlier) }
 
     var body: some View {
         if dynamicTypeSize.isAccessibilitySize {

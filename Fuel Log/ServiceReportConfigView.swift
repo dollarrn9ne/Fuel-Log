@@ -3,18 +3,6 @@ import UIKit
 import UniformTypeIdentifiers
 import FuelLogShared
 
-private struct ServiceReportRecord {
-    let date: Date
-    let type: String
-    let odometer: String
-    let cost: Double
-    let location: String
-    let notes: String
-    let vehicleName: String
-    /// Localized type for the PDF only; the CSV keeps `type`.
-    var pdfType: String? = nil
-}
-
 struct ServiceReportConfigView: View {
     @Environment(\.dismiss) private var dismiss
     var vehicles: [Vehicle]
@@ -156,49 +144,22 @@ struct ServiceReportConfigView: View {
 
         try? await Task.sleep(nanoseconds: 100_000_000)
 
-        let df = DateFormatter()
-        df.dateStyle = .short
-        df.timeStyle = .none
-
         let calendar = Calendar.current
-        var allRecords: [(date: Date, record: ServiceReportRecord)] = []
-
-        let targetVehicles = selectedVehicleID != nil ? vehicles.filter { $0.id == selectedVehicleID } : vehicles
-        let currencyCode = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.currencyRaw ?? "USD") : "USD"
-        let vehicleLabel = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.name ?? String(localized: "Vehicle")) : String(localized: "All Vehicles")
-
-        for vehicle in targetVehicles {
-            let escapedVehicleName = vehicle.name.replacingOccurrences(of: "\"", with: "\"\"")
-
-            for s in vehicle.services ?? [] {
-                guard shouldInclude(s.date, calendar: calendar) else { continue }
-                let record = ServiceReportRecord(
-                    date: s.date,
-                    type: s.type.rawValue,
-                    odometer: s.odometer.odometerString,
-                    cost: s.cost,
-                    location: s.location?.name ?? "",
-                    notes: s.notes,
-                    vehicleName: escapedVehicleName,
-                    pdfType: s.type.displayName
-                )
-                allRecords.append((s.date, record))
-            }
-        }
-
-        allRecords.sort { $0.date < $1.date }
-        let records = allRecords.map { $0.record }
+        let selected = vehicles.first { $0.id == selectedVehicleID }
+        let targetVehicles = selected.map { [$0] } ?? vehicles
+        let vehicleLabel = selected?.name ?? String(localized: "All Vehicles")
+        let records = ReportWriter.serviceRecords(for: targetVehicles) { shouldInclude($0, calendar: calendar) }
 
         try? await Task.sleep(nanoseconds: 200_000_000)
 
         switch exportFormat {
         case .csv:
             reportContentType = .commaSeparatedText
-            reportDocument = ReportDocument(data: Data(makeCSV(records: records, dateFormatter: df).utf8))
+            reportDocument = ReportDocument(data: Data(ReportWriter.serviceCSV(records).utf8))
         case .pdf:
             reportContentType = .pdf
             let timeframeLabel = timeframeLabelText
-            reportDocument = ReportDocument(data: makePDF(records: records, vehicleLabel: vehicleLabel, timeframeLabel: timeframeLabel, currencyCode: currencyCode))
+            reportDocument = ReportDocument(data: ReportWriter.servicePDF(records, vehicleLabel: vehicleLabel, timeframeLabel: timeframeLabel, currencyCode: targetVehicles.first?.currencyRaw ?? "USD"))
         }
 
         isExporting = false
@@ -211,91 +172,6 @@ struct ServiceReportConfigView: View {
         case .year: return String(selectedYear)
         case .month: return "\(Calendar.current.monthSymbols[selectedMonth - 1]) \(selectedYear)"
         case .custom: return "\(startDate.formatted(date: .abbreviated, time: .omitted)) - \(endDate.formatted(date: .abbreviated, time: .omitted))"
-        }
-    }
-
-    private func makeCSV(records: [ServiceReportRecord], dateFormatter: DateFormatter) -> String {
-        var csvString = "Date,Type,Vehicle,Location,Odometer,Cost,Notes\n"
-        for record in records {
-            let dateStr = dateFormatter.string(from: record.date)
-            let type = record.type.replacingOccurrences(of: "\"", with: "\"\"")
-            let location = record.location.replacingOccurrences(of: "\"", with: "\"\"")
-            let notes = record.notes.replacingOccurrences(of: "\"", with: "\"\"")
-            let cost = record.cost > 0 ? "\(record.cost)" : ""
-            let row = "\"\(dateStr)\",\"\(type)\",\"\(record.vehicleName)\",\"\(location)\",\"\(record.odometer)\",\"\(cost)\",\"\(notes)\"\n"
-            csvString.append(row)
-        }
-        return csvString
-    }
-
-    private func makePDF(records: [ServiceReportRecord], vehicleLabel: String, timeframeLabel: String, currencyCode: String) -> Data {
-        let pageRect = CGRect(x: 0, y: 0, width: 612, height: 792)
-        let renderer = UIGraphicsPDFRenderer(bounds: pageRect)
-
-        let df = DateFormatter()
-        df.dateStyle = .short
-        df.timeStyle = .none
-
-        let costFormatter = NumberFormatter()
-        costFormatter.numberStyle = .currency
-        costFormatter.currencyCode = currencyCode
-        costFormatter.maximumFractionDigits = 2
-
-        let totalCost = records.reduce(0) { $0 + $1.cost }
-
-        let titleAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 18)]
-        let sectionAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 12)]
-        let bodyAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 10)]
-        let headerAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 9)]
-        let cellAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 9)]
-
-        return renderer.pdfData { context in
-            context.beginPage()
-            var y: CGFloat = 40
-
-            (String(localized: "Fuel Log Service Report")).draw(at: CGPoint(x: 40, y: y), withAttributes: titleAttrs)
-            y += 26
-            ("\(vehicleLabel) • \(timeframeLabel)").draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
-            y += 16
-            (String(localized: "Generated: \(df.string(from: Date()))")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
-            y += 14
-            (String(localized: "Total Service Cost: \(costFormatter.string(from: NSNumber(value: totalCost)) ?? "\(totalCost)")")).draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
-            y += 16
-            (String(localized: "\(records.count) service records")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
-            y += 28
-
-            func drawRow(_ text: String, at x: CGFloat, width: CGFloat, align: NSTextAlignment, attrs: [NSAttributedString.Key: Any]) {
-                let rect = CGRect(x: x, y: y, width: width, height: 14)
-                (text as NSString).draw(in: rect, withAttributes: attrs)
-            }
-
-            drawRow(String(localized: "Date"), at: 40, width: 70, align: .left, attrs: headerAttrs)
-            drawRow(String(localized: "Type"), at: 110, width: 95, align: .left, attrs: headerAttrs)
-            drawRow(String(localized: "Location"), at: 205, width: 160, align: .left, attrs: headerAttrs)
-            drawRow(String(localized: "Odometer"), at: 365, width: 65, align: .right, attrs: headerAttrs)
-            drawRow(String(localized: "Cost"), at: 430, width: 142, align: .right, attrs: headerAttrs)
-            y += 16
-            context.cgContext.setStrokeColor(UIColor.systemGray4.cgColor)
-            context.cgContext.setLineWidth(0.5)
-            context.cgContext.move(to: CGPoint(x: 40, y: y - 3))
-            context.cgContext.addLine(to: CGPoint(x: 572, y: y - 3))
-            context.cgContext.strokePath()
-
-            for record in records {
-                if y > 750 {
-                    context.beginPage()
-                    y = 40
-                }
-                let truncatedLocation = record.location.count > 22 ? String(record.location.prefix(21)) + "…" : record.location
-                let costText = record.cost > 0 ? (costFormatter.string(from: NSNumber(value: record.cost)) ?? "\(record.cost)") : ""
-
-                drawRow(df.string(from: record.date), at: 40, width: 70, align: .left, attrs: cellAttrs)
-                drawRow(record.pdfType ?? record.type, at: 110, width: 95, align: .left, attrs: cellAttrs)
-                drawRow(truncatedLocation, at: 205, width: 160, align: .left, attrs: cellAttrs)
-                drawRow(record.odometer, at: 365, width: 65, align: .right, attrs: cellAttrs)
-                drawRow(costText, at: 430, width: 142, align: .right, attrs: cellAttrs)
-                y += 14
-            }
         }
     }
 

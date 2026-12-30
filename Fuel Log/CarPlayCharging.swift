@@ -164,7 +164,7 @@ struct CarPlayChargeDraft {
     }
 
     private func lastCharges(of vehicle: Vehicle) -> [FillUp] {
-        (vehicle.fillUps ?? []).filter { $0.unit == .kwh && $0.volume > 0 }.sorted { $0.date > $1.date }
+        (vehicle.fillUps ?? []).filter { $0.unit == .kwh && $0.volume > 0 }.sorted { FillUp.isEarlier($1, $0) }
     }
 
     func energyPicker(for vehicle: Vehicle) -> CarPlayNumberPicker {

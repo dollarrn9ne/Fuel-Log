@@ -28,7 +28,7 @@ struct StartChargingView: View {
         self.vehicle = vehicle
         let lastCharge = (vehicle.fillUps ?? [])
             .filter { $0.unit == .kwh && $0.volume > 0 }
-            .max { $0.date < $1.date }
+            .max(by: FillUp.isEarlier)
         let type = lastCharge?.chargerType ?? .home
         _chargerType = State(initialValue: type)
         _powerKW = State(initialValue: WatchChargingStore.typicalPowerKW(for: type))

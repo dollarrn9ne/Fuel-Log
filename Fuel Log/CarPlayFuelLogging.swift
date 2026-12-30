@@ -91,7 +91,7 @@ struct CarPlayFuelDraft {
     func unit(for vehicle: Vehicle) -> FuelUnit { usesSecondFuel ? vehicle.secondFuelUnit : vehicle.fuelUnit }
 
     private func lastFill(of vehicle: Vehicle) -> FillUp? {
-        (vehicle.fillUps ?? []).filter { $0.unit != .kwh && $0.isSecondFuel == usesSecondFuel && $0.volume > 0 }.max { $0.date < $1.date }
+        (vehicle.fillUps ?? []).filter { $0.unit != .kwh && $0.isSecondFuel == usesSecondFuel && $0.volume > 0 }.max(by: FillUp.isEarlier)
     }
 
     func volumePicker(for vehicle: Vehicle) -> CarPlayNumberPicker {
@@ -186,7 +186,7 @@ struct CarPlayStation: Equatable {
 
     /// Nearest first, each with what this vehicle last paid there.
     static func ranked(_ stations: [CarPlayStation], for vehicle: Vehicle, from origin: CLLocation?, charging: Bool = false) -> [CarPlayStation] {
-        let fills = (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging && $0.location != nil }.sorted { $0.date > $1.date }
+        let fills = (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging && $0.location != nil }.sorted { FillUp.isEarlier($1, $0) }
         // Two stations can face each other across a corner, so a logged place
         // belongs to one of them only: the one with its name, else the nearest.
         var lastFills: [Int: FillUp] = [:]
@@ -225,7 +225,7 @@ struct CarPlayStation: Equatable {
     /// shows when the app may not use the location.
     static func logged(for vehicle: Vehicle, charging: Bool = false) -> [CarPlayStation] {
         var seen = Set<NSManagedObjectID>()
-        return (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging }.sorted { $0.date > $1.date }.compactMap { fill in
+        return (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging }.sorted { FillUp.isEarlier($1, $0) }.compactMap { fill in
             guard let place = fill.location, place.hasCoordinates, seen.insert(place.objectID).inserted else { return nil }
             return CarPlayStation(name: place.name, latitude: place.latitude, longitude: place.longitude,
                                   lastPrice: fill.pricePerUnit > 0 ? fill.pricePerUnit(in: charging ? .kwh : vehicle.fuelUnit) : nil, lastVisit: fill.date)

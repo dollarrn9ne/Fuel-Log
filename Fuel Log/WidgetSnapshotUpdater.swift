@@ -47,14 +47,14 @@ enum WidgetSnapshotUpdater {
             ?? DateInterval(start: now, duration: 60 * 60 * 24 * 365)
         let thisYearFuelSpend = (v.fillUps ?? []).filter { yearInterval.contains($0.date) }.map(\.totalCost).reduce(0, +)
         let thisYearServiceSpend = (v.services ?? []).filter { yearInterval.contains($0.date) }.map(\.cost).reduce(0, +)
-        let latestFill = (v.fillUps ?? []).max(by: { $0.date < $1.date })
+        let latestFill = (v.fillUps ?? []).max(by: FillUp.isEarlier)
         let lastPricePerUnit: Double? = (latestFill?.pricePerUnit(in: v.fuelUnit)).flatMap { $0 > 0 ? $0 : nil }
 
         // Recent per-segment efficiency values (oldest→newest) for a sparkline,
         // matching the per-point method used in the in-app charts.
         // Same segments as the dashboard average (see Vehicle.segmentEfficiencies).
         let segmentEfficiencies = v.segmentEfficiencies()
-        let sortedFills = (v.fillUps ?? []).sorted { $0.date < $1.date }
+        let sortedFills = (v.fillUps ?? []).sorted(by: FillUp.isEarlier)
         let efficiencyPoints: [Double] = sortedFills.compactMap { segmentEfficiencies[$0.id] }
         let recentEfficiencyPoints = Array(efficiencyPoints.suffix(12))
 

@@ -74,6 +74,7 @@ final class SettingsSyncEngine {
         "mapGroupsNearbyStops": .bool,
         DistanceStatMode.storageKey: .string,
         PriceEntry.centsKey: .bool,
+        "entersTripMeter": .bool,
         ServiceLogging.storageKey: .bool,
         GridIntensity.overrideKey: .int,
         FamilySharing.displayNameDefaultsKey: .string,

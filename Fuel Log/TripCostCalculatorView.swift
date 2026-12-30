@@ -70,7 +70,7 @@ struct TripEnergy: Identifiable, Hashable {
             case .main: return fill.unit != .kwh && !fill.isSecondFuel
             case .second: return fill.isSecondFuel
             }
-        }.max { $0.date < $1.date }?.pricePerUnit(in: fuelUnit)
+        }.max(by: FillUp.isEarlier)?.pricePerUnit(in: fuelUnit)
     }
 
     /// Fuel or energy for a distance, in `fuelUnit`. Knows that L/100 km

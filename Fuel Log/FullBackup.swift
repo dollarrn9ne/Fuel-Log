@@ -36,6 +36,9 @@ struct BackupEnvelope: Codable {
     /// Synced preferences (see SettingsSync). Optional so older backups still
     /// decode, and a restore from one leaves this device's settings alone.
     var settings: [String: SyncedSettingValue]?
+    /// Trips logged without a vehicle. A restore deletes every trip, so these
+    /// were lost before 2027.2.1. Optional so older backups still decode.
+    var looseTrips: [BackupTrip]?
 }
 
 struct BackupVehicle: Codable {
@@ -98,6 +101,24 @@ struct BackupTireSet: Codable {
     var earlierDistance: Double
     var mountsJSON: String
     var isRetired: Bool
+
+    init(_ tires: VehicleTireSet) {
+        id = tires.id; name = tires.name; kindRaw = tires.kindRaw; size = tires.size; notes = tires.notes
+        purchaseDate = tires.purchaseDate; earlierDistance = tires.earlierDistance
+        mountsJSON = tires.mountsJSON; isRetired = tires.isRetired
+    }
+
+    func makeTireSet(for vehicle: Vehicle) -> VehicleTireSet {
+        let tires = VehicleTireSet(id: id, kind: .summer, name: name, vehicle: vehicle)
+        tires.kindRaw = kindRaw
+        tires.size = size
+        tires.notes = notes
+        tires.purchaseDate = purchaseDate
+        tires.earlierDistance = earlierDistance
+        tires.mountsJSON = mountsJSON
+        tires.isRetired = isRetired
+        return tires
+    }
 }
 
 struct BackupExpense: Codable {
@@ -123,6 +144,22 @@ struct BackupDocument: Codable {
     var reminderDays: Int
     var photoData: Data?
     var pdfData: Data?
+
+    /// Without files it is small enough for a line of the CSV.
+    init(_ document: VehicleDocument, includesFiles: Bool = true) {
+        id = document.id; kindRaw = document.kindRaw; name = document.name; expiryDate = document.expiryDate
+        notes = document.notes; reminderDays = Int(document.reminderDays)
+        if includesFiles { photoData = document.photoData; pdfData = document.pdfData }
+    }
+
+    func makeDocument(for vehicle: Vehicle) -> VehicleDocument {
+        let document = VehicleDocument(
+            id: id, kind: DocumentKind(rawValue: kindRaw) ?? .other, name: name,
+            expiryDate: expiryDate, notes: notes, reminderDays: reminderDays, photoData: photoData, vehicle: vehicle
+        )
+        document.pdfData = pdfData
+        return document
+    }
 }
 
 struct BackupFillUp: Codable {
@@ -190,6 +227,16 @@ struct BackupTrip: Codable {
     var startOdometer: Double?
     var endOdometer: Double?
     var categoryID: UUID?
+
+    init(_ trip: Trip) {
+        id = trip.id; name = trip.name; startDate = trip.startDate; endDate = trip.endDate
+        startOdometer = trip.startOdometer; endOdometer = trip.endOdometer; categoryID = trip.category?.id
+    }
+
+    func makeTrip(for vehicle: Vehicle?, categories: [UUID: TripCategory]) -> Trip {
+        Trip(id: id, name: name, startDate: startDate, endDate: endDate, startOdometer: startOdometer, endOdometer: endOdometer,
+             category: categoryID.flatMap { categories[$0] }, vehicle: vehicle)
+    }
 }
 
 // MARK: - Backup Engine
@@ -256,7 +303,7 @@ enum FullBackup {
                     purchaseDate: v.purchaseDate, purchasePrice: v.purchasePrice, currentValue: v.currentValue,
                     monthlyBudget: v.monthlyBudget, monthlyChargingBudget: v.monthlyChargingBudget,
                     isArchived: v.isArchived,
-                    fillUps: (v.fillUps ?? []).sorted { $0.date < $1.date }.map { f in
+                    fillUps: (v.fillUps ?? []).sorted(by: FillUp.isEarlier).map { f in
                         BackupFillUp(id: f.id, date: f.date, odometer: f.odometer, volume: f.volume, pricePerUnit: f.pricePerUnit,
                                      isFullTank: f.isFullTank, notes: f.notes, unitRaw: f.unitRaw, gradeRaw: f.gradeRaw,
                                      customGradeLabel: f.customGradeLabel,
@@ -269,14 +316,8 @@ enum FullBackup {
                         BackupService(id: s.id, date: s.date, odometer: s.odometer, typeRaw: s.typeRaw, cost: s.cost,
                                       notes: s.notes, locationID: s.location?.id, receiptData: s.receiptData, pdfData: s.pdfData, volume: s.volume, filledToFull: s.filledToFull)
                     },
-                    trips: (v.trips ?? []).sorted { $0.startDate < $1.startDate }.map { t in
-                        BackupTrip(id: t.id, name: t.name, startDate: t.startDate, endDate: t.endDate,
-                                   startOdometer: t.startOdometer, endOdometer: t.endOdometer, categoryID: t.category?.id)
-                    },
-                    documents: v.documentsByExpiry.map { d in
-                        BackupDocument(id: d.id, kindRaw: d.kindRaw, name: d.name, expiryDate: d.expiryDate,
-                                       notes: d.notes, reminderDays: Int(d.reminderDays), photoData: d.photoData, pdfData: d.pdfData)
-                    },
+                    trips: (v.trips ?? []).sorted { $0.startDate < $1.startDate }.map { BackupTrip($0) },
+                    documents: v.documentsByExpiry.map { BackupDocument($0) },
                     expenses: (v.expenses ?? []).sorted { $0.date < $1.date }.map { e in
                         BackupExpense(id: e.id, date: e.date, amount: e.amount, categoryRaw: e.categoryRaw, name: e.name,
                                       notes: e.notes, odometer: e.odometer, repeatRaw: e.repeatRaw,
@@ -289,16 +330,14 @@ enum FullBackup {
                     oldOdometerReading: v.oldOdometerReading,
                     newOdometerReading: v.newOdometerReading,
                     odometerReplacedOn: v.odometerReplacedOn,
-                    tireSets: (v.tireSets ?? []).map {
-                        BackupTireSet(id: $0.id, name: $0.name, kindRaw: $0.kindRaw, size: $0.size, notes: $0.notes, purchaseDate: $0.purchaseDate,
-                                      earlierDistance: $0.earlierDistance, mountsJSON: $0.mountsJSON, isRetired: $0.isRetired)
-                    }
+                    tireSets: (v.tireSets ?? []).map { BackupTireSet($0) }
                 )
             },
             gasLocations: gasLocations.map { BackupGasLocation(id: $0.id, name: $0.name, latitude: $0.latitude, longitude: $0.longitude) },
             tripCategories: categories.map { BackupTripCategory(id: $0.id, name: $0.name, mileageRate: $0.mileageRate, mileageRateUnitRaw: $0.mileageRateUnitRaw) },
             ratePlans: RatePlanStore.load(),
-            settings: SettingsSync.backupSnapshot()
+            settings: SettingsSync.backupSnapshot(),
+            looseTrips: try context.fetch(Trip.self).filter { $0.vehicle == nil }.sorted { $0.startDate < $1.startDate }.map { BackupTrip($0) }
         )
         return try encoder.encode(envelope)
     }
@@ -472,31 +511,13 @@ enum FullBackup {
                 context.insert(restoredService)
             }
             for trip in vehicle.trips {
-                context.insert(Trip(
-                    id: trip.id, name: trip.name, startDate: trip.startDate, endDate: trip.endDate,
-                    startOdometer: trip.startOdometer, endOdometer: trip.endOdometer,
-                    category: trip.categoryID.flatMap { categories[$0] }, vehicle: object
-                ))
+                context.insert(trip.makeTrip(for: object, categories: categories))
             }
             for document in vehicle.documents ?? [] {
-                let restoredDocument = VehicleDocument(
-                    id: document.id, kind: DocumentKind(rawValue: document.kindRaw) ?? .other, name: document.name,
-                    expiryDate: document.expiryDate, notes: document.notes, reminderDays: document.reminderDays,
-                    photoData: document.photoData, vehicle: object
-                )
-                restoredDocument.pdfData = document.pdfData
-                context.insert(restoredDocument)
+                context.insert(document.makeDocument(for: object))
             }
             for tires in vehicle.tireSets ?? [] {
-                let restored = VehicleTireSet(id: tires.id, kind: .summer, name: tires.name, vehicle: object)
-                restored.kindRaw = tires.kindRaw
-                restored.size = tires.size
-                restored.notes = tires.notes
-                restored.purchaseDate = tires.purchaseDate
-                restored.earlierDistance = tires.earlierDistance
-                restored.mountsJSON = tires.mountsJSON
-                restored.isRetired = tires.isRetired
-                context.insert(restored)
+                context.insert(tires.makeTireSet(for: object))
             }
             for expense in vehicle.expenses ?? [] {
                 let restored = VehicleExpense(
@@ -510,6 +531,10 @@ enum FullBackup {
                 restored.pdfData = expense.pdfData
                 context.insert(restored)
             }
+        }
+
+        for trip in envelope.looseTrips ?? [] {
+            context.insert(trip.makeTrip(for: nil, categories: categories))
         }
 
         try context.save()

@@ -688,7 +688,7 @@ struct StatsTool: Tool {
             guard let v = garage.vehicle(named: arguments.vehicle) else { return AssistantGarage.emptyGarage }
             let cur = v.currencyRaw, dist = v.odometerUnit.displayName.lowercased(), unit = v.fuelUnit.displayName.lowercased()
             let calendar = Calendar.current
-            let fills = (v.fillUps ?? []).sorted { $0.date < $1.date }
+            let fills = (v.fillUps ?? []).sorted(by: FillUp.isEarlier)
             let services = v.services ?? []
             let economies = v.segmentEfficiencies()
 

@@ -176,7 +176,7 @@ struct FuelSpendSummary: Equatable {
 enum VehicleFacts {
     /// Most recent fill-up or charge, by date.
     static func lastEntry(for vehicle: Vehicle) -> FillUp? {
-        (vehicle.fillUps ?? []).max { $0.date < $1.date }
+        (vehicle.fillUps ?? []).max(by: FillUp.isEarlier)
     }
 
     static func odometerText(for vehicle: Vehicle) -> String? {

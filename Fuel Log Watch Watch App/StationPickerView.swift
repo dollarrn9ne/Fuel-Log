@@ -50,7 +50,7 @@ enum WatchStations {
     static func recent(for vehicle: Vehicle, limit: Int = 5) -> [GasLocation] {
         var seen = Set<NSManagedObjectID>()
         var result: [GasLocation] = []
-        for fill in (vehicle.fillUps ?? []).sorted(by: { $0.date > $1.date }) {
+        for fill in (vehicle.fillUps ?? []).sorted(by: { FillUp.isEarlier($1, $0) }) {
             guard let station = fill.location, !station.name.isEmpty, seen.insert(station.objectID).inserted else { continue }
             result.append(station)
             if result.count == limit { break }

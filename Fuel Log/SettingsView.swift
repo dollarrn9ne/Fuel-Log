@@ -959,48 +959,17 @@ struct SettingsView: View {
         isExporting = true; exportProgress = 0.0; exportFilename = targetVehicle != nil ? "\(targetVehicle!.name)_Logs" : "All_Vehicles_Logs"
         try? await Task.sleep(nanoseconds: 100_000_000)
         
-        // "Fuel Grade" is appended as a trailing column so older importers that
-        // read only the first eight fields keep working.
-        var csvString = "Vehicle,Record Type,Date,Odometer,Cost,Details,Location,Notes,Fuel Grade,Charger Type,Start %,End %,Minutes,Session Fee,Rate Plan,Off-Peak kWh,Fluid Volume,Filled To Full,Latitude,Longitude,Vehicle Details,Missed Previous,Expense Name,Repeats,Repeats Until\n"
-        // One fixed form: the device's short style read back wrongly in another
-        // region (day and month swapped, or another calendar's year).
-        let df = DateFormatter()
-        df.locale = Locale(identifier: "en_US_POSIX")
-        df.calendar = Calendar(identifier: .gregorian)
-        df.dateFormat = "yyyy-MM-dd HH:mm"
-        let vehiclesToExport = targetVehicle == nil ? vehicles : [targetVehicle!]
-        let totalEvents = vehiclesToExport.reduce(0) { $0 + ($1.fillUps ?? []).count + ($1.services ?? []).count + ($1.expenses ?? []).count }
-        let totalDouble = Double(max(1, totalEvents)); var currentCount = 0.0
-        
-        for vehicle in vehiclesToExport {
-            // The vehicle's own settings, as one row ahead of its logs (see VehicleCSVDetails).
-            csvString.append("\"\(vehicle.name.replacingOccurrences(of: "\"", with: "\"\""))\",\"Vehicle\"" + String(repeating: ",\"\"", count: CSVImporter.vehicleDetailsColumn - 2) + ",\"\(VehicleCSVDetails(vehicle: vehicle).csvField.replacingOccurrences(of: "\"", with: "\"\""))\"\n")
-            for f in (vehicle.fillUps ?? []) {
-                csvString.append("\"\(vehicle.name)\",\"Fuel\",\"\(df.string(from: f.date))\",\"\(f.odometer?.odometerString ?? "")\",\"\(f.totalCost)\",\"\(f.volume) \(f.unit.rawValue)\",\"\(f.location?.name.replacingOccurrences(of: "\"", with: "\"\"") ?? "")\",\"\(f.notes.replacingOccurrences(of: "\"", with: "\"\""))\",\"\(f.fuelGrade?.rawValue ?? "")\",\"\(f.chargerTypeRaw ?? "")\",\"\(f.startSoC.map { String($0) } ?? "")\",\"\(f.endSoC.map { String($0) } ?? "")\",\"\(f.durationMinutes.map { String($0) } ?? "")\",\"\(f.sessionFee.map { String($0) } ?? "")\",\"\(f.ratePlanName?.replacingOccurrences(of: "\"", with: "\"\"") ?? "")\",\"\(f.offPeakKWh.map { String($0) } ?? "")\",\"\",\"\(f.isFullTank ? "1" : "0")\",\(coordinateFields(f.location)),\"\",\"\(f.missedPrevious ? "1" : "")\"\n")
-                currentCount += 1; if Int(currentCount) % 20 == 0 { exportProgress = currentCount / totalDouble; try? await Task.sleep(nanoseconds: 10_000_000) }
-            }
-            for s in (vehicle.services ?? []) {
-                csvString.append("\"\(vehicle.name)\",\"Service\",\"\(df.string(from: s.date))\",\"\(s.odometer.odometerString)\",\"\(s.cost)\",\"\(s.type.rawValue)\",\"\(s.location?.name.replacingOccurrences(of: "\"", with: "\"\"") ?? "")\",\"\(s.notes.replacingOccurrences(of: "\"", with: "\"\""))\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\(s.volume.map { String($0) } ?? "")\",\"\(s.filledToFull.map { $0 ? "1" : "0" } ?? "")\",\(coordinateFields(s.location)),\"\"\n")
-                currentCount += 1; if Int(currentCount) % 20 == 0 { exportProgress = currentCount / totalDouble; try? await Task.sleep(nanoseconds: 10_000_000) }
-            }
-            for e in (vehicle.expenses ?? []) {
-                csvString.append(CSVImporter.exportRow(for: e, vehicleName: vehicle.name, dateFormatter: df))
-                currentCount += 1; if Int(currentCount) % 20 == 0 { exportProgress = currentCount / totalDouble; try? await Task.sleep(nanoseconds: 10_000_000) }
-            }
+        let vehiclesToExport = targetVehicle.map { [$0] } ?? vehicles
+        var csvString = NativeCSVWriter.header
+        for (index, vehicle) in vehiclesToExport.enumerated() {
+            csvString.append(NativeCSVWriter.rows(for: vehicle))
+            exportProgress = Double(index + 1) / Double(vehiclesToExport.count)
+            try? await Task.sleep(nanoseconds: 10_000_000)
         }
         exportProgress = 1.0; try? await Task.sleep(nanoseconds: 200_000_000)
         csvDocument = CSVDocument(text: csvString, encoding: selectedEncoding.stringEncoding); isExporting = false; showFileExporter = true
     }
     
-    /// The location's coordinates as two quoted CSV fields (empty when it has
-    /// none). Without them an exported file only knew a stop's *name*, so
-    /// importing it elsewhere gave every location the same "no position" and the
-    /// map came back empty.
-    private func coordinateFields(_ location: GasLocation?) -> String {
-        guard let location, location.hasCoordinates else { return "\"\",\"\"" }
-        return "\"\(String(format: "%.6f", location.latitude))\",\"\(String(format: "%.6f", location.longitude))\""
-    }
-
     @MainActor private func performImport(data: String, source: ImportSource) async -> Int {
         let importer = CSVImporter()
         return await importer.performImport(data: data, source: source, modelContext: modelContext)

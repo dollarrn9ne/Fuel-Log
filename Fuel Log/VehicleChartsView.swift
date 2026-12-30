@@ -38,7 +38,7 @@ struct VehicleChartsView: View {
     }
     
     var filteredFills: [FillUp] {
-        let sorted = (vehicle.fillUps ?? []).sorted { $0.date < $1.date }
+        let sorted = (vehicle.fillUps ?? []).sorted(by: FillUp.isEarlier)
         let now = Date()
         let cal = Calendar.current
         switch timeframe {
@@ -91,7 +91,7 @@ struct VehicleChartsView: View {
         // The earliest fill only "opens" a window; its fuel isn't attributed to
         // any measured distance, which is why a plain (maxOdo-minOdo)/totalVolume
         // under-reports economy.
-        let sorted = filteredFills.sorted { $0.date < $1.date }
+        let sorted = filteredFills.sorted(by: FillUp.isEarlier)
         // Same rule as the model: only fills of the kind the unit measures
         // (a hydrogen unit must not pick up old litre or gallon fills).
         let measuredKind = vehicle.efficiencyUnit.energyKind

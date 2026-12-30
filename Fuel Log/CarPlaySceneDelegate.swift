@@ -119,12 +119,12 @@ final class CarPlayController: NSObject {
     private func startNewDraft() {
         draft = CarPlayFuelDraft()
         // Goes on with the tank filled last, like the form on the iPhone.
-        draft.usesSecondFuel = (vehicle?.fillUps ?? []).filter { $0.unit != .kwh }.max { $0.date < $1.date }?.isSecondFuel ?? false
+        draft.usesSecondFuel = (vehicle?.fillUps ?? []).filter { $0.unit != .kwh }.max(by: FillUp.isEarlier)?.isSecondFuel ?? false
     }
 
     private func startNewCharge() {
         charge = CarPlayChargeDraft()
-        if let last = (vehicle?.fillUps ?? []).filter({ $0.unit == .kwh }).max(by: { $0.date < $1.date })?.chargerType { charge.type = last }
+        if let last = (vehicle?.fillUps ?? []).filter({ $0.unit == .kwh }).max(by: FillUp.isEarlier)?.chargerType { charge.type = last }
         adoptFinishedSession()
     }
 

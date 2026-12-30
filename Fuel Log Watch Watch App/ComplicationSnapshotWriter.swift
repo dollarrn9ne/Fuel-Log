@@ -40,7 +40,7 @@ enum ComplicationSnapshotWriter {
         // Same segments as the Glance average, so the two agree.
         let segments = vehicle.segmentEfficiencies()
         let recent = (vehicle.fillUps ?? [])
-            .sorted { $0.date < $1.date }
+            .sorted(by: FillUp.isEarlier)
             .compactMap { segments[$0.id] }
             .suffix(12)
 

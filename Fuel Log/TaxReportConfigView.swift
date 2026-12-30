@@ -25,25 +25,8 @@ struct ReportDocument: FileDocument {
     }
 }
 
-private struct TaxRecord {
-    let date: Date
-    let kind: String
-    let category: String
-    let description: String
-    let startOdometer: String
-    let endOdometer: String
-    let distance: String
-    let cost: Double
-    let notes: String
-    let vehicleName: String
-    /// Localized description for the PDF only; the CSV keeps `description`.
-    var pdfDescription: String? = nil
-    /// A trip's distance at its category's mileage rate. Kept apart from
-    /// `cost`: it is a deduction or a reimbursement, not money spent.
-    var mileageValue: Double? = nil
-}
-
 struct TaxReportConfigView: View {
+    @Environment(\.managedObjectContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     var vehicles: [Vehicle]
     
@@ -195,114 +178,24 @@ struct TaxReportConfigView: View {
         
         try? await Task.sleep(nanoseconds: 100_000_000)
         
-        let df = DateFormatter()
-        df.dateStyle = .short
-        df.timeStyle = .none
-        
         let calendar = Calendar.current
-        var allRecords: [(date: Date, record: TaxRecord)] = []
-        
-        let targetVehicles = selectedVehicleID != nil ? vehicles.filter { $0.id == selectedVehicleID } : vehicles
-        let currencyCode = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.currencyRaw ?? "USD") : "USD"
-        let vehicleLabel = selectedVehicleID != nil ? (vehicles.first { $0.id == selectedVehicleID }?.name ?? String(localized: "Vehicle")) : String(localized: "All Vehicles")
-        
-        for vehicle in targetVehicles {
-            let escapedVehicleName = vehicle.name.replacingOccurrences(of: "\"", with: "\"\"")
-            
-            for f in vehicle.fillUps ?? [] {
-                guard shouldInclude(f.date, calendar: calendar) else { continue }
-                let desc = f.location?.name ?? "Fuel Station"
-                let odo = f.odometer?.odometerString ?? ""
-                let record = TaxRecord(
-                    date: f.date,
-                    kind: "Expense",
-                    category: "Fuel",
-                    description: desc,
-                    startOdometer: "",
-                    endOdometer: odo,
-                    distance: "",
-                    cost: f.totalCost,
-                    notes: f.notes,
-                    vehicleName: escapedVehicleName,
-                    pdfDescription: f.location?.name ?? String(localized: "Fuel Station")
-                )
-                allRecords.append((f.date, record))
-            }
-            
-            for s in vehicle.services ?? [] {
-                guard shouldInclude(s.date, calendar: calendar) else { continue }
-                let record = TaxRecord(
-                    date: s.date,
-                    kind: "Expense",
-                    category: "Maintenance",
-                    description: s.type.rawValue,
-                    startOdometer: "",
-                    endOdometer: s.odometer.odometerString,
-                    distance: "",
-                    cost: s.cost,
-                    notes: s.notes,
-                    vehicleName: escapedVehicleName,
-                    pdfDescription: s.type.displayName
-                )
-                allRecords.append((s.date, record))
-            }
-            
-            for e in vehicle.expenses ?? [] {
-                // A repeating cost is one entry; the report lists each payment.
-                for date in e.paymentDates() where shouldInclude(date, calendar: calendar) {
-                    let record = TaxRecord(
-                        date: date,
-                        kind: "Expense",
-                        category: e.category.rawValue,
-                        description: e.name.isEmpty ? e.category.rawValue : e.name,
-                        startOdometer: "",
-                        endOdometer: "",
-                        distance: "",
-                        cost: e.amount,
-                        notes: e.notes,
-                        vehicleName: escapedVehicleName,
-                        pdfDescription: e.title
-                    )
-                    allRecords.append((date, record))
-                }
-            }
+        let selected = vehicles.first { $0.id == selectedVehicleID }
+        let targetVehicles = selected.map { [$0] } ?? vehicles
+        let vehicleLabel = selected?.name ?? String(localized: "All Vehicles")
+        let looseTrips = selected == nil ? ((try? modelContext.fetch(Trip.self)) ?? []).filter { $0.vehicle == nil } : []
+        let records = ReportWriter.taxRecords(for: targetVehicles, looseTrips: looseTrips) { shouldInclude($0, calendar: calendar) }
 
-            for t in vehicle.trips ?? [] {
-                guard shouldInclude(t.startDate, calendar: calendar) else { continue }
-                let startOdo = t.startOdometer?.odometerString ?? ""
-                let endOdo = t.endOdometer?.odometerString ?? ""
-                let dist = t.distance != nil ? "\(t.distance!)" : ""
-                let record = TaxRecord(
-                    date: t.startDate,
-                    kind: "Trip",
-                    category: t.category?.name ?? "Uncategorized",
-                    description: t.name,
-                    startOdometer: startOdo,
-                    endOdometer: endOdo,
-                    distance: dist,
-                    cost: 0,
-                    notes: t.name,
-                    vehicleName: escapedVehicleName,
-                    mileageValue: t.mileageValue
-                )
-                allRecords.append((t.startDate, record))
-            }
-        }
-        
-        allRecords.sort { $0.date < $1.date }
-        let records = allRecords.map { $0.record }
-        
         exportProgress = 1.0
         try? await Task.sleep(nanoseconds: 200_000_000)
         
         switch exportFormat {
         case .csv:
             reportContentType = .commaSeparatedText
-            reportDocument = ReportDocument(data: Data(makeCSV(records: records, dateFormatter: df).utf8))
+            reportDocument = ReportDocument(data: Data(ReportWriter.taxCSV(records).utf8))
         case .pdf:
             reportContentType = .pdf
             let timeframeLabel = timeframeLabelText
-            reportDocument = ReportDocument(data: makePDF(records: records, vehicleLabel: vehicleLabel, timeframeLabel: timeframeLabel, currencyCode: currencyCode))
+            reportDocument = ReportDocument(data: ReportWriter.taxPDF(records, vehicleLabel: vehicleLabel, timeframeLabel: timeframeLabel, currencyCode: targetVehicles.first?.currencyRaw ?? "USD", distanceUnit: targetVehicles.first?.odometerUnit ?? .miles))
         }
         
         isExporting = false
@@ -315,123 +208,6 @@ struct TaxReportConfigView: View {
         case .year: return String(selectedYear)
         case .month: return "\(Calendar.current.monthSymbols[selectedMonth - 1]) \(selectedYear)"
         case .custom: return "\(startDate.formatted(date: .abbreviated, time: .omitted)) - \(endDate.formatted(date: .abbreviated, time: .omitted))"
-        }
-    }
-    
-    private func makeCSV(records: [TaxRecord], dateFormatter: DateFormatter) -> String {
-        var csvString = "Date,Type,Vehicle,Category,Description,Start Odometer,End Odometer,Distance,Cost,Notes,Mileage Value\n"
-        for record in records {
-            let dateStr = dateFormatter.string(from: record.date)
-            let desc = record.description.replacingOccurrences(of: "\"", with: "\"\"")
-            let notes = record.notes.replacingOccurrences(of: "\"", with: "\"\"")
-            let cost = record.cost > 0 ? "\(record.cost)" : ""
-            let row = "\"\(dateStr)\",\"\(record.kind)\",\"\(record.vehicleName)\",\"\(record.category)\",\"\(desc)\",\"\(record.startOdometer)\",\"\(record.endOdometer)\",\"\(record.distance)\",\"\(cost)\",\"\(notes)\",\"\(record.mileageValue.map { String(format: "%.2f", $0) } ?? "")\"\n"
-            csvString.append(row)
-        }
-        return csvString
-    }
-    
-    private func makePDF(records: [TaxRecord], vehicleLabel: String, timeframeLabel: String, currencyCode: String) -> Data {
-        let pageRect = CGRect(x: 0, y: 0, width: 612, height: 792)
-        let renderer = UIGraphicsPDFRenderer(bounds: pageRect)
-        
-        let df = DateFormatter()
-        df.dateStyle = .short
-        df.timeStyle = .none
-        
-        let costFormatter = NumberFormatter()
-        costFormatter.numberStyle = .currency
-        costFormatter.currencyCode = currencyCode
-        costFormatter.maximumFractionDigits = 2
-        
-        let totalCost = records.reduce(0) { $0 + $1.cost }
-        let totalDistance = records.compactMap { Double($0.distance) }.reduce(0, +)
-        let distanceUnit = vehicles.first(where: { $0.id == selectedVehicleID })?.odometerUnit.displayName ?? String(localized: "mi")
-        
-        let titleAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 18)]
-        let sectionAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 12)]
-        let bodyAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 10)]
-        let headerAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 9)]
-        let cellAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 9)]
-        
-        return renderer.pdfData { context in
-            context.beginPage()
-            var y: CGFloat = 40
-            
-            (String(localized: "Fuel Log Tax Report")).draw(at: CGPoint(x: 40, y: y), withAttributes: titleAttrs)
-            y += 26
-            ("\(vehicleLabel) • \(timeframeLabel)").draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
-            y += 16
-            (String(localized: "Generated: \(df.string(from: Date()))")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
-            y += 14
-            (String(localized: "Total Expenses: \(costFormatter.string(from: NSNumber(value: totalCost)) ?? "\(totalCost)")")).draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
-            y += 16
-            (String(localized: "Total Distance: \(Int(totalDistance)) \(distanceUnit) • \(records.count) records")).draw(at: CGPoint(x: 40, y: y), withAttributes: bodyAttrs)
-            // What the trips are worth, per category, so each figure can go
-            // on its own line of a return or a claim.
-            let claims = Dictionary(grouping: records.filter { $0.mileageValue != nil }, by: \.category)
-            for (category, trips) in claims.sorted(by: { $0.key < $1.key }) {
-                y += 16
-                let worth = trips.reduce(0) { $0 + ($1.mileageValue ?? 0) }
-                let worthText = costFormatter.string(from: NSNumber(value: worth)) ?? "\(worth)"
-                (String(localized: "Mileage Value, \(category): \(worthText)")).draw(at: CGPoint(x: 40, y: y), withAttributes: sectionAttrs)
-            }
-            y += 28
-            
-            func drawRow(_ text: String, at x: CGFloat, width: CGFloat, align: NSTextAlignment, attrs: [NSAttributedString.Key: Any]) {
-                let rect = CGRect(x: x, y: y, width: width, height: 14)
-                (text as NSString).draw(in: rect, withAttributes: attrs)
-            }
-            
-            // Header row
-            drawRow(String(localized: "Date"), at: 40, width: 75, align: .left, attrs: headerAttrs)
-            drawRow(String(localized: "Type"), at: 115, width: 55, align: .left, attrs: headerAttrs)
-            drawRow(String(localized: "Category"), at: 170, width: 60, align: .left, attrs: headerAttrs)
-            drawRow(String(localized: "Description"), at: 230, width: 150, align: .left, attrs: headerAttrs)
-            drawRow(String(localized: "Odometer"), at: 380, width: 62, align: .right, attrs: headerAttrs)
-            drawRow(String(localized: "Cost"), at: 442, width: 130, align: .right, attrs: headerAttrs)
-            y += 16
-            // Separator line
-            context.cgContext.setStrokeColor(UIColor.systemGray4.cgColor)
-            context.cgContext.setLineWidth(0.5)
-            context.cgContext.move(to: CGPoint(x: 40, y: y - 3))
-            context.cgContext.addLine(to: CGPoint(x: 572, y: y - 3))
-            context.cgContext.strokePath()
-            
-            func pdfKind(_ kind: String) -> String {
-                switch kind {
-                case "Expense": return String(localized: "Expense")
-                case "Trip": return String(localized: "Trip")
-                default: return kind
-                }
-            }
-            func pdfCategory(_ category: String) -> String {
-                switch category {
-                case "Fuel": return String(localized: "Fuel")
-                case "Maintenance": return String(localized: "Maintenance")
-                case "Uncategorized": return String(localized: "Uncategorized")
-                default: return category
-                }
-            }
-
-            for record in records {
-                if y > 750 {
-                    context.beginPage()
-                    y = 40
-                }
-                let pdfDesc = record.pdfDescription ?? record.description
-                let truncatedDesc = pdfDesc.count > 24 ? String(pdfDesc.prefix(23)) + "…" : pdfDesc
-                let odoText = record.endOdometer.isEmpty ? record.startOdometer : record.endOdometer
-                let costText = record.cost > 0 ? (costFormatter.string(from: NSNumber(value: record.cost)) ?? "\(record.cost)") : ""
-                
-                drawRow(df.string(from: record.date), at: 40, width: 75, align: .left, attrs: cellAttrs)
-                drawRow(pdfKind(record.kind), at: 115, width: 55, align: .left, attrs: cellAttrs)
-                drawRow(record.kind == "Expense" ? ExpenseCategory(rawValue: record.category)?.displayName ?? pdfCategory(record.category) : pdfCategory(record.category), at: 170, width: 60, align: .left, attrs: cellAttrs)
-                drawRow(truncatedDesc, at: 230, width: 150, align: .left, attrs: cellAttrs)
-                drawRow(odoText, at: 380, width: 62, align: .right, attrs: cellAttrs)
-                drawRow(costText, at: 442, width: 130, align: .right, attrs: cellAttrs)
-                y += 14
-            }
         }
     }
     

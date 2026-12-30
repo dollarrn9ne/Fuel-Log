@@ -52,7 +52,7 @@ struct QuickLogView: View {
         let isCharge = mode == .charge
         let logged = (vehicle.fillUps ?? [])
             .filter { ($0.unit == .kwh) == isCharge && $0.volume > 0 }
-            .sorted { $0.date > $1.date }
+            .sorted { FillUp.isEarlier($1, $0) }
         // Goes on with the tank that was filled last.
         let secondFuel = !isCharge && logged.first?.isSecondFuel == true
         _usesSecondFuel = State(initialValue: secondFuel)
@@ -335,7 +335,7 @@ struct QuickLogView: View {
 
     /// The usual size and last price of the tank just picked.
     private func suggestAmounts() {
-        let last = (vehicle.fillUps ?? []).filter { $0.unit != .kwh && $0.volume > 0 && $0.isSecondFuel == usesSecondFuel }.max { $0.date < $1.date }
+        let last = (vehicle.fillUps ?? []).filter { $0.unit != .kwh && $0.volume > 0 && $0.isSecondFuel == usesSecondFuel }.max(by: FillUp.isEarlier)
         if let usual = vehicle.usualFullTankVolume(secondFuel: usesSecondFuel) ?? last?.volume { volume = Self.rounded(usual, step: 0.1) }
         if let last { pricePerUnit = Self.rounded(last.pricePerUnit, step: priceDigits.step) }
     }

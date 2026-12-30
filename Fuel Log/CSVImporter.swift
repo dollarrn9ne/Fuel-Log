@@ -41,6 +41,9 @@ struct VehicleCSVDetails: Codable {
     var secondFuel: String?
     var secondFuelUnit: String?
     var secondTankCapacity: Double?
+    var oldOdometerReading: Double?
+    var newOdometerReading: Double?
+    var odometerReplacedOn: Date?
 
     init(vehicle v: Vehicle) {
         make = v.make; model = v.model; year = v.year
@@ -55,6 +58,7 @@ struct VehicleCSVDetails: Codable {
         monthlyBudget = v.monthlyBudget; monthlyChargingBudget = v.monthlyChargingBudget
         isArchived = v.isArchived; licensePlate = v.licensePlate
         secondFuel = v.secondFuelRaw; secondFuelUnit = v.secondFuelUnitRaw; secondTankCapacity = v.secondTankCapacity
+        oldOdometerReading = v.oldOdometerReading; newOdometerReading = v.newOdometerReading; odometerReplacedOn = v.odometerReplacedOn
     }
 
     /// The single CSV field holding these details.
@@ -104,6 +108,10 @@ struct VehicleCSVDetails: Codable {
         if let secondFuel { v.secondFuelRaw = secondFuel }
         if let secondFuelUnit { v.secondFuelUnitRaw = secondFuelUnit }
         if let secondTankCapacity { v.secondTankCapacity = secondTankCapacity }
+        // Set directly: the file's logs are true totals already, so nothing is raised.
+        if let oldOdometerReading { v.oldOdometerReading = oldOdometerReading }
+        if let newOdometerReading { v.newOdometerReading = newOdometerReading }
+        if let odometerReplacedOn { v.odometerReplacedOn = odometerReplacedOn }
     }
 }
 
@@ -127,7 +135,12 @@ class CSVImporter: ObservableObject {
     /// (columns 1-18 are the logs, 19-20 a stop's coordinates).
     static let vehicleDetailsColumn = 20
     /// Trailing columns added 2026-12-28; older files simply end before them.
-    static let missedPreviousColumn = 21, expenseNameColumn = 22, repeatColumn = 23, repeatEndColumn = 24
+    static let missedPreviousColumn = 21, expenseNameColumn = 22, repeatColumn = 23, repeatEndColumn = 24, gradeNameColumn = 25
+
+    /// One line of a CSV: every field quoted, ending with a newline.
+    static func line(_ fields: [String]) -> String {
+        fields.map { "\"\($0.replacingOccurrences(of: "\"", with: "\"\""))\"" }.joined(separator: ",") + "\n"
+    }
 
     /// Existing vehicles a file's `Vehicle` rows filled in during the current import.
     /// Counted as imported work, so a file that only completes a vehicle isn't
@@ -137,7 +150,7 @@ class CSVImporter: ObservableObject {
     /// One expense as a line of the app's own CSV, ending with a newline. A
     /// repeating cost is a single line; its payments are worked out, not stored.
     static func exportRow(for expense: VehicleExpense, vehicleName: String, dateFormatter: DateFormatter) -> String {
-        var fields = Array(repeating: "", count: repeatEndColumn + 1)
+        var fields = Array(repeating: "", count: gradeNameColumn + 1)
         fields[0] = vehicleName
         fields[1] = "Expense"
         fields[2] = dateFormatter.string(from: expense.date)
@@ -148,7 +161,7 @@ class CSVImporter: ObservableObject {
         fields[expenseNameColumn] = expense.name
         fields[repeatColumn] = expense.repeatRaw ?? ""
         fields[repeatEndColumn] = expense.repeatEndDate.map { dateFormatter.string(from: $0) } ?? ""
-        return fields.map { "\"\($0.replacingOccurrences(of: "\"", with: "\"\""))\"" }.joined(separator: ",") + "\n"
+        return line(fields)
     }
 
     /// Fill-ups, services, expenses and (non-placeholder) trips currently stored.
@@ -159,7 +172,9 @@ class CSVImporter: ObservableObject {
         let trips = ((try? modelContext.fetch(Trip.self)) ?? []).filter { !$0.name.hasPrefix("Since Day One") }.count
         let vehicles = (try? modelContext.count(of: Vehicle.self)) ?? 0
         let expenses = (try? modelContext.count(of: VehicleExpense.self)) ?? 0
-        return fillUps + services + trips + vehicles + expenses
+        let tireSets = (try? modelContext.count(of: VehicleTireSet.self)) ?? 0
+        let documents = (try? modelContext.count(of: VehicleDocument.self)) ?? 0
+        return fillUps + services + trips + vehicles + expenses + tireSets + documents
     }
 
     /// Returns how many records the import added. Zero means nothing matched
@@ -238,6 +253,13 @@ class CSVImporter: ObservableObject {
         var existingVehicles = (try? modelContext.fetch(Vehicle.self)) ?? []
         var existingLocations = (try? modelContext.fetch(GasLocation.self)) ?? []
         let totalRows = Double(rows.count - 1)
+        // Records are matched only against what was here before, so two alike in
+        // the file (two tolls in the same minute) both arrive.
+        var added: Set<ObjectIdentifier> = []
+        // A file with positions leaves one empty where it isn't known. Such a
+        // stop stays apart from the same name elsewhere: it isn't that station.
+        let hasPositions = rows.dropFirst().contains { $0.count > 19 && Double($0[18]) != nil && Double($0[19]) != nil }
+        var unplacedLocations: Set<ObjectIdentifier> = []
 
         // What kind of energy each vehicle's fuel rows record, so a *new* vehicle is
         // created as electric (all kWh) or plug-in hybrid (kWh and fuel) rather than
@@ -304,7 +326,12 @@ class CSVImporter: ObservableObject {
             let latitude = row.count > 18 ? Double(row[18]) : nil
             let longitude = row.count > 19 ? Double(row[19]) : nil
             let hasValidCoordinates = latitude.map { abs($0) <= 90 } == true && longitude.map { abs($0) <= 180 } == true
-            let loc: GasLocation? = locStr.isEmpty ? nil : resolveLocation(name: locStr, latitude: hasValidCoordinates ? latitude ?? 0 : 0, longitude: hasValidCoordinates ? longitude ?? 0 : 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle)
+            let placed: GasLocation? = locStr.isEmpty || !hasValidCoordinates ? nil : resolveLocation(name: locStr, latitude: latitude ?? 0, longitude: longitude ?? 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle, unplaced: &unplacedLocations)
+            /// The row's station; called only for a row that is new here, so a
+            /// second import leaves no station without logs behind.
+            func station() -> GasLocation? {
+                placed ?? (locStr.isEmpty ? nil : resolveLocation(name: locStr, latitude: 0, longitude: 0, cache: &existingLocations, modelContext: modelContext, vehicle: vehicle, unplaced: &unplacedLocations, keepsUnplaced: hasPositions))
+            }
 
             if recordType == "Fuel" {
                 let components = detailsStr.components(separatedBy: " ")
@@ -324,28 +351,36 @@ class CSVImporter: ObservableObject {
                 // Exported Cost is the all-in total, so the energy price excludes any session fee.
                 let energyPrice = vol > 0 ? max(0, cost - (fee ?? 0)) / vol : 0
 
-                if !(vehicle.fillUps ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
+                if !(vehicle.fillUps ?? []).contains(where: { !added.contains(ObjectIdentifier($0)) && abs($0.date.timeIntervalSince(date)) < 60 && $0.volume == vol }) {
                     // Files from before partial fills were exported leave the column empty.
                     let isFull = row.count <= 17 || row[17] != "0"
-                    let fill = FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: fee == nil ? pricePerUnit : energyPrice, isFullTank: isFull, notes: notesStr, unit: unit, grade: grade, vehicle: vehicle, location: loc, chargerType: charger, startSoC: startSoC, endSoC: endSoC, durationMinutes: minutes, sessionFee: fee, ratePlanName: planName, offPeakKWh: offPeak)
+                    let fill = FillUp(date: date, odometer: odo, volume: vol, pricePerUnit: fee == nil ? pricePerUnit : energyPrice, isFullTank: isFull, notes: notesStr, unit: unit, grade: grade, vehicle: vehicle, location: station(), chargerType: charger, startSoC: startSoC, endSoC: endSoC, durationMinutes: minutes, sessionFee: fee, ratePlanName: planName, offPeakKWh: offPeak)
                     fill.missedPrevious = field(row, Self.missedPreviousColumn) == "1"
+                    let gradeName = field(row, Self.gradeNameColumn)
+                    if !gradeName.isEmpty { fill.customGradeLabel = gradeName }
                     modelContext.insert(fill, alongside: vehicle)
+                    added.insert(ObjectIdentifier(fill))
                 }
             } else if recordType == "Service" {
                 let type = ServiceType(rawValue: detailsStr) ?? .general
-                if !(vehicle.services ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.type == type }) {
+                if !(vehicle.services ?? []).contains(where: { !added.contains(ObjectIdentifier($0)) && abs($0.date.timeIntervalSince(date)) < 60 && $0.type == type }) {
                     let fluidVolume = row.count > 16 ? Double(row[16]) : nil
                     let fullFlag: Bool? = row.count > 17 && !row[17].isEmpty ? row[17] == "1" : nil
-                    modelContext.insert(ServiceRecord(date: date, odometer: odo ?? 0, type: type, cost: cost, notes: notesStr, vehicle: vehicle, location: loc, volume: fluidVolume, filledToFull: fullFlag), alongside: vehicle)
+                    let service = ServiceRecord(date: date, odometer: odo ?? 0, type: type, cost: cost, notes: notesStr, vehicle: vehicle, location: station(), volume: fluidVolume, filledToFull: fullFlag)
+                    modelContext.insert(service, alongside: vehicle)
+                    added.insert(ObjectIdentifier(service))
                 }
             } else if recordType == "Expense" {
                 let name = field(row, Self.expenseNameColumn)
-                if !(vehicle.expenses ?? []).contains(where: { abs($0.date.timeIntervalSince(date)) < 60 && $0.categoryRaw == detailsStr && $0.name == name && $0.amount == cost }) {
+                if !(vehicle.expenses ?? []).contains(where: { !added.contains(ObjectIdentifier($0)) && abs($0.date.timeIntervalSince(date)) < 60 && $0.categoryRaw == detailsStr && $0.name == name && $0.amount == cost }) {
                     let expense = VehicleExpense(date: date, amount: cost, category: .other, name: name, notes: notesStr, odometer: odo, repeats: ExpenseRepeat(rawValue: field(row, Self.repeatColumn)), repeatEndDate: parseFlexibleDate(field(row, Self.repeatEndColumn)), vehicle: vehicle)
                     // Raw, so a kind added by a later version survives the trip.
                     if !detailsStr.isEmpty { expense.categoryRaw = detailsStr }
                     modelContext.insert(expense, alongside: vehicle)
+                    added.insert(ObjectIdentifier(expense))
                 }
+            } else {
+                importDetailRow(recordType, field(row, Self.vehicleDetailsColumn), vehicle: vehicle, modelContext: modelContext)
             }
         }
         // Details left over belong to vehicles the log rows didn't reach: a vehicle with no
@@ -364,6 +399,43 @@ class CSVImporter: ObservableObject {
         try? modelContext.save()
     }
     
+    /// A trip, tire set or document, carried whole as JSON (see NativeCSVWriter).
+    /// Matched by id, so importing the same file twice adds nothing.
+    private func importDetailRow(_ recordType: String, _ json: String, vehicle: Vehicle, modelContext: NSManagedObjectContext) {
+        switch recordType {
+        case "Trip":
+            guard let details = NativeCSVWriter.decode(TripCSVDetails.self, from: json),
+                  !((try? modelContext.fetch(Trip.self)) ?? []).contains(where: { $0.id == details.id }) else { return }
+            var category: TripCategory?
+            if let name = details.category, !name.isEmpty {
+                let all = (try? modelContext.fetch(TripCategory.self)) ?? []
+                if let existing = FamilySharing.shared.compatibleCategories(for: vehicle, from: all).first(where: { $0.name == name }) {
+                    category = existing
+                } else {
+                    let new = TripCategory(name: name)
+                    modelContext.insert(new, alongside: vehicle)
+                    category = new
+                }
+                // A rate already set here stays.
+                if let category, category.mileageRate == nil {
+                    category.mileageRate = details.mileageRate
+                    category.mileageRateUnitRaw = details.mileageRateUnit
+                }
+            }
+            modelContext.insert(Trip(id: details.id, name: details.name, startDate: details.startDate, endDate: details.endDate, startOdometer: details.startOdometer, endOdometer: details.endOdometer, category: category, vehicle: vehicle), alongside: vehicle)
+        case "Tires":
+            guard let details = NativeCSVWriter.decode(BackupTireSet.self, from: json),
+                  !((try? modelContext.fetch(VehicleTireSet.self)) ?? []).contains(where: { $0.id == details.id }) else { return }
+            modelContext.insert(details.makeTireSet(for: vehicle), alongside: vehicle)
+        case "Document":
+            guard let details = NativeCSVWriter.decode(BackupDocument.self, from: json),
+                  !((try? modelContext.fetch(VehicleDocument.self)) ?? []).contains(where: { $0.id == details.id }) else { return }
+            modelContext.insert(details.makeDocument(for: vehicle), alongside: vehicle)
+        default:
+            break
+        }
+    }
+
     /// Reuses an existing GasLocation by name/coordinates instead of
     /// inserting a fresh row per CSV line, matching how manual entry already
     /// dedupes (see AddFillUpView.resolveLocation) - every importer here used
@@ -371,12 +443,24 @@ class CSVImporter: ObservableObject {
     /// rows that then showed up as literal duplicate entries in the app's
     /// location-suggestion lists.
     private func resolveLocation(name: String, latitude: Double, longitude: Double, cache: inout [GasLocation], modelContext: NSManagedObjectContext, vehicle: Vehicle) -> GasLocation {
+        var unplaced: Set<ObjectIdentifier> = []
+        return resolveLocation(name: name, latitude: latitude, longitude: longitude, cache: &cache, modelContext: modelContext, vehicle: vehicle, unplaced: &unplaced)
+    }
+
+    /// - Parameters:
+    ///   - unplaced: stations this import made without a position. They never take
+    ///     another row's position, unlike ones left by an earlier import.
+    ///   - keepsUnplaced: match a row without a position only to such stations.
+    private func resolveLocation(name: String, latitude: Double, longitude: Double, cache: inout [GasLocation], modelContext: NSManagedObjectContext, vehicle: Vehicle, unplaced: inout Set<ObjectIdentifier>, keepsUnplaced: Bool = false) -> GasLocation {
+        let isPlaced = latitude != 0 || longitude != 0
         // Only stations in the vehicle's share zone; see FamilySharing.
-        let candidates = FamilySharing.shared.compatibleLocations(for: vehicle, from: cache)
+        let candidates = FamilySharing.shared.compatibleLocations(for: vehicle, from: cache).filter {
+            isPlaced ? !unplaced.contains(ObjectIdentifier($0)) : !(keepsUnplaced && $0.hasCoordinates)
+        }
         if let existing = GasLocation.matching(name: name, latitude: latitude, longitude: longitude, in: candidates) {
             // A name-only record from an earlier import gains its position once a
             // file that has one comes along.
-            if !existing.hasCoordinates, latitude != 0 || longitude != 0 {
+            if !existing.hasCoordinates, isPlaced {
                 existing.latitude = latitude
                 existing.longitude = longitude
             }
@@ -385,6 +469,7 @@ class CSVImporter: ObservableObject {
         let loc = GasLocation(name: name, latitude: latitude, longitude: longitude)
         modelContext.insert(loc, alongside: vehicle)
         cache.append(loc)
+        if !isPlaced { unplaced.insert(ObjectIdentifier(loc)) }
         return loc
     }
 

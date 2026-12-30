@@ -126,7 +126,7 @@ struct AddFillUpView: View {
 
     /// The last fill-up's reading, which is where a trip meter was reset.
     private var previousOdometer: Double? {
-        (vehicle.fillUps ?? []).filter { $0.date < date && $0.odometer != nil }.max { $0.date < $1.date }?.odometer
+        (vehicle.fillUps ?? []).filter { $0.date < date && $0.odometer != nil }.max(by: FillUp.isEarlier)?.odometer
     }
     private var usesTripMeter: Bool { entersTripMeter && editingFillUp == nil && previousOdometer != nil }
     private var tripMeterValue: Double? { Double(tripMeterStr.odometerNormalized).flatMap { $0 > 0 ? $0 : nil } }
@@ -730,12 +730,12 @@ struct AddFillUpView: View {
                     odometerStr = lastOdo.odometerString
                 }
                 // A two-tank car usually goes on with the tank it filled last.
-                usesSecondFuel = (vehicle.fillUps ?? []).filter { $0.unit != .kwh }.max { $0.date < $1.date }?.isSecondFuel ?? false
+                usesSecondFuel = (vehicle.fillUps ?? []).filter { $0.unit != .kwh }.max(by: FillUp.isEarlier)?.isSecondFuel ?? false
                 // Preselect the vehicle's configured grade; for flex-fuel (which
                 // has no configured default) fall back to the last grade used.
                 fuelGrade = vehicle.defaultGradeRaw.flatMap { FuelGrade(rawValue: $0) }
                     ?? (vehicle.fillUps ?? [])
-                        .sorted { $0.date > $1.date }
+                        .sorted { FillUp.isEarlier($1, $0) }
                         .filter { !$0.isSecondFuel }
                         .compactMap(\.fuelGrade)
                         .first

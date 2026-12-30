@@ -270,7 +270,7 @@ public class Vehicle: NSManagedObject {
     /// - Parameter secondFuel: only one tank of a two-tank car; nil for both.
     public func averageEfficiency(forGradeNamed name: String?, in interval: DateInterval? = nil, unit: EfficiencyUnit? = nil, secondFuel: Bool? = nil) -> Double? {
         let efficiencyUnit = unit ?? self.efficiencyUnit
-        let sorted = (fillUps ?? []).sorted { $0.date < $1.date }
+        let sorted = (fillUps ?? []).sorted(by: FillUp.isEarlier)
         guard sorted.count >= 2 else { return nil }
         let measuredKind = efficiencyUnit.energyKind
         var dist: Double = 0, vol: Double = 0
@@ -325,7 +325,7 @@ public class Vehicle: NSManagedObject {
     /// Fill-ups that aren't full tanks, have no odometer, or whose energy type
     /// doesn't match the efficiency unit (a plug-in's charges) get no entry.
     public func segmentEfficiencies() -> [UUID: Double] {
-        let sorted = (fillUps ?? []).sorted { $0.date < $1.date }
+        let sorted = (fillUps ?? []).sorted(by: FillUp.isEarlier)
         let measuredKind = efficiencyUnit.energyKind
         var result: [UUID: Double] = [:]
         var lastFullOdo: Double? = nil
@@ -848,6 +848,17 @@ public class FillUp: NSManagedObject {
             return inherited
         }
         return grade.displayName
+    }
+
+    /// The order fill-ups happened in: by date, then by odometer. Relationships
+    /// come back in no particular order, so with the date alone two logs in the
+    /// same minute (an import with days but no times) swapped places from one
+    /// launch to the next and the average economy changed with them.
+    public static func isEarlier(_ a: FillUp, _ b: FillUp) -> Bool {
+        if a.date != b.date { return a.date < b.date }
+        // Without a reading its fuel counts toward the next log that has one.
+        let first = a.odometer ?? -1, second = b.odometer ?? -1
+        return first != second ? first < second : a.id.uuidString < b.id.uuidString
     }
 
     public convenience init(id: UUID = UUID(), date: Date = .now, odometer: Double? = nil, volume: Double, pricePerUnit: Double, isFullTank: Bool = true, notes: String = "", unit: FuelUnit = .gallons, grade: FuelGrade? = nil, vehicle: Vehicle? = nil, location: GasLocation? = nil, receiptData: Data? = nil, chargerType: ChargerType? = nil, startSoC: Double? = nil, endSoC: Double? = nil, durationMinutes: Int? = nil, sessionFee: Double? = nil, ratePlanName: String? = nil, offPeakKWh: Double? = nil) {

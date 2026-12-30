@@ -72,7 +72,7 @@ struct MonthlyReportView: View {
     }
 
     private var monthFillUps: [FillUp] {
-        allFillUps.filter { $0.vehicle?.id == vehicle.id && $0.date >= startOfMonth && $0.date < startOfNextMonth }.sorted { $0.date < $1.date }
+        allFillUps.filter { $0.vehicle?.id == vehicle.id && $0.date >= startOfMonth && $0.date < startOfNextMonth }.sorted(by: FillUp.isEarlier)
     }
 
     private var monthServices: [ServiceRecord] {
