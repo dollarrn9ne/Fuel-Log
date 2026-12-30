@@ -221,16 +221,19 @@ struct CarPlayStation: Equatable {
         return (named ?? close.first)?.index
     }
 
-    /// Where this vehicle has filled up before, latest first: what the map
-    /// shows when the app may not use the location.
-    static func logged(for vehicle: Vehicle, charging: Bool = false) -> [CarPlayStation] {
+    /// Where this vehicle has filled up before: what the map shows when the
+    /// app may not use the location, or a search finds nothing. Latest first,
+    /// or nearest once it is known where the car is.
+    static func logged(for vehicle: Vehicle, charging: Bool = false, near car: CLLocation? = nil) -> [CarPlayStation] {
         var seen = Set<NSManagedObjectID>()
-        return (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging }.sorted { FillUp.isEarlier($1, $0) }.compactMap { fill in
+        let all: [CarPlayStation] = (vehicle.fillUps ?? []).filter { ($0.unit == .kwh) == charging }.sorted { FillUp.isEarlier($1, $0) }.compactMap { fill in
             guard let place = fill.location, place.hasCoordinates, seen.insert(place.objectID).inserted else { return nil }
             return CarPlayStation(name: place.name, latitude: place.latitude, longitude: place.longitude,
                                   lastPrice: fill.pricePerUnit > 0 ? fill.pricePerUnit(in: charging ? .kwh : vehicle.fuelUnit) : nil, lastVisit: fill.date)
         }
-        .prefix(maximumCount).map { $0 }
+        guard let car else { return Array(all.prefix(maximumCount)) }
+        return all.map { ($0, car.distance(from: CLLocation(latitude: $0.latitude, longitude: $0.longitude))) }
+            .sorted { $0.1 < $1.1 }.prefix(maximumCount).map(\.0)
     }
 
     /// Fuel stations in a region. Only ever fuel: Apple's rules for a CarPlay

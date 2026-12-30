@@ -13,6 +13,7 @@
 import CarPlay
 import CoreData
 import FuelLogShared
+import os
 
 final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
     private var controller: CarPlayController?
@@ -24,10 +25,12 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     }
 
     func templateApplicationScene(_ templateApplicationScene: CPTemplateApplicationScene, didDisconnectInterfaceController interfaceController: CPInterfaceController) {
+        controller?.stopFollowing()
         controller = nil
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) { controller?.refresh() }
+    func sceneDidEnterBackground(_ scene: UIScene) { controller?.stopFollowing() }
 }
 
 @MainActor
@@ -45,7 +48,8 @@ final class CarPlayController: NSObject {
 
     private let location = CLLocationManager()
     private var here: CLLocation?
-    private var lastSearch: Date = .distantPast
+    /// Which stations were looked for and why; places only show to Xcode.
+    private let log = Logger(subsystem: "Motosung.Fuel-Log", category: "CarPlay")
 
     private let fuelMap = CarPlayMap(title: String(localized: "Fuel Stations"), tabTitle: String(localized: "Stations"), icon: "mappin.and.ellipse", charging: false)
     private let chargerMap = CarPlayMap(title: String(localized: "Chargers"), tabTitle: String(localized: "Chargers"), icon: "ev.charger.fill", charging: true)
@@ -62,12 +66,22 @@ final class CarPlayController: NSObject {
         garage.tabTitle = String(localized: "Garage"); garage.tabImage = UIImage(systemName: "car.fill")
         for map in [fuelMap, chargerMap] {
             map.regionChanged = { [weak self, weak map] region in
-                guard let self, let map, self.mayLocate, map.isFarFromLastSearch(region) else { return }
+                guard let self, let map, self.mayLocate else { return }
+                let center = CLLocation(latitude: region.center.latitude, longitude: region.center.longitude)
+                let height = region.span.latitudeDelta * 111_000
+                guard map.follower.mapMoved(to: center, visibleMeters: height, car: self.here) else { return }
+                self.log.info("map moved, searching at \(center.coordinate.latitude, privacy: .private), \(center.coordinate.longitude, privacy: .private)")
                 self.search(map, in: region)
             }
+            map.template.trailingNavigationBarButtons = [CPBarButton(title: String(localized: "Near Me")) { [weak self, weak map] _ in
+                guard let self, let map else { return }
+                self.searchNearby(map)
+            }]
         }
+        tabs.delegate = self
         location.delegate = self
         location.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        location.activityType = .automotiveNavigation
     }
 
     func start() {
@@ -81,7 +95,8 @@ final class CarPlayController: NSObject {
         let vehicles = context.map(CarPlayGarage.vehicles(in:)) ?? []
         let current = CarPlayGarage.current(among: vehicles)
         if current !== vehicle { select(current) } else { adoptFinishedSession(); reloadLists() }
-        findStations()
+        maps.forEach { $0.follower.startFollowing() }
+        followCar()
     }
 
     private func select(_ newVehicle: Vehicle?) {
@@ -113,7 +128,8 @@ final class CarPlayController: NSObject {
         logsCharge = charge
         updateTabs()
         reloadForm()
-        findStations(force: maps.count == 1)
+        // A map that wasn't on a tab until now has searched for nothing yet.
+        followCar()
     }
 
     private func startNewDraft() {
@@ -161,7 +177,7 @@ final class CarPlayController: NSObject {
             item.handler = { [weak self] _, completion in
                 UserDefaults.standard.set(vehicle.id.uuidString, forKey: "lastSelectedVehicleID")
                 self?.select(vehicle)
-                self?.findStations(force: true)
+                self?.searchAgain()
                 completion()
             }
             return item
@@ -416,33 +432,78 @@ final class CarPlayController: NSObject {
     /// stations already in the log.
     private var mayLocate: Bool { [.authorizedWhenInUse, .authorizedAlways].contains(location.authorizationStatus) }
 
-    private func findStations(force: Bool = false) {
-        // Apple asks for no more than one refresh a minute.
-        guard force || Date.now.timeIntervalSince(lastSearch) > 60 else { return }
-        lastSearch = .now
+    /// Keeps up with the car for as long as Fuel Log is on its screen. The
+    /// first position comes right away, later ones as it drives.
+    private func followCar() {
         guard let vehicle else { return maps.forEach { show([], on: $0) } }
-        if mayLocate {
-            location.requestLocation()
-        } else {
+        guard mayLocate else { return showLogged(for: vehicle) }
+        // Every fix until the first fresh one: a remembered position is passed
+        // over, and with a distance to cover first a parked car would get no other.
+        if here == nil { location.distanceFilter = kCLDistanceFilterNone }
+        location.startUpdatingLocation()
+        if let here { carMoved(to: here) }
+    }
+
+    /// Off the car's screen. Where the car was then says nothing about where
+    /// it is when Fuel Log comes back.
+    func stopFollowing() {
+        location.stopUpdatingLocation()
+        here = nil
+    }
+
+    /// Another vehicle: other fuel, other prices.
+    private func searchAgain() {
+        maps.forEach { $0.follower = CarPlayMapFollower() }
+        followCar()
+    }
+
+    /// The driver asked, so neither the minute's pause nor a map moved
+    /// elsewhere matters.
+    private func searchNearby(_ map: CarPlayMap) {
+        guard mayLocate, let vehicle else { return }
+        map.follower.startFollowing()
+        guard let here else {
             showLogged(for: vehicle)
+            return location.startUpdatingLocation()
         }
+        search(map, around: here)
+    }
+
+    private func carMoved(to car: CLLocation) {
+        for map in maps {
+            switch map.follower.carMoved(to: car, isReading: map.isReading) {
+            case .none: break
+            case .reorder:
+                guard let vehicle else { break }
+                map.follower.reordered(around: car)
+                show(CarPlayStation.ranked(map.stations, for: vehicle, from: car, charging: map.charging), on: map)
+            case .search: search(map, around: car)
+            }
+        }
+    }
+
+    private func search(_ map: CarPlayMap, around car: CLLocation) {
+        search(map, in: MKCoordinateRegion(center: car.coordinate, latitudinalMeters: 8_000, longitudinalMeters: 8_000))
     }
 
     private func showLogged(for vehicle: Vehicle) {
         for map in maps {
-            show(CarPlayStation.ranked(CarPlayStation.logged(for: vehicle, charging: map.charging), for: vehicle, from: here, charging: map.charging), on: map)
+            show(CarPlayStation.ranked(CarPlayStation.logged(for: vehicle, charging: map.charging, near: here), for: vehicle, from: here, charging: map.charging), on: map)
         }
     }
 
     private func search(_ map: CarPlayMap, in region: MKCoordinateRegion) {
         guard let vehicle else { return }
         let charging = map.charging
-        map.search(in: region) { [weak self, weak map] in
+        map.follower.searching(around: CLLocation(latitude: region.center.latitude, longitude: region.center.longitude))
+        map.search { [weak self, weak map] in
             let found = charging ? await CarPlayStation.searchChargers(in: region) : await CarPlayStation.search(for: vehicle, in: region)
             guard !Task.isCancelled, let self, let map, self.vehicle === vehicle else { return }
             let origin = self.here ?? CLLocation(latitude: region.center.latitude, longitude: region.center.longitude)
             // Out of coverage the search finds nothing; the log still knows some.
-            let stations = found.isEmpty ? CarPlayStation.logged(for: vehicle, charging: charging) : found
+            if found.isEmpty { map.follower.foundNothing() }
+            self.log.info("\(charging ? "chargers" : "stations", privacy: .public): \(found.count) found")
+            let stations = found.isEmpty ? CarPlayStation.logged(for: vehicle, charging: charging, near: origin) : found
             self.show(CarPlayStation.ranked(stations, for: vehicle, from: origin, charging: charging), on: map)
         }
     }
@@ -464,6 +525,7 @@ final class CarPlayController: NSObject {
 
     private func show(_ found: [CarPlayStation], on map: CarPlayMap) {
         map.show(found, as: found.map { point(for: $0, charging: map.charging) })
+        map.follower.showed()
     }
 
     private func point(for station: CarPlayStation, charging: Bool) -> CPPointOfInterest {
@@ -514,8 +576,10 @@ final class CarPlayMap: NSObject, CPPointOfInterestTemplateDelegate {
     let template: CPPointOfInterestTemplate
     var regionChanged: ((MKCoordinateRegion) -> Void)?
     private(set) var stations: [CarPlayStation] = []
-    private var searchedRegion: MKCoordinateRegion?
+    var follower = CarPlayMapFollower()
     private var task: Task<Void, Never>?
+    /// A station's details are open.
+    var isReading: Bool { template.selectedIndex != NSNotFound && template.pointsOfInterest.indices.contains(template.selectedIndex) }
 
     init(title: String, tabTitle: String, icon: String, charging: Bool) {
         self.charging = charging
@@ -531,18 +595,9 @@ final class CarPlayMap: NSObject, CPPointOfInterestTemplateDelegate {
         template.setPointsOfInterest(points, selectedIndex: NSNotFound)
     }
 
-    func search(in region: MKCoordinateRegion, work: @escaping () async -> Void) {
-        searchedRegion = region
+    func search(work: @escaping () async -> Void) {
         task?.cancel()
         task = Task { await work() }
-    }
-
-    /// Showing results moves the map too, which mustn't start the next
-    /// search; only a map moved well away from the last one does.
-    func isFarFromLastSearch(_ region: MKCoordinateRegion) -> Bool {
-        guard let searched = searchedRegion else { return false }
-        return abs(region.center.latitude - searched.center.latitude) > searched.span.latitudeDelta / 2
-            || abs(region.center.longitude - searched.center.longitude) > searched.span.longitudeDelta / 2
     }
 
     func pointOfInterestTemplate(_ pointOfInterestTemplate: CPPointOfInterestTemplate, didChangeMapRegion region: MKCoordinateRegion) {
@@ -550,13 +605,24 @@ final class CarPlayMap: NSObject, CPPointOfInterestTemplateDelegate {
     }
 }
 
+extension CarPlayController: CPTabBarTemplateDelegate {
+    /// Opening a map shows what is near now. Its map was hidden while the car
+    /// drove on, and may still report the old place for a moment.
+    func tabBarTemplate(_ tabBarTemplate: CPTabBarTemplate, didSelect selectedTemplate: CPTemplate) {
+        guard let map = maps.first(where: { $0.template === selectedTemplate }), let here else { return }
+        if !map.follower.isBrowsing() { map.follower.startFollowing() }
+        carMoved(to: here)
+    }
+}
+
 extension CarPlayController: CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard let latest = locations.last else { return }
+        // The first one is often remembered from hours ago, a city away.
+        guard let latest = locations.last, latest.horizontalAccuracy >= 0, latest.timestamp.timeIntervalSinceNow > -60 else { return }
         Task { @MainActor in
             here = latest
-            let region = MKCoordinateRegion(center: latest.coordinate, latitudinalMeters: 8_000, longitudinalMeters: 8_000)
-            maps.forEach { search($0, in: region) }
+            location.distanceFilter = 300
+            carMoved(to: latest)
         }
     }
 

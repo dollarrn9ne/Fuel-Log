@@ -183,4 +183,90 @@ struct CarPlayTests {
         #expect(carPlay["UISceneConfigurationName"] == "CarPlay", "the name AppDelegate asks for")
         #expect(NSClassFromString(carPlay["UISceneDelegateClassName"] ?? "") != nil)
     }
+
+    // MARK: Following the car
+
+    private static let bayArea = CLLocation(latitude: 37.45, longitude: -122.15)
+    private static let citrusHeights = CLLocation(latitude: 38.68, longitude: -121.26)
+    private func east(_ place: CLLocation, _ kilometers: Double) -> CLLocation {
+        CLLocation(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude + kilometers / (111.32 * cos(place.coordinate.latitude * .pi / 180)))
+    }
+
+    /// Reported from the road on 2026-12-30: gas stations 86 miles away. The
+    /// visible map still showed the last city and said so after the search
+    /// around the car had begun, which searched there again.
+    @Test("A map left open in another city doesn't pull the search back there")
+    func mapFromAnotherCity() {
+        var follower = CarPlayMapFollower()
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        #expect(follower.carMoved(to: Self.bayArea, isReading: false, now: start) == .search)
+        follower.searching(around: Self.bayArea, now: start)
+        follower.showed(now: start.addingTimeInterval(1))
+
+        // Hours later the app comes back to the front, 86 miles on.
+        let later = start.addingTimeInterval(3 * 3_600)
+        follower.startFollowing(now: later)
+        #expect(follower.carMoved(to: Self.citrusHeights, isReading: false, now: later.addingTimeInterval(1)) == .search)
+        follower.searching(around: Self.citrusHeights, now: later.addingTimeInterval(1))
+        let moved1 = follower.mapMoved(to: Self.bayArea, visibleMeters: 10_000, car: Self.citrusHeights, now: later.addingTimeInterval(2))
+        #expect(!moved1)
+        follower.showed(now: later.addingTimeInterval(3))
+        let moved2 = follower.mapMoved(to: Self.bayArea, visibleMeters: 10_000, car: Self.citrusHeights, now: later.addingTimeInterval(4))
+        #expect(!moved2)
+        #expect(!follower.isBrowsing(now: later.addingTimeInterval(4)))
+        #expect(follower.searchedAt === Self.citrusHeights)
+    }
+
+    @Test("Driving on refreshes, at most once a minute, and never while details are open")
+    func driving() {
+        var follower = CarPlayMapFollower()
+        let start = Date(timeIntervalSince1970: 1_000_000), home = Self.citrusHeights
+        follower.searching(around: home, now: start)
+        #expect(follower.carMoved(to: east(home, 5), isReading: false, now: start.addingTimeInterval(30)) == .none, "too soon")
+        #expect(follower.carMoved(to: east(home, 0.4), isReading: false, now: start.addingTimeInterval(90)) == .none)
+        #expect(follower.carMoved(to: east(home, 1.5), isReading: false, now: start.addingTimeInterval(90)) == .reorder)
+        follower.reordered(around: east(home, 1.5), now: start.addingTimeInterval(90))
+        #expect(follower.carMoved(to: east(home, 2), isReading: false, now: start.addingTimeInterval(200)) == .none)
+        #expect(follower.carMoved(to: east(home, 4), isReading: true, now: start.addingTimeInterval(200)) == .none)
+        #expect(follower.carMoved(to: east(home, 4), isReading: false, now: start.addingTimeInterval(200)) == .search)
+        follower.foundNothing()
+        #expect(follower.carMoved(to: east(home, 4), isReading: false, now: start.addingTimeInterval(201)) == .search, "no coverage: tries again")
+    }
+
+    @Test("A map moved by the driver searches there and is left alone for a while")
+    func browsing() {
+        var follower = CarPlayMapFollower()
+        let start = Date(timeIntervalSince1970: 1_000_000), home = Self.citrusHeights
+        follower.searching(around: home, now: start)
+        follower.showed(now: start)
+        let moved3 = follower.mapMoved(to: east(home, 2), visibleMeters: 10_000, car: home, now: start.addingTimeInterval(20))
+        #expect(!moved3)
+        let moved4 = follower.mapMoved(to: east(home, 40), visibleMeters: 10_000, car: home, now: start.addingTimeInterval(20))
+        #expect(moved4)
+        follower.searching(around: east(home, 40), now: start.addingTimeInterval(20))
+        #expect(follower.carMoved(to: east(home, 5), isReading: false, now: start.addingTimeInterval(120)) == .none, "the driver is looking elsewhere")
+        // The map's own location button brings it back.
+        let moved5 = follower.mapMoved(to: home, visibleMeters: 10_000, car: home, now: start.addingTimeInterval(130))
+        #expect(moved5)
+        #expect(!follower.isBrowsing(now: start.addingTimeInterval(130)))
+        // Or time does.
+        let moved6 = follower.mapMoved(to: east(home, 80), visibleMeters: 10_000, car: home, now: start.addingTimeInterval(140))
+        #expect(moved6)
+        #expect(follower.carMoved(to: home, isReading: false, now: start.addingTimeInterval(500)) == .search)
+    }
+
+    @Test("Without a search result, the nearest logged stations show, not the latest")
+    func nearestLogged() throws {
+        let context = try TestStore.makeContext()
+        let car = gasCar(in: context)
+        for index in 0..<20 {
+            // The oldest ones are the ones close by.
+            let spot = east(Self.citrusHeights, Double(index < 3 ? index : index * 20))
+            let place = GasLocation(name: "S\(index)", latitude: spot.coordinate.latitude, longitude: spot.coordinate.longitude)
+            context.insert(place)
+            car.addFillUp(in: context, date: TestStore.date(2026, 1, 1 + index), odometer: Double(1_000 + index), volume: 10).location = place
+        }
+        #expect(CarPlayStation.logged(for: car, near: Self.citrusHeights).prefix(3).map(\.name) == ["S0", "S1", "S2"])
+        #expect(CarPlayStation.logged(for: car).first?.name == "S19")
+    }
 }
