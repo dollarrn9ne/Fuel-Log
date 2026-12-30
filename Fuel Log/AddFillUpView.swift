@@ -758,7 +758,7 @@ struct AddFillUpView: View {
                             DispatchQueue.main.async {
                                 self.nearbyLocations = items.compactMap { item in
                                     guard let name = item.name else { return nil }
-                                    return LocationSuggestion(name: name, latitude: item.placemark.coordinate.latitude, longitude: item.placemark.coordinate.longitude, isNearby: true)
+                                    return LocationSuggestion(name: name, latitude: item.placeCoordinate.latitude, longitude: item.placeCoordinate.longitude, isNearby: true)
                                 }
                             }
                         }
@@ -1063,7 +1063,7 @@ struct AddFillUpView: View {
                     lock.lock()
                     defer { lock.unlock() }
                     if seen.insert(name.localizedLowercase).inserted {
-                        results.append(LocationSuggestion(name: name, latitude: item.placemark.coordinate.latitude, longitude: item.placemark.coordinate.longitude, isNearby: true))
+                        results.append(LocationSuggestion(name: name, latitude: item.placeCoordinate.latitude, longitude: item.placeCoordinate.longitude, isNearby: true))
                     }
                 }
             }

@@ -299,7 +299,7 @@ struct AddServiceView: View {
                     lock.lock()
                     defer { lock.unlock() }
                     if seen.insert(name.localizedLowercase).inserted {
-                        results.append(LocationSuggestion(name: name, latitude: item.placemark.coordinate.latitude, longitude: item.placemark.coordinate.longitude, isNearby: true))
+                        results.append(LocationSuggestion(name: name, latitude: item.placeCoordinate.latitude, longitude: item.placeCoordinate.longitude, isNearby: true))
                     }
                 }
             }

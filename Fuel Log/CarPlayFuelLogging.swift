@@ -253,15 +253,9 @@ struct CarPlayStation: Equatable {
     static func stations(from items: [MKMapItem]) -> [CarPlayStation] {
         items.compactMap { item in
             guard let name = item.name else { return nil }
-            let place = item.placemark
-            return CarPlayStation(name: name, latitude: place.coordinate.latitude, longitude: place.coordinate.longitude, address: address(of: place))
+            let place = item.placeCoordinate
+            return CarPlayStation(name: name, latitude: place.latitude, longitude: place.longitude, address: item.addressLineWithoutCountry)
         }
-    }
-
-    /// Without the country, which only takes up a line in the car.
-    private static func address(of place: MKPlacemark) -> String? {
-        guard let title = place.title, let country = place.country, title.hasSuffix(", \(country)") else { return place.title }
-        return String(title.dropLast(country.count + 2))
     }
 
     /// Opens directions on the car's screen.

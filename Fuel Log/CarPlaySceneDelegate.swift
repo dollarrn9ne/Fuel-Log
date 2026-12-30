@@ -467,7 +467,7 @@ final class CarPlayController: NSObject {
     }
 
     private func point(for station: CarPlayStation, charging: Bool) -> CPPointOfInterest {
-        let item = MKMapItem(placemark: MKPlacemark(coordinate: station.coordinate))
+        let item = MKMapItem(at: station.coordinate)
         item.name = station.name
         var visited: String?
         if let paid = station.lastPrice, let date = station.lastVisit {

@@ -289,10 +289,14 @@ private struct ComparisonRow: View {
                     // No colour: more miles or a higher bill is neither good
                     // nor bad by itself.
                     if let change = comparison.change, abs(change) >= 0.005 {
-                        (Text(Image(systemName: change > 0 ? "arrow.up" : "arrow.down")) + Text(verbatim: "\u{00A0}" + abs(change).formatted(.percent.precision(.fractionLength(0)))))
+                        HStack(spacing: 3) {
+                            Image(systemName: change > 0 ? "arrow.up" : "arrow.down")
+                            Text(verbatim: abs(change).formatted(.percent.precision(.fractionLength(0))))
+                        }
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                             .fixedSize()
+                            .accessibilityElement(children: .ignore)
                             .accessibilityLabel(change > 0 ? Text("Up \(change.formatted(.percent.precision(.fractionLength(0))))") : Text("Down \((-change).formatted(.percent.precision(.fractionLength(0))))"))
                     }
                     Text(verbatim: comparison.value.map(comparison.format) ?? "–").monospacedDigit()

@@ -1,4 +1,5 @@
 import WidgetKit
+import RelevanceKit
 import SwiftUI
 import AppIntents
 import FuelLogShared
@@ -59,9 +60,9 @@ struct MaintenanceProvider: AppIntentTimelineProvider {
             let configuration = VehicleSelectionIntent()
             configuration.vehicle = VehicleWidgetEntity(id: vehicle.id, name: vehicle.name)
             if vehicle.isMaintenanceDue {
-                due.append(WidgetRelevanceAttribute(configuration: configuration, context: .date(from: now, to: now.addingTimeInterval(7 * 24 * 3600))))
+                due.append(WidgetRelevanceAttribute(configuration: configuration, context: .during(now, now.addingTimeInterval(7 * 24 * 3600))))
             } else if let next = vehicle.maintenanceNextDate, next > now {
-                scheduled.append(WidgetRelevanceAttribute(configuration: configuration, context: .date(from: next, to: next.addingTimeInterval(24 * 3600))))
+                scheduled.append(WidgetRelevanceAttribute(configuration: configuration, context: .during(next, next.addingTimeInterval(24 * 3600))))
             }
         }
         return WidgetRelevance(due + scheduled)
@@ -247,5 +248,17 @@ struct MaintenanceWidget: Widget {
         .configurationDisplayName("Next Maintenance")
         .description("Shows when your next service is due, whichever comes first: distance or time.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryCircular, .accessoryRectangular])
+    }
+}
+
+extension RelevantContext {
+    /// Relevant from `start` to `end`. The Mac version needs a system where
+    /// the older way of saying so is outdated; iOS 18 has nothing else.
+    static func during(_ start: Date, _ end: Date) -> RelevantContext {
+        #if targetEnvironment(macCatalyst)
+        .date(interval: DateInterval(start: start, end: max(start, end)), kind: .default)
+        #else
+        .date(from: start, to: end)
+        #endif
     }
 }

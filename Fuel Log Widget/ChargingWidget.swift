@@ -62,7 +62,7 @@ struct ChargingProvider: AppIntentTimelineProvider {
         let configuration = VehicleSelectionIntent()
         configuration.vehicle = VehicleWidgetEntity(id: session.vehicleID, name: session.vehicleName)
         let end = ChargingEstimate.fullDate(for: session) ?? session.startDate.addingTimeInterval(2 * 3600)
-        return WidgetRelevance([WidgetRelevanceAttribute(configuration: configuration, context: .date(from: session.startDate, to: max(end, Date().addingTimeInterval(15 * 60))))])
+        return WidgetRelevance([WidgetRelevanceAttribute(configuration: configuration, context: .during(session.startDate, max(end, Date().addingTimeInterval(15 * 60))))])
     }
 
     /// The car an unconfigured Charging widget shows: the one charging (or

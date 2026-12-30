@@ -163,7 +163,7 @@ struct TripCostCalculatorView: View {
             TextField("0", text: text)
                 .multilineTextAlignment(.trailing)
                 .keyboardType(.decimalPad)
-                .accessibilityLabel(Text(title) + Text(verbatim: ", \(unit)"))
+                .accessibilityLabel { _ in Text(title); Text(verbatim: unit) }
             Text(verbatim: unit).foregroundStyle(.secondary).accessibilityHidden(true)
         }
     }

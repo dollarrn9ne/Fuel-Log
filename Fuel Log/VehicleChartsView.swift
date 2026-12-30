@@ -510,7 +510,7 @@ struct VehicleChartsView: View {
                     }
                 }
                 .frame(height: efficiencyHeight)
-                .accessibilityLabel(Text("Efficiency over time") + Text(verbatim: ", ") + Text(verbatim: vehicle.efficiencyUnit.rawValue))
+                .accessibilityLabel { _ in Text("Efficiency over time"); Text(verbatim: vehicle.efficiencyUnit.rawValue) }
             )
         }
         .padding(.top, 8)

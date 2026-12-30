@@ -210,21 +210,33 @@ final class FuelLogAssistant {
 
     // MARK: Errors
 
+    private static var tooMuchText: String { String(localized: "That question pulled in more of your log than I can read at once. Try narrowing it to one vehicle or period.") }
+    private static var refusedText: String { String(localized: "Sorry, I can't help with that one. Try asking about your fuel, charging or service history.") }
+    private static var busyText: String { String(localized: "Apple Intelligence is busy right now. Please try again in a moment.") }
+    private static var languageText: String { String(localized: "Apple Intelligence doesn't support that language yet.") }
+
     static func message(for error: Error) -> String {
-        if let generation = error as? LanguageModelSession.GenerationError {
-            switch generation {
-            case .exceededContextWindowSize:
-                return String(localized: "That question pulled in more of your log than I can read at once. Try narrowing it to one vehicle or period.")
-            case .guardrailViolation, .refusal:
-                return String(localized: "Sorry, I can't help with that one. Try asking about your fuel, charging or service history.")
-            case .rateLimited:
-                return String(localized: "Apple Intelligence is busy right now. Please try again in a moment.")
-            case .unsupportedLanguageOrLocale:
-                return String(localized: "Apple Intelligence doesn't support that language yet.")
-            default:
-                break
+        // iOS 27 throws a type of its own; iOS 26 only knows the older one.
+        if #available(iOS 27.0, *), let failure = error as? LanguageModelError {
+            switch failure {
+            case .contextSizeExceeded: return tooMuchText
+            case .guardrailViolation, .refusal: return refusedText
+            case .rateLimited: return busyText
+            case .unsupportedLanguageOrLocale: return languageText
+            default: break
             }
         }
+        #if !targetEnvironment(macCatalyst)
+        if let generation = error as? LanguageModelSession.GenerationError {
+            switch generation {
+            case .exceededContextWindowSize: return tooMuchText
+            case .guardrailViolation, .refusal: return refusedText
+            case .rateLimited: return busyText
+            case .unsupportedLanguageOrLocale: return languageText
+            default: break
+            }
+        }
+        #endif
         return String(localized: "Something went wrong while answering. Please try again.")
     }
 }

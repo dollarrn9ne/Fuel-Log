@@ -58,11 +58,16 @@ struct LocationPickerView: View {
                     if let pinLocation = reader.convert(tapPosition, from: .local) {
                         selectedCoord = pinLocation; latitude = pinLocation.latitude; longitude = pinLocation.longitude
                         Task {
-                            let geocoder = CLGeocoder()
                             let location = CLLocation(latitude: pinLocation.latitude, longitude: pinLocation.longitude)
-                            if let placemark = try? await geocoder.reverseGeocodeLocation(location).first {
+                            #if targetEnvironment(macCatalyst)
+                            if let place = try? await MKReverseGeocodingRequest(location: location)?.mapItems.first {
+                                locationName = place.name ?? place.address?.shortAddress ?? locationName
+                            }
+                            #else
+                            if let placemark = try? await CLGeocoder().reverseGeocodeLocation(location).first {
                                 locationName = placemark.name ?? placemark.thoroughfare ?? locationName
                             }
+                            #endif
                         }
                     }
                 }
@@ -95,7 +100,7 @@ struct LocationPickerView: View {
                         } label: {
                             VStack(alignment: .leading) {
                                 Text(item.name ?? String(localized: "Unknown")).font(.headline).foregroundColor(.primary)
-                                Text(item.placemark.title ?? "").font(.caption).foregroundColor(.secondary)
+                                Text(item.addressLine ?? "").font(.caption).foregroundColor(.secondary)
                             }
                         }
                         .listRowBackground(Color(uiColor: .systemBackground).opacity(0.9))
@@ -185,11 +190,11 @@ struct LocationPickerView: View {
         searchQuery = ""
         searchResults.removeAll()
         
-        let coord = item.placemark.coordinate
+        let coord = item.placeCoordinate
         selectedCoord = coord
         latitude = coord.latitude
         longitude = coord.longitude
-        locationName = item.name ?? item.placemark.title ?? item.placemark.name ?? ""
+        locationName = item.name ?? item.addressLine ?? ""
         
         withAnimation {
             position = .region(MKCoordinateRegion(center: coord, latitudinalMeters: 500, longitudinalMeters: 500))

@@ -943,12 +943,7 @@ struct RecordReadOnlyDetailView: View {
 
     /// Hands the stop to Apple Maps, named so it shows up as the stop's label.
     private func openInAppleMaps(_ coordinate: CLLocationCoordinate2D) {
-        let item: MKMapItem
-        if #available(iOS 26.0, *) {
-            item = MKMapItem(location: CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude), address: nil)
-        } else {
-            item = MKMapItem(placemark: MKPlacemark(coordinate: coordinate))
-        }
+        let item = MKMapItem(at: coordinate)
         item.name = event.title
         item.openInMaps()
     }

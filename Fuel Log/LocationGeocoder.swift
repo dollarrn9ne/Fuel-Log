@@ -198,17 +198,15 @@ final class LocationGeocoder {
         }
         let response = try await MKLocalSearch(request: request).start()
         for item in response.mapItems.prefix(5) {
-            let placemark = item.placemark
-            let address = [placemark.title, placemark.locality, placemark.subLocality, placemark.administrativeArea]
-                .compactMap { $0 }
-                .joined(separator: " ")
+            let place = item.placeCoordinate
+            let address = item.addressParts.joined(separator: " ")
             guard Self.accepts(itemName: item.name ?? "", address: address, query: query) else { continue }
             if query.place == nil, let anchor {
                 let distance = CLLocation(latitude: anchor.latitude, longitude: anchor.longitude)
-                    .distance(from: CLLocation(latitude: placemark.coordinate.latitude, longitude: placemark.coordinate.longitude))
+                    .distance(from: CLLocation(latitude: place.latitude, longitude: place.longitude))
                 guard distance <= Self.bareNameRadius else { continue }
             }
-            return placemark.coordinate
+            return place
         }
         return nil
     }
