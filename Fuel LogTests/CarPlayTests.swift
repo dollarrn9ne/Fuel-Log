@@ -295,11 +295,11 @@ struct CarPlayTests {
     func widening() {
         let spot = CLLocationCoordinate2D(latitude: 38.8, longitude: -119.95)
         let small = MKCoordinateRegion(center: spot, span: MKCoordinateSpan(latitudeDelta: 0.07, longitudeDelta: 0.09))
-        let areas = CarPlayStation.widening(small)
+        let areas = NearbyPlaces.widening(small)
         #expect(areas.count == 3 && areas.allSatisfy { $0.center.latitude == spot.latitude && $0.center.longitude == spot.longitude })
         #expect(areas[0].span.latitudeDelta == 0.07 && abs(areas[1].span.latitudeDelta - 0.28) < 0.001 && areas[2].span.longitudeDelta <= 1.5)
         // A map zoomed out over a whole state is searched as it is, never smaller.
         let state = MKCoordinateRegion(center: spot, span: MKCoordinateSpan(latitudeDelta: 6, longitudeDelta: 9))
-        #expect(CarPlayStation.widening(state).map(\.span.latitudeDelta) == [6])
+        #expect(NearbyPlaces.widening(state).map(\.span.latitudeDelta) == [6])
     }
 }

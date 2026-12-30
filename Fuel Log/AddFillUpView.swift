@@ -750,19 +750,7 @@ struct AddFillUpView: View {
                 if isChargeMode {
                     searchNearbyChargers(center: loc.coordinate)
                 } else {
-                    let request = MKLocalSearch.Request()
-                    request.naturalLanguageQuery = stationQuery
-                    request.region = MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 5000, longitudinalMeters: 5000)
-                    MKLocalSearch(request: request).start { response, _ in
-                        if let items = response?.mapItems {
-                            DispatchQueue.main.async {
-                                self.nearbyLocations = items.compactMap { item in
-                                    guard let name = item.name else { return nil }
-                                    return LocationSuggestion(name: name, latitude: item.placeCoordinate.latitude, longitude: item.placeCoordinate.longitude, isNearby: true)
-                                }
-                            }
-                        }
-                    }
+                    searchNearby(queries: [stationQuery], center: loc.coordinate)
                 }
             }
             locationManager.requestLocation()
@@ -1041,36 +1029,6 @@ struct AddFillUpView: View {
     }
 
     private func searchNearby(queries: [String], center: CLLocationCoordinate2D, pointOfInterestFilter: MKPointOfInterestFilter? = nil) {
-        let region = MKCoordinateRegion(center: center, latitudinalMeters: 5000, longitudinalMeters: 5000)
-        let lock = NSLock()
-        var results: [LocationSuggestion] = []
-        var seen = Set<String>()
-        let group = DispatchGroup()
-        
-        for query in queries {
-            group.enter()
-            let request = MKLocalSearch.Request()
-            request.naturalLanguageQuery = query
-            request.region = region
-            if let pointOfInterestFilter {
-                request.pointOfInterestFilter = pointOfInterestFilter
-            }
-            MKLocalSearch(request: request).start { response, _ in
-                defer { group.leave() }
-                guard let items = response?.mapItems else { return }
-                for item in items {
-                    guard let name = item.name else { continue }
-                    lock.lock()
-                    defer { lock.unlock() }
-                    if seen.insert(name.localizedLowercase).inserted {
-                        results.append(LocationSuggestion(name: name, latitude: item.placeCoordinate.latitude, longitude: item.placeCoordinate.longitude, isNearby: true))
-                    }
-                }
-            }
-        }
-        
-        group.notify(queue: .main) {
-            self.nearbyLocations = results
-        }
+        Task { nearbyLocations = await NearbyPlaces.suggestions(for: queries, around: center, filter: pointOfInterestFilter) }
     }
 }

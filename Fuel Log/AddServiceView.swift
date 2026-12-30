@@ -280,34 +280,7 @@ struct AddServiceView: View {
     }
 
     private func searchNearby(queries: [String], center: CLLocationCoordinate2D) {
-        let region = MKCoordinateRegion(center: center, latitudinalMeters: 5000, longitudinalMeters: 5000)
-        let lock = NSLock()
-        var results: [LocationSuggestion] = []
-        var seen = Set<String>()
-        let group = DispatchGroup()
-        
-        for query in queries {
-            group.enter()
-            let request = MKLocalSearch.Request()
-            request.naturalLanguageQuery = query
-            request.region = region
-            MKLocalSearch(request: request).start { response, _ in
-                defer { group.leave() }
-                guard let items = response?.mapItems else { return }
-                for item in items {
-                    guard let name = item.name else { continue }
-                    lock.lock()
-                    defer { lock.unlock() }
-                    if seen.insert(name.localizedLowercase).inserted {
-                        results.append(LocationSuggestion(name: name, latitude: item.placeCoordinate.latitude, longitude: item.placeCoordinate.longitude, isNearby: true))
-                    }
-                }
-            }
-        }
-        
-        group.notify(queue: .main) {
-            self.nearbyLocations = results
-        }
+        Task { nearbyLocations = await NearbyPlaces.suggestions(for: queries, around: center) }
     }
 
     private func resolveLocation(named name: String, latitude: Double, longitude: Double) -> GasLocation? {
