@@ -116,7 +116,8 @@ struct MilestonesView: View {
                         .id("\(isSpread) \(layoutDirection == .rightToLeft)")
                 }
             }
-            .ignoresSafeArea()
+            // Not under an iPad's sidebar, which would hide part of the left page.
+            .ignoresSafeArea(edges: [.vertical, .trailing])
             .onChange(of: isSpread, initial: true) { book.isSpread = isSpread; book.show(book.page) }
             .onChange(of: proxy.safeAreaInsets, initial: true) { _, insets in book.insets = insets }
         }
@@ -204,7 +205,7 @@ struct MilestonesView: View {
                 .accessibilityElement(children: .combine)
                 Spacer(minLength: 12)
                 Button { withAnimation(reduceMotion ? nil : .default) { card = nil } } label: {
-                    Image(systemName: "xmark").font(.subheadline.weight(.bold)).frame(width: 32, height: 32).background(.fill.tertiary, in: Circle())
+                    Image(systemName: "xmark").font(.system(size: 14, weight: .bold)).frame(width: 32, height: 32).background(.fill.tertiary, in: Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Close")
@@ -255,7 +256,7 @@ struct MilestonePage: View {
                     GeometryReader { grid in
                         let rows = CGFloat(Milestones.perPage / columns)
                         let cell = CGSize(width: grid.size.width / CGFloat(columns), height: grid.size.height / rows)
-                        let scale = max(0.45, min(1.45, min(cell.width / MilestoneStamp.slot.width, cell.height / MilestoneStamp.slot.height)))
+                        let scale = max(0.45, min(1.9, min(cell.width / MilestoneStamp.slot.width, cell.height / MilestoneStamp.slot.height)))
                         ForEach(Array(milestones.enumerated()), id: \.element.id) { index, milestone in
                             stampButton(milestone, scale: scale)
                                 .position(x: cell.width * (CGFloat(index % columns) + 0.5), y: cell.height * (CGFloat(index / columns) + 0.5))
@@ -268,7 +269,6 @@ struct MilestonePage: View {
             }
             .padding(.top, book.insets.top)
             .padding(.bottom, max(book.insets.bottom, 12))
-            .padding(.leading, isLeadingPage ? book.insets.leading : 0)
             .padding(.trailing, isTrailingPage ? book.insets.trailing : 0)
         }
         .background(MilestonePaper(palette: palette))

@@ -285,14 +285,41 @@ final class FunctionTourTests: XCTestCase {
         let window = app.windows.firstMatch
         window.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.82)).press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.8)))
         sleep(2); picture("page2")
-        if app.buttons["Next Page"].firstMatch.isHittable { app.buttons["Next Page"].firstMatch.tap(); sleep(2) }
+        turnPage("Next Page")
         picture("page3")
-        if app.buttons["Previous Page"].firstMatch.isHittable { app.buttons["Previous Page"].firstMatch.tap(); sleep(2) }
-        if app.buttons["Previous Page"].firstMatch.isHittable { app.buttons["Previous Page"].firstMatch.tap(); sleep(2) }
+        turnPage("Previous Page"); turnPage("Previous Page")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // Two pages side by side, and back.
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(3); picture("landscape")
+            turnPage("Next Page"); picture("landscape2")
+            turnPage("Previous Page")
+            XCUIDevice.shared.orientation = .portrait
+            sleep(2)
+        }
         tap("Six Figures")
         sleep(1); picture("card")
         tap("Show Fill-Up")
         sleep(1); picture("log")
+    }
+
+    /// The button of the page on top; its neighbours keep hidden ones.
+    private func turnPage(_ label: String) {
+        guard let button = app.buttons.matching(identifier: label).allElementsBoundByIndex.last(where: \.isHittable) else { return }
+        button.tap(); sleep(2)
+    }
+
+    /// Bound at the right: the next page comes from the left.
+    func test18cMilestonesInArabic() {
+        start(["-MilestoneSample", "-AppleLanguages", "(ar)", "-DebugStampMilestones", "YES"])
+        sleep(9); picture("page1")
+        let window = app.windows.firstMatch
+        func drag(_ from: CGFloat, _ to: CGFloat) {
+            window.coordinate(withNormalizedOffset: CGVector(dx: from, dy: 0.45)).press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: to, dy: 0.44)))
+            sleep(2)
+        }
+        drag(0.05, 0.9); picture("page2")
+        drag(0.95, 0.1); picture("page1again")
     }
 
     func test18bNewMilestone() {

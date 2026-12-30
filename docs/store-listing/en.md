@@ -37,7 +37,7 @@ LOG IN SECONDS
 
 SEE WHAT IT COSTS
 • Parking, tolls, insurance and other expenses, once or repeating, added to fuel, services and value lost for one total and a cost per mile or kilometer.
-• A year in review, compared with any other year.
+• A year in review, and stamps for every milestone.
 • Fuel economy per fill-up in MPG, L/100 km, km/L, kWh or kg per distance, measured from the last full tank so top-ups never skew it.
 • Monthly spend, price per unit over time and distance driven, in charts you can narrow to any period, plus a recap at the start of each month.
 • A monthly budget per vehicle, for fuel and for charging, with optional alerts before you go over.
@@ -89,6 +89,10 @@ What Your Car Really Costs
 • Log parking, tolls, insurance and other expenses, and let monthly or yearly ones repeat by themselves.
 • See one total with fuel, services and the value your car loses, and what each mile or kilometer costs.
 
+Milestones
+• Every vehicle collects stamps for what it has reached: 100,000 miles, its best tank, a full year of logs and more.
+• They come from the logs you already have, so some may be waiting for you. Tap one for its story, or share it as a picture.
+
 Year in Review
 • Distance, spending and economy for any year, compared with another one month by month. Share the summary as a picture.
 
@@ -110,6 +114,7 @@ Also
 • Enter the trip meter instead of the odometer, mark a missed fill-up, or record a replaced odometer.
 • The trip cost calculator fills in your own economy and latest price, and works for electric, plug-in, hydrogen and gas-powered cars.
 • Set a mileage rate for business trips, and the tax report works out what they are worth.
+• The CSV export carries tires, documents, trips and replaced odometers too, and reports keep each vehicle's own currency and unit.
 • Attach a PDF to a fill-up, service, expense or document, and add your license plate.
 • Add, edit, archive or delete vehicles in Settings › Garage. The vehicle menu on the dashboard now only switches vehicles, and charging sessions start from the Charge button.
 • The welcome and What's New screens are now a road trip: scroll, and a little blue car drives from stop to stop.

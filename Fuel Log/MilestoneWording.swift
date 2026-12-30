@@ -56,7 +56,7 @@ struct MilestoneWording {
         if milestone.isSurprise { return String(localized: "Keep logging and it will show itself.") }
         switch milestone.kind {
         case .logged: return String(localized: "Logged with Fuel Log")
-        case .odometer: return String(localized: "\(distance(milestone.value)) on the odometer")
+        case .odometer: return milestone.value == 100_000 ? String(localized: "\(distance(milestone.value)) on the odometer") : String(localized: "On the odometer")
         case .bestTank: return isElectric ? String(localized: "The most economical charge so far") : String(localized: "The most economical tank so far")
         case .firstChargeAway: return String(localized: "The first charge at a public charger")
         case .fullYear: return String(localized: "Something logged every month for a year")
