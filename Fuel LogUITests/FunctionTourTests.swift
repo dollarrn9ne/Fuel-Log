@@ -303,6 +303,41 @@ final class FunctionTourTests: XCTestCase {
         sleep(1); picture("log")
     }
 
+    /// The App Store pictures of the pages that change with a release. On a
+    /// simulator without other cars; compose.py adds the captions.
+    func test40StorePictures() {
+        // Started afresh for each page: leaving one works differently per device.
+        // An iPhone Duo unfolded: its folded pictures don't change.
+        func fresh() {
+            start(["-MilestoneSample", "-ScreenshotNames", "-appTheme", "Light"])
+            if let hinge = XCUIDevice.shared.hinge, hinge.angle < .pi { hinge.angle = .pi; sleep(3) }
+        }
+        fresh()
+        tap("TripsButton")
+        tap("Milestones", partly: true)
+        sleep(3); picture("milestones")
+        fresh()
+        openSettings("Expenses & Documents")
+        sleep(1); picture("documents")
+        tap("Expenses", partly: true)
+        sleep(2); picture("expenses")
+        fresh()
+        openSettings("Appearance")
+        tap("App Icon", partly: true)
+        sleep(2); picture("icons")
+        fresh()
+        tap("Settings")
+        sleep(1)
+        if XCUIDevice.shared.hinge != nil {
+            // The list beside the page is longer than the screen.
+            let window = app.windows.firstMatch
+            window.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.85)).press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.15)))
+            sleep(1)
+        }
+        tap("About Fuel Log")
+        sleep(1); picture("about")
+    }
+
     /// The button of the page on top; its neighbours keep hidden ones.
     private func turnPage(_ label: String) {
         guard let button = app.buttons.matching(identifier: label).allElementsBoundByIndex.last(where: \.isHittable) else { return }

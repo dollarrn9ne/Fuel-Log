@@ -484,18 +484,10 @@ struct ContentView: View {
                     location.name = String(location.name[..<bracket.lowerBound])
                 }
             }
-            // The listing's budget and paperwork slides need a budget and a
-            // few documents; the restored backup has neither.
+            // The listing's slides need a budget, documents and expenses; the
+            // restored backup has none of them.
             if let car = ((try? modelContext.fetch(Vehicle.self)) ?? []).first(where: { $0.name == "Fuel Log" }) {
-                if car.monthlyBudget == nil { car.monthlyBudget = 300 }
-                if car.monthlyChargingBudget == nil { car.monthlyChargingBudget = 30 }
-                if (car.documents ?? []).isEmpty {
-                    let samples: [(DocumentKind, Int)] = [(.registration, 368), (.inspection, 733), (.roadTax, 382), (.warranty, 748), (.emissions, 417), (.other, 444), (.insurance, 457)]
-                    for (kind, days) in samples {
-                        let expiry = Calendar.current.date(byAdding: .day, value: days, to: .now) ?? .now
-                        modelContext.insert(VehicleDocument(kind: kind, expiryDate: expiry, vehicle: car), alongside: car)
-                    }
-                }
+                stageStoreCar(car)
             }
             try? modelContext.save()
         }
@@ -587,16 +579,41 @@ struct ContentView: View {
 
 #if DEBUG
 extension ContentView {
+    /// What the store pictures show besides fill-ups, if the car has none.
+    private func stageStoreCar(_ car: Vehicle) {
+        func day(_ offset: Int) -> Date { Calendar.current.date(byAdding: .day, value: offset, to: .now) ?? .now }
+        if car.monthlyBudget == nil { car.monthlyBudget = 300 }
+        if car.monthlyChargingBudget == nil { car.monthlyChargingBudget = 30 }
+        if (car.documents ?? []).isEmpty {
+            let samples: [(DocumentKind, Int)] = [(.registration, 368), (.inspection, 733), (.roadTax, 382), (.warranty, 748), (.emissions, 417), (.other, 444), (.insurance, 457)]
+            for (kind, days) in samples {
+                modelContext.insert(VehicleDocument(kind: kind, expiryDate: day(days), vehicle: car), alongside: car)
+            }
+        }
+        if (car.expenses ?? []).isEmpty {
+            let costs: [(Int, Double, ExpenseCategory, String, ExpenseRepeat?)] = [
+                (-330, 118, .insurance, "", .monthly), (-200, 212, .registration, "", .yearly), (-6, 24, .parking, "Airport Parking", nil),
+                (-13, 7.25, .tolls, "", nil), (-21, 18, .carWash, "", nil), (-48, 64.90, .accessories, "Floor Mats", nil),
+            ]
+            for (days, amount, category, name, repeats) in costs {
+                modelContext.insert(VehicleExpense(date: day(days), amount: amount, category: category, name: name, repeats: repeats, vehicle: car), alongside: car)
+            }
+        }
+    }
+
     /// A plug-in with five years of logs and most milestones behind it.
+    /// With `-ScreenshotNames` it is the car of the store pictures.
     private func injectMilestoneSample() {
         UserDefaults.standard.set(true, forKey: "hasSeenSplash")
+        let forStore = CommandLine.arguments.contains("-ScreenshotNames")
+        let name = forStore ? "Fuel Log" : "Daily Driver"
         let all = (try? modelContext.fetch(Vehicle.self)) ?? []
-        if let sample = all.first(where: { $0.name == "Daily Driver" }) { lastSelectedVehicleID = sample.id.uuidString; return }
+        if let sample = all.first(where: { $0.name == name }) { lastSelectedVehicleID = sample.id.uuidString; return }
         // Never beside real cars.
         guard Set(all.map(\.name)).isSubset(of: ["First Car", "Test EV", "Session EV", "Widget EV", "2024 Toyota RAV4"]) else { return }
         let calendar = Calendar.current, now = Date()
         func ago(_ days: Int) -> Date { calendar.date(byAdding: .day, value: -days, to: now)! }
-        let car = Vehicle(name: "Daily Driver", make: "Toyota", model: "Prius Prime", year: 2021, fuelType: .plugInHybrid)
+        let car = Vehicle(name: name, make: "Toyota", model: "Prius Prime", year: 2021, fuelType: .plugInHybrid)
         modelContext.insert(car)
         car.purchaseDate = ago(2_000); car.monthlyBudget = 220
         car.maintenanceInterval = 7_500; car.maintenanceIntervalMonths = 12
@@ -619,6 +636,7 @@ extension ContentView {
             }
         }
         modelContext.insert(Trip(name: "Road Trip East", startDate: ago(1_090), endDate: ago(1_030), vehicle: car), alongside: car)
+        if forStore { stageStoreCar(car) }
         try? modelContext.save()
         lastSelectedVehicleID = car.id.uuidString
     }
