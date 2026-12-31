@@ -2,6 +2,7 @@
 // A at the pump, B borrowed key, C stamps.
 //   swift tools/make_appclip_pictures.swift "Fuel Log/AppIcon.icon/Assets/0-pump.png" <out folder>
 import AppKit
+import CoreImage
 let W = 1800.0, H = 1200.0
 func c(_ h: UInt32, _ a: Double = 1) -> CGColor { CGColor(srgbRed: Double(h >> 16 & 255)/255, green: Double(h >> 8 & 255)/255, blue: Double(h & 255)/255, alpha: a) }
 func P(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: x, y: y) }
@@ -15,11 +16,21 @@ let pump: CGImage = {
     let d = g.data!.assumingMemoryBound(to: UInt8.self); var x0 = w, x1 = 0, y0 = h, y1 = 0
     for y in 0..<h { for x in 0..<w where d[(y*w+x)*4+3] > 60 { x0 = min(x0,x); x1 = max(x1,x); y0 = min(y0,y); y1 = max(y1,y) } }
     return pumpSrc.cropping(to: CGRect(x: x0, y: y0, width: x1-x0+1, height: Int(Double(y1-y0+1)*0.982)))! }()
+/// The pump's outline at four times the size with its pixel steps rounded off.
+let smoothPump: CGImage = {
+    let k = 4.0, w = Double(pump.width) * k, h = Double(pump.height) * k, box = CGRect(x: 0, y: 0, width: w + 80, height: h + 80)
+    let black = CIImage(color: .black).cropped(to: box)
+    let white = CIImage(cgImage: pump).applyingFilter("CIColorMatrix", parameters: ["inputRVector": CIVector(x: 0, y: 0, z: 0, w: 1), "inputGVector": CIVector(x: 0, y: 0, z: 0, w: 1), "inputBVector": CIVector(x: 0, y: 0, z: 0, w: 1)])
+        .transformed(by: CGAffineTransform(scaleX: k, y: k).concatenating(CGAffineTransform(translationX: 40, y: 40))).composited(over: black)
+    let soft = white.clampedToExtent().applyingGaussianBlur(sigma: 7).cropped(to: box)
+        .applyingFilter("CIColorMatrix", parameters: ["inputRVector": CIVector(x: 9, y: 0, z: 0, w: 0), "inputGVector": CIVector(x: 9, y: 0, z: 0, w: 0), "inputBVector": CIVector(x: 9, y: 0, z: 0, w: 0), "inputBiasVector": CIVector(x: -4, y: -4, z: -4, w: 0)])
+        .applyingFilter("CIColorClamp").applyingFilter("CIMaskToAlpha")
+    return CIContext(options: [.workingColorSpace: NSNull()]).createCGImage(soft, from: CGRect(x: 40, y: 40, width: w, height: h))! }()
 func grad(_ g: CGContext, _ a: CGColor, _ b: CGColor, _ y0: Double, _ y1: Double) {
     g.drawLinearGradient(CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB)!, colors: [a, b] as CFArray, locations: [0, 1])!, start: P(0, y0), end: P(0, y1), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]) }
 func drawPump(_ g: CGContext, _ r: CGRect, tint: CGColor? = nil) {
     g.saveGState(); g.translateBy(x: r.minX, y: r.maxY); g.scaleBy(x: 1, y: -1); let q = CGRect(x: 0, y: 0, width: r.width, height: r.height)
-    if let tint { g.beginTransparencyLayer(auxiliaryInfo: nil); g.draw(pump, in: q); g.setBlendMode(.sourceIn); g.setFillColor(tint); g.fill(q); g.endTransparencyLayer() } else { g.draw(pump, in: q) }
+    if let tint { g.beginTransparencyLayer(auxiliaryInfo: nil); g.interpolationQuality = .high; g.draw(smoothPump, in: q); g.setBlendMode(.sourceIn); g.setFillColor(tint); g.fill(q); g.endTransparencyLayer() } else { g.draw(pump, in: q) }
     g.restoreGState() }
 func dusk(_ g: CGContext, sun: CGPoint, radius: Double, horizon: Double) {
     grad(g, c(0x2C1147), c(0x5A1A52), 0, horizon)
@@ -84,25 +95,54 @@ save("A") { g in
     let ph = 480.0, pw = ph * Double(pump.width) / Double(pump.height); drawPump(g, CGRect(x: 1190, y: 950-ph, width: pw, height: ph))
     car(g, x: 250, ground: 962, s: 1.0) }
 save("B") { g in
+    g.interpolationQuality = .high
     dusk(g, sun: P(900, 620), radius: 500, horizon: 1200)
-    // Ring, key and tag.
-    g.setShadow(offset: CGSize(width: 0, height: -18), blur: 40, color: c(0x12041F, 0.6))
-    func fob() { g.saveGState(); g.translateBy(x: 650, y: 690); g.rotate(by: 0.32)
-        let blade = CGMutablePath(); blade.addRoundedRect(in: CGRect(x: -48, y: 180, width: 96, height: 330), cornerWidth: 26, cornerHeight: 26); g.setFillColor(c(0xD8D5E6)); g.addPath(blade); g.fillPath(); g.setShadow(offset: .zero, blur: 0, color: nil)
-        g.setStrokeColor(c(0x8E88AD)); g.setLineWidth(12); g.setLineCap(.round); g.move(to: P(0, 240)); g.addCurve(to: P(6, 470), control1: P(34, 310), control2: P(-34, 390)); g.strokePath()
-        let r = CGPath(roundedRect: CGRect(x: -160, y: -260, width: 320, height: 480), cornerWidth: 130, cornerHeight: 130, transform: nil)
-        g.saveGState(); g.addPath(r); g.clip(); grad(g, c(0x3A2467), c(0x150823), -260, 220); g.restoreGState(); g.addPath(r); g.setStrokeColor(c(0x8A6BD0, 0.8)); g.setLineWidth(7); g.strokePath()
-        for (k, col) in [0x6FF2FC, 0xEBCB46, 0xE5602B].enumerated() { g.setFillColor(c(0x24123F)); g.fillEllipse(in: CGRect(x: -58, y: -130 + Double(k)*118, width: 116, height: 96)); g.setFillColor(c(UInt32(col))); g.fillEllipse(in: CGRect(x: -17, y: -99 + Double(k)*118, width: 34, height: 34)) }
-        g.setFillColor(c(0x0B0514)); g.fillEllipse(in: CGRect(x: -30, y: -238, width: 60, height: 60)); g.restoreGState() }
-    fob()
-    g.setShadow(offset: CGSize(width: 0, height: -18), blur: 40, color: c(0x12041F, 0.6))
-    g.saveGState(); g.translateBy(x: 1130, y: 690); g.rotate(by: -0.2)
+    // Key and tag hang from the ring: each hole's centre lies on its circle.
+    let centre = P(890, 262), radius = 200.0, spread = 0.86
+    let keyHole = P(centre.x - radius * sin(spread), centre.y + radius * cos(spread)), tagHole = P(centre.x + radius * sin(spread), centre.y + radius * cos(spread))
+    func shadow(_ on: Bool) { g.setShadow(offset: on ? CGSize(width: 0, height: -14) : .zero, blur: on ? 34 : 0, color: on ? c(0x12041F, 0.55) : nil) }
+    func ring(_ path: CGPath) {
+        g.saveGState(); g.setLineCap(.butt)
+        for (width, colour) in [(30.0, c(0x6F6895)), (24.0, c(0xDAD6EA)), (7.0, c(0xFFFFFF, 0.95))] { g.addPath(path); g.setStrokeColor(colour); g.setLineWidth(width); g.strokePath() }
+        g.restoreGState() }
+    // All of it behind, then the part in front of the key and the tag again.
+    let circle = CGPath(ellipseIn: CGRect(x: centre.x - radius, y: centre.y - radius, width: 2 * radius, height: 2 * radius), transform: nil)
+    ring(circle)
+
+    // The key, around its hole.
+    g.saveGState(); g.translateBy(x: keyHole.x, y: keyHole.y); g.rotate(by: 0.4); g.translateBy(x: 0, y: 200)
+    shadow(true)
+    let blade = CGMutablePath(); blade.move(to: P(-46, 190)); blade.addLine(to: P(46, 190)); blade.addLine(to: P(46, 455)); blade.addLine(to: P(4, 512)); blade.addLine(to: P(-46, 478)); blade.closeSubpath()
+    g.setFillColor(c(0xD8D5E6)); g.setStrokeColor(c(0xD8D5E6)); g.setLineJoin(.round); g.setLineWidth(14); g.beginTransparencyLayer(auxiliaryInfo: nil); shadow(false); g.addPath(blade); g.drawPath(using: .fillStroke); g.endTransparencyLayer(); shadow(false)
+    g.setStrokeColor(c(0x8E88AD)); g.setLineWidth(12); g.setLineCap(.round); g.move(to: P(-4, 240)); g.addCurve(to: P(0, 455), control1: P(30, 305), control2: P(-34, 380)); g.strokePath()
+    let body = CGMutablePath(); body.addRoundedRect(in: CGRect(x: -160, y: -272, width: 320, height: 492), cornerWidth: 130, cornerHeight: 130); let shell = body.copy()!
+    body.addEllipse(in: CGRect(x: -36, y: -236, width: 72, height: 72))
+    shadow(true); g.setFillColor(c(0x2A1850)); g.addPath(body); g.fillPath(using: .evenOdd); shadow(false)
+    g.saveGState(); g.addPath(body); g.clip(using: .evenOdd); grad(g, c(0x4A2F80), c(0x1C0C30), -272, 220); g.restoreGState()
+    g.addPath(shell); g.setStrokeColor(c(0x9A7BDE)); g.setLineWidth(7); g.strokePath()
+    g.addEllipse(in: CGRect(x: -36, y: -236, width: 72, height: 72)); g.setStrokeColor(c(0x9A7BDE)); g.setLineWidth(8); g.strokePath()
+    for (k, colour) in [0x6FF2FC, 0xEBCB46, 0xE5602B].enumerated() {
+        let y = -64.0 + Double(k) * 104
+        g.setFillColor(c(0x150823, 0.75)); g.addPath(CGPath(roundedRect: CGRect(x: -70, y: y - 40, width: 140, height: 80), cornerWidth: 40, cornerHeight: 40, transform: nil)); g.fillPath()
+        g.setFillColor(c(UInt32(colour))); g.fillEllipse(in: CGRect(x: -17, y: y - 17, width: 34, height: 34)) }
+    g.restoreGState()
+
+    // The tag, around its hole.
+    g.saveGState(); g.translateBy(x: tagHole.x, y: tagHole.y); g.rotate(by: -0.28); g.translateBy(x: 0, y: 252)
     let tag = CGMutablePath(); tag.move(to: P(-90, -330)); tag.addLine(to: P(90, -330)); tag.addQuadCurve(to: P(128, -312), control: P(114, -330)); tag.addLine(to: P(222, -196)); tag.addQuadCurve(to: P(236, -160), control: P(236, -180)); tag.addLine(to: P(236, 300)); tag.addQuadCurve(to: P(196, 340), control: P(236, 340)); tag.addLine(to: P(-196, 340)); tag.addQuadCurve(to: P(-236, 300), control: P(-236, 340)); tag.addLine(to: P(-236, -160)); tag.addQuadCurve(to: P(-222, -196), control: P(-236, -180)); tag.addLine(to: P(-128, -312)); tag.addQuadCurve(to: P(-90, -330), control: P(-114, -330)); tag.closeSubpath()
-    tag.addEllipse(in: CGRect(x: -34, y: -286, width: 68, height: 68))
-    g.setFillColor(c(0xFBF1DC)); g.addPath(tag); g.fillPath(using: .evenOdd); g.setShadow(offset: .zero, blur: 0, color: nil)
-    g.setStrokeColor(c(0xE5602B)); g.setLineWidth(12); g.addEllipse(in: CGRect(x: -48, y: -300, width: 96, height: 96)); g.strokePath()
-    let ph = 380.0, pw = ph * Double(pump.width) / Double(pump.height); drawPump(g, CGRect(x: -pw/2+18, y: -100, width: pw, height: ph), tint: c(0x2C1147)); g.restoreGState()
-    g.setStrokeColor(c(0xE9E6F5)); g.setLineWidth(20); g.addEllipse(in: CGRect(x: 694, y: 210, width: 390, height: 390)); g.strokePath(); g.setStrokeColor(c(0x8E88AD)); g.setLineWidth(5); g.addEllipse(in: CGRect(x: 705, y: 221, width: 368, height: 368)); g.strokePath() }
+    tag.addEllipse(in: CGRect(x: -38, y: -290, width: 76, height: 76))
+    shadow(true); g.setFillColor(c(0xFBF1DC)); g.addPath(tag); g.fillPath(using: .evenOdd); shadow(false)
+    g.setStrokeColor(c(0xE5602B)); g.setLineWidth(14); g.addEllipse(in: CGRect(x: -45, y: -297, width: 90, height: 90)); g.strokePath()
+    let ph = 390.0, pw = ph * Double(pump.width) / Double(pump.height); drawPump(g, CGRect(x: -pw/2 + 18, y: -110, width: pw, height: ph), tint: c(0x2C1147))
+    g.restoreGState()
+
+    // Over the edge on the outer side, down into the hole. A clip on whole
+    // pixels above the holes, and the holes themselves, so nothing shows where
+    // the two parts of the ring meet.
+    let inFront = CGMutablePath(); inFront.addRect(CGRect(x: 0, y: centre.y.rounded(), width: W, height: (keyHole.y - centre.y).rounded()))
+    for (hole, r) in [(keyHole, 32.0), (tagHole, 38.0)] { inFront.addEllipse(in: CGRect(x: hole.x - r, y: hole.y - r, width: 2 * r, height: 2 * r)) }
+    g.saveGState(); g.addPath(inFront); g.clip(using: .winding)
+    ring(circle); g.restoreGState() }
 save("C") { g in
     g.setFillColor(c(0xF7EDD9)); g.fill(CGRect(x: 0, y: 0, width: W, height: H)); g.setStrokeColor(c(0xE3BFA8, 0.8)); g.setLineWidth(4)
     for k in 0..<12 { let y = Double(k)*112 - 20; g.move(to: P(-20, y)); var x = -20.0; while x < W { g.addCurve(to: P(x+400, y), control1: P(x+130, y-62), control2: P(x+270, y+62)); x += 400 }; g.strokePath() }
